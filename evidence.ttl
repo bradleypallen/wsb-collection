@@ -1368,7 +1368,7 @@ wsba:ted-joans a bf:Agent ;
     rdfs:label "slipcase" ;
     prov:wasDerivedFrom wsbit:burroughs-i-junkie-auf-der-s-1 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/rules> ;
-    wsbv:sourceOffset 344 ;
+    wsbv:sourceOffset 338 ;
     wsbv:sourceQuote "In cardboard slipcase." .
 
 <https://wsburroughs.link/data/Evidence/burroughs-i-junkie-auf-der-s-1/ownership-1> a armc:Ownership ;
@@ -1377,7 +1377,7 @@ wsba:ted-joans a bf:Agent ;
     arma:hasActivity <https://wsburroughs.link/data/Evidence/burroughs-i-junkie-auf-der-s-1/ownership-1/owner> ;
     wsbv:basis "inferred from inscription" ;
     wsbv:certainty "presumed" ;
-    wsbv:sourceOffset 294 ;
+    wsbv:sourceOffset 288 ;
     wsbv:sourceQuote "Therefore this is presumably Burroughs' own copy" .
 
 <https://wsburroughs.link/data/Evidence/burroughs-i-junkie-auf-der-s-1/ownership-1/owner> a armc:OwnerActivity ;
