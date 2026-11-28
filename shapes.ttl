@@ -1,0 +1,65 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
+@prefix arm: <https://w3id.org/arm/core/ontology/0.1/> .
+@prefix arma: <https://w3id.org/arm/activity/ontology/0.1/> .
+@prefix armc: <https://w3id.org/arm/custodial_history/ontology/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wsbv: <https://wsburroughs.link/vocab/> .
+@prefix wsbs: <https://wsburroughs.link/shapes/> .
+
+# Every machine assertion must say where it came from.
+wsbs:Sourced a sh:NodeShape ;
+    sh:targetSubjectsOf wsbv:sourceQuote ;
+    sh:property [ sh:path wsbv:sourceQuote ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 3 ] ;
+    sh:property [ sh:path wsbv:sourceOffset ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+# An activity names its agent by URI, or failing that keeps the name as written.
+wsbs:Activity a sh:NodeShape ;
+    sh:targetClass arma:SignerActivity, arma:InscriberActivity, arma:AddresseeActivity,
+        armc:OwnerActivity, armc:TransfererActivity ;
+    sh:or ( [ sh:path bf:agent ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ]
+            [ sh:path wsbv:agentAsWritten ; sh:minCount 1 ] ) .
+
+wsbs:Limitation a sh:NodeShape ;
+    sh:targetClass arm:LimitationNote ;
+    sh:property [ sh:path rdf:value ; sh:minCount 1 ] ;
+    sh:property [ sh:path wsbv:seriesSize ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path wsbv:statedEditionSize ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path wsbv:designationType ; sh:maxCount 1 ; sh:in ( "number" "letter" "roman" "unnumbered" ) ] ;
+    sh:or ( [ sh:path wsbv:seriesSize ; sh:minCount 1 ]
+            [ sh:path wsbv:statedEditionSize ; sh:minCount 1 ] ) .
+
+wsbs:Ownership a sh:NodeShape ;
+    sh:targetClass armc:Ownership ;
+    sh:property [ sh:path arma:hasActivity ; sh:minCount 1 ] ;
+    sh:property [ sh:path wsbv:basis ; sh:minCount 1 ] ;
+    sh:property [ sh:path [ sh:inversePath bf:hasPart ] ; sh:minCount 1 ; sh:class armc:CustodialHistory ] .
+
+wsbs:Condition a sh:NodeShape ;
+    sh:targetClass arm:PhysicalCondition ;
+    sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+wsbs:DealerDescription a sh:NodeShape ;
+    sh:targetClass wsbv:DealerDescription ;
+    sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:or ( [ sh:path prov:wasAttributedTo ; sh:minCount 1 ]
+            [ sh:path wsbv:agentAsWritten ; sh:minCount 1 ] ) .
+
+wsbs:NewAgent a sh:NodeShape ;
+    sh:targetSubjectsOf wsbv:mintedFrom ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# Every outbound link has a record of how it was made.
+wsbs:Match a sh:NodeShape ;
+    sh:targetClass wsbv:Match ;
+    sh:property [ sh:path wsbv:matchSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path wsbv:matchObject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path wsbv:matchRelation ; sh:minCount 1 ; sh:in ( skos:exactMatch skos:closeMatch ) ] ;
+    sh:property [ sh:path wsbv:method ; sh:minCount 1 ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:minCount 1 ; sh:datatype xsd:date ] .

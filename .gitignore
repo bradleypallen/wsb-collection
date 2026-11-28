@@ -122,3 +122,6 @@ dmypy.json
 
 #SQLite database files
 *.db
+
+# enrichment pipeline build artifacts
+build/

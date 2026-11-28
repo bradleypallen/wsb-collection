@@ -1,0 +1,62 @@
+[
+ {
+  "item": "kerouac-friends-a-beat-gen-1",
+  "facet": "signature",
+  "quote": "Signed by the author and the following Beat Generation figures",
+  "comment": "Seven named signers were extracted but the author's own signature was dropped; the note does not name the author, so the signer needs resolving from the title record."
+ },
+ {
+  "item": "portrait-of-burroughs-1",
+  "facet": "signature",
+  "quote": "Signed \"By Nelson Lyon, WSB '89\"",
+  "comment": "The note says the portrait is signed and the quoted signature ends \"WSB '89\" (WSB = William S. Burroughs by collection convention), but it was recorded only as an inscription text with no signer and no signature assertion."
+ },
+ {
+  "item": "le-colloque-de-tanger-autogr-1",
+  "facet": "signature",
+  "quote": "6 Autograph Letters Signed from Francois Lagarde to Brion Gysin",
+  "comment": "The item is the letters themselves and they are described as signed by Francois Lagarde (dealer's wording); only a dealer_description was extracted."
+ },
+ {
+  "item": "the-book-of-breething-1",
+  "facet": "annotation",
+  "quote": "the typescript of the book, with corrections in Burroughs' hand",
+  "comment": "Holograph corrections by Burroughs on the typescript in this archive; the item has no assertions at all."
+ },
+ {
+  "item": "the-book-of-breething-1",
+  "facet": "signature",
+  "quote": "the contract between Burroughs, Verbrugghen and the publisher, Henri Chopin (in French), signed by Burroughs",
+  "comment": "A component of the archive that constitutes this item is signed by Burroughs (the correspondence is also described as signed); nothing was extracted."
+ },
+ {
+  "item": "the-book-of-breething-1",
+  "facet": "ownership",
+  "quote": "The publisher's archive for The Book of Breething.",
+  "comment": "The item is the publisher's own archive and the note names the publisher as Henri Chopin, which directly implies him as former owner (implied rather than stated outright)."
+ },
+ {
+  "item": "proposed-layout-for-wsb-archiv-1",
+  "facet": "laid_in",
+  "quote": "a 1974 New's Year greetings card from Maggy and Roberto Altmann, with artwork signed \"MA.\"",
+  "comment": "The laid_in assertion's span covers only the Altmann letter and envelope; the greetings card is a second accompanying item not covered."
+ },
+ {
+  "item": "letter-out-of-nowhere-1",
+  "facet": "housing",
+  "quote": "Enclosed in a mailing envelope.",
+  "comment": "The dealer's description says the sheet comes in a mailing envelope; no housing assertion (envelope) was made, although housing was taken from dealer text for other items."
+ },
+ {
+  "item": "the-adding-machine-1",
+  "facet": "housing",
+  "quote": "Fine in fine dust wrapper.",
+  "comment": "The dealer's description states the copy has a dust wrapper; no dust jacket housing assertion was made."
+ },
+ {
+  "item": "bloom-1",
+  "facet": "limitation",
+  "quote": "From an edition of 500 copies",
+  "comment": "A stated edition size of 500 is given in the dealer's description and is not covered by any limitation assertion."
+ }
+]

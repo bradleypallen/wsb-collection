@@ -1,0 +1,78 @@
+"""Shared namespaces and helpers for the wsb-collection enrichment pipeline."""
+import re
+import unicodedata
+from pathlib import Path
+
+from rdflib import Graph, Namespace
+
+BF = Namespace("http://id.loc.gov/ontologies/bibframe/")
+BFLC = Namespace("http://id.loc.gov/ontologies/bflc/")
+ARM = Namespace("https://w3id.org/arm/core/ontology/0.1/")
+ARMA = Namespace("https://w3id.org/arm/activity/ontology/0.1/")
+ARMC = Namespace("https://w3id.org/arm/custodial_history/ontology/0.1/")
+RBPROV = Namespace("https://w3id.org/arm/core/vocabularies/rbms_provenance/")
+DC = Namespace("http://purl.org/dc/elements/1.1/")
+DCT = Namespace("http://purl.org/dc/terms/")
+PROV = Namespace("http://www.w3.org/ns/prov#")
+SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
+WD = Namespace("http://www.wikidata.org/entity/")
+REL = Namespace("http://id.loc.gov/vocabulary/relators/")
+WSB = Namespace("https://wsburroughs.link/")
+WSBD = Namespace("https://wsburroughs.link/data/")
+WSBV = Namespace("https://wsburroughs.link/vocab/")
+
+PREFIXES = {
+    "bf": BF, "bflc": BFLC, "arm": ARM, "arma": ARMA, "armc": ARMC,
+    "rbprov": RBPROV, "dc": DC, "dcterms": DCT, "prov": PROV, "skos": SKOS,
+    "wd": WD, "rel": REL, "wsb": WSB, "wsbv": WSBV,
+    "wsbit": Namespace(WSBD + "Item/"), "wsbi": Namespace(WSBD + "Instance/"),
+    "wsbw": Namespace(WSBD + "Work/"), "wsbc": Namespace(WSBD + "Classification/"),
+    "wsba": Namespace(WSBD + "Agent/"), "wsbp": Namespace(WSBD + "Place/"),
+    "wsbr": Namespace(WSBD + "Role/"), "wsbe": Namespace(WSBD + "Evidence/"),
+}
+
+
+def new_graph():
+    g = Graph()
+    for prefix, ns in PREFIXES.items():
+        g.bind(prefix, ns, override=True)
+    return g
+
+
+def load(path):
+    g = new_graph()
+    g.parse(str(path), format="turtle")
+    return g
+
+
+def write(g, path):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    g.serialize(destination=str(path), format="turtle")
+
+
+def norm_key(label):
+    """Conservative matching key: only differences that cannot change identity."""
+    s = unicodedata.normalize("NFKC", label).strip()
+    s = s.replace("[", "").replace("]", "").replace("?", "")
+    s = s.replace("&", " and ").replace("/", " ")
+    s = re.sub(r"^the\s+", "", s, flags=re.I)
+    s = re.sub(r"[^\w\s]", "", s)
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def clean_label(label):
+    """Display form: brackets and query marks are transcription, not name."""
+    s = unicodedata.normalize("NFKC", label).strip()
+    s = s.replace("[", "").replace("]", "").replace("?", "")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def slugify(label):
+    s = unicodedata.normalize("NFKD", clean_label(label))
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    s = s.replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "x"
+
+
+def local(uri):
+    return str(uri).rstrip("/").rsplit("/", 1)[-1]
