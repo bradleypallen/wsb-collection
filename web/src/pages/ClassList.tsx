@@ -13,12 +13,12 @@ const TITLES: Record<string, string> = {
   Place: "Places of publication",
   Role: "Roles",
   Classification: "Sections of the bibliography",
-  Unit: "Limitation series",
+  Series: "Limitation series",
 };
 
 // What the list is of, where the heading alone does not say.
 const NOTES: Record<string, string> = {
-  Unit: "Groups of numbered or lettered copies within an edition, read from the notes of Schottlaender’s Anything But Routine 5.0. A copy is listed under a series when its own note gives a number or letter that picks out exactly one.",
+  Series: "Groups of numbered or lettered copies within an edition, read from the notes of Schottlaender’s Anything But Routine 5.0. A copy is listed under a series when its own note gives a number or letter that picks out exactly one.",
   Agent: "Names from the collection and from Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
   Place: "Places from the collection and from Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
   Work: "Entries of Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the entry that replaces it.",
@@ -57,7 +57,7 @@ SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
     UNION { ?i bf:contribution/bf:agent ?s } UNION { ?i bf:instanceOf/bf:contribution/bf:agent ?s }
     UNION { ?i bf:provisionActivity/bf:agent ?s } UNION { ?i bf:provisionActivity/bf:place ?s } }
   UNION { ?item (arma:hasActivity|arm:markedBy|armc:hasCustodialHistory|bf:hasPart)+/bf:agent ?s }
-  UNION { ?item wsbv:belongsToUnit ?s }
+  UNION { ?item wsbv:inSeries ?s }
   ?item a bf:Item .
   FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
 } GROUP BY ?s`;

@@ -1,7 +1,7 @@
 """Enrichment pipeline for wsb-collection.
 
   python -m enrich all             offline steps: collapse, extract, verify, emit, the bibliography's
-                                   entities, units, links, validate
+                                   entities, series, links, validate
   python -m enrich all --online    the same, plus Wikidata reconciliation (needs network)
   python -m enrich metadata DB     write build/metadata.json for a built Datasette database
 
@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import bibliography, entities, evidence, extract, links, site, units, validate, verify
+from . import bibliography, entities, evidence, extract, links, series, site, validate, verify
 
 
 def main():
@@ -40,7 +40,7 @@ def main():
               # after verify: an author or publisher met in an item note already has a URI
               "bibliography": bibliography.build(repo, out),
               # limitation series from the bibliography's notes, and the copies that belong to them
-              "units": units.build(repo, out)}
+              "series": series.build(repo, out)}
     if args.online:
         from . import reconcile
         report["reconcile"] = reconcile.run(out)

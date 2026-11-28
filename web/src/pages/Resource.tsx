@@ -16,7 +16,7 @@ const CITATION = NS.dcterms + "bibliographicCitation";
 // Words for statements whose property name alone would mislead.
 const OUTGOING_WORDS: Record<string, string> = { [REPLACES]: "replaces (numbered in version 4.0)" };
 const FROM_BIBLIOGRAPHY = /^\/data\/(Work|Instance)\/abr50-/;
-const UNIT = /^\/data\/Unit\//;
+const SERIES = /^\/data\/Series\//;
 const SOURCE_NOTE = NS.wsbv + "sourceNote";
 const SOURCE_QUOTE = NS.wsbv + "sourceQuote";
 
@@ -36,7 +36,7 @@ SELECT DISTINCT ?item ?rel WHERE {
   UNION { ?item bf:itemOf/dcterms:replaces? <${iri}> . BIND("copy of this edition" AS ?rel) }
   UNION { ?item bf:itemOf/dcterms:replaces?/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
   UNION { ?item bf:itemOf/dcterms:replaces?/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
-  UNION { ?item wsbv:belongsToUnit <${iri}> . BIND("copy in this series" AS ?rel) }
+  UNION { ?item wsbv:inSeries <${iri}> . BIND("copy in this series" AS ?rel) }
   UNION { ?item bf:genreForm <${iri}> . BIND("described with this term" AS ?rel) }
   UNION { ?item bf:heldBy <${iri}> . BIND("holder" AS ?rel) }
   UNION {
@@ -250,7 +250,7 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
             there word for word; the physical description was split by rule and has not been reviewed.
           </p>
         )}
-        {UNIT.test(path) && g.text(iri, SOURCE_NOTE) && (
+        {SERIES.test(path) && g.text(iri, SOURCE_NOTE) && (
           <>
             <p className="citation">{g.text(iri, SOURCE_NOTE)}</p>
             <p className="muted">

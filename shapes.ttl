@@ -66,17 +66,17 @@ wsbs:LimitationSeries a sh:NodeShape ;
     sh:property [ sh:path wsbv:sourceNote ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] .
 
-# A copy is tied to a unit only with a record of why.
-wsbs:UnitAssignment a sh:NodeShape ;
-    sh:targetClass wsbv:UnitAssignment ;
+# A copy is tied to a series only with a record of why.
+wsbs:SeriesAssignment a sh:NodeShape ;
+    sh:targetClass wsbv:SeriesAssignment ;
     sh:property [ sh:path wsbv:assigns ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
-    sh:property [ sh:path wsbv:toUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wsbv:LimitationSeries ] ;
+    sh:property [ sh:path wsbv:toSeries ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wsbv:LimitationSeries ] ;
     sh:property [ sh:path wsbv:assignmentBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "stated" "observed" ) ] .
 
-wsbs:UnitMember a sh:NodeShape ;
-    sh:targetSubjectsOf wsbv:belongsToUnit ;
-    sh:property [ sh:path wsbv:belongsToUnit ; sh:maxCount 1 ; sh:class wsbv:LimitationSeries ] ;
-    sh:property [ sh:path [ sh:inversePath wsbv:assigns ] ; sh:minCount 1 ; sh:class wsbv:UnitAssignment ] .
+wsbs:SeriesMember a sh:NodeShape ;
+    sh:targetSubjectsOf wsbv:inSeries ;
+    sh:property [ sh:path wsbv:inSeries ; sh:maxCount 1 ; sh:class wsbv:LimitationSeries ] ;
+    sh:property [ sh:path [ sh:inversePath wsbv:assigns ] ; sh:minCount 1 ; sh:class wsbv:SeriesAssignment ] .
 
 # Every outbound link has a record of how it was made.
 wsbs:Match a sh:NodeShape ;

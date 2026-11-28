@@ -32,6 +32,6 @@ jobs:
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git add links.ttl evidence.ttl units.ttl reconciliation extractions
+        git add links.ttl evidence.ttl series.ttl reconciliation extractions
         git diff --cached --quiet || git commit -m "Regenerate links and evidence layers"
         git push

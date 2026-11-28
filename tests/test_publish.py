@@ -392,30 +392,53 @@ def test_the_home_page_counts_the_names_of_each_apart(app_client):
 
 
 def test_a_limitation_series_has_an_address_and_lists_its_copies(client, out):
-    unit = st.BASE + "/data/Unit/abr50-i14a.lettered-26"
-    g = turtle(client.get("/data/Unit/abr50-i14a.lettered-26.ttl"))
+    series = st.BASE + "/data/Series/abr50-i14a.lettered-26"
+    g = turtle(client.get("/data/Series/abr50-i14a.lettered-26.ttl"))
     wsbv = st.PREFIXES["wsbv"]
-    assert int(g.value(URIRef(unit), URIRef(wsbv + "seriesSize"))) == 26
-    assert g.value(URIRef(unit), URIRef(wsbv + "subdivisionOf")) == URIRef(st.BASE + "/data/Instance/abr50-i14a")
-    assert "26 lettered and signed copies" in str(g.value(URIRef(unit), URIRef(wsbv + "sourceQuote")))
+    assert int(g.value(URIRef(series), URIRef(wsbv + "seriesSize"))) == 26
+    assert g.value(URIRef(series), URIRef(wsbv + "subdivisionOf")) == URIRef(st.BASE + "/data/Instance/abr50-i14a")
+    assert "26 lettered and signed copies" in str(g.value(URIRef(series), URIRef(wsbv + "sourceQuote")))
     # The census question: which copies of the series are located, and which letter each bears.
     rows = ask(client, """SELECT ?item ?letter WHERE {
-        ?item wsbv:belongsToUnit <%s> ; bf:note ?n . ?n a arm:LimitationNote ; wsbv:copyDesignation ?letter }""" % unit)
+        ?item wsbv:inSeries <%s> ; bf:note ?n . ?n a arm:LimitationNote ; wsbv:copyDesignation ?letter }""" % series)
     assert [(r["item"].rsplit("/", 1)[-1], r["letter"]) for r in rows] == [("collecting-william-s-burrough-1", "Z")]
     # The copy's own document carries the record of why it is tied to the series.
     doc = client.get("/data/Item/collecting-william-s-burrough-1.ttl").text
-    assert "UnitAssignment" in doc and "letter Z of 26" in doc
+    assert "SeriesAssignment" in doc and "letter Z of 26" in doc
     records = json.loads((out / "build" / "publish" / "search-index.json").read_text(encoding="utf-8"))
     index = {r["path"].rsplit("/", 1)[-1]: r for r in records}
-    assert index["collecting-william-s-burrough-1"]["series"][0]["path"] == "/data/Unit/abr50-i14a.lettered-26"
+    assert index["collecting-william-s-burrough-1"]["series"][0]["path"] == "/data/Series/abr50-i14a.lettered-26"
     assert index["ghost-of-chance-1"]["series"] == []
     # The edition's own page names its series.
     assert "abr50-i14a.numbered-174" in client.get("/data/Instance/abr50-i14a.ttl").text
 
 
+def test_addresses_published_under_the_word_unit_still_answer(client):
+    """Release 0.5 called these units. The word went; whoever kept an address is sent on."""
+    moved = {
+        "/data/Unit/abr50-i14a.lettered-26": "/data/Series/abr50-i14a.lettered-26",
+        "/data/Unit/abr50-i14a.lettered-26.ttl": "/data/Series/abr50-i14a.lettered-26.ttl",
+        "/data/Unit": "/data/Series",
+        "/data/Evidence/collecting-william-s-burrough-1/unit-1": "/data/Evidence/collecting-william-s-burrough-1/series-1",
+        "/vocab/belongsToUnit": "/vocab/inSeries",
+        "/vocab/UnitAssignment.ttl": "/vocab/SeriesAssignment.ttl",
+        "/dumps/units.ttl": "/dumps/series.ttl",
+    }
+    for old, new in moved.items():
+        r = client.get(old, follow_redirects=False)
+        assert (r.status_code, r.headers.get("location")) == (301, new), old
+        assert client.get(new).status_code == 200, new
+    assert client.get("/graph/units", follow_redirects=False).headers["location"] == "/dumps/series.ttl"
+    # Terms that were dropped, not renamed, are gone, and nothing in the data uses the word.
+    assert client.get("/vocab/BibliographicUnit.ttl").status_code == 404
+    assert client.get("/vocab/unitLevel.ttl").status_code == 404
+    assert ask(client, """SELECT ?s WHERE { ?s ?p ?o . FILTER(isIRI(?s) && (CONTAINS(STR(?s), "/data/Unit/")
+        || CONTAINS(STR(?p), "Unit") || CONTAINS(STR(?s), "/vocab/BibliographicUnit"))) } LIMIT 1""") == []
+
+
 def test_the_home_page_counts_the_series(app_client):
     text = app_client.get("/", headers={"Accept": BROWSER}).text
-    assert re.search(r'<a href="/data/Unit">1\d\d limitation series</a> read from its notes, 3\d copies', text)
+    assert re.search(r'<a href="/data/Series">1\d\d limitation series</a> read from its notes, 3\d copies', text)
 
 
 def test_page_title_is_the_name_not_a_blank_node(app_client):

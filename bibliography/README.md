@@ -231,18 +231,23 @@ independent confirms, and may be wrong.
 The bibliography describes groups of copies below its entries and gives them no identifier: "Includes
 125 numbered copies signed by Burroughs", "Limited to 174 numbered copies and 26 lettered and signed
 copies". A copy's "Z of 26" therefore had nothing to point at. `python -m enrich all` now mints each
-such group as a unit of its edition and writes them to `units.ttl` (`enrich/units.py`):
+such group as a limitation series of its edition and writes them to `series.ttl`
+(`enrich/series.py`), under `https://wsburroughs.link/data/Series/`:
 
 ```
-wsbu:abr50-i14a.lettered-26  a wsbv:LimitationSeries ;
+<…/data/Series/abr50-i14a.lettered-26>  a wsbv:LimitationSeries, wsbv:Issue ;
     wsbv:subdivisionOf wsbi:abr50-i14a ;  wsbv:seriesSize 26 ;  wsbv:designationScheme "letters" ;
     wsbv:sourceQuote "26 lettered and signed copies" .
-wsbit:collecting-william-s-burrough-1  wsbv:belongsToUnit  wsbu:abr50-i14a.lettered-26 .
+wsbit:collecting-william-s-burrough-1  wsbv:inSeries  <…/data/Series/abr50-i14a.lettered-26> .
 ```
 
-This follows the proposal "Issue, state and limitation series", with two choices its owner made on
-28 November 2026. Only limitation series are minted. And a copy is tied to its series by a derived
-statement with a record of why; `bf:itemOf` in `data.ttl` still names the edition.
+This follows the proposal "Issue, state and limitation series", with three choices its owner made
+on 28 November 2026. Only limitation series are minted. A copy is tied to its series by a derived
+statement with a record of why; `bf:itemOf` in `data.ttl` still names the edition. And the
+proposal's covering term, "bibliographic unit", is not used. It is not a bibliographer's term and
+could not be cited, so the vocabulary keeps to the levels themselves: a limitation series is a kind
+of issue, and a state or a variant, if ever minted, would be named as that. The series were
+published as "units" for a few hours in release 0.5; those addresses (`/data/Unit/…`) redirect.
 
 | | |
 | --- | --- |
@@ -257,7 +262,7 @@ statement with a record of why; `bf:itemOf` in `data.ttl` still names the editio
 A series is read only where a note states a count and says the copies are numbered or lettered, in
 one of three plain forms, and the passage is kept with it. A note that says the numbering did not
 happen yields nothing. All the readings were read once against their notes; two were struck out
-(`extractions/units_refuted.json`): A33, where another note doubts any copy was numbered, and
+(`extractions/series_refuted.json`): A33, where another note doubts any copy was numbered, and
 A58a, whose 133 copies the note goes on to divide into 1–115 and i–xviii.
 
 A copy is tied to a series only when its own note gives a number or letter of the same kind and
@@ -267,14 +272,17 @@ ties nothing.
 Not done here:
 
 - States, issues defined by binding, variants and later printings. About 14 editions' notes name
-  one. The proposal leaves open whether a unit's level follows the source's word or the
-  bibliographer's definition, and whether states are units at all; those are for the owner.
+  one. The proposal leaves open whether such a group's level follows the source's word or the
+  bibliographer's definition, and whether a state is a group to mint at all; those are for the
+  owner.
 - A series inside a series (*The Retreat Diaries*: 26 lettered copies within 100 in a colour
-  jacket). Every unit is a subdivision of its edition.
-- The notes the rules do not read, listed in `extractions/units_rejected.jsonl`: a count over
+  jacket). Every series is a subdivision of its edition.
+- The notes the rules do not read, listed in `extractions/series_rejected.jsonl`: a count over
   several lines (A24a), ranges with no count ("numbered 1–40 and lettered A–O"), bracketed
   corrections (A34).
-- Units that only the collector's note establishes, such as the third state of the 1964 *Junkie*.
+- Groups that only the collector's note establishes. The copy once noted as a "third state" of the
+  1964 *Junkie* was examined on 28 November 2026 and is the 1973 third Ace printing, which the
+  entry's own note records ("Reprinted in 1970 and 1973"); later printings are not minted either.
 
 ## Crosswalk summary (4.0 instances)
 

@@ -87,7 +87,7 @@ export function SparqlPage() {
       <p>
         Queries run against the public endpoint at <code>/sparql</code>, which any SPARQL client can use. It answers
         queries only. The default graph is every layer together; name one with <code>GRAPH wsbg:data</code>,{" "}
-        <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:units</code>, <code>wsbg:vocab</code> or <code>wsbg:abr50</code> (the
+        <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:series</code>, <code>wsbg:vocab</code> or <code>wsbg:abr50</code> (the
         bibliography). Common prefixes
         (<code>bf:</code>, <code>arm:</code>, <code>arma:</code>, <code>armc:</code>, <code>wsbv:</code>, <code>prov:</code>,{" "}
         <code>skos:</code>, <code>wd:</code>) are already declared.
