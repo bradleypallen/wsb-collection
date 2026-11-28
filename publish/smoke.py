@@ -75,6 +75,10 @@ def run(base):
     check("an edition of the bibliography returns Turtle with its citation",
           status == 200 and ctype.startswith("text/turtle") and b"bibliographicCitation" in body, f"{status} {ctype}")
 
+    # Junkie was published by Ace Books, which the collection also records: one resource for both.
+    check("that edition names its publisher as a resource the collection shares",
+          b"Agent/ace-books" in body or b"wsba:ace-books" in body, "Agent/ace-books")
+
     matched = sum(1 for record in index if record.get("abr50"))
     check("items are matched to the bibliography", matched > 0, f"{matched} of {len(index)}")
 

@@ -147,6 +147,33 @@ def test_the_published_file_carries_the_accepted_titles():
     assert text.count("\n    dcterms:bibliographicCitation ") == 1600 + 2081
 
 
+# ---- the author a dash repeats
+def test_a_dash_repeats_the_author_of_the_heading_before_it_in_the_section():
+    heads = {i: {"id": i, "sec": i[0], "heading": h} for i, h in [
+        ("E79", "Trischka, Tony. World Turning."), ("E82", "Various Artists. 10%: File Under Burroughs."),
+        ("E83", "———. American Arts Project."), ("E84", "———. An Anthology of Noise."),
+        ("F1", "———. A dash that opens a section repeats nothing.")]}
+    repeated = review.repeated_headings(heads)
+    assert repeated["E84"] == heads["E82"]["heading"] and repeated["F1"] == ""
+    assert review.author_is_printed("Trischka, Tony", repeated["E79"])
+    assert not review.author_is_printed("Trischka, Tony", repeated["E83"])
+
+
+def test_no_author_in_the_published_file_contradicts_its_heading():
+    """The rules carried a name through a run of dashes under another heading; `apply` took those out."""
+    text = (BIB / "abr50.ttl").read_text(encoding="utf-8")
+    repeated = review.repeated_headings(review.read_entries())
+    checked = 0
+    for block in re.findall(r"^wsbw:abr50-[e-i]\d\S* a .*?^    dcterms:bibliographicCitation ", text, flags=re.M | re.S):
+        entry = re.match(r"wsbw:abr50-(\S+)", block).group(1).upper()
+        for name in re.findall(r'^ {20}rdfs:label "(.*)" \] ;$', block, flags=re.M):
+            assert review.author_is_printed(name, repeated[entry]), (entry, name)
+            checked += 1
+    assert checked > 200
+    removed = [json.loads(line) for line in (BIB / "review" / "authors_removed.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(removed) == 69 and sum(r["author"] == "Trischka, Tony" for r in removed) == 44
+
+
 def test_a_title_is_widened_to_pair_its_quotation_marks():
     cite = "———. “Curse Go Back”/“Interview with Mr. Martin.” [France: United Dead Artists, 2009] 7” record."
     span = review.balanced(review.locate("Curse Go Back”/“Interview with Mr. Martin", cite), cite)

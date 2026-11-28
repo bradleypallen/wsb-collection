@@ -49,6 +49,50 @@ def years_of(g, node):
     return out
 
 
+def rewrite(g, out, node_keys, uri_of, years=None):
+    """Put each entity's URI where its blank nodes were. `out` starts as a copy of `g`.
+
+    node_keys maps a blank node to the (kind, key, label) of each entity it names; a key
+    with no URI in uri_of names nothing ("[n.p.]"), and the node is dropped. A publication
+    statement keeps the string as it was recorded. Returns, per entity URI, the context the
+    reconciler needs: how often it is named, in which years, on which titles, from where.
+    """
+    years = years or years_of
+    ctx = collections.defaultdict(lambda: {"n": 0, "years": [], "titles": collections.Counter(),
+                                           "places": collections.Counter()})
+    for node, keys in node_keys.items():
+        targets = [uri_of[(k, key)] for k, key, _ in keys if (k, key) in uri_of]
+        label = str(g.value(node, RDFS.label) or "")
+        for s, p in list(g.subject_predicates(node)):
+            out.remove((s, p, node))
+            for t in targets:
+                out.add((s, p, t))
+            # keep the transcription on publication statements
+            if (s, RDF.type, BF.ProvisionActivity) in g and label:
+                prop = BFLC.simplePlace if keys[0][0] == "place" else BFLC.simpleAgent
+                out.add((s, prop, Literal(label)))
+            # context for reconciliation
+            for t in targets:
+                c = ctx[t]
+                c["n"] += 1
+                owner = s
+                for parent in g.subjects(None, s):       # contribution / provision -> resource
+                    owner = parent
+                c["years"] += years(g, owner) + years_of(g, s)
+                title = g.value(owner, RDFS.label) or g.value(owner, URIRef("http://purl.org/dc/elements/1.1/title"))
+                if title:
+                    c["titles"][str(title)] += 1
+                if (s, RDF.type, BF.ProvisionActivity) in g and keys[0][0] != "place":
+                    for pl in g.objects(s, BF.place):
+                        c["places"][clean_label(str(g.value(pl, RDFS.label) or ""))] += 1
+        for p, o in list(g.predicate_objects(node)):
+            out.remove((node, p, o))
+            if p not in (RDF.type, RDFS.label):           # e.g. foaf:homepage on the creator
+                for t in targets:
+                    out.add((t, p, o))
+    return ctx
+
+
 def build(data_path, out_dir):
     g = load(data_path)
     out_dir = Path(out_dir)
@@ -97,38 +141,7 @@ def build(data_path, out_dir):
         out.bind(prefix, ns, override=False)
     for triple in g:
         out.add(triple)
-    ctx = collections.defaultdict(lambda: {"n": 0, "years": [], "titles": collections.Counter(),
-                                           "places": collections.Counter()})
-    for node, keys in node_keys.items():
-        targets = [uri_of[(k, key)] for k, key, _ in keys if (k, key) in uri_of]
-        label = str(g.value(node, RDFS.label) or "")
-        for s, p in list(g.subject_predicates(node)):
-            out.remove((s, p, node))
-            for t in targets:
-                out.add((s, p, t))
-            # keep the transcription on publication statements
-            if (s, RDF.type, BF.ProvisionActivity) in g and label:
-                prop = BFLC.simplePlace if keys[0][0] == "place" else BFLC.simpleAgent
-                out.add((s, prop, Literal(label)))
-            # context for reconciliation
-            for t in targets:
-                c = ctx[t]
-                c["n"] += 1
-                owner = s
-                for parent in g.subjects(None, s):       # contribution / provision -> resource
-                    owner = parent
-                c["years"] += years_of(g, owner) + years_of(g, s)
-                title = g.value(owner, RDFS.label) or g.value(owner, URIRef("http://purl.org/dc/elements/1.1/title"))
-                if title:
-                    c["titles"][str(title)] += 1
-                if (s, RDF.type, BF.ProvisionActivity) in g and keys[0][0] != "place":
-                    for pl in g.objects(s, BF.place):
-                        c["places"][clean_label(str(g.value(pl, RDFS.label) or ""))] += 1
-        for p, o in list(g.predicate_objects(node)):
-            out.remove((node, p, o))
-            if p not in (RDF.type, RDFS.label):           # e.g. foaf:homepage on the creator
-                for t in targets:
-                    out.add((t, p, o))
+    ctx = rewrite(g, out, node_keys, uri_of)
 
     for (kind, key), uri in uri_of.items():
         counts = labels[(kind, key)]

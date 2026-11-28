@@ -1,6 +1,6 @@
 {
  "date": "2026-11-28",
- "triples": 110600,
+ "triples": 109979,
  "in_file": {
   "entry headings": 1600,
   "reviewed titles": 1483,
@@ -9,6 +9,7 @@
   "rule imprints replaced": 7
  },
  "this_run": {
+  "authors printed in the heading the entry repeats": 237,
   "dates of origin added": 7,
   "edition titles set": 1289,
   "edition titles that changed the file": 0,
@@ -18,5 +19,6 @@
   "work titles set": 817,
   "work titles that changed the file": 0
  },
+ "authors_removed": 69,
  "blocks_not_found": []
 }

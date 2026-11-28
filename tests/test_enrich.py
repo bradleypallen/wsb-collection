@@ -114,6 +114,17 @@ def test_place_decisions():
     paris = [{"qid": "Q90", "type": {"capital city"}, "links": {"400"}},
              {"qid": "Q2", "type": {"city"}, "links": {"60"}}]
     assert rc.decide_place({"label": "Paris"}, paris)[0] == "exact"
+    # A bare country name is the country, not a township that happens to share it.
+    germany = [{"qid": "Q183", "type": {"country", "sovereign state"}, "links": {"405"}},
+               {"qid": "Q1750800", "type": {"township of Pennsylvania"}, "links": {"11"}},
+               {"qid": "Q41304", "type": {"historical country"}, "links": {"40"}}]
+    assert rc.decide_place({"label": "Germany"}, germany)[:2] == ("exact", germany[0])
+    # A city and the state named after it are both well known: the city stays the reading.
+    new_york = [{"qid": "Q60", "type": {"city"}, "links": {"300"}}, {"qid": "Q1384", "type": {"U.S. state"}, "links": {"250"}}]
+    assert rc.decide_place({"label": "New York"}, new_york)[1]["qid"] == "Q60"
+    # One obscure candidate is not enough to call an unqualified name exact.
+    krakow = [{"qid": "Q6435946", "type": {"census-designated place in the United States"}, "links": {"14"}}]
+    assert rc.decide_place({"label": "Krakow"}, krakow)[0] == "close"
 
 
 # ---- reconciliation: the query layer, with the network stubbed out

@@ -1,10 +1,12 @@
 # Enrichment pipeline
 
-Generates two machine layers on top of `data.ttl`, which is read and never written.
+Generates two machine layers on top of `data.ttl`, and gives the bibliography in
+`bibliography/abr50.ttl` the same entity URIs. Both files are read and never written.
 
 | File | What it holds |
 |---|---|
 | `build/data.linked.ttl` | `data.ttl` with one URI per distinct agent, place and role in place of blank nodes. Build artifact. |
+| `build/abr50.linked.ttl` | `bibliography/abr50.ttl` with the same URIs for its publishers, places and authors: the collection's where it has one, a new one otherwise. Build artifact. |
 | `links.ttl` | Outbound links for those entities (LC relators, Wikidata, VIAF, LCNAF), each with a `wsbv:Match` record of how it was made. |
 | `evidence.ttl` | Copy-level facts read from item notes: signatures, inscriptions, limitation, former owners, housing, condition, laid-in material, dealer descriptions. Each node quotes the passage it came from. |
 | `vocab.ttl` | Local terms used where BIBFRAME and ARM have none, with the gap each one fills. |
@@ -16,9 +18,10 @@ Both layers can be deleted and rebuilt at any time.
 
 ```
 pip install -r requirements.txt -r requirements-enrich.txt
-python -m enrich all            # offline: collapse, extract, verify, emit, validate
-python -m enrich all --online   # the same, plus Wikidata reconciliation
-pytest tests/test_enrich.py
+python -m enrich all            # offline: collapse, extract, verify, emit, bibliography, validate
+python -m enrich all --online   # the same, plus Wikidata reconciliation of both sets of entities
+python -m enrich.reconcile . abr50   # reconcile only the entities met in the bibliography
+pytest tests/test_enrich.py tests/test_bibliography_entities.py
 ```
 
 Or run the **Enrich** workflow from the Actions tab. It runs the pipeline and commits the regenerated layers.
@@ -31,11 +34,13 @@ Or run the **Enrich** workflow from the Actions tab. It runs the pipeline and co
 2. `enrich/reconcile.py` proposes Wikidata matches. A link is `skos:exactMatch` only when name, type and dates agree and something independent corroborates it (a statement linking the person to Burroughs, or a Wikidata work whose title is in the collection; for publishers, a matching place of publication). Plausible but uncorroborated matches are `skos:closeMatch`. Ambiguous ones get no link.
 3. `enrich/extract.py` reads the formulaic facets from item notes by rule. `extractions/llm.jsonl` holds the facets that need judgement, produced by a language-model pass.
 4. `enrich/verify.py` checks every assertion from either source: the quoted span must be verbatim in the note, names and numbers must be grounded in it, and copy numbers must fit their series. `extractions/refuted.json` lists assertions struck by an independent review pass. Rejections go to `extractions/rejected.jsonl` with the reason.
-5. `enrich/validate.py` is the final gate: SHACL, offsets, dangling references. It fails the build if anything is wrong.
+5. `enrich/bibliography.py` does for *Anything But Routine* 5.0 what step 1 does for `data.ttl`, with two differences. A name the collection already has keeps the collection's URI, so a publisher is one resource whether or not a copy is held. And because the bibliography's publication statements were split from its citations by rule and have not been reviewed, a string is left as text unless it is safe to call a name: not on a periodical issue (which prints no imprint), not printed inside the title, not a statement about two bodies ("X; distributed by Y"), not struck out in `reconciliation/abr50_refuted.csv`, and for an author, printed at the head of the entry and readable into names without guessing. Every string left out is in `reconciliation/abr50_skipped.csv` with the reason. The entities met only in the bibliography are in `reconciliation/entities_abr50.csv` and are reconciled into `matches_abr50.csv` by the same rules as step 2.
+6. `enrich/validate.py` is the final gate: SHACL, offsets, dangling references. It fails the build if anything is wrong.
 
 ## Human input, all optional
 
 - `reconciliation/overrides.csv` (`uri,qid,decision`) overrides any match.
+- `reconciliation/abr50_refuted.csv` (`kind,label,reason`) lists strings in the bibliography's publication statements that are not names. A string listed there is never made an entity.
 - `extractions/aliases.csv` holds collection conventions ("Burroughs" means William S. Burroughs).
 - `python -m enrich.audit . 30` draws a fixed random sample for a yes/no accuracy check.
 

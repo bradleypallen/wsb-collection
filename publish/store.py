@@ -4,7 +4,8 @@
   <https://wsburroughs.link/graph/links>     links.ttl
   <https://wsburroughs.link/graph/evidence>  evidence.ttl
   <https://wsburroughs.link/graph/vocab>     vocab.ttl
-  <https://wsburroughs.link/graph/abr50>     bibliography/abr50.ttl (Anything But Routine 5.0)
+  <https://wsburroughs.link/graph/abr50>     build/abr50.linked.ttl (Anything But Routine 5.0, which is
+                                             bibliography/abr50.ttl with entity URIs)
   <https://wsburroughs.link/graph/meta>      generated here: endpoint, dumps and graph sizes
 
 Keeping the layers apart lets a consumer query the hand-made description alone, or
@@ -26,14 +27,15 @@ LAYERS = {                                   # layer name -> file, relative to t
     "links": "links.ttl",
     "evidence": "evidence.ttl",
     "vocab": "vocab.ttl",
-    "abr50": "bibliography/abr50.ttl",
+    "abr50": "build/abr50.linked.ttl",
 }
 LAYER_TITLES = {
     "data": "Bibliographic description, with one URI per agent, place and role",
     "links": "Links from agents, places and roles to Wikidata and authority files",
     "evidence": "Copy-level facts read from item notes, each quoting its source",
     "vocab": "Local vocabulary used by the machine-generated layers",
-    "abr50": "Every entry of Schottlaender's Anything But Routine 5.0, rendered from its text by rule",
+    "abr50": "Every entry of Schottlaender's Anything But Routine 5.0, rendered from its text by rule, "
+             "with one URI per publisher, place and author",
 }
 # A layer that is a rendering of a published source says so, and points at its own description.
 LAYER_SOURCES = {"abr50": BASE + "/abr50"}
@@ -73,7 +75,7 @@ def load(root):
     for name, rel in LAYERS.items():
         path = root / rel
         if not path.exists():
-            hint = "it is part of the repository" if rel.startswith("bibliography/") else "run `python -m enrich all` first"
+            hint = "run `python -m enrich all` first" if rel.startswith("build/") else "it is part of the repository"
             raise FileNotFoundError(f"{path} is missing; {hint}")
         store.load(path=str(path), format=ox.RdfFormat.TURTLE, to_graph=graph(name))
     store.extend(meta_quads(store))

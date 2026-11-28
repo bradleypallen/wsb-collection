@@ -1,7 +1,11 @@
 """Step 1b. Reconcile agents and places against Wikidata. Needs network access.
 
-Reads  reconciliation/entities.csv
+Reads  reconciliation/entities.csv, entities_evidence.csv
 Writes reconciliation/matches.csv   one row per entity: decision, QID, signals
+
+The entities met only in the bibliography are a second run over the same code
+(`run(out_dir, "abr50")`): entities_abr50.csv in, matches_abr50.csv out, with its own log
+and candidate file, so reconciling one set never rewrites the other's decisions.
 
 Policy: precision over recall. A link is only written when independent signals
 agree; anything ambiguous gets no link. Decisions:
@@ -322,13 +326,21 @@ def split_place(label):
     return parts[0], qual
 
 
+MIN_UNQUALIFIED = 20            # sitelinks: a place printed with no qualifier is a well-known one
+
+
 def decide_place(entity, cands):
     city, qual = split_place(entity["label"])
+    links = lambda c: max(int(x) for x in c.get("links", {"0"}))
     settle = [c for c in cands if any(SETTLEMENT.search(t) for t in c.get("type", ()))]
-    pool = settle or [c for c in cands if any(REGION.search(t) for t in c.get("type", ()))]
+    regions = [c for c in cands if any(REGION.search(t) for t in c.get("type", ()))]
+    pool = settle or regions
+    # "Germany" is the country, not Germany Township: a region far better known than any
+    # settlement of the name is what an unqualified name means.
+    if settle and regions and not qual and max(map(links, regions)) >= 5 * max(map(links, settle)):
+        pool = regions
     if not pool:
         return "none", None, {"candidates": len(cands), "reason": "no plausible candidate"}
-    links = lambda c: max(int(x) for x in c.get("links", {"0"}))
     if qual:
         hits = [c for c in pool if norm_key(qual) in {norm_key(a) for a in c.get("admin", ())}]
         if len(hits) == 1:
@@ -340,17 +352,26 @@ def decide_place(entity, cands):
     runner = links(pool[1]) if len(pool) > 1 else 0
     ratio = top / runner if runner else float("inf")
     s = {"sitelinks": top, "runner_up": runner, "candidates": len(cands)}
-    if ratio >= 5:
+    if ratio >= 5 and top >= MIN_UNQUALIFIED:
         return "exact", pool[0], s
-    if ratio >= 2:
+    if ratio >= 2:                  # including a lone candidate too obscure to be sure of
         return "close", pool[0], s
     return "none", None, dict(s, reason="no dominant candidate")
 
 
 # --------------------------------------------------------------------------- driver
-def start_log(out_dir):
+# What each run reads and writes. Names are relative to reconciliation/ and build/.
+SCOPES = {
+    "collection": {"tables": ("entities.csv", "entities_evidence.csv"), "matches": "matches.csv",
+                   "log": "reconcile.log", "candidates": "reconcile_candidates.json"},
+    "abr50": {"tables": ("entities_abr50.csv",), "matches": "matches_abr50.csv",
+              "log": "reconcile_abr50.log", "candidates": "reconcile_abr50_candidates.json"},
+}
+
+
+def start_log(out_dir, name="reconcile.log"):
     """Keep a record of the run under build/ (one line per query) for later analysis."""
-    path = Path(out_dir) / "build" / "reconcile.log"
+    path = Path(out_dir) / "build" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     handler = logging.FileHandler(path, mode="w", encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
@@ -359,19 +380,19 @@ def start_log(out_dir):
     return handler
 
 
-def run(out_dir):
+def run(out_dir, scope="collection"):
     out_dir = Path(out_dir)
-    handler = start_log(out_dir)
+    handler = start_log(out_dir, SCOPES[scope]["log"])
     try:
-        return _run(out_dir)
+        return _run(out_dir, SCOPES[scope])
     finally:
         log.removeHandler(handler)
         handler.close()
 
 
-def _run(out_dir):
+def _run(out_dir, files):
     entities = []
-    for name in ("entities.csv", "entities_evidence.csv"):      # graph entities + agents met in notes
+    for name in files["tables"]:                                # graph entities + agents met in notes
         path = out_dir / "reconciliation" / name
         if path.exists():
             with open(path, encoding="utf-8") as f:
@@ -412,7 +433,7 @@ def _run(out_dir):
         extra = {"anchor": anchor_uri} if kind == "person" else {}
         cands[kind], incomplete[kind] = fetch(kind, names, **extra)
 
-    with open(out_dir / "build" / "reconcile_candidates.json", "w", encoding="utf-8") as f:
+    with open(out_dir / "build" / files["candidates"], "w", encoding="utf-8") as f:
         json.dump(cands, f, ensure_ascii=False, indent=1, sort_keys=True,
                   default=lambda v: sorted(v) if isinstance(v, (set, frozenset)) else str(v))
 
@@ -441,7 +462,7 @@ def _run(out_dir):
             "isni": first(c, "isni").replace(" ", "") if c else "",
             "signals": json.dumps(sig, ensure_ascii=False, sort_keys=True), "checked": today,
         })
-    with open(out_dir / "reconciliation" / "matches.csv", "w", newline="", encoding="utf-8") as f:
+    with open(out_dir / "reconciliation" / files["matches"], "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -456,4 +477,4 @@ def _run(out_dir):
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(sys.argv[1]), indent=2))
+    print(json.dumps(run(sys.argv[1], *sys.argv[2:3]), indent=2))

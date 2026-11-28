@@ -1,17 +1,19 @@
 """Enrichment pipeline for wsb-collection.
 
-  python -m enrich all             offline steps: collapse, extract, verify, emit, validate
+  python -m enrich all             offline steps: collapse, extract, verify, emit, the bibliography's
+                                   entities, links, validate
   python -m enrich all --online    the same, plus Wikidata reconciliation (needs network)
   python -m enrich metadata DB     write build/metadata.json for a built Datasette database
 
-data.ttl is read and never written. Everything generated can be deleted and rebuilt.
+data.ttl and bibliography/abr50.ttl are read and never written. Everything generated can be
+deleted and rebuilt.
 """
 import argparse
 import json
 import sys
 from pathlib import Path
 
-from . import entities, evidence, extract, links, site, validate, verify
+from . import bibliography, entities, evidence, extract, links, site, validate, verify
 
 
 def main():
@@ -34,15 +36,18 @@ def main():
     report = {"entities": entities.build(data, out),
               "extract": extract.run(data, out),
               "verify": verify.run(data, out),
-              "evidence": evidence.build(data, out)}
+              "evidence": evidence.build(data, out),
+              # after verify: an author or publisher met in an item note already has a URI
+              "bibliography": bibliography.build(repo, out)}
     if args.online:
         from . import reconcile
         report["reconcile"] = reconcile.run(out)
+        report["reconcile_bibliography"] = reconcile.run(out, "abr50")
     report["links"] = links.build(out)
     report["validate"] = validate.run(data, out)
     report["site"] = site.merge(repo, out)
     print(json.dumps(report, indent=1, default=str))
-    return 0 if report["validate"]["ok"] else 1
+    return 0 if report["validate"]["ok"] and report["bibliography"]["ok"] else 1
 
 
 if __name__ == "__main__":

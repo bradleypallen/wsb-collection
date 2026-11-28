@@ -42,6 +42,34 @@ SELECT DISTINCT ?item ?rel WHERE {
   ?item a bf:Item .
 }`;
 
+// The editions of the bibliography that name a publisher, an author or a place, whether or
+// not the collection holds a copy. An author is recorded on the work, so its editions are listed.
+// The editions are found first, starting from the name, and only then given titles: as one
+// flat pattern with DISTINCT and ORDER BY it took five seconds for Burroughs's 1,553, and this
+// takes a hundredth of one. Sorting and the number (read from the address) are done here.
+const editionsQuery = (iri: string) => `
+SELECT ?edition ?rel ?title ?date WHERE {
+  GRAPH wsbg:abr50 {
+    { SELECT DISTINCT ?edition ?rel WHERE {
+        { ?c bf:agent <${iri}> . ?w bf:contribution ?c ; bf:hasInstance ?edition . BIND("author" AS ?rel) }
+        UNION { ?pa bf:agent <${iri}> . ?edition bf:provisionActivity ?pa . BIND("publisher" AS ?rel) }
+        UNION { ?pa bf:place <${iri}> . ?edition bf:provisionActivity ?pa . BIND("place of publication" AS ?rel) }
+    } }
+    ?edition rdfs:label ?title .
+    OPTIONAL { ?edition bf:originDate ?date }
+  }
+}`;
+const NAMED_IN_EDITIONS = /^\/data\/(Agent|Place)\//;
+const EDITIONS_SHOWN = 150;
+
+interface Edition {
+  path: string;
+  rel: string;
+  number: string;
+  title: string;
+  date: string;
+}
+
 const RELATION_WORDS: Record<string, string> = {
   SignerActivity: "signer",
   InscriberActivity: "inscriber",
@@ -72,21 +100,28 @@ interface ResourceData {
   doc: Graph;
   index: IndexItem[];
   related: { item: string; rel: string }[];
+  editions: Edition[];
   terms: Map<string, string>;
 }
 
 async function load(path: string): Promise<ResourceData | null> {
   const iri = BASE + path;
-  const [doc, index, related, vocab] = await Promise.all([
+  const [doc, index, related, editions, vocab] = await Promise.all([
     fetchDoc(path),
     loadIndex(),
     rows(relatedQuery(iri)).catch(() => []),
+    NAMED_IN_EDITIONS.test(path) ? rows(editionsQuery(iri)).catch(() => []) : Promise.resolve([]),
     rows("SELECT ?t ?label WHERE { GRAPH wsbg:vocab { ?t rdfs:label ?label } }").catch(() => []),
   ]);
   if (!doc || !doc.has(iri) && doc.inbound(iri).length === 0) return null;
   return {
     doc, index,
     related: related.map((r) => ({ item: r.item!, rel: RELATION_WORDS[r.rel!] ?? r.rel! })).filter((r) => r.rel),
+    editions: editions
+      .map((r) => ({
+        path: r.edition!.slice(BASE.length), rel: r.rel!, number: bibliographyNumber(r.edition!), title: r.title ?? "", date: r.date ?? "",
+      }))
+      .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || a.number.localeCompare(b.number, undefined, { numeric: true })),
     terms: new Map(vocab.map((r) => [r.t!, r.label!])),
   };
 }
@@ -152,7 +187,7 @@ function Links({ g, iri }: { g: Graph; iri: string }) {
 }
 
 function ResourceView({ path, data }: { path: string; data: ResourceData }) {
-  const { doc: g, index, related, terms } = data;
+  const { doc: g, index, related, editions, terms } = data;
   const iri = BASE + path;
   const label = g.label(iri) ?? g.text(iri, NS.rdf + "value") ?? compact(iri);
   useTitle(label);
@@ -179,6 +214,12 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
     const rank = (rel: string) => (RELATION_ORDER.indexOf(rel) + 1 || RELATION_ORDER.length + 1);
     return [...byRel].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
   }, [related, byId]);
+
+  const editionGroups = useMemo(() => {
+    const byRel = new Map<string, Edition[]>();
+    for (const e of editions) byRel.set(e.rel, [...(byRel.get(e.rel) ?? []), e]);
+    return [...byRel].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [editions]);
 
   // Statements pointing here from other named resources, apart from evidence and match records shown above.
   // The successor of a 4.0 record is named in the heading, so it is not repeated here.
@@ -253,6 +294,29 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
           <ul className="item-list compact">
             {items.map((item) => <ItemRow key={item.id} item={item} />)}
           </ul>
+        </section>
+      ))}
+      {editionGroups.map(([rel, list]) => (
+        <section key={rel}>
+          <h2>
+            In the bibliography: {rel} <span className="count">{list.length}</span>
+          </h2>
+          <p className="muted">
+            Editions listed in <Link to="/abr50">Anything But Routine 5.0</Link>, whether or not the collection holds a copy.
+          </p>
+          <ul className="edition-list">
+            {list.slice(0, EDITIONS_SHOWN).map((e) => (
+              <li key={e.path}>
+                <span className="muted nowrap">{e.number}</span> <Link to={e.path}>{e.title}</Link>
+                {e.date && <span className="muted"> {e.date}</span>}
+              </li>
+            ))}
+          </ul>
+          {list.length > EDITIONS_SHOWN && (
+            <p className="muted">
+              and {list.length - EDITIONS_SHOWN} more; the <Link to="/sparql">SPARQL endpoint</Link> lists them all.
+            </p>
+          )}
         </section>
       ))}
       <DataLinks path={path} iri={iri} />

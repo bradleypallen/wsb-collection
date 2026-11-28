@@ -18,7 +18,7 @@ wsb:abr50 a void:Dataset ;
     dcterms:modified "2026-11-28"^^xsd:date ;
     dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;
     dcterms:title "Anything But Routine 5.0 as linked data" ;
-    void:triples 110600 ;
+    void:triples 109979 ;
     prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> .
 
 wsbi:abr50-a10a a bf:Instance ;
@@ -77223,12 +77223,6 @@ wsbw:abr50-e100 a bf:Audio,
         bf:Work ;
     rdfs:label "F*ck Dance: This Is Art" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e100 ;
@@ -77246,12 +77240,6 @@ wsbw:abr50-e101 a bf:Audio,
         bf:Work ;
     rdfs:label "Hashisheen: The End of Law" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e101 ;
@@ -77269,12 +77257,6 @@ wsbw:abr50-e102 a bf:Audio,
         bf:Work ;
     rdfs:label "The Industrial Records Story" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e102 ;
@@ -77292,12 +77274,6 @@ wsbw:abr50-e103 a bf:Audio,
         bf:Work ;
     rdfs:label "Island Holiday Sampler" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e103 ;
@@ -77315,12 +77291,6 @@ wsbw:abr50-e104 a bf:Audio,
         bf:Work ;
     rdfs:label "Island Radio Holiday Sampler" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e104 ;
@@ -77338,12 +77308,6 @@ wsbw:abr50-e105 a bf:Audio,
         bf:Work ;
     rdfs:label "Klacto/23 Tape" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e105 ;
@@ -77361,12 +77325,6 @@ wsbw:abr50-e106 a bf:Audio,
         bf:Work ;
     rdfs:label "Like a Girl I Want You to Keep Coming" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e106 ;
@@ -77384,12 +77342,6 @@ wsbw:abr50-e107 a bf:Audio,
         bf:Work ;
     rdfs:label "Minutes" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e107 ;
@@ -77407,12 +77359,6 @@ wsbw:abr50-e108 a bf:Audio,
         bf:Work ;
     rdfs:label "Minutes to Go!" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e108 ;
@@ -77430,12 +77376,6 @@ wsbw:abr50-e109 a bf:Audio,
         bf:Work ;
     rdfs:label "The Mortal Micronotz Tribute" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e109 ;
@@ -77476,12 +77416,6 @@ wsbw:abr50-e112 a bf:Audio,
         bf:Work ;
     rdfs:label "The Nova Convention" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e112 ;
@@ -77499,12 +77433,6 @@ wsbw:abr50-e113 a bf:Audio,
         bf:Work ;
     rdfs:label "One World Poetry" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e113 ;
@@ -77521,12 +77449,6 @@ wsbw:abr50-e114 a bf:Audio,
         bf:Work ;
     rdfs:label "OU—Cinquième Saison: Complete Recordings" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e114 ;
@@ -77544,12 +77466,6 @@ wsbw:abr50-e115 a bf:Audio,
         bf:Work ;
     rdfs:label "OU Revue-Disque, [No.] 40-41" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e115 ;
@@ -77567,12 +77483,6 @@ wsbw:abr50-e116 a bf:Audio,
         bf:Work ;
     rdfs:label "OU Revue-Disque, [No.] 42-43-44" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e116 ;
@@ -77590,12 +77500,6 @@ wsbw:abr50-e117 a bf:Audio,
         bf:Work ;
     rdfs:label "PLG Holiday Sampler" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e117 ;
@@ -77613,12 +77517,6 @@ wsbw:abr50-e118 a bf:Audio,
         bf:Work ;
     rdfs:label "Revolutions Per Minute (The Art Record)" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e118 ;
@@ -77636,12 +77534,6 @@ wsbw:abr50-e119 a bf:Audio,
         bf:Work ;
     rdfs:label "The Sacred Sawdust Ring" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e119 ;
@@ -77659,12 +77551,6 @@ wsbw:abr50-e120 a bf:Audio,
         bf:Work ;
     rdfs:label "September Songs: The Music of Kurt Weill" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e120 ;
@@ -77682,12 +77568,6 @@ wsbw:abr50-e121 a bf:Audio,
         bf:Work ;
     rdfs:label "Smack My Crack" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e121 ;
@@ -77705,12 +77585,6 @@ wsbw:abr50-e123 a bf:Audio,
         bf:Work ;
     rdfs:label "Sonic Winter: A Rykodisc Sampler" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e123 ;
@@ -77728,12 +77602,6 @@ wsbw:abr50-e124 a bf:Audio,
         bf:Work ;
     rdfs:label "Step Right Up!" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e124 ;
@@ -77751,12 +77619,6 @@ wsbw:abr50-e125 a bf:Audio,
         bf:Work ;
     rdfs:label "Stoned Immaculate: The Music of The Doors" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e125 ;
@@ -77774,12 +77636,6 @@ wsbw:abr50-e126 a bf:Audio,
         bf:Work ;
     rdfs:label "Up from the Archives" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e126 ;
@@ -77797,12 +77653,6 @@ wsbw:abr50-e127 a bf:Audio,
         bf:Work ;
     rdfs:label "Wild Words" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e127 ;
@@ -77820,12 +77670,6 @@ wsbw:abr50-e128 a bf:Audio,
         bf:Work ;
     rdfs:label "You Can Join In ’94" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e128 ;
@@ -78766,12 +78610,6 @@ wsbw:abr50-e44 a bf:Audio,
         bf:Work ;
     rdfs:label "Big Ego" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e44 ;
@@ -78789,12 +78627,6 @@ wsbw:abr50-e45 a bf:Audio,
         bf:Work ;
     rdfs:label "Biting Off the Tongue of a Corpse" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e45 ;
@@ -78812,12 +78644,6 @@ wsbw:abr50-e46 a bf:Audio,
         bf:Work ;
     rdfs:label "The Dial-a-Poem Poets" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e46 ;
@@ -78835,12 +78661,6 @@ wsbw:abr50-e47 a bf:Audio,
         bf:Work ;
     rdfs:label "A Diamond Hidden in the Mouth of a Corpse" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e47 ;
@@ -78858,12 +78678,6 @@ wsbw:abr50-e48 a bf:Audio,
         bf:Work ;
     rdfs:label "Disconnected" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e48 ;
@@ -78881,12 +78695,6 @@ wsbw:abr50-e49 a bf:Audio,
         bf:Work ;
     rdfs:label "Life Is a Killer" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e49 ;
@@ -78927,12 +78735,6 @@ wsbw:abr50-e50 a bf:Audio,
         bf:Work ;
     rdfs:label "Sugar, Alcohol, & Meat" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e50 ;
@@ -78950,12 +78752,6 @@ wsbw:abr50-e51 a bf:Audio,
         bf:Work ;
     rdfs:label "Totally Corrupt" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e51 ;
@@ -78973,12 +78769,6 @@ wsbw:abr50-e52 a bf:Audio,
         bf:Work ;
     rdfs:label "You’re a Hook: The 15-Year Anniversary of Dial-A-Poem (1968–1983)" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Buscemi, Steve and Elliott Sharp" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e52 ;
@@ -79098,12 +78888,6 @@ wsbw:abr50-e59 a bf:Audio,
         bf:Work ;
     rdfs:label "Routine (Extended Mix)”/”Marketplace (Common Market Mix)" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Lang, Bernhard" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e59 ;
@@ -79150,12 +78934,6 @@ wsbw:abr50-e62 a bf:Audio,
         bf:Work ;
     rdfs:label "Hallucination Engine" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Lang, Bernhard" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e62 ;
@@ -79173,12 +78951,6 @@ wsbw:abr50-e63 a bf:Audio,
         bf:Work ;
     rdfs:label "The Road to the Western Lands" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Lang, Bernhard" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e63 ;
@@ -79213,12 +78985,6 @@ wsbw:abr50-e66 a bf:Audio,
         bf:Work ;
     rdfs:label "“N.W.O" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Lang, Bernhard" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e66 ;
@@ -79485,12 +79251,6 @@ wsbw:abr50-e83 a bf:Audio,
         bf:Work ;
     rdfs:label "American Arts Project: The Monthly Magassette, Vol. 1, No. 2" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e83 ;
@@ -79503,12 +79263,6 @@ wsbw:abr50-e84 a bf:Audio,
         bf:Work ;
     rdfs:label "An Anthology of Noise and Electronic Music. Vol. 4: A Chronology, 1937–2005" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e84 ;
@@ -79526,12 +79280,6 @@ wsbw:abr50-e85 a bf:Audio,
         bf:Work ;
     rdfs:label "Archive I" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e85 ;
@@ -79548,12 +79296,6 @@ wsbw:abr50-e86 a bf:Audio,
         bf:Work ;
     rdfs:label "The Beat Generation Sampler" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e86 ;
@@ -79571,12 +79313,6 @@ wsbw:abr50-e87 a bf:Audio,
         bf:Work ;
     rdfs:label "The Best of the Beat Generation" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e87 ;
@@ -79590,12 +79326,6 @@ wsbw:abr50-e88 a bf:Audio,
         bf:Work ;
     rdfs:label "Big Hard Disk, Vol. 2" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e88 ;
@@ -79649,12 +79379,6 @@ wsbw:abr50-e90 a bf:Audio,
         bf:Work ;
     rdfs:label "Chopin’s Revue OU: Complete Recordings" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e90 ;
@@ -79672,12 +79396,6 @@ wsbw:abr50-e91 a bf:Audio,
         bf:Work ;
     rdfs:label "Colette, No. 9" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e91 ;
@@ -79691,12 +79409,6 @@ wsbw:abr50-e94 a bf:Audio,
         bf:Work ;
     rdfs:label "Decoder Soundtrack" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e94 ;
@@ -79714,12 +79426,6 @@ wsbw:abr50-e95 a bf:Audio,
         bf:Work ;
     rdfs:label "ESP Sampler" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e95 ;
@@ -79737,12 +79443,6 @@ wsbw:abr50-e96 a bf:Audio,
         bf:Work ;
     rdfs:label "Expand-o" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e96 ;
@@ -79760,12 +79460,6 @@ wsbw:abr50-e97 a bf:Audio,
         bf:Work ;
     rdfs:label "First Thought, Best Thought" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e97 ;
@@ -79783,12 +79477,6 @@ wsbw:abr50-e98 a bf:Audio,
         bf:Work ;
     rdfs:label "Fresh Sounds from Middle America, No. 5" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e98 ;
@@ -79806,12 +79494,6 @@ wsbw:abr50-e99 a bf:Audio,
         bf:Work ;
     rdfs:label "The Fruit of the Original Sin" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e99 ;
@@ -80548,12 +80230,6 @@ wsbw:abr50-g119 a bf:Text,
         bf:Work ;
     rdfs:label "Iris Clert Présente L’Impossible par Takis" ;
     bf:classification wsbc:abr50-g ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Stevens, Matthew Levi" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-g119 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v4.0" ;
@@ -80590,12 +80266,6 @@ wsbw:abr50-g120 a bf:Text,
         bf:Work ;
     rdfs:label "Magnetic Sculpture" ;
     bf:classification wsbc:abr50-g ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Stevens, Matthew Levi" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-g120 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
@@ -80611,12 +80281,6 @@ wsbw:abr50-g121 a bf:Text,
         bf:Work ;
     rdfs:label "Magnetic Sculpture and the White Signals" ;
     bf:classification wsbc:abr50-g ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Stevens, Matthew Levi" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-g121 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
@@ -80632,12 +80296,6 @@ wsbw:abr50-g122 a bf:Text,
         bf:Work ;
     rdfs:label "Takis" ;
     bf:classification wsbc:abr50-g ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Stevens, Matthew Levi" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-g122 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
@@ -80653,12 +80311,6 @@ wsbw:abr50-g123 a bf:Text,
         bf:Work ;
     rdfs:label "Takis: Telesculptures, Telephota, Telemagnets" ;
     bf:classification wsbc:abr50-g ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Stevens, Matthew Levi" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-g123 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
@@ -81225,12 +80877,6 @@ wsbw:abr50-g39 a bf:Text,
         bf:Work ;
     rdfs:label "Experimental Photos" ;
     bf:classification wsbc:abr50-g ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Cran, Rona" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-g39 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
@@ -81893,12 +81539,6 @@ wsbw:abr50-g81 a bf:Text,
         bf:Work ;
     rdfs:label "The Lost Art of Ah Pook Is Here: Images from the Graphic Novel" ;
     bf:classification wsbc:abr50-g ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Masterton, Graham with William S" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-g81 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v4.0" ;
@@ -81914,12 +81554,6 @@ wsbw:abr50-g82 a bf:Text,
         bf:Work ;
     rdfs:label "Observed While Falling: Bill Burroughs, Ah Pook, and Me" ;
     bf:classification wsbc:abr50-g ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Masterton, Graham with William S" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-g82 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v4.0" ;
@@ -82922,12 +82556,6 @@ wsbw:abr50-h7 a bf:Text,
         bf:Work ;
     rdfs:label "My Files on William Burroughs: Literary Soldier, Private Pilot" ;
     bf:classification wsbc:abr50-h ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Baker, Phil" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:hasInstance wsbi:abr50-h7 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v4.0" ;
@@ -83700,12 +83328,6 @@ wsbw:abr50-i49 a bf:Text,
         bf:Work ;
     rdfs:label "Colloque de Tanger II" ;
     bf:classification wsbc:abr50-i ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Lardas, John" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Criticism" ] ;
     bf:hasInstance wsbi:abr50-i49 ;
@@ -84335,12 +83957,6 @@ wsbw:abr50-i9 a bf:Text,
         bf:Work ;
     rdfs:label "Sale 233 ... Modern Literature with William S. Burroughs" ;
     bf:classification wsbc:abr50-i ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Goodman, Michael B" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Bibliography" ] ;
     bf:hasInstance wsbi:abr50-i9 ;
@@ -86718,12 +86334,6 @@ wsbw:abr50-e111 a bf:Audio,
         bf:Work ;
     rdfs:label "The Myths Collection" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e111a,
@@ -86770,12 +86380,6 @@ wsbw:abr50-e122 a bf:Audio,
         bf:Work ;
     rdfs:label "Songs in the Key of X" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e122a,
@@ -87105,12 +86709,6 @@ wsbw:abr50-e92 a bf:Audio,
         bf:Work ;
     rdfs:label "Cough It Up: The Hairball Story" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e92a,
@@ -88234,12 +87832,6 @@ wsbw:abr50-e110 a bf:Audio,
         bf:Work ;
     rdfs:label "Myths 1: Instructions" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Trischka, Tony" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e110a,
@@ -88817,12 +88409,6 @@ wsbw:abr50-e64 a bf:Audio,
         bf:Work ;
     rdfs:label "Seven Souls" ;
     bf:classification wsbc:abr50-e ;
-    bf:contribution [ a bf:Contribution ;
-            bf:agent [ a bf:Agent,
-                        bf:Person ;
-                    rdfs:label "Lang, Bernhard" ] ;
-            bf:role [ a bf:Role ;
-                    rdfs:label "author" ] ] ;
     bf:genreForm [ a bf:GenreForm ;
             rdfs:label "Sound recordings" ] ;
     bf:hasInstance wsbi:abr50-e64a,

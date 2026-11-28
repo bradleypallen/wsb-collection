@@ -17,6 +17,8 @@ const TITLES: Record<string, string> = {
 
 // What the list is of, where the heading alone does not say.
 const NOTES: Record<string, string> = {
+  Agent: "Names from the collection and from Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
+  Place: "Places from the collection and from Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
   Work: "Entries of Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the entry that replaces it.",
   Instance: "Editions listed in Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the edition that replaces it.",
 };
@@ -27,6 +29,7 @@ interface Member {
   number: string;
   kind: string;
   items: number;
+  editions: number;
   linked: boolean;
 }
 
@@ -56,9 +59,22 @@ SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
   FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
 } GROUP BY ?s`;
 
+// How many editions of the bibliography name each publisher, author or place. An author is
+// recorded on the work, so the count is of that work's editions.
+const editionsQuery = (cls: string) => `
+SELECT ?s (COUNT(DISTINCT ?e) AS ?editions) WHERE {
+  GRAPH wsbg:abr50 {
+    ?e a bf:Instance .
+    { ?e bf:provisionActivity/(bf:agent|bf:place) ?s } UNION { ?e bf:instanceOf/bf:contribution/bf:agent ?s }
+  }
+  FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
+} GROUP BY ?s`;
+const NAMED_IN_EDITIONS = new Set(["Agent", "Place"]);
+
 function List({ cls, members }: { cls: string; members: Member[] }) {
   const [filter, setFilter] = useState("");
-  const [onlyPresent, setOnlyPresent] = useState(cls === "Work" || cls === "Instance");
+  const [onlyPresent, setOnlyPresent] = useState(cls === "Work" || cls === "Instance" || NAMED_IN_EDITIONS.has(cls));
+  const counted = NAMED_IN_EDITIONS.has(cls);
   const shown = useMemo(() => {
     const words = fold(filter).split(" ").filter(Boolean);
     return members.filter((m) => (!onlyPresent || m.items > 0) && words.every((w) => ` ${fold(m.label)} ${fold(m.number)}`.includes(` ${w}`)));
@@ -85,6 +101,7 @@ function List({ cls, members }: { cls: string; members: Member[] }) {
             <th>Name</th>
             {kinds && <th>Kind</th>}
             <th className="num">Items</th>
+            {counted && <th className="num" title="Editions in Anything But Routine 5.0 that name it">Editions</th>}
             <th>Linked</th>
           </tr>
         </thead>
@@ -97,6 +114,7 @@ function List({ cls, members }: { cls: string; members: Member[] }) {
               </td>
               {kinds && <td className="muted nowrap">{m.kind}</td>}
               <td className="num">{m.items || ""}</td>
+              {counted && <td className="num">{m.editions || ""}</td>}
               <td>{m.linked && <span className="chip quiet">linked</span>}</td>
             </tr>
           ))}
@@ -112,8 +130,12 @@ export function ClassList() {
   const safe = /^[A-Za-z]+$/.test(cls);
   const data = useLoaded(`class:${cls}`, async () => {
     if (!safe) return [];
-    const [result, counted] = await Promise.all([rows(membersQuery(cls)), rows(countsQuery(cls))]);
+    const [result, counted, named] = await Promise.all([
+      rows(membersQuery(cls)), rows(countsQuery(cls)),
+      NAMED_IN_EDITIONS.has(cls) ? rows(editionsQuery(cls)) : Promise.resolve([]),
+    ]);
     const items = new Map(counted.map((r) => [r.s!, Number(r.items ?? 0)]));
+    const editions = new Map(named.map((r) => [r.s!, Number(r.editions ?? 0)]));
     return result
       .map((r) => ({
         path: r.s!.slice(BASE.length),
@@ -122,6 +144,7 @@ export function ClassList() {
         // Names met only in item notes carry no type beyond "agent".
         kind: r.isPerson ? "person" : r.minted ? "named in a note" : "publisher",
         items: items.get(r.s!) ?? 0,
+        editions: editions.get(r.s!) ?? 0,
         linked: Boolean(r.linked),
       }))
       .sort((a, b) => fold(a.label).localeCompare(fold(b.label)) || a.number.localeCompare(b.number, undefined, { numeric: true }));

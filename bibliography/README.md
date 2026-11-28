@@ -12,15 +12,15 @@ and a description here, whether or not the collection holds a copy.
 
 | File | What it is |
 | --- | --- |
-| `abr50.ttl` | All of 5.0 as Turtle: 1,600 works, 2,081 instances, 110,600 triples. The linked data service loads it as the named graph `https://wsburroughs.link/graph/abr50`. |
+| `abr50.ttl` | All of 5.0 as Turtle: 1,600 works, 2,081 instances, 109,979 triples. The `enrich` pipeline reads it and writes a copy with entity URIs, which the linked data service loads as the named graph `https://wsburroughs.link/graph/abr50`. |
 | `abr50_instances.csv` | One row per 5.0 instance with the fields the rules split from its citation, as they were before review. |
 | `abr50_entries.csv` | One row per numbered entry with its heading as printed. |
-| `review/` | The model review of titles and unsplit imprints: what the model said, what a reviewer refuted, what was accepted and what was dropped. See below. |
+| `review/` | The model review of titles and unsplit imprints: what the model said, what a reviewer refuted, what was accepted and what was dropped; and the authors removed by rule. See below. |
 | `abr_instance_crosswalk_40_to_50.csv` | Every 4.0 instance (1,567) with its 5.0 successor, a status, the basis, and how it was decided. |
 | `scripts/` | The six scripts that rebuild the files above from the two PDFs, and `review.py`, which checks and applies the review. |
 
-Nothing in this directory is written by the `enrich` pipeline or by the service. `abr50.ttl` is read
-as it is.
+Nothing in this directory is written by the `enrich` pipeline or by the service. The pipeline reads
+`abr50.ttl` and writes what it derives under `build/` and `reconciliation/`.
 
 ## How `abr50.ttl` is modelled
 
@@ -40,8 +40,9 @@ as it is.
 - Section D works carry `bf:language`; 250 of 287 have `bf:translationOf` pointing at a section A work.
 - Contributions inside periodical issues are `bf:note` with `bf:noteType "contribution"`.
 - Sections are `wsbc:abr50-a` … `wsbc:abr50-i`. The dataset node is `wsb:abr50`.
-- Agents, places and roles are blank nodes with labels, as in `data.ttl`. They have not been collapsed
-  into the collection's entity URIs.
+- Agents, places and roles are blank nodes with labels, as in `data.ttl`. In the copy the service
+  loads they are the collection's `Agent`, `Place` and `Role` resources (see "Publishers, places and
+  authors" below).
 
 ## How the collection is tied to it
 
@@ -110,6 +111,76 @@ had its quotation marks unpaired; the widening rule in step 3 has since put both
 Seven records in `llm.jsonl` were read a second time: the editions whose rule-made imprint turned
 out to be part of the title, which had not been asked for an imprint the first time.
 
+### Authors in sections E to I
+
+Sections E to I are arranged by author, and an entry by the same author as the one before it is
+headed "———." The rules carried a name forward only when it was written surname first, so a run of
+dashes under "Various Artists." or "Takis." was given the last such name before it: E83 to E128,
+all headed by dashes under "Various Artists.", were Tony Trischka's. `review.py apply` now reads the
+entries in printed order and takes out an author that the heading an entry repeats does not print.
+It removed 69: Tony Trischka from 44 entries, Steve Buscemi and Elliott Sharp from 9, Bernhard Lang
+and Matthew Levi Stevens from 5 each, and six others. They are listed in
+`review/authors_removed.jsonl`, which is added to and never rebuilt, since a later run cannot see
+what is no longer in the file. No author was put in their place: "Various Artists" is not one, and
+a name the rules did not recognise is a new reading.
+
+## Publishers, places and authors
+
+`python -m enrich all` gives the bibliography's publishers, places and authors the same kind of
+identifier the collection's have, and writes the result to `build/abr50.linked.ttl`
+(`enrich/bibliography.py`). A name the collection already has keeps the collection's identifier,
+so Grove Press is one resource with the copies held and the 37 editions the bibliography gives
+it. Names are matched without regard to case, punctuation, diacritics or how a state is
+abbreviated ("Lawrence, Kans." is "Lawrence, Kansas"); nothing looser, so "Penguin" and "Penguin
+Books" stay apart.
+
+| | Named in the bibliography | Already in the collection | New |
+| --- | --- | --- | --- |
+| People | 143 | 17 | 126 |
+| Publishers | 639 | 98 | 541 |
+| Places | 255 | 35 | 220 |
+
+5,158 blank nodes were replaced by these 1,037 resources and the one role, "author".
+
+The publication statements were split by rule and have not been reviewed, so a string is made an
+entity only where it is safe to call it a name. It is left as text, on the blank node it had, when
+
+- it is on a periodical issue, which prints no imprint (the rules took part of the citation for
+  one: "Rat", "NME");
+- "place: publisher" is printed in the title of the work or edition ("Concrete and Buckshot:
+  William S. Burroughs, Paintings");
+- it names more than one body ("Grove Press; distributed by Random House");
+- a reviewer struck it out (`reconciliation/abr50_refuted.csv`: "Carolina" for "Columbia, S.
+  Carolina", "Birinci Baskı", which is Turkish for "first printing");
+- it is an author statement that cannot be read into names without guessing.
+
+53 statements were left this way (51 distinct strings): 23 name more than one body, 16 are on
+periodical issues, 8 were struck out, 4 are title text and 2 are not names.
+`reconciliation/abr50_skipped.csv` lists each with its reason and where it occurs. The refuted list
+comes from one reading of all 1,125 distinct strings.
+
+An author statement is read from the heading that prints it: "Schottlaender, Brian E" as the rules
+cut it becomes "Brian E. C. Schottlaender", and "Burroughs, William S. Jr." is not his father.
+
+The new entities were reconciled against Wikidata by the rules the collection's are
+(`python -m enrich.reconcile . abr50`, decisions in `reconciliation/matches_abr50.csv`).
+
+| New entities | Exact | Close, unconfirmed | No link |
+| --- | --- | --- | --- |
+| People (126) | 4 | 53 | 69 |
+| Publishers (541) | 64 | 74 | 403 |
+| Places (220) | 105 | 37 | 78 |
+
+All 345 proposed links were read. Eight were wrong and are set to no link in
+`reconciliation/overrides.csv`: Michael Bliss (a Canadian historian of the same name), Paralela 45 (a
+tour operator), Strawberry Hill (a house museum), Les Temps Modernes (the journal, not the record
+label), Random House Mondadori (Random House), and the places Krakow (one in Wisconsin), Bossum (a
+misprint for Bussum, matched to Bossonnens) and Lara (a state of Venezuela). The reading also showed
+two faults in the rule for places, since corrected in `enrich/reconcile.py`: a bare country name was
+matched to a township of that name ("Germany" to Germany Township, Pennsylvania), and a lone candidate
+counted as exact however obscure. A close match is a plausible, unique candidate that nothing
+independent confirms, and may be wrong.
+
 ## Crosswalk summary (4.0 instances)
 
 | Status | Count |
@@ -142,8 +213,14 @@ Version 4.0 itself uses four numbers twice (C102, G22, G23, G24). The crosswalk 
 - Editors, translators and foreword writers are still inside the citation text.
 - Notes under a periodical contribution attach to the issue, not the contribution.
 - The "Chronology" section of 5.0 is left out.
-- The entity and reconciliation steps of `enrich` have not been run over `abr50.ttl`, so its
-  publishers and places are not the collection's `Agent` and `Place` resources and have no links out.
+- The entities are only as good as the imprints they come from. A wrong split that still looks like
+  a name is an entity; the reviewer's reading caught eight.
+- Variant forms of one body are separate entities where they differ by more than spelling:
+  "Christian Bourgois" and "C. Bourgois", "Penguin" and "Penguin Books".
+- Authors the rules did not recognise have no entity: a heading that opens with a name not written
+  surname first ("DJ Spooky", "Mc Neill, Malcolm"), second and third authors beyond the first full
+  stop, and every editor, translator and illustrator.
+- Periodicals (731 titles on section C entries) are still labelled blank nodes.
 - No SHACL shapes have been run over `abr50.ttl`.
 - Items in `data.ttl` still name 4.0 editions. Re-pointing them at `abr50-…` identifiers is a change
   to the hand-maintained file and has not been made.
