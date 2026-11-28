@@ -366,7 +366,7 @@ def test_a_publisher_is_one_resource_for_the_collection_and_the_bibliography(cli
     n = ask(client, """SELECT (COUNT(DISTINCT ?e) AS ?editions) (COUNT(DISTINCT ?item) AS ?items) WHERE {
         { GRAPH wsbg:abr50 { ?e a bf:Instance ; bf:provisionActivity/bf:agent wsba:grove-press } }
         UNION { ?item a bf:Item ; bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:agent wsba:grove-press } }""")[0]
-    assert int(n["editions"]) == 37 and int(n["items"]) > 10
+    assert int(n["editions"]) == 38 and int(n["items"]) > 10        # 37, and A26a: "Grove Press; distributed by…"
     # Both layers describe it, with the one name.
     assert [r["l"] for r in ask(client, "SELECT DISTINCT ?l WHERE { wsba:grove-press rdfs:label ?l }")] == ["Grove Press"]
     # A publisher only the bibliography names has an address too. Sub Rosa has a copy, reached
@@ -380,14 +380,15 @@ def test_a_publisher_is_one_resource_for_the_collection_and_the_bibliography(cli
 
 def test_a_string_that_is_not_a_name_has_no_address(client):
     assert client.get("/data/Place/rat.ttl").status_code == 404           # a periodical's title, on an issue
-    assert client.get("/data/Place/carolina.ttl").status_code == 404      # struck out by a reviewer
-    assert "Carolina" in client.get("/data/Instance/abr50-i53.ttl").text  # still on the edition, as text
+    assert client.get("/data/Place/carolina.ttl").status_code == 404      # the rules' cut of "Columbia, S. Carolina"
+    assert client.get("/data/Agent/amsterdam.ttl").status_code == 404     # struck out by a reviewer
+    assert '"Amsterdam"' in client.get("/data/Instance/abr50-d84b.ttl").text    # still on the edition, as text
 
 
 def test_the_home_page_counts_the_names_of_each_apart(app_client):
     text = app_client.get("/", headers={"Accept": BROWSER}).text
     assert re.search(r'<a href="/data/Agent">20\d people and publishers</a>', text)
-    assert re.search(r"7\d\d publishers and authors and 2\d\d places named in them", text)
+    assert re.search(r"[78]\d\d publishers and authors and 2\d\d places named in them", text)
 
 
 def test_a_limitation_series_has_an_address_and_lists_its_copies(client, out):

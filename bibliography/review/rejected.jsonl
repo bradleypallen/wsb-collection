@@ -1,6 +1,10 @@
 {"id": "C255", "field": "date", "said": "10–23 September", "reason": "no year in it"}
 {"id": "D135a", "field": "imprint", "said": [{"place": "Paris", "publisher": "Editions Gallimard-NRF"}], "reason": "no verified date to go with it"}
 {"id": "D247", "field": "imprint", "said": [{"place": "Wiesbaden", "publisher": "Limes Verlag"}, {"place": "Frankfurt", "publisher": "Limes Verlag"}], "reason": "place then publisher not found in that order in the citation"}
+{"id": "D46c", "field": "imprint", "reason": "not an edition whose imprint is under review"}
+{"id": "D46e", "field": "imprint", "reason": "not an edition whose imprint is under review"}
+{"id": "D46f", "field": "imprint", "reason": "not an edition whose imprint is under review"}
+{"id": "G111", "field": "imprint", "reason": "not an edition whose imprint is under review"}
 {"id": "B3", "field": "title", "said": "Brion Gysin/William Burroughs: Photographs from Here to Go, August 20– Sept. 19", "reason": "refuted in review: drops the opening descriptor [Promotional Postcard], which is followed directly by the title"}
 {"id": "B8", "field": "title", "said": "William S. Burroughs, October 21–November 26, 1988", "reason": "refuted in review: drops the opening descriptor [Promotional Postcard], which is followed directly by the title"}
 {"id": "B9", "field": "title", "said": "William S. Burroughs: Recent Paintings", "reason": "refuted in review: drops the opening descriptor [Promotional Postcard], which is followed directly by the title"}

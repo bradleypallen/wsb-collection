@@ -273,6 +273,14 @@
     wsbv:matchSubject wsba:bruguera ;
     wsbv:method "via Wikidata Q3275000" .
 
+<https://wsburroughs.link/data/Match/Agent-burger-records-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-28"^^xsd:date ;
+    wsbv:matchObject wd:Q4998551 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:burger-records ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": false, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
 <https://wsburroughs.link/data/Match/Agent-burroughs-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-27"^^xsd:date ;
     wsbv:matchObject wd:Q188176 ;
@@ -2395,6 +2403,14 @@
     wsbv:method "wikidata reconciliation" ;
     wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
 
+<https://wsburroughs.link/data/Match/Agent-rykodisc-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-28"^^xsd:date ;
+    wsbv:matchObject wd:Q656752 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:rykodisc ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": false, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
 <https://wsburroughs.link/data/Match/Agent-scarecrow-press-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-28"^^xsd:date ;
     wsbv:matchObject wd:Q16934727 ;
@@ -2660,6 +2676,21 @@
     wsbv:matchSubject wsba:sphinx-verlag ;
     wsbv:method "wikidata reconciliation" ;
     wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": false, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-stampa-alternativa-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-28"^^xsd:date ;
+    wsbv:matchObject wd:Q3968070 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:stampa-alternativa ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [\"viterbo\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-stampa-alternativa-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-28"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/311379844> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:stampa-alternativa ;
+    wsbv:method "via Wikidata Q3968070" .
 
 <https://wsburroughs.link/data/Match/Agent-steve-buscemi-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-28"^^xsd:date ;
@@ -3035,10 +3066,17 @@
 <https://wsburroughs.link/data/Match/Agent-university-of-south-carolina-press-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-28"^^xsd:date ;
     wsbv:matchObject wd:Q3279253 ;
-    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsba:university-of-south-carolina-press ;
     wsbv:method "wikidata reconciliation" ;
-    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [\"columbia\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-university-of-south-carolina-press-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-28"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/170891878> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:university-of-south-carolina-press ;
+    wsbv:method "via Wikidata Q3279253" .
 
 <https://wsburroughs.link/data/Match/Agent-university-of-texas-press-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-28"^^xsd:date ;
@@ -4830,6 +4868,8 @@ wsba:bob-kaufman skos:closeMatch wd:Q888034 .
 
 wsba:brasiliense skos:exactMatch wd:Q9664290 .
 
+wsba:burger-records skos:closeMatch wd:Q4998551 .
+
 wsba:calder-publications skos:closeMatch wd:Q5019011 .
 
 wsba:carl-apfelschnitt skos:closeMatch wd:Q86699309 .
@@ -5100,6 +5140,8 @@ wsba:rowohlt-taschenbuch-verlag skos:closeMatch wd:Q646071 .
 
 wsba:rudy-rucker skos:closeMatch wd:Q92849 .
 
+wsba:rykodisc skos:closeMatch wd:Q656752 .
+
 wsba:scarecrow-press skos:closeMatch wd:Q16934727 .
 
 wsba:servando-rocha skos:closeMatch wd:Q7219629 .
@@ -5165,8 +5207,6 @@ wsba:toshiba-emi skos:closeMatch wd:Q55998360 .
 wsba:tzadik skos:closeMatch wd:Q2297757 .
 
 wsba:united-dead-artists skos:exactMatch wd:Q3550694 .
-
-wsba:university-of-south-carolina-press skos:closeMatch wd:Q3279253 .
 
 wsba:victor-bockris skos:closeMatch wd:Q324135 .
 
@@ -5574,8 +5614,14 @@ wsba:seghers skos:exactMatch <http://viaf.org/viaf/1146635507541981929>,
 wsba:sel-yayincilik skos:exactMatch <http://viaf.org/viaf/304271642>,
         wd:Q17081365 .
 
+wsba:stampa-alternativa skos:exactMatch <http://viaf.org/viaf/311379844>,
+        wd:Q3968070 .
+
 wsba:texas-a-and-m-university-press skos:exactMatch wd:Q3985374,
         <https://isni.org/isni/0000000404689984> .
+
+wsba:university-of-south-carolina-press skos:exactMatch <http://viaf.org/viaf/170891878>,
+        wd:Q3279253 .
 
 wsba:university-of-wisconsin-press skos:exactMatch <http://viaf.org/viaf/142839588>,
         wd:Q7896633 .

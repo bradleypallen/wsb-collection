@@ -12,10 +12,10 @@ and a description here, whether or not the collection holds a copy.
 
 | File | What it is |
 | --- | --- |
-| `abr50.ttl` | All of 5.0 as Turtle: 1,600 works, 2,081 instances, 109,979 triples. The `enrich` pipeline reads it and writes a copy with entity URIs, which the linked data service loads as the named graph `https://wsburroughs.link/graph/abr50`. |
+| `abr50.ttl` | All of 5.0 as Turtle: 1,600 works, 2,081 instances, 109,969 triples. The `enrich` pipeline reads it and writes a copy with entity URIs, which the linked data service loads as the named graph `https://wsburroughs.link/graph/abr50`. |
 | `abr50_instances.csv` | One row per 5.0 instance with the fields the rules split from its citation, as they were before review. |
 | `abr50_entries.csv` | One row per numbered entry with its heading as printed. |
-| `review/` | The model review of titles and unsplit imprints: what the model said, what a reviewer refuted, what was accepted and what was dropped; and the authors removed by rule. See below. |
+| `review/` | The model review of titles and publication statements: what the model said, what a reviewer refuted, what was accepted and what was dropped; and the authors removed by rule. See below. |
 | `abr_instance_crosswalk_40_to_50.csv` | Every 4.0 instance (1,567) with its 5.0 successor, a status, the basis, and how it was decided. |
 | `scripts/` | The six scripts that rebuild the files above from the two PDFs, `review.py`, which checks and applies the review, and `repoint.py`, which re-pointed the collection's items (run once). |
 | `repoint_report.json` | What `repoint.py` changed in `data.ttl`, and what it left alone. |
@@ -68,7 +68,6 @@ editor and illustrator, and it is what the collector checked the copy against. 1
 editions held have such a record (158 items). For the other 105 (119 items), whose 4.0 record was
 only an identifier, the item index and the item page now take the section, publisher, place and
 author from the 5.0 entry.
-Those come from imprints split by rule and not reviewed.
 
 A 4.0 address keeps resolving: one that `data.ttl` describes shows that description and names its
 successor, and one it never described answers with the 5.0 edition that replaces it. Seven 4.0
@@ -77,7 +76,7 @@ were; no item names one of them.
 
 The collector's notes still cite 4.0 numbers ("Schottlaender A66b"). Nothing rewrites a note.
 
-## Review of titles and unsplit imprints
+## Review of titles and publication statements
 
 The rules in `scripts/fields.py` got the title wrong for about one edition in seven ("Ed", "Coley",
 "Illustrated by Christof Kohlhöfer") and left 197 editions with a citation and nothing else. A
@@ -124,6 +123,39 @@ had its quotation marks unpaired; the widening rule in step 3 has since put both
 Seven records in `llm.jsonl` were read a second time: the editions whose rule-made imprint turned
 out to be part of the title, which had not been asked for an imprint the first time.
 
+### Publication statements the rules did split
+
+The first pass read only the 197 statements the rules could not split. The 1,176 they did split
+were then read as well, by ten readers who were given each citation and nothing the rules had made
+of it (`review/llm_imprints.jsonl`). A reading is kept only if each place is printed in the
+citation, then a colon, then its publisher, with the date after them. One that agrees with the
+rules confirms them; one that differs is a proposal to replace them.
+
+| | |
+| --- | --- |
+| Confirmed as the rules had them | 1,124 |
+| Confirmed: the citation prints "[N.p., 1968?]", neither place nor publisher | 10 |
+| Confirmed in the entry heading, for an item that prints no statement of its own | 13 |
+| Replaced | 23 |
+| Removed: what the rules took for an imprint is the entry's title | 2 |
+| Settled in the first pass | 4 |
+
+Of the 23 replaced, 14 had a distributor or manufacturer run into the publisher ("Grove Press;
+distributed by Random House"), 5 had several publishers run together and are now a statement
+each ("Howe Records; Mondo"), and 4 were wrong: B26 had title words in the place, I53 had
+"Columbia, S. Carolina" cut to "Carolina", G22a kept a stray bracket and G106 a copyright sign.
+A reviewer that had not made the proposals tried to refute all 25 changes and refuted none.
+In a fixed sample of 40 confirmed statements read by eye afterwards, all 40 were right.
+
+Two rules need no model. A copyright year printed with the date ("1966, ©1959") is not when the
+edition was published, so the date is the first. And an issue of a periodical prints no imprint:
+eight issues whose title has a colon in it ("Rat: Subterranean News") had been given its two
+halves as place and publisher, and `review.py apply` takes those out.
+
+A statement can be read correctly and still print something odd. D84b prints "Amsterdam:
+Amsterdam", D124 has "Birinci Baskı" (Turkish for "first printing") where the publisher should
+be, and D4b has "Sugarco, Carnago". Those are as printed, and are kept out of the entities.
+
 ### Authors in sections E to I
 
 Sections E to I are arranged by author, and an entry by the same author as the one before it is
@@ -150,27 +182,27 @@ Books" stay apart.
 | | Named in the bibliography | Already in the collection | New |
 | --- | --- | --- | --- |
 | People | 143 | 17 | 126 |
-| Publishers | 639 | 98 | 541 |
-| Places | 255 | 35 | 220 |
+| Publishers | 657 | 98 | 559 |
+| Places | 256 | 35 | 221 |
 
-5,158 blank nodes were replaced by these 1,037 resources and the one role, "author".
+5,193 blank nodes were replaced by these 1,056 resources and the one role, "author".
 
-The publication statements were split by rule and have not been reviewed, so a string is made an
+A publication statement can print something that is not one body's name, so a string is made an
 entity only where it is safe to call it a name. It is left as text, on the blank node it had, when
 
-- it is on a periodical issue, which prints no imprint (the rules took part of the citation for
-  one: "Rat", "NME");
-- "place: publisher" is printed in the title of the work or edition ("Concrete and Buckshot:
-  William S. Burroughs, Paintings");
-- it names more than one body ("Grove Press; distributed by Random House");
-- a reviewer struck it out (`reconciliation/abr50_refuted.csv`: "Carolina" for "Columbia, S.
-  Carolina", "Birinci Baskı", which is Turkish for "first printing");
+- it is on a periodical issue, which prints no imprint;
+- "place: publisher" is printed in the title of the work or edition;
+- it names more than one body ("John Calder in association with Olympia Press", "Printed at the
+  Grenfell Press for Hanuman Books");
+- a reviewer struck it out (`reconciliation/abr50_refuted.csv`: "Birinci Baskı", which is Turkish
+  for "first printing", and "Amsterdam" printed where the publisher should be);
 - it is an author statement that cannot be read into names without guessing.
 
-53 statements were left this way (51 distinct strings): 23 name more than one body, 16 are on
-periodical issues, 8 were struck out, 4 are title text and 2 are not names.
-`reconciliation/abr50_skipped.csv` lists each with its reason and where it occurs. The refuted list
-comes from one reading of all 1,125 distinct strings.
+Ten statements are left this way (nine distinct strings): 4 name more than one body, 4 were struck
+out and 2 are not names ("????"). `reconciliation/abr50_skipped.csv` lists each with its reason and
+where it occurs. Before the publication statements were reviewed there were 53; the review put the
+other 43 right in `abr50.ttl` itself, so the first two reasons now catch nothing and are kept as a
+guard. The refuted list comes from one reading of all the distinct strings.
 
 An author statement is read from the heading that prints it: "Schottlaender, Brian E" as the rules
 cut it becomes "Brian E. C. Schottlaender", and "Burroughs, William S. Jr." is not his father.
@@ -181,10 +213,10 @@ The new entities were reconciled against Wikidata by the rules the collection's 
 | New entities | Exact | Close, unconfirmed | No link |
 | --- | --- | --- | --- |
 | People (126) | 4 | 53 | 69 |
-| Publishers (541) | 64 | 74 | 403 |
-| Places (220) | 105 | 37 | 78 |
+| Publishers (559) | 66 | 75 | 418 |
+| Places (221) | 105 | 37 | 79 |
 
-All 345 proposed links were read. Eight were wrong and are set to no link in
+All 348 proposed links were read. Eight were wrong and are set to no link in
 `reconciliation/overrides.csv`: Michael Bliss (a Canadian historian of the same name), Paralela 45 (a
 tour operator), Strawberry Hill (a house museum), Les Temps Modernes (the journal, not the record
 label), Random House Mondadori (Random House), and the places Krakow (one in Wisconsin), Bossum (a
@@ -267,10 +299,10 @@ Version 4.0 itself uses four numbers twice (C102, G22, G23, G24). The crosswalk 
 
 ## What has not been done
 
-- Titles have been reviewed (above). The imprint, date and physical description on the editions the
-  rules did split have not: in the first 40-instance sample a split imprint was wrong in 1. Seven
-  such were caught because they overlapped a verified title; others will not have been. Where a
-  field and the citation disagree, the citation is right.
+- Titles and publication statements have been reviewed (above). The physical description has not.
+  Where a field and the citation disagree, the citation is right.
+- A copyright year printed with a date ("1966, ©1959") was read for about 70 editions and is in
+  `review/llm_imprints.jsonl`, but is not recorded on the edition.
 - Periodical issues (745) are labelled with their whole citation and were not reviewed, apart from
   the 40 the rules could not split.
 - Editors, translators and foreword writers are still inside the citation text.

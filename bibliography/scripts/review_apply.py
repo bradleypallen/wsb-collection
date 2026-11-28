@@ -169,21 +169,46 @@ def apply():
             n = set_label(lines, start, end, got["title"]["value"])
             stats["edition titles set"] += 1
             stats["edition titles that changed the file"] += bool(n)
-        if "drop_rule_imprint" in got:
-            # What the rules took for an imprint was part of the title, and the date and
-            # physical description they read after it are wrong with it. Take all three out.
+        if "drop_rule_imprint" in got or "replace_rule_imprint" in got:
+            # What the rules took for an imprint was part of the title, or a second reading
+            # found a different statement and a reviewer did not refute it. The date and the
+            # physical description the rules read after it go with it. Take all three out;
+            # the reviewed statement is written below.
             for opening in ("bf:provisionActivity ", "bf:originDate ", "bf:hasPart [ a arm:Binding"):
                 found = statement(start, end, opening)
                 if found:
                     assert found[1] <= end, f"{u['id']}: {opening} is the block's last statement"
                     del lines[found[0]:found[1]]
                     end -= found[1] - found[0]
-            stats["rule imprints removed"] += 1
+            stats["rule imprints removed" if "drop_rule_imprint" in got else "rule imprints replaced after review"] += 1
+            changed()
+        if "remove_rule_imprint" in got:
+            # The rules took part of the entry's title for an imprint. The statement and the
+            # year read from it go; the physical description is the item's own and stays.
+            for opening in ("bf:provisionActivity ", "bf:originDate "):
+                found = statement(start, end, opening)
+                if found:
+                    assert found[1] <= end, f"{u['id']}: {opening} is the block's last statement"
+                    del lines[found[0]:found[1]]
+                    end -= found[1] - found[0]
+            stats["rule imprints removed after review"] += 1
             changed()
         issue = u["sec"] == "C" or bool(u["periodical"])
-        has_statement = statement(start, end, "bf:provisionActivity ") is not None
         date = got.get("date")
         year = YEAR.search(date["value"]).group(1) if date and YEAR.search(date["value"]) else None
+        if issue and (u["place"] or u["publisher"]):
+            # An issue of a periodical prints no imprint. Where its title has a colon in it
+            # ("Rat: Subterranean News"), the rules took the two halves for place and publisher.
+            found = statement(start, end, "bf:provisionActivity ")
+            if found and any("bf:agent " in lines[i] or "bf:place " in lines[i] for i in range(*found)):
+                assert found[1] <= end, f"{u['id']}: the publication statement is the block's last"
+                del lines[found[0]:found[1]]
+                end -= found[1] - found[0]
+                stats["imprints removed from periodical issues"] += 1
+                changed()
+            if year is None and YEAR.search(u["year"] or u["date"] or ""):
+                year = YEAR.search(u["year"] or u["date"]).group(1)
+        has_statement = statement(start, end, "bf:provisionActivity ") is not None
         new, binding = [], None
         if not has_statement and "imprint" in got and date:
             new = provision(got["imprint"]["value"], date["value"])
@@ -292,7 +317,10 @@ def apply():
         # what the file now holds from the review, however many runs it took to get there
         "in_file": {"entry headings": len(heads), "reviewed titles": fields["title"],
                     "reviewed publication statements": fields["imprint"], "reviewed periodical titles": fields["periodical"],
-                    "rule imprints replaced": fields["drop_rule_imprint"]},
+                    "rule imprints replaced": fields["drop_rule_imprint"],
+                    "imprints read a second time": sum(1 for got in accepted.values() if "changed" in got.get("imprint", {})),
+                    "of those, replaced": fields["replace_rule_imprint"],
+                    "of those, removed": fields["remove_rule_imprint"]},
         # what this run did; a second run sets the same values again and adds nothing
         "this_run": dict(sorted(stats.items())),
         "authors_removed": len(record),
