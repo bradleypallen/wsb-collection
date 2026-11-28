@@ -10,7 +10,7 @@
 
 <https://wsburroughs.link/vocab/> a owl:Ontology ;
     dcterms:title "wsburroughs.link local vocabulary" ;
-    rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl, series.ttl) where BIBFRAME and the ARM ontologies have no term. Each term records the gap it fills, so the list doubles as a set of findings about copy-level description." .
+    rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl, series.ttl, impressions.ttl) where BIBFRAME and the ARM ontologies have no term. Each term records the gap it fills, so the list doubles as a set of findings about copy-level description." .
 
 # ---- provenance of machine assertions ---------------------------------------
 wsbv:sourceQuote a owl:DatatypeProperty ;

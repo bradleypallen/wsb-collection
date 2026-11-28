@@ -1,0 +1,210 @@
+{
+  "roles": [
+    {
+      "name": "Collector",
+      "about": "The owner of the collection, keeping track of what is held and what is wanted."
+    },
+    {
+      "name": "Bibliographer",
+      "about": "Someone studying the publication history: editions, printings and states, and how the bibliography itself changed between versions."
+    },
+    {
+      "name": "Cataloguer",
+      "about": "A rare-books cataloguer or special-collections librarian describing copies: provenance, inscriptions and authority control."
+    },
+    {
+      "name": "Bookseller",
+      "about": "A dealer identifying a copy and describing it for sale."
+    },
+    {
+      "name": "Scholar",
+      "about": "A reader of Burroughs asking about translation, collaborators, places and periodicals."
+    },
+    {
+      "name": "Data consumer",
+      "about": "A developer or auditor asking where each statement came from and how far to trust it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "C1",
+      "role": "Collector",
+      "question": "Which of my copies are signed by Burroughs, and where does my note say so?",
+      "query": "SELECT ?item ?title ?quote WHERE {\n  ?item a bf:Item ; dc:title ?title ; arma:hasActivity ?a .\n  ?a a arma:SignerActivity ; bf:agent wsba:william-s-burroughs ; wsbv:sourceQuote ?quote .\n} ORDER BY ?title"
+    },
+    {
+      "id": "C2",
+      "role": "Collector",
+      "question": "Which numbered or lettered copies do I hold, and which series is each one of?",
+      "query": "SELECT ?item ?designation ?size ?series WHERE {\n  ?item bf:note ?n . ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation .\n  OPTIONAL { ?n wsbv:seriesSize ?size }\n  OPTIONAL { ?item wsbv:inSeries ?series }\n} ORDER BY ?item"
+    },
+    {
+      "id": "C3",
+      "role": "Collector",
+      "question": "Which editions in section A of the bibliography do I not hold?",
+      "query": "SELECT ?edition ?title ?date WHERE {\n  GRAPH wsbg:abr50 { ?edition a bf:Instance ; bf:classification wsbc:abr50-a ; rdfs:label ?title .\n                     OPTIONAL { ?edition bf:originDate ?date } }\n  FILTER NOT EXISTS { ?item bf:itemOf ?edition }\n} ORDER BY ?date"
+    },
+    {
+      "id": "C4",
+      "role": "Collector",
+      "question": "Which of my copies have no edition in the bibliography?",
+      "query": "SELECT ?item ?title WHERE {\n  GRAPH wsbg:data { ?item a bf:Item ; dc:title ?title . FILTER NOT EXISTS { ?item bf:itemOf ?e } }\n} ORDER BY ?title"
+    },
+    {
+      "id": "C5",
+      "role": "Collector",
+      "question": "Which of my copies are of a named printing or show a named state?",
+      "query": "SELECT ?item ?what ?label ?basis WHERE {\n  ?item ?p ?of . FILTER(?p IN (wsbv:inImpression, wsbv:inState))\n  ?of a ?what ; rdfs:label ?label . FILTER(?what IN (wsbv:Impression, wsbv:State))\n  ?why rdf:subject ?item ; rdf:object ?of ; wsbv:assignmentBasis ?basis .\n} ORDER BY ?item"
+    },
+    {
+      "id": "B1",
+      "role": "Bibliographer",
+      "question": "What does the bibliography tell apart within an edition, and what is the point of each?",
+      "query": "SELECT ?what ?label ?n ?date ?point WHERE {\n  ?s wsbv:subdivisionOf wsbi:abr50-a2a ; a ?what ; rdfs:label ?label .\n  FILTER(STRSTARTS(STR(?what), STR(wsbv:)))\n  OPTIONAL { ?s wsbv:ordinal ?n } OPTIONAL { ?s bf:originDate ?date } OPTIONAL { ?s wsbv:point ?point }\n} ORDER BY ?what ?n ?date"
+    },
+    {
+      "id": "B2",
+      "role": "Bibliographer",
+      "question": "Where does the bibliography tell states or issues apart without saying which came first?",
+      "query": "SELECT ?edition ?label ?point WHERE {\n  ?s a ?what ; wsbv:subdivisionOf ?edition ; rdfs:label ?label ; wsbv:point ?point .\n  FILTER(?what IN (wsbv:State, wsbv:Variant))\n  FILTER NOT EXISTS { ?s wsbv:ordinal ?n }\n} ORDER BY ?edition"
+    },
+    {
+      "id": "B3",
+      "role": "Bibliographer",
+      "question": "What is entry A66b of version 4.0 called in version 5.0?",
+      "query": "SELECT ?now ?title ?citation WHERE {\n  ?now dcterms:replaces wsbi:abr40-a66b ; rdfs:label ?title ; dcterms:bibliographicCitation ?citation .\n}"
+    },
+    {
+      "id": "B4",
+      "role": "Bibliographer",
+      "question": "A census: which copies of a limitation series are located, and which letter does each bear?",
+      "query": "SELECT ?series ?size ?item ?designation WHERE {\n  ?item wsbv:inSeries ?series ; bf:note ?n .\n  ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation .\n  ?series wsbv:seriesSize ?size ; wsbv:designationScheme \"letters\" .\n} ORDER BY ?series ?designation"
+    },
+    {
+      "id": "B5",
+      "role": "Bibliographer",
+      "question": "How many editions does the bibliography give each publisher, and how many of them are held?",
+      "query": "SELECT ?publisher (COUNT(DISTINCT ?e) AS ?editions) (COUNT(DISTINCT ?held) AS ?heldEditions) WHERE {\n  GRAPH wsbg:abr50 { ?e a bf:Instance ; bf:provisionActivity/bf:agent ?p . ?p rdfs:label ?publisher }\n  OPTIONAL { ?item bf:itemOf ?e . BIND(?e AS ?held) }\n} GROUP BY ?publisher ORDER BY DESC(?editions) LIMIT 15"
+    },
+    {
+      "id": "B6",
+      "role": "Bibliographer",
+      "question": "Which editions were printed again, and in which years?",
+      "query": "SELECT ?edition ?title (GROUP_CONCAT(?year; separator=\", \") AS ?years) WHERE {\n  { SELECT ?edition ?year WHERE { ?p a wsbv:Impression ; wsbv:subdivisionOf ?edition ; bf:originDate ?year } ORDER BY ?year }\n  ?edition rdfs:label ?title .\n} GROUP BY ?edition ?title ORDER BY ?edition"
+    },
+    {
+      "id": "L1",
+      "role": "Cataloguer",
+      "question": "Who owned this copy before, and on what does each claim rest?",
+      "query": "SELECT ?item ?owner ?basis ?quote WHERE {\n  ?o a armc:Ownership ; prov:wasDerivedFrom ?item ; wsbv:basis ?basis ; wsbv:sourceQuote ?quote ;\n     arma:hasActivity/bf:agent/rdfs:label ?owner .\n} ORDER BY ?item"
+    },
+    {
+      "id": "L2",
+      "role": "Cataloguer",
+      "question": "Which copies are inscribed, by whom, to whom, and in what words?",
+      "query": "SELECT DISTINCT ?item ?by ?to ?text WHERE {\n  ?i a arm:Inscription ; prov:wasDerivedFrom ?item .\n  OPTIONAL { ?i rdf:value ?text }\n  OPTIONAL { ?i arma:hasActivity ?a . ?a a arma:InscriberActivity ; bf:agent/rdfs:label ?by }\n  OPTIONAL { ?i arma:hasActivity ?b . ?b a arma:AddresseeActivity ; bf:agent/rdfs:label ?to }\n} ORDER BY ?item"
+    },
+    {
+      "id": "L3",
+      "role": "Cataloguer",
+      "question": "Which people and publishers are tied to a Library of Congress name authority record?",
+      "query": "SELECT ?agent ?name ?lcnaf WHERE {\n  GRAPH wsbg:links { ?agent skos:exactMatch ?lcnaf . FILTER(STRSTARTS(STR(?lcnaf), \"http://id.loc.gov/authorities/names/\")) }\n  ?agent rdfs:label ?name .\n} ORDER BY ?name"
+    },
+    {
+      "id": "L4",
+      "role": "Cataloguer",
+      "question": "Which copies carry an RBMS provenance term, and which passage supports it?",
+      "query": "SELECT ?item ?term ?label ?quote WHERE {\n  GRAPH wsbg:evidence { ?s a rdf:Statement ; rdf:subject ?item ; rdf:predicate bf:genreForm ; rdf:object ?term ;\n                        rdfs:label ?label ; wsbv:sourceQuote ?quote }\n} ORDER BY ?label"
+    },
+    {
+      "id": "L5",
+      "role": "Cataloguer",
+      "question": "Which copies are in the housing the publisher issued?",
+      "query": "SELECT ?item ?kind ?quote WHERE {\n  ?h wsbv:asIssued true ; a ?kind ; prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote .\n  FILTER(STRSTARTS(STR(?kind), STR(arm:)))\n}"
+    },
+    {
+      "id": "D1",
+      "role": "Bookseller",
+      "question": "Which copies are described in a bookseller's words, and whose?",
+      "query": "SELECT ?dealer (COUNT(?d) AS ?descriptions) WHERE {\n  ?d a wsbv:DealerDescription ; prov:wasAttributedTo/rdfs:label ?dealer .\n} GROUP BY ?dealer ORDER BY DESC(?descriptions)"
+    },
+    {
+      "id": "D2",
+      "role": "Bookseller",
+      "question": "What tells the first state of this edition from the second?",
+      "query": "SELECT ?n ?point ?quote WHERE {\n  ?s a wsbv:State ; wsbv:subdivisionOf wsbi:abr50-a1c ; wsbv:ordinal ?n ; wsbv:point ?point ; wsbv:sourceQuote ?quote .\n} ORDER BY ?n"
+    },
+    {
+      "id": "D3",
+      "role": "Bookseller",
+      "question": "Which signed copies of a limited issue are there, with the size of the series?",
+      "query": "SELECT ?item ?title ?designation ?size WHERE {\n  ?item dc:title ?title ; arma:hasActivity ?a ; bf:note ?n .\n  ?a a arma:SignerActivity ; bf:agent wsba:william-s-burroughs .\n  ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation ; wsbv:seriesSize ?size .\n} ORDER BY ?size"
+    },
+    {
+      "id": "D4",
+      "role": "Bookseller",
+      "question": "Which facts about a copy rest on a dealer's statement, not on the collector's own observation?",
+      "query": "SELECT DISTINCT ?item ?fact ?dealer ?quote WHERE {\n  ?e wsbv:statedBy ?d ; a ?fact ; prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote . ?d rdfs:label ?dealer .\n} ORDER BY ?item"
+    },
+    {
+      "id": "S1",
+      "role": "Scholar",
+      "question": "Into which languages was Naked Lunch translated, and in how many editions?",
+      "query": "SELECT ?language (COUNT(DISTINCT ?e) AS ?editions) WHERE {\n  GRAPH wsbg:abr50 { ?w bf:translationOf wsbw:abr50-a2 ; bf:language/rdfs:label ?language ; bf:hasInstance ?e }\n} GROUP BY ?language ORDER BY DESC(?editions) ?language"
+    },
+    {
+      "id": "S2",
+      "role": "Scholar",
+      "question": "Who worked on the editions held, and in what role?",
+      "query": "SELECT ?role (COUNT(DISTINCT ?agent) AS ?people) WHERE {\n  GRAPH wsbg:data { ?c a bf:Contribution ; bf:agent ?agent ; bf:role/rdfs:label ?role }\n} GROUP BY ?role ORDER BY DESC(?people)"
+    },
+    {
+      "id": "S3",
+      "role": "Scholar",
+      "question": "In which places was Burroughs published in the 1960s, and how often?",
+      "query": "SELECT ?place (COUNT(DISTINCT ?e) AS ?editions) WHERE {\n  GRAPH wsbg:abr50 { ?e a bf:Instance ; bf:originDate ?date ; bf:provisionActivity/bf:place/rdfs:label ?place .\n                     FILTER(?date >= \"1960\" && ?date < \"1970\") }\n} GROUP BY ?place ORDER BY DESC(?editions) LIMIT 12"
+    },
+    {
+      "id": "S4",
+      "role": "Scholar",
+      "question": "Which periodicals carried Burroughs most often?",
+      "query": "SELECT ?periodical (COUNT(DISTINCT ?entry) AS ?entries) WHERE {\n  GRAPH wsbg:abr50 { ?entry a bf:Work ; bf:partOf/rdfs:label ?periodical }\n} GROUP BY ?periodical ORDER BY DESC(?entries) LIMIT 12"
+    },
+    {
+      "id": "S5",
+      "role": "Scholar",
+      "question": "Who signed copies besides Burroughs?",
+      "query": "SELECT ?name (COUNT(DISTINCT ?item) AS ?copies) WHERE {\n  ?item arma:hasActivity ?a . ?a a arma:SignerActivity ; bf:agent ?p . ?p rdfs:label ?name .\n  FILTER(?p != wsba:william-s-burroughs)\n} GROUP BY ?name ORDER BY DESC(?copies) LIMIT 12"
+    },
+    {
+      "id": "X1",
+      "role": "Data consumer",
+      "question": "For every derived fact about one copy: what kind, from which passage, read by what?",
+      "query": "SELECT ?fact ?kind ?quote ?offset ?by WHERE {\n  ?fact prov:wasDerivedFrom wsbit:junkie-2 ; a ?kind ; wsbv:sourceQuote ?quote ; wsbv:sourceOffset ?offset ;\n        prov:wasGeneratedBy ?by .\n} ORDER BY ?offset"
+    },
+    {
+      "id": "X2",
+      "role": "Data consumer",
+      "question": "How was each link to Wikidata made, and which signals agreed?",
+      "query": "SELECT ?relation ?method (COUNT(*) AS ?links) WHERE {\n  GRAPH wsbg:links { ?m a wsbv:Match ; wsbv:matchRelation ?relation ; wsbv:method ?method ; wsbv:matchObject ?o .\n                     FILTER(STRSTARTS(STR(?o), \"http://www.wikidata.org/entity/\")) }\n} GROUP BY ?relation ?method ORDER BY ?relation DESC(?links)"
+    },
+    {
+      "id": "X3",
+      "role": "Data consumer",
+      "question": "What layers does the dataset have, and how large is each?",
+      "query": "SELECT ?layer ?title ?triples WHERE {\n  GRAPH wsbg:meta { <https://wsburroughs.link/> void:subset ?layer . ?layer void:triples ?triples ; dcterms:title ?title .\n                    FILTER(STRSTARTS(STR(?layer), STR(wsbg:))) }\n} ORDER BY DESC(?triples)"
+    },
+    {
+      "id": "X4",
+      "role": "Data consumer",
+      "question": "How many facts about copies were read by a rule, and how many by a language model?",
+      "query": "SELECT ?by (COUNT(?e) AS ?facts) WHERE {\n  GRAPH wsbg:evidence { ?e wsbv:sourceQuote ?q ; prov:wasGeneratedBy ?by }\n} GROUP BY ?by"
+    },
+    {
+      "id": "X5",
+      "role": "Data consumer",
+      "question": "Does every derived fact quote a passage that is really in its source at the stated offset?",
+      "query": "SELECT (COUNT(?e) AS ?checked) (SUM(IF(SUBSTR(?note, xsd:integer(?offset) + 1, STRLEN(?quote)) = ?quote, 0, 1)) AS ?mismatches) WHERE {\n  GRAPH wsbg:evidence { ?e prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote ; wsbv:sourceOffset ?offset }\n  GRAPH wsbg:data { ?item bf:note ?n . ?n a arm:DescriptiveNote ; rdf:value ?note }\n}"
+    }
+  ]
+}

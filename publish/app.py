@@ -135,7 +135,7 @@ table{{border-collapse:collapse;margin:.2rem 0}}th,td{{border:1px solid #ddd;pad
 th{{font-weight:500;white-space:nowrap;background:#f6f6f6}}img{{max-height:14rem;float:right;margin-left:1rem}}
 code,textarea{{font:13px ui-monospace,monospace}}textarea{{width:100%}}nav a{{margin-right:1rem}}</style></head><body>
 <nav><a href="/">wsburroughs.link</a><a href="/data/Item">Items</a><a href="/data/Work">Works</a><a href="/data/Agent">Agents</a>
-<a href="/sparql">SPARQL</a></nav>{body}</body></html>"""
+<a href="/sparql">Queries</a></nav>{body}</body></html>"""
 
 
 def _resource(node, quads, path, static_dir):
@@ -351,7 +351,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
             if negotiate(accept, ["text/html", "text/turtle"], "text/turtle") == "text/html":
                 shell = current_shell()
                 if shell:
-                    return shell_page(shell, "SPARQL · wsburroughs.link", SPARQL_FORM)
+                    return shell_page(shell, "Queries · wsburroughs.link", SPARQL_FORM)
                 return Response(page("SPARQL endpoint", SPARQL_FORM), media_type="text/html")
             return rdf_response(st.void_description(store), "text/turtle")
         request.state.query = query
