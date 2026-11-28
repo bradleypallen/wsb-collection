@@ -111,7 +111,7 @@ Two stages: Node builds `web/dist`; Python installs the enrich and publish requi
 
 - **Test** — push/PR to `main`. Python 3.12, matching the `Dockerfile`: flake8 then bare `pytest`. Node 22: `npm ci`, `npm test`, `npm run build` in `web/`.
 - **Enrich** — manual dispatch, Python 3.11: runs the pipeline (online by default), then commits `links.ttl`, `evidence.ttl`, `reconciliation/` and `extractions/`.
-- **Publish** — on release, or by hand: runs the Test workflow's jobs, then `gcloud run deploy --source .` builds the `Dockerfile` with Cloud Build and deploys a revision of the `wsb-collection` service **with no traffic**, tagged `candidate`. `publish/smoke.py` checks the candidate's own URL; only if it passes is traffic moved (`update-traffic --to-latest`). A manual run stops after the check unless `promote` is ticked. This replaced the `datasette publish cloudrun` deployment; `metadata.json`, `templates/`, `context.json` and the Datasette entries in `requirements.txt` are kept only as a way back.
+- **Publish** — on release, or by hand: runs the Test workflow's jobs, then `gcloud run deploy --source .` builds the `Dockerfile` with Cloud Build and deploys a revision of the `wsb-collection` service **with no traffic**, tagged `candidate`. `publish/smoke.py` checks the candidate's own URL; only if it passes is traffic moved (`update-traffic --to-latest`). A manual run stops after the check unless `promote` is ticked. Each revision is capped at two instances (`MAX_INSTANCES`), so a flood of SPARQL queries costs availability, not money. This replaced the `datasette publish cloudrun` deployment; `metadata.json`, `templates/`, `context.json` and the Datasette entries in `requirements.txt` are kept only as a way back.
 
 ## Untracked scratch files
 
