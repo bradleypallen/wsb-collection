@@ -229,3 +229,35 @@ def test_old_summary_report_address_redirects_to_the_item_list(client):
     for path in ("/item-summary-report", "/item-summary-report/"):
         r = client.get(path, follow_redirects=False)
         assert r.status_code == 302 and r.headers["location"] == "/"
+
+
+def test_identifier_namespace_root_leads_to_the_dataset(client):
+    for path in ("/data", "/data/"):
+        r = client.get(path, follow_redirects=False)
+        assert r.status_code == 303 and r.headers["location"] == "/"
+    assert "sparqlEndpoint" in client.get("/data", headers={"Accept": "text/turtle"}).text
+
+
+def test_home_page_counts_entities_not_blank_nodes(app_client):
+    """Readable without scripts, and counting the collapsed entities (206 agents, 18 roles),
+    not the 1,044 agent and 495 role nodes of data.ttl."""
+    text = app_client.get("/", headers={"Accept": BROWSER}).text
+    assert '<a href="/data/Item">320 items</a>' in text
+    assert '<a href="/data/Role">18 roles</a>' in text
+    assert "1,044" not in text and "495" not in text
+    assert 'href="/dumps/all.nq"' in text and 'href="/.well-known/void"' in text
+
+
+def test_german_alis_smile_copies_belong_to_their_own_edition(client):
+    g = turtle(client.get("/data/Instance/abr40-a23b.ttl"))
+    items = {str(o) for o in g.objects(URIRef(st.BASE + "/data/Instance/abr40-a23b"), URIRef(st.PREFIXES["bf"] + "hasItem"))}
+    assert items == {st.BASE + "/data/Item/ali-s-smile-2", st.BASE + "/data/Item/ali-s-smile-3"}
+    dutch = turtle(client.get("/data/Instance/abr40-a22b.ttl"))
+    kept = {str(o) for o in dutch.objects(URIRef(st.BASE + "/data/Instance/abr40-a22b"), URIRef(st.PREFIXES["bf"] + "hasItem"))}
+    assert kept == {st.BASE + "/data/Item/the-last-words-of-dutch-schult-3"}
+
+
+def test_layer_dumps_are_served_as_turtle(client):
+    assert client.get("/dumps/evidence.ttl").headers["content-type"].startswith("text/turtle")
+    assert client.get("/dumps/all.nq").headers["content-type"].startswith("application/n-quads")
+    assert client.get("/dumps/all.trig").headers["content-type"].startswith("application/trig")
