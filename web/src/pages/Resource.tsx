@@ -10,6 +10,8 @@ const EXACT = NS.skos + "exactMatch";
 const CLOSE = NS.skos + "closeMatch";
 const NAMES = new Set([NS.rdfs + "label", NS.dc + "title"]);
 const REPLACES = NS.dcterms + "replaces";
+// The same link as REPLACES, stated from the other end by a 4.0 record in data.ttl.
+const REPLACED_BY = NS.dcterms + "isReplacedBy";
 const CITATION = NS.dcterms + "bibliographicCitation";
 // Words for statements whose property name alone would mislead.
 const OUTGOING_WORDS: Record<string, string> = { [REPLACES]: "replaces (numbered in version 4.0)" };
@@ -17,20 +19,20 @@ const FROM_BIBLIOGRAPHY = /^\/data\/(Work|Instance)\/abr50-/;
 
 // Every way an item can be connected to another resource, with a word for the connection.
 // One query serves agents, places, works, editions, sections and rare-book terms.
-// "bf:itemOf/(^dcterms:replaces)?" is the edition data.ttl names for a copy and also the
-// edition of the current bibliography that replaced it, so both records list the copy.
+// "bf:itemOf/dcterms:replaces?" is the edition of the current bibliography that data.ttl names
+// for a copy and also the version 4.0 record that edition replaced, so both records list the copy.
 const relatedQuery = (iri: string) => `
 SELECT DISTINCT ?item ?rel WHERE {
   {
-    ?item bf:itemOf/(^dcterms:replaces)? ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
+    ?item bf:itemOf/dcterms:replaces? ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
     ?c bf:agent <${iri}> . OPTIONAL { ?c bf:role/rdfs:label ?role }
     BIND(COALESCE(?role, "contributor") AS ?rel)
   }
-  UNION { ?item bf:itemOf/(^dcterms:replaces)?/bf:provisionActivity/bf:agent <${iri}> . BIND("publisher" AS ?rel) }
-  UNION { ?item bf:itemOf/(^dcterms:replaces)?/bf:provisionActivity/bf:place <${iri}> . BIND("place of publication" AS ?rel) }
-  UNION { ?item bf:itemOf/(^dcterms:replaces)? <${iri}> . BIND("copy of this edition" AS ?rel) }
-  UNION { ?item bf:itemOf/(^dcterms:replaces)?/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
-  UNION { ?item bf:itemOf/(^dcterms:replaces)?/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
+  UNION { ?item bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:agent <${iri}> . BIND("publisher" AS ?rel) }
+  UNION { ?item bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:place <${iri}> . BIND("place of publication" AS ?rel) }
+  UNION { ?item bf:itemOf/dcterms:replaces? <${iri}> . BIND("copy of this edition" AS ?rel) }
+  UNION { ?item bf:itemOf/dcterms:replaces?/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
+  UNION { ?item bf:itemOf/dcterms:replaces?/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
   UNION { ?item bf:genreForm <${iri}> . BIND("described with this term" AS ?rel) }
   UNION { ?item bf:heldBy <${iri}> . BIND("holder" AS ?rel) }
   UNION {
@@ -127,7 +129,7 @@ async function load(path: string): Promise<ResourceData | null> {
 }
 
 // Shown in the page heading or in the links section, so not repeated among the statements.
-const ELSEWHERE = new Set([...NAMES, EXACT, CLOSE, RDF_TYPE, NS.skos + "altLabel", CITATION]);
+const ELSEWHERE = new Set([...NAMES, EXACT, CLOSE, RDF_TYPE, NS.skos + "altLabel", CITATION, REPLACED_BY]);
 
 function Nested({ g, node, terms, depth = 0 }: { g: Graph; node: string; terms: Map<string, string>; depth?: number }) {
   const props = g.props(node).filter(([p]) => !(depth === 0 && ELSEWHERE.has(p)));
@@ -223,7 +225,7 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
 
   // Statements pointing here from other named resources, apart from evidence and match records shown above.
   // The successor of a 4.0 record is named in the heading, so it is not repeated here.
-  const incoming = g.inbound(iri).filter(({ s, p }) => !s.startsWith("_:") && !s.includes("/data/Evidence/") && !s.includes("/data/Match/") && p !== REPLACES);
+  const incoming = g.inbound(iri).filter(({ s, p }) => !s.startsWith("_:") && !s.includes("/data/Evidence/") && !s.includes("/data/Match/") && p !== REPLACES && p !== REPLACED_BY);
   const incomingBy = new Map<string, string[]>();
   for (const { s, p } of incoming) incomingBy.set(p, [...(incomingBy.get(p) ?? []), s]);
   const shownProps = g.props(iri).filter(([p]) => !ELSEWHERE.has(p));

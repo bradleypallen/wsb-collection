@@ -19,7 +19,7 @@ from pathlib import Path
 
 from rdflib import RDF, RDFS
 
-from .common import BF, WSBD, load, norm_key, slugify
+from .common import BF, WSBD, edition_records, load, norm_key, slugify
 from .extract import NAME, dealer_quotes, load_items
 
 PARTICLES = {"de", "di", "von", "van", "le", "la", "du", "del"}
@@ -81,12 +81,11 @@ class Resolver:
         self.contributors = {}                       # item uri -> contributor labels
         for item in set(g.subjects(RDF.type, BF.Item)):
             names = set()
-            for p in (BF.itemOf, BF.instanceOf):
-                for inst in g.objects(item, p):
-                    for res in [inst] + list(g.objects(inst, BF.instanceOf)):
-                        for c in g.objects(res, BF.contribution):
-                            for a in g.objects(c, BF.agent):
-                                names.add(str(g.value(a, RDFS.label)))
+            for inst in edition_records(g, item):
+                for res in [inst] + list(g.objects(inst, BF.instanceOf)):
+                    for c in g.objects(res, BF.contribution):
+                        for a in g.objects(c, BF.agent):
+                            names.add(str(g.value(a, RDFS.label)))
             self.contributors[str(item)] = names
         self.minted = {}
 

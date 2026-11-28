@@ -47,10 +47,10 @@ SELECT ?s (SAMPLE(?name) AS ?label) (MAX(?person) AS ?isPerson) (MAX(?fromNote) 
 
 // How many items touch each member. It starts from the items, of which there are a few
 // hundred, so it costs the same however many members the class has. An item's edition is the
-// one data.ttl names and, through dcterms:replaces, the 5.0 edition that took its place.
+// 5.0 edition data.ttl names and, through dcterms:replaces, the 4.0 record it took the place of.
 const countsQuery = (cls: string) => `
 SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
-  { ?item bf:itemOf/(^dcterms:replaces)? ?i .
+  { ?item bf:itemOf/dcterms:replaces? ?i .
     { ?i bf:instanceOf? ?s } UNION { ?i bf:classification/rdfs:subClassOf* ?s }
     UNION { ?i bf:contribution/bf:agent ?s } UNION { ?i bf:instanceOf/bf:contribution/bf:agent ?s }
     UNION { ?i bf:provisionActivity/bf:agent ?s } UNION { ?i bf:provisionActivity/bf:place ?s } }

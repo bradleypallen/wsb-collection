@@ -137,22 +137,42 @@ function EvidenceRow({ g, e, active, onHover, terms }: {
   );
 }
 
-function Edition({ g, instance, index, self }: { g: Graph; instance: string; index: IndexItem[]; self: string }) {
+const ITEM_OF = NS.bf + "itemOf";
+const REPLACED_BY = NS.dcterms + "isReplacedBy";
+const CITATION = NS.dcterms + "bibliographicCitation";
+const CURRENT_SOURCE = "Schottlaender v5.0";
+
+// The record of the edition made under its version 4.0 number, where the collection has one.
+function earlierRecord(edition: Graph, iri: string): string | undefined {
+  return edition.inbound(iri).filter(({ p }) => p === REPLACED_BY).map(({ s }) => s).sort()[0];
+}
+
+// An item names an edition of the current bibliography (5.0). Where the collection also has
+// that edition's record under its 4.0 number, the contributors, imprint and notes are read
+// from there: it says more (editors, illustrators) and is what the collector's note cites.
+function Edition({ edition, instance, record, index, self }: {
+  edition: Graph; instance: string; record: { g: Graph; iri: string } | null; index: IndexItem[]; self: string;
+}) {
   const BF = NS.bf;
-  const publications = g.refs(instance, BF + "provisionActivity");
-  const contributions = g.refs(instance, BF + "contribution");
-  const identifiers = g.refs(instance, BF + "identifiedBy");
-  const notes = g.refs(instance, BF + "note").map((n) => g.text(n, NS.rdf + "value")).filter(Boolean) as string[];
-  const works = g.refs(instance, BF + "instanceOf");
-  const classes = g.refs(instance, BF + "classification");
-  const related = g.refs(instance, BF + "relatedTo");
-  const copies = g.refs(instance, BF + "hasItem").filter((i) => i !== self);
+  const { g, iri: source } = record ?? { g: edition, iri: instance };
+  const has = (iri: string, graph: Graph) => graph.refs(iri, BF + "provisionActivity").length + graph.refs(iri, BF + "contribution").length > 0;
+  // A 4.0 record that is only an identifier describes nothing; the 5.0 entry is used instead.
+  const bare = record !== null && !has(record.iri, record.g);
+  const from = bare ? { g: edition, iri: instance } : { g, iri: source };
+  const publications = from.g.refs(from.iri, BF + "provisionActivity");
+  const contributions = from.g.refs(from.iri, BF + "contribution").length > 0
+    ? from.g.refs(from.iri, BF + "contribution").map((c) => ({ c, graph: from.g }))
+    : edition.refs(instance, BF + "instanceOf").flatMap((w) => edition.refs(w, BF + "contribution").map((c) => ({ c, graph: edition })));
+  const identifiers = from.g.refs(from.iri, BF + "identifiedBy").filter((i) => from.g.text(i, BF + "source") !== CURRENT_SOURCE);
+  const notes = from.g.refs(from.iri, BF + "note").map((n) => from.g.text(n, NS.rdf + "value")).filter(Boolean) as string[];
+  const works = edition.refs(instance, BF + "instanceOf");
+  const classes = edition.refs(instance, BF + "classification");
+  const related = from.g.refs(from.iri, BF + "relatedTo");
+  const copies = edition.inbound(instance).filter(({ p, s }) => p === ITEM_OF && s !== self).map(({ s }) => s);
   const byId = new Map(index.map((i) => [i.id, i]));
-  // Where this edition stands in the current bibliography. The record above is numbered as in
-  // version 4.0, which is what the collector's notes cite; most numbers moved in 5.0.
   const current = byId.get(self)?.abr50 ?? [];
-  const title = g.label(instance);
-  const described = publications.length + contributions.length + identifiers.length + notes.length > 0;
+  const title = edition.label(instance);
+  const citation = edition.text(instance, CITATION);
   return (
     <section>
       <h2>Edition</h2>
@@ -160,12 +180,12 @@ function Edition({ g, instance, index, self }: { g: Graph; instance: string; ind
         <dt>Edition record</dt>
         <dd>
           <Ref iri={instance}>{title ?? localName(instance)}</Ref>
-          {!described && <span className="muted"> — not yet described beyond its identifier</span>}
+          {citation && <div className="citation">{citation}</div>}
         </dd>
         {works.length > 0 && (
           <>
             <dt>Work</dt>
-            <dd>{works.map((w) => <div key={w}><Ref iri={w} graph={g} /></div>)}</dd>
+            <dd>{works.map((w) => <div key={w}><Ref iri={w} graph={edition} /></div>)}</dd>
           </>
         )}
         {contributions.length > 0 && (
@@ -173,9 +193,9 @@ function Edition({ g, instance, index, self }: { g: Graph; instance: string; ind
             <dt>Contributors</dt>
             <dd>
               {contributions.map((c) => (
-                <div key={c}>
-                  {g.refs(c, BF + "agent").map((a) => <Ref key={a} iri={a} graph={g} />)}
-                  {g.refs(c, BF + "role").map((r) => <span key={r} className="muted">, {g.label(r) ?? localName(r)}</span>)}
+                <div key={c.c}>
+                  {c.graph.refs(c.c, BF + "agent").map((a) => <Ref key={a} iri={a} graph={c.graph} />)}
+                  {c.graph.refs(c.c, BF + "role").map((r) => <span key={r} className="muted">, {c.graph.label(r) ?? localName(r)}</span>)}
                 </div>
               ))}
             </dd>
@@ -187,10 +207,10 @@ function Edition({ g, instance, index, self }: { g: Graph; instance: string; ind
             <dd>
               {publications.map((p) => (
                 <div key={p}>
-                  {g.refs(p, BF + "place").map((x, i) => <span key={x}>{i > 0 && ", "}<Ref iri={x} graph={g} /></span>)}
-                  {g.refs(p, BF + "place").length > 0 && g.refs(p, BF + "agent").length > 0 && ": "}
-                  {g.refs(p, BF + "agent").map((x, i) => <span key={x}>{i > 0 && ", "}<Ref iri={x} graph={g} /></span>)}
-                  {g.text(p, BF + "date") && <span>, {g.text(p, BF + "date")}</span>}
+                  {from.g.refs(p, BF + "place").map((x, i) => <span key={x}>{i > 0 && ", "}<Ref iri={x} graph={from.g} /></span>)}
+                  {from.g.refs(p, BF + "place").length > 0 && from.g.refs(p, BF + "agent").length > 0 && ": "}
+                  {from.g.refs(p, BF + "agent").map((x, i) => <span key={x}>{i > 0 && ", "}<Ref iri={x} graph={from.g} /></span>)}
+                  {from.g.text(p, BF + "date") && <span>, {from.g.text(p, BF + "date")}</span>}
                 </div>
               ))}
             </dd>
@@ -211,22 +231,27 @@ function Edition({ g, instance, index, self }: { g: Graph; instance: string; ind
               ))}
               {identifiers.map((i) => (
                 <div key={i}>
-                  {g.text(i, BF + "source")} <strong>{g.text(i, NS.rdf + "value")}</strong>
+                  {from.g.text(i, BF + "source")} <strong>{from.g.text(i, NS.rdf + "value")}</strong>
                 </div>
               ))}
+              {record && !bare && (
+                <div>
+                  <Ref iri={record.iri} graph={record.g}>The record made under the version 4.0 number</Ref>
+                </div>
+              )}
             </dd>
           </>
         )}
         {classes.length > 0 && (
           <>
             <dt>Section</dt>
-            <dd>{classes.map((c) => <div key={c}><Ref iri={c} graph={g} /></div>)}</dd>
+            <dd>{classes.map((c) => <div key={c}><Ref iri={c} graph={edition} /></div>)}</dd>
           </>
         )}
         {related.length > 0 && (
           <>
             <dt>Related editions</dt>
-            <dd>{related.map((r) => <div key={r}><Ref iri={r} graph={g}>{g.label(r) ?? localName(r)}</Ref></div>)}</dd>
+            <dd>{related.map((r) => <div key={r}><Ref iri={r} graph={from.g}>{from.g.label(r) ?? localName(r)}</Ref></div>)}</dd>
           </>
         )}
       </dl>
@@ -251,6 +276,7 @@ function Edition({ g, instance, index, self }: { g: Graph; instance: string; ind
 interface ItemData {
   doc: Graph;
   instance: Graph | null;
+  record: { g: Graph; iri: string } | null;
   index: IndexItem[];
   terms: Map<string, string>;
 }
@@ -264,11 +290,14 @@ async function load(path: string): Promise<ItemData | null> {
   if (!doc) return null;
   const instancePath = doc.refs(BASE + path, NS.bf + "itemOf")[0]?.slice(BASE.length);
   const instance = instancePath ? await fetchDoc(instancePath).catch(() => null) : null;
-  return { doc, instance, index, terms: new Map(vocab.map((r) => [r.t!, r.label!])) };
+  const earlier = instance && instancePath ? earlierRecord(instance, BASE + instancePath) : undefined;
+  const recordDoc = earlier ? await fetchDoc(earlier.slice(BASE.length)).catch(() => null) : null;
+  const record = earlier && recordDoc ? { g: recordDoc, iri: earlier } : null;
+  return { doc, instance, record, index, terms: new Map(vocab.map((r) => [r.t!, r.label!])) };
 }
 
 function ItemView({ path, data }: { path: string; data: ItemData }) {
-  const { doc: g, instance, index, terms } = data;
+  const { doc: g, instance, record: earlier, index, terms } = data;
   const iri = BASE + path;
   const [hover, setHover] = useState<string | null>(null);
   const record = index.find((i) => i.id === iri);
@@ -343,7 +372,7 @@ function ItemView({ path, data }: { path: string; data: ItemData }) {
         </section>
       )}
 
-      {instanceIri && instance && <Edition g={instance} instance={instanceIri} index={index} self={iri} />}
+      {instanceIri && instance && <Edition edition={instance} instance={instanceIri} record={earlier} index={index} self={iri} />}
       <DataLinks path={path} iri={iri} />
     </main>
   );

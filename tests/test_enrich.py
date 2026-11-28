@@ -181,3 +181,21 @@ def test_ties_are_broken_the_same_way_whatever_the_order():
     one = collections.Counter(["Viking/Penguin", "Viking Penguin", "Viking Penguin", "Viking/Penguin", "Viking"])
     other = collections.Counter(["Viking", "Viking Penguin", "Viking/Penguin", "Viking/Penguin", "Viking Penguin"])
     assert entities.ranked(one) == entities.ranked(other) == ["Viking Penguin", "Viking/Penguin", "Viking"]
+
+
+def test_an_items_contributors_are_found_through_the_edition_that_replaced_their_record():
+    """data.ttl names a 5.0 edition for each copy; the editor and illustrator are on the 4.0
+    record that edition replaced, which is how a surname in a note is resolved."""
+    from rdflib import Graph, URIRef
+    from enrich.common import edition_records
+    g = Graph().parse(data="""
+        @prefix bf: <http://id.loc.gov/ontologies/bibframe/> . @prefix dcterms: <http://purl.org/dc/terms/> .
+        @prefix : <https://example.org/> .
+        :copy a bf:Item ; bf:itemOf :new .
+        :old a bf:Instance ; dcterms:isReplacedBy :new .
+        :unrelated a bf:Instance ; dcterms:isReplacedBy :other .
+        :loose a bf:Item ; bf:itemOf :old .
+    """, format="turtle")
+    ex = "https://example.org/"
+    assert edition_records(g, URIRef(ex + "copy")) == [URIRef(ex + "new"), URIRef(ex + "old")]
+    assert edition_records(g, URIRef(ex + "loose")) == [URIRef(ex + "old")]      # recorded against the record itself

@@ -245,7 +245,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
     book = f"GRAPH wsbg:{st.BIBLIOGRAPHY}"
     counts = {
         "items": count("GRAPH wsbg:data { ?s a bf:Item }"),
-        "matched": count(f"GRAPH wsbg:data {{ ?s a bf:Item ; bf:itemOf ?old }} {book} {{ ?new dcterms:replaces ?old }}"),
+        "matched": count(f"GRAPH wsbg:data {{ ?s a bf:Item ; bf:itemOf ?e }} {book} {{ ?e a bf:Instance }}"),
         "entries": count(f"{book} {{ ?s a bf:Work . FILTER(isIRI(?s)) }}"),
         "editions": count(f"{book} {{ ?s a bf:Instance }}"),
         "old_works": count("GRAPH wsbg:data { ?s a bf:Work }"),

@@ -46,7 +46,7 @@ Or run the **Enrich** workflow from the Actions tab. It runs the pipeline and co
 
 ## New acquisitions
 
-Add the item to `data.ttl` as before and run the workflow. The rule-based facets and the entity links are picked up automatically. Facets that need judgement (inscriptions, former owners, laid-in material) need a new language-model pass appended to `extractions/llm.jsonl`; without one those facts simply stay in the note.
+Add the item to `data.ttl` and run the workflow. Record it against its edition in the current bibliography (`bf:itemOf wsbi:abr50-…`, the number in *Anything But Routine* 5.0), not against a 4.0 number. The rule-based facets and the entity links are picked up automatically. Facets that need judgement (inscriptions, former owners, laid-in material) need a new language-model pass appended to `extractions/llm.jsonl`; without one those facts simply stay in the note.
 
 ## Publishing the enriched graph (optional)
 
