@@ -5166,7 +5166,7 @@ wsbit:burroughs-i-junkie-auf-der-s-1 a bf:Item ;
     bf:itemOf wsbi:abr40-d44 ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "Frankfurt: Zweitausendeins, 1978. First. Contains German translations of Junky, the Yage Letters, Naked Lunch and Nova Express. Inscribed by the translator Carl Wiessner: \"Dear William &mdash; One of the first copies, fresh from the binder's, to you - Hope you like this book - As ever, Carl\". Therefore this is presumably Burroughs' own copy. In cardboard slipcase. Schottlaender D44, D68, D87, and D145." ] ;
+            rdf:value "Frankfurt: Zweitausendeins, 1978. First. Contains German translations of Junky, the Yage Letters, Naked Lunch and Nova Express. Inscribed by the translator Carl Wiessner: \"Dear William — One of the first copies, fresh from the binder's, to you - Hope you like this book - As ever, Carl\". Therefore this is presumably Burroughs' own copy. In cardboard slipcase. Schottlaender D44, D68, D87, and D145." ] ;
     bf:originDate "1978" ;
     dc:title "Burroughs I (Junkie, Auf der Suche nach Yage, Naked Lunch, Nova Express)" .
 
