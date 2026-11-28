@@ -26,6 +26,9 @@ env:
   PROJECT: wsb-test-1
   REGION: us-west1
   SERVICE: wsb-collection
+  # The SPARQL endpoint is public. A flood of queries should make the site slow, not
+  # expensive: Cloud Run would otherwise keep starting instances to absorb it.
+  MAX_INSTANCES: 2
 
 jobs:
   test:
@@ -48,7 +51,8 @@ jobs:
       run: |
         gcloud run deploy "$SERVICE" --source . \
           --project "$PROJECT" --region "$REGION" --platform managed \
-          --allow-unauthenticated --no-traffic --tag candidate --quiet
+          --allow-unauthenticated --max-instances "$MAX_INSTANCES" \
+          --no-traffic --tag candidate --quiet
     - name: Check the candidate
       run: |
         URL=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format=json \
