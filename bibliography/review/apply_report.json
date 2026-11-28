@@ -1,21 +1,26 @@
 {
  "date": "2026-11-28",
- "triples": 109979,
+ "triples": 109969,
  "in_file": {
   "entry headings": 1600,
   "reviewed titles": 1483,
-  "reviewed publication statements": 40,
+  "reviewed publication statements": 1187,
   "reviewed periodical titles": 34,
-  "rule imprints replaced": 7
+  "rule imprints replaced": 7,
+  "imprints read a second time": 1147,
+  "of those, replaced": 23,
+  "of those, removed": 2
  },
  "this_run": {
   "authors printed in the heading the entry repeats": 237,
-  "dates of origin added": 7,
+  "dates of origin added": 30,
   "edition titles set": 1289,
   "edition titles that changed the file": 0,
-  "physical descriptions added": 3,
-  "publication statements added": 3,
+  "physical descriptions added": 25,
+  "publication statements added": 26,
   "rule imprints removed": 7,
+  "rule imprints removed after review": 2,
+  "rule imprints replaced after review": 23,
   "work titles set": 817,
   "work titles that changed the file": 0
  },

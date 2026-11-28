@@ -4,10 +4,12 @@
  "answered": 1571,
  "not_answered": [],
  "counts": {
-  "accepted date": 79,
+  "accepted date": 1226,
   "accepted drop_rule_imprint": 7,
-  "accepted imprint": 40,
+  "accepted imprint": 1187,
   "accepted periodical": 34,
+  "accepted remove_rule_imprint": 2,
+  "accepted replace_rule_imprint": 23,
   "accepted title": 1483,
   "dropped: no verified date to go with it": 1,
   "dropped: no year in it": 1,
@@ -30,6 +32,13 @@
   "G": 87,
   "H": 14,
   "I": 34
+ },
+ "imprints_the_rules_split": {
+  "changed": 23,
+  "confirmed": 1124,
+  "confirmed: neither place nor publisher is printed": 10,
+  "confirmed: printed in the entry heading, which the item sits under": 13,
+  "removed: what the rules took for an imprint is in the entry's title": 2
  },
  "title_taken_from": {
   "head": 432,

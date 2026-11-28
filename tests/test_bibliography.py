@@ -118,6 +118,8 @@ def test_every_accepted_value_is_printed_where_the_record_says():
             for pair in row["value"]:
                 assert own[pair["offset"]:].startswith(pair["place"]) and pair["publisher"] in own, row
             continue
+        if row["field"] in ("replace_rule_imprint", "remove_rule_imprint"):     # what the rules had made, not a claim
+            continue
         where = row["in"]
         text = own if where == "cite" else heads[entry]["heading"] if where == "head" else review.clean(units[where]["cite"])
         assert text[row["offset"]:row["offset"] + len(row["value"])] == row["value"], row
@@ -180,6 +182,83 @@ def test_a_title_is_widened_to_pair_its_quotation_marks():
     assert span[2] == "“Curse Go Back”/“Interview with Mr. Martin.”"
     plain = "“The Burroughs Adding Machine.” (Discoveries and Inventions)"
     assert review.balanced(review.locate("The Burroughs Adding Machine", plain), plain)[2] == "The Burroughs Adding Machine"
+
+
+# ---- the imprints the rules did split, read a second time
+def split(cite, place, publisher, date):
+    return unit(cite, place=place, publisher=publisher, date=date)
+
+
+def test_a_second_reading_that_agrees_with_the_rules_confirms_them():
+    u = split("———. New York: Ace Books, [1964], ©1953. Softbound.", "New York", "Ace Books", "[1964]")
+    got, dropped = review.check_imprint({"imprint": [{"place": "New York", "publisher": "Ace Books"}], "date": "[1964], ©1953"}, u)
+    assert not dropped and got["imprint"]["changed"] is False
+    assert got["date"]["value"] == "[1964]"                 # the copyright year is not when this edition was published
+    # Brackets and a question mark round a name are the bibliographer's, not a difference.
+    u = split("[Silkscreen portrait. Berkeley, Calif.?: Ink and Design?, 1992?] Single sheet.", "Berkeley, Calif.?", "Ink and Design?", "1992?")
+    got, _ = review.check_imprint({"imprint": [{"place": "Berkeley, Calif.?", "publisher": "Ink and Design?"}], "date": "1992?"}, u)
+    assert got["imprint"]["changed"] is False
+
+
+def test_a_second_reading_that_differs_is_a_proposal_to_replace_the_rules():
+    u = split("Miller, Gerald Alva. Understanding William S. Burroughs. Columbia, S. Carolina: University of South Carolina Press, 2020.",
+              "Carolina", "University of South Carolina Press", "2020")
+    reading = {"imprint": [{"place": "Columbia, S. Carolina", "publisher": "University of South Carolina Press"}], "date": "2020"}
+    got, _ = review.check_imprint(reading, u)
+    assert got["imprint"]["changed"] and got["imprint"]["rule"]["place"] == "Carolina"
+    assert got["replace_rule_imprint"]["value"] == "Carolina: University of South Carolina Press, 2020"
+
+
+def test_a_distributor_is_not_a_publisher_and_a_second_publisher_is():
+    cite = "The Wild Boys. New York: Grove Press; distributed by Random House, ©1971. Hardbound."
+    u = split(cite, "New York", "Grove Press; distributed by Random House", "©1971")
+    got, _ = review.check_imprint({"imprint": [{"place": "New York", "publisher": "Grove Press"}], "date": "©1971"}, u)
+    assert [p["publisher"] for p in got["imprint"]["value"]] == ["Grove Press"] and got["imprint"]["changed"]
+    cite = "Naked Lunch: Music. Austin, TX: Howe Records; Mondo, 2015 (HWR-1015). 2 LP records."
+    u = split(cite, "Austin, TX", "Howe Records; Mondo", "2015")
+    got, _ = review.check_imprint({"imprint": [{"place": "Austin, TX", "publisher": "Howe Records"}], "date": "2015"}, u)
+    assert [(p["place"], p["publisher"]) for p in got["imprint"]["value"]] == [("Austin, TX", "Howe Records"), ("Austin, TX", "Mondo")]
+
+
+def test_a_place_that_also_stands_in_the_title_is_found_where_the_statement_is():
+    u = split("Finlayson, Iain. Tangier: City of the Dream. London: Harper Collins, 1992.", "London", "Harper Collins", "1992")
+    got, dropped = review.check_imprint({"imprint": [{"place": "London", "publisher": "Harper Collins"}], "date": "1992"}, u)
+    assert not dropped and got["imprint"]["value"][0]["offset"] == u["cite"].index("London: Harper")
+    # A place and a publisher that are both printed, but not as "place: publisher", are not a statement.
+    got, dropped = review.check_imprint({"imprint": [{"place": "Tangier", "publisher": "Harper Collins"}], "date": "1992"}, u)
+    assert not got and dropped[0][1] == "the place and the publisher are not printed as place: publisher"
+
+
+def test_an_item_with_no_statement_of_its_own_is_judged_against_its_heading():
+    # "[N.p., 1968?]" has neither place nor publisher, which is what the rules recorded.
+    assert review.unstated(split("[N.p., 1968?]. Staplebound.", "[n.p.]", "[n.p.]", "1968"), "APO-33 Bulletin.", 0)[0] \
+        == "confirmed: neither place nor publisher is printed"
+    # A postcard under a heading that prints the statement was given the heading's.
+    head = "William S. Burroughs. Santa Fe, N.M.: Gallery Casa Sin Nombre, 1988."
+    card = split("[Promotional Postcard] 12 x 16 cm. cardstock.", "Santa Fe, N.M.", "Gallery Casa Sin Nombre", "1988")
+    assert review.unstated(card, head, len("William S. Burroughs"))[0].startswith("confirmed: printed in the entry heading")
+    # What the rules took for an imprint here is the heading's title.
+    head = "Concrete and Buckshot: William S. Burroughs, Paintings 1987−1996."
+    card = split("[Promotional Postcard] 16 x 11 cm. cardstock.", "Concrete and Buckshot", "William S. Burroughs, Paintings", "1987−1996")
+    outcome, row = review.unstated(card, head, len(head) - 1)
+    assert outcome.startswith("removed") and row["value"].startswith("Concrete and Buckshot: ")
+
+
+def test_the_published_file_carries_the_reviewed_imprints():
+    text = (BIB / "abr50.ttl").read_text(encoding="utf-8")
+
+    def block(edition):
+        start = text.index(f"wsbi:abr50-{edition} a bf:Instance ;")
+        return text[start:text.index(" .\n\n", start)]
+
+    assert 'rdfs:label "Columbia, S. Carolina"' in block("i53") and 'rdfs:label "Carolina"' not in block("i53")
+    assert 'rdfs:label "Grove Press"' in block("a26a") and "distributed by" not in block("a26a").split("dcterms:")[0]
+    assert block("e74c").count("bf:ProvisionActivity") == 2
+    assert "bf:agent" not in block("c302") and 'bf:date "1970"' in block("c302")
+    assert "bf:provisionActivity" not in block("b28b")              # the entry's title, never an imprint
+    report = json.loads((BIB / "review" / "report.json").read_text(encoding="utf-8"))["imprints_the_rules_split"]
+    assert report["confirmed"] > 1100 and report["changed"] == 23
+    assert not any(key.startswith("left as the rules had it") for key in report)
 
 
 # ---- re-pointing the collection's items (bibliography/scripts/repoint.py)

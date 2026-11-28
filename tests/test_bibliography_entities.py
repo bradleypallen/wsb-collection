@@ -118,12 +118,27 @@ def test_nothing_is_lost_and_every_entity_named_is_described(out):
 
 def test_a_doubtful_string_stays_text_and_is_listed_with_its_reason(out):
     skipped = {(r["kind"], r["label"]): r for r in table(out / "reconciliation" / "abr50_skipped.csv")}
-    assert skipped[("place", "Rat")]["reason"].startswith("on a periodical issue")
-    assert skipped[("place", "Concrete and Buckshot")]["reason"].startswith("printed in the title")
-    assert skipped[("place", "Carolina")]["reason"].startswith("struck out by a reviewer")
-    assert skipped[("publisher", "Grove Press; distributed by Random House")]["reason"] == "names more than one body"
+    assert skipped[("publisher", "Amsterdam")]["reason"].startswith("struck out by a reviewer")
+    assert skipped[("publisher", "Printed at the Grenfell Press for Hanuman Books")]["reason"] == "names more than one body"
+    assert skipped[("publisher", "????")]["reason"] == "not a name"
+    g = load(out / "build" / "abr50.linked.ttl")
+    # The string is still on the edition, on a blank node as before: D84b prints "Amsterdam: Amsterdam".
+    statement = g.value(URIRef(DATA + "Instance/abr50-d84b"), BF.provisionActivity)
+    assert str(g.value(g.value(statement, BF.agent), RDFS.label)) == "Amsterdam"
+    assert g.value(statement, BF.place) == URIRef(DATA + "Place/amsterdam")
+
+
+def test_strings_the_imprint_review_corrected_are_now_names(out):
+    """What the rules had mis-split is put right in abr50.ttl by the review, not skipped here."""
+    skipped = {r["label"] for r in table(out / "reconciliation" / "abr50_skipped.csv")}
+    assert not skipped & {"Rat", "Carolina", "Concrete and Buckshot", "Grove Press; distributed by Random House"}
     g = load(out / "build" / "abr50.linked.ttl")
     assert not (URIRef(DATA + "Place/rat"), None, None) in g and not (URIRef(DATA + "Place/carolina"), None, None) in g
-    # The string is still on the edition, on a blank node as before.
-    statement = g.value(URIRef(DATA + "Instance/abr50-i53"), BF.provisionActivity)
-    assert str(g.value(g.value(statement, BF.place), RDFS.label)) == "Carolina"
+    place_of = lambda edition: g.value(g.value(URIRef(DATA + "Instance/" + edition), BF.provisionActivity), BF.place)  # noqa: E731
+    assert place_of("abr50-i53") == URIRef(DATA + "Place/columbia-s-carolina")
+    assert place_of("abr50-b26") == URIRef(DATA + "Place/tampa-florida")           # "Tampa, Fla." is Tampa, Florida
+    publishers = {g.value(pa, BF.agent) for pa in g.objects(URIRef(DATA + "Instance/abr50-e74c"), BF.provisionActivity)}
+    assert publishers == {URIRef(DATA + "Agent/howe-records"), URIRef(DATA + "Agent/mondo")}
+    # A periodical issue has a date and no publisher or place.
+    issue = g.value(URIRef(DATA + "Instance/abr50-c302"), BF.provisionActivity)
+    assert g.value(issue, BF.agent) is None and g.value(issue, BF.place) is None and str(g.value(issue, BF.date)) == "1970"

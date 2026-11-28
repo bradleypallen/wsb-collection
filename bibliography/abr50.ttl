@@ -18,7 +18,7 @@ wsb:abr50 a void:Dataset ;
     dcterms:modified "2026-11-28"^^xsd:date ;
     dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;
     dcterms:title "Anything But Routine 5.0 as linked data" ;
-    void:triples 109979 ;
+    void:triples 109969 ;
     prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> .
 
 wsbi:abr50-a10a a bf:Instance ;
@@ -1891,7 +1891,7 @@ wsbi:abr50-a26a a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Grove Press; distributed by Random House" ] ;
+                    rdfs:label "Grove Press" ] ;
             bf:date "©1971" ;
             bf:place [ a bf:Place ;
                     rdfs:label "New York" ] ] ;
@@ -8684,14 +8684,6 @@ wsbi:abr50-b27-2b a bf:Instance ;
     bf:instanceOf wsbw:abr50-b27-2 ;
     bf:note [ a bf:Note ;
             rdf:value "Postcard for exhibition at Hearn Gallery, 6 December [1997] – 17 January [1998]." ] ;
-    bf:originDate "1988" ;
-    bf:provisionActivity [ a bf:ProvisionActivity,
-                bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "Collaborative Works" ] ;
-            bf:date "1988–1996" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "William Burroughs and George Condo" ] ] ;
     bf:title [ a bf:Title ;
             rdfs:label "[Promotional Postcard]" ] ;
     dcterms:bibliographicCitation "[Promotional Postcard] 16 x 11 cm. cardstock." ;
@@ -8771,14 +8763,6 @@ wsbi:abr50-b28b a bf:Instance ;
             rdf:value "Reproduction of Burroughs painting Burning Bullets (detail) on recto." ],
         [ a bf:Note ;
             rdf:value "Postcard for one-man exhibition at Track 16 Gallery in Los Angeles, 18 July–31 August 1996." ] ;
-    bf:originDate "1987" ;
-    bf:provisionActivity [ a bf:ProvisionActivity,
-                bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "William S. Burroughs, Paintings" ] ;
-            bf:date "1987−1996" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "Concrete and Buckshot" ] ] ;
     bf:title [ a bf:Title ;
             rdfs:label "[Promotional Postcard]" ] ;
     dcterms:bibliographicCitation "[Promotional Postcard] 16 x 11 cm. cardstock." ;
@@ -9136,7 +9120,14 @@ wsbi:abr50-b35 a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Lawrence Arts Center; William Burroughs Communications" ] ;
+                    rdfs:label "Lawrence Arts Center" ] ;
+            bf:date "2014" ;
+            bf:place [ a bf:Place ;
+                    rdfs:label "Lawrence, Kansas" ] ],
+        [ a bf:ProvisionActivity,
+                bf:Publication ;
+            bf:agent [ a bf:Agent ;
+                    rdfs:label "William Burroughs Communications" ] ;
             bf:date "2014" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Lawrence, Kansas" ] ] ;
@@ -15578,11 +15569,7 @@ wsbi:abr50-c302 a bf:Instance ;
     bf:originDate "1970" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "Subterranean News], Vol. 2 (February" ] ;
-            bf:date "February 1970" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "Rat" ] ] ;
+            bf:date "1970" ] ;
     bf:title [ a bf:Title ;
             rdfs:label "[The] Rat: [Subterranean News], Vol. 2 (February 1970)" ] ;
     dcterms:bibliographicCitation "[The] Rat: [Subterranean News], Vol. 2 (February 1970). {M&M C268}" ;
@@ -17533,11 +17520,7 @@ wsbi:abr50-c37 a bf:Instance ;
     bf:originDate "1962" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "Bonniers Litterära Magasin, No. 6 (July–August" ] ;
-            bf:date "July–August 1962" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "BLM" ] ] ;
+            bf:date "1962" ] ;
     bf:title [ a bf:Title ;
             rdfs:label "BLM: Bonniers Litterära Magasin, No. 6 (July–August 1962)" ] ;
     dcterms:bibliographicCitation "BLM: Bonniers Litterära Magasin, No. 6 (July–August 1962)." ;
@@ -17880,11 +17863,7 @@ wsbi:abr50-c383 a bf:Instance ;
     bf:originDate "1975" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "The Comics Review, Vol. 1, No. 4 (Winter" ] ;
-            bf:date "Winter 1975" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "Arcade" ] ] ;
+            bf:date "1975" ] ;
     bf:title [ a bf:Title ;
             rdfs:label "Arcade: The Comics Review, Vol. 1, No. 4 (Winter 1975)" ] ;
     dcterms:bibliographicCitation "Arcade: The Comics Review, Vol. 1, No. 4 (Winter 1975)." ;
@@ -21571,11 +21550,7 @@ wsbi:abr50-c522 a bf:Instance ;
     bf:originDate "1981" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "A Jack Kerouac Newsletter, No. 9 (Winter/Spring" ] ;
-            bf:date "Winter/Spring 1981" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "Moody Street Irregulars" ] ] ;
+            bf:date "1981" ] ;
     bf:title [ a bf:Title ;
             rdfs:label "Moody Street Irregulars: A Jack Kerouac Newsletter, No. 9 (Winter/Spring 1981)" ] ;
     dcterms:bibliographicCitation "Moody Street Irregulars: A Jack Kerouac Newsletter, No. 9 (Winter/Spring 1981)." ;
@@ -22083,11 +22058,7 @@ wsbi:abr50-c542 a bf:Instance ;
     bf:originDate "1982" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "New Musical Express (3 April" ] ;
-            bf:date "3 April 1982" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "NME" ] ] ;
+            bf:date "1982" ] ;
     bf:title [ a bf:Title ;
             rdfs:label "NME: New Musical Express (3 April 1982)" ] ;
     dcterms:bibliographicCitation "NME: New Musical Express (3 April 1982)." ;
@@ -22318,11 +22289,7 @@ wsbi:abr50-c55 a bf:Instance ;
     bf:originDate "1963" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "The New University Review (Spring" ] ;
-            bf:date "Spring 1963" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "Gambit" ] ] ;
+            bf:date "1963" ] ;
     bf:title [ a bf:Title ;
             rdfs:label "Gambit: The New University Review (Spring 1963)" ] ;
     dcterms:bibliographicCitation "Gambit: The New University Review (Spring 1963). {M&M C58}" ;
@@ -22878,11 +22845,7 @@ wsbi:abr50-c570 a bf:Instance ;
     bf:originDate "1984" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "Naropa Institute Student Newsletter, [No. 1] (December" ] ;
-            bf:date "December 1984" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "The Pigeon" ] ] ;
+            bf:date "1984" ] ;
     bf:title [ a bf:Title ;
             rdfs:label "The Pigeon: Naropa Institute Student Newsletter, [No. 1] (December 1984)" ] ;
     dcterms:bibliographicCitation "The Pigeon: Naropa Institute Student Newsletter, [No. 1] (December 1984)." ;
@@ -26090,11 +26053,7 @@ wsbi:abr50-c69 a bf:Instance ;
     bf:originDate "1964" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
-            bf:agent [ a bf:Agent ;
-                    rdfs:label "A Journal of Poetry, Vol. 1, No. 9 (Summer" ] ;
-            bf:date "Summer 1964" ;
-            bf:place [ a bf:Place ;
-                    rdfs:label "C" ] ] ;
+            bf:date "1964" ] ;
     bf:title [ a bf:Title ;
             rdfs:label "C: A Journal of Poetry, Vol. 1, No. 9 (Summer 1964)" ] ;
     dcterms:bibliographicCitation "C: A Journal of Poetry, Vol. 1, No. 9 (Summer 1964). {M&M C75-76}" ;
@@ -33267,7 +33226,14 @@ wsbi:abr50-d242b a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Stampa Alternativa; Nuovi Equilibiri" ] ;
+                    rdfs:label "Stampa Alternativa" ] ;
+            bf:date "2011" ;
+            bf:place [ a bf:Place ;
+                    rdfs:label "Viterbo, Italy" ] ],
+        [ a bf:ProvisionActivity,
+                bf:Publication ;
+            bf:agent [ a bf:Agent ;
+                    rdfs:label "Nuovi Equilibiri" ] ;
             bf:date "2011" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Viterbo, Italy" ] ] ;
@@ -38001,7 +37967,7 @@ wsbi:abr50-e123 a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Rykodisc; manufactured by Festival Records (Australia)" ] ;
+                    rdfs:label "Rykodisc" ] ;
             bf:date "1997" ;
             bf:place [ a bf:Place ;
                     rdfs:label "New York" ] ] ;
@@ -39352,7 +39318,14 @@ wsbi:abr50-e20a a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Khannibalism; EJRC" ] ;
+                    rdfs:label "Khannibalism" ] ;
+            bf:date "2016" ;
+            bf:place [ a bf:Place ;
+                    rdfs:label "Brooklyn, N.Y." ] ],
+        [ a bf:ProvisionActivity,
+                bf:Publication ;
+            bf:agent [ a bf:Agent ;
+                    rdfs:label "EJRC" ] ;
             bf:date "2016" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Brooklyn, N.Y." ] ] ;
@@ -39414,7 +39387,21 @@ wsbi:abr50-e20b a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Burger Records; Khannibalism; EJRC" ] ;
+                    rdfs:label "Burger Records" ] ;
+            bf:date "[2017]" ;
+            bf:place [ a bf:Place ;
+                    rdfs:label "Fullerton, Calif." ] ],
+        [ a bf:ProvisionActivity,
+                bf:Publication ;
+            bf:agent [ a bf:Agent ;
+                    rdfs:label "Khannibalism" ] ;
+            bf:date "[2017]" ;
+            bf:place [ a bf:Place ;
+                    rdfs:label "Fullerton, Calif." ] ],
+        [ a bf:ProvisionActivity,
+                bf:Publication ;
+            bf:agent [ a bf:Agent ;
+                    rdfs:label "EJRC" ] ;
             bf:date "[2017]" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Fullerton, Calif." ] ] ;
@@ -39886,7 +39873,7 @@ wsbi:abr50-e30b a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Fourth and Broadway; distributed by I.L.S." ] ;
+                    rdfs:label "Fourth and Broadway" ] ;
             bf:date "1993" ;
             bf:place [ a bf:Place ;
                     rdfs:label "London?" ] ] ;
@@ -40245,7 +40232,7 @@ wsbi:abr50-e39b a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Giorno Poetry Systems; manufactured and distributed by Rough Trade" ] ;
+                    rdfs:label "Giorno Poetry Systems" ] ;
             bf:date "1981" ;
             bf:place [ a bf:Place ;
                     rdfs:label "New York" ] ] ;
@@ -41149,7 +41136,7 @@ wsbi:abr50-e62 a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Axiom; distributed by Island Records" ] ;
+                    rdfs:label "Axiom" ] ;
             bf:date "1994" ;
             bf:place [ a bf:Place ;
                     rdfs:label "New York" ] ] ;
@@ -41433,7 +41420,7 @@ wsbi:abr50-e69 a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Dressed to Kill; distributed by BMG" ] ;
+                    rdfs:label "Dressed to Kill" ] ;
             bf:date "2000" ;
             bf:place [ a bf:Place ;
                     rdfs:label "London" ] ] ;
@@ -41462,7 +41449,7 @@ wsbi:abr50-e6a a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Sub Rosa; distribution, P.I.A.S." ] ;
+                    rdfs:label "Sub Rosa" ] ;
             bf:date "[1986]" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Brussels" ] ] ;
@@ -41754,7 +41741,14 @@ wsbi:abr50-e74c a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Howe Records; Mondo" ] ;
+                    rdfs:label "Howe Records" ] ;
+            bf:date "2015" ;
+            bf:place [ a bf:Place ;
+                    rdfs:label "Austin, TX" ] ],
+        [ a bf:ProvisionActivity,
+                bf:Publication ;
+            bf:agent [ a bf:Agent ;
+                    rdfs:label "Mondo" ] ;
             bf:date "2015" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Austin, TX" ] ] ;
@@ -43800,7 +43794,7 @@ wsbi:abr50-f32b a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Screen Edge; distributed by Eclectic DVD Distribution" ] ;
+                    rdfs:label "Screen Edge" ] ;
             bf:date "2003" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Lytham St. Annes, England" ] ] ;
@@ -44287,7 +44281,7 @@ wsbi:abr50-f9 a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Alive Mind; manufactured and distributed by Lorber HT Digital" ] ;
+                    rdfs:label "Alive Mind" ] ;
             bf:date "2008" ;
             bf:place [ a bf:Place ;
                     rdfs:label "New York" ] ] ;
@@ -44553,8 +44547,8 @@ wsbi:abr50-g106 a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Ammunition Press, ©" ] ;
-            bf:date "1998" ;
+                    rdfs:label "Ammunition Press" ] ;
+            bf:date "© 1998" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Berkeley" ] ] ;
     bf:title [ a bf:Title ;
@@ -45856,7 +45850,7 @@ wsbi:abr50-g22a a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Olympia Press)" ] ;
+                    rdfs:label "Olympia Press" ] ;
             bf:date "1970" ;
             bf:place [ a bf:Place ;
                     rdfs:label "New York" ] ] ;
@@ -50010,7 +50004,7 @@ wsbi:abr50-h25 a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Inkblot Publications; distributed by Aftermath Books" ] ;
+                    rdfs:label "Inkblot Publications" ] ;
             bf:date "2013" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Providence, Rhode Island" ] ] ;
@@ -51508,7 +51502,7 @@ wsbi:abr50-i14b a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Inkblot; distributed by Aftermath Books" ] ;
+                    rdfs:label "Inkblot" ] ;
             bf:date "2014" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Providence, R.I." ] ] ;
@@ -52681,7 +52675,7 @@ wsbi:abr50-i53 a bf:Instance ;
                     rdfs:label "University of South Carolina Press" ] ;
             bf:date "2020" ;
             bf:place [ a bf:Place ;
-                    rdfs:label "Carolina" ] ] ;
+                    rdfs:label "Columbia, S. Carolina" ] ] ;
     bf:title [ a bf:Title ;
             rdfs:label "Understanding William S. Burroughs" ] ;
     dcterms:bibliographicCitation "Miller Jr., Gerald Alva. Understanding William S. Burroughs. (Understanding Contemporary American Literature) Columbia, S. Carolina: University of South Carolina Press, 2020. Hardbound (issued without dustjacket) and softbound." .
@@ -53379,7 +53373,7 @@ wsbi:abr50-i73a a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Xochi Publications; distributed by Aftermath Books" ] ;
+                    rdfs:label "Xochi Publications" ] ;
             bf:date "2001" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Brisbane, Australia" ] ] ;
@@ -53408,7 +53402,7 @@ wsbi:abr50-i73b a bf:Instance ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Inkblot Publications; distributed by Aftermath Books" ] ;
+                    rdfs:label "Inkblot Publications" ] ;
             bf:date "2013" ;
             bf:place [ a bf:Place ;
                     rdfs:label "Providence, Rhode Island" ] ] ;
@@ -87359,6 +87353,8 @@ wsbi:abr50-b26 a bf:Instance ;
     bf:instanceOf wsbw:abr50-b26 ;
     bf:note [ a bf:Note ;
             rdf:value "“… a folio of eight lithographs, etchings, and pages of text [each of which is housed in a folder, numbered 1-8] by David Bradshaw and William S. Burroughs. The edition consists of 60 Arabic Numbered, 20 Roman Numbered, 18 Artist’s Proofs, 3 Archive Proofs, and 7 Studio Proofs [plus 4 Presentation Proofs], for a total of 108 [i.e., 112] folios. Each print is signed and numbered. The folio is presented in a clamshell box which is housed in an aluminum [welded] tread plate slipcase.”—Unnumbered folder at end." ] ;
+    bf:relatedTo wsbi:abr50-b26.1,
+        wsbi:abr50-b26.2 ;
     bf:originDate "1993" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
@@ -87366,9 +87362,7 @@ wsbi:abr50-b26 a bf:Instance ;
                     rdfs:label "Graphicstudio, University of South Florida" ] ;
             bf:date "1993" ;
             bf:place [ a bf:Place ;
-                    rdfs:label "With David Bradshaw [Tampa, Fla." ] ] ;
-    bf:relatedTo wsbi:abr50-b26.1,
-        wsbi:abr50-b26.2 ;
+                    rdfs:label "Tampa, Fla." ] ] ;
     bf:title [ a bf:Title ;
             rdfs:label "Propagation Hazard" ] ;
     dcterms:bibliographicCitation "Propagation Hazard. With David Bradshaw [Tampa, Fla.]: Graphicstudio, University of South Florida, 1993." ;
@@ -88157,17 +88151,17 @@ wsbi:abr50-e30a a bf:Instance ;
     bf:instanceOf wsbw:abr50-e30 ;
     bf:note [ a bf:Note ;
             rdf:value "Cassette tape: “For promotional use only—not for sale.”" ] ;
+    bf:relatedTo wsbi:abr50-e30a1,
+        wsbi:abr50-e30a2,
+        wsbi:abr50-e30a3 ;
     bf:originDate "1993" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
-                    rdfs:label "Island Red Label; distributed by I.L.S." ] ;
+                    rdfs:label "Island Red Label" ] ;
             bf:date "1993" ;
             bf:place [ a bf:Place ;
                     rdfs:label "New York" ] ] ;
-    bf:relatedTo wsbi:abr50-e30a1,
-        wsbi:abr50-e30a2,
-        wsbi:abr50-e30a3 ;
     bf:title [ a bf:Title ;
             rdfs:label "Spare Ass Annie and Other Tales" ] ;
     dcterms:bibliographicCitation "New York: Island Red Label; distributed by I.L.S., 1993. Compact disc (162-535-003-2); cassette tape (162-555-003-4ADV)." ;

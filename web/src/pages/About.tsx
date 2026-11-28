@@ -49,9 +49,9 @@ export function About() {
       </Await>
       <p>
         That layer was made by program from the text of the bibliography. The citation on each edition, and the
-        heading on each work, are as printed. Titles were then read by a language model and kept only where they are
-        found word for word in the citation or the heading; the imprint and date beside them were split by rule and
-        have not been reviewed, so where a field and the citation disagree the citation is right. The publishers, places
+        heading on each work, are as printed. Titles and publication statements were then read by a language model and
+        kept only where they are found word for word in the citation or the heading. The physical description was
+        split by rule and has not been reviewed, so where a field and the citation disagree the citation is right. The publishers, places
         and authors it names are the same <Link to="/data/Agent">records</Link> the collection uses where it has one,
         and a string that is not safely a name is left as text. Each copy is recorded against its edition in version
         5.0. Where a note in the bibliography says an edition includes numbered or lettered copies, that group is

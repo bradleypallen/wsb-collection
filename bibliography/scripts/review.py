@@ -7,7 +7,10 @@ only what is found there, as enrich/verify.py does for item notes.
 
   python review.py entries WORK_DIR                 write ../abr50_entries.csv (each entry's heading as printed)
   python review.py input WORK_DIR OUT_DIR [SIZE]    write the batches a model is asked to read
-  python review.py verify                           ../review/llm.jsonl -> accepted.jsonl, rejected.jsonl, report.json
+  python review.py imprint-input OUT_DIR [SIZE]     write the batches for the imprints the rules did split
+  python review.py imprint-review OUT_FILE          write the imprint readings that would change something, for a reviewer
+  python review.py verify                           ../review/llm.jsonl (+ llm_imprints.jsonl) -> accepted.jsonl,
+                                                    rejected.jsonl, report.json
   python review.py apply                            write the accepted values into ../abr50.ttl
 
 `entries` and `input` need the parse made from the PDF (work/abr50.json, work/units50.json).
@@ -94,6 +97,33 @@ def tasks():
         h = heads[entry]
         out.append({"id": "work:" + entry, "sec": h["sec"], "level": "work", "cite": h["heading"], "ask": ["title"]})
     return out
+
+
+def imprint_tasks():
+    """The editions whose publication statement the rules split, and which no reading has
+    yet replaced. The reader is given the citation and nothing the rules made of it, so the
+    two readings are independent."""
+    done = set()
+    if (REVIEW / "accepted.jsonl").exists():
+        for line in (REVIEW / "accepted.jsonl").read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            if (row["field"] == "imprint" and "changed" not in row) or row["field"] == "drop_rule_imprint":
+                done.add(row["id"])                                       # settled in the first pass
+    return [{"id": u["id"], "sec": u["sec"], "cite": clean(u["cite"])}
+            for u in read_units() if not is_periodical(u) and has_imprint(u) and u["id"] not in done]
+
+
+def write_imprint_input(out_dir, size=120):
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    recs = imprint_tasks()
+    names = []
+    for n, start in enumerate(range(0, len(recs), size), 1):
+        name = f"imprint-{n:02d}.jsonl"
+        (out_dir / name).write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in recs[start:start + size]), encoding="utf-8")
+        names.append(name)
+    return {"records": len(recs), "batches": len(names)}
 
 
 def write_input(work, out_dir, size=120):
@@ -250,6 +280,102 @@ def check(rec, unit, head):
     return got, dropped
 
 
+def bare(text):
+    """A place, publisher or date without the marks a bibliographer puts round it. "[Bussum,
+    Netherlands?]" and "Bussum, Netherlands" name the same thing; only that is compared."""
+    return re.sub(r"\s+", " ", re.sub(r"[\[\]?]", "", text or "")).strip(" .,;:")
+
+
+def check_imprint(rec, unit, after=0):
+    """Check a reading of a publication statement the rules had also split.
+
+    Returns (fields, dropped). The statement is found in printed order after the edition's
+    own title: each place, then a colon, then its publisher, and the date after them all.
+    `changed` says whether it differs from what the rules made, brackets and question marks
+    aside. A reading that fails any check is dropped and the rule-made statement stays,
+    unverified.
+    """
+    cite = clean(unit["cite"])
+    pairs, at = [], after
+    for pair in rec.get("imprint") or []:
+        if not pair.get("publisher"):
+            return {}, [("imprint", "no publisher given")]
+        # A place name may also stand in the title ("Tangier: City of the Dream. London: …"),
+        # so each printing of it is tried until one is followed by a colon and the publisher.
+        place = publisher = None
+        seek, found_any = at, False
+        while True:
+            place = locate(pair.get("place") or "", cite, seek)
+            if not place:
+                break
+            found_any = True
+            publisher = locate(pair.get("publisher") or "", cite, place[1])
+            if publisher and re.fullmatch(r"[\]\?\s]*:\s*\[?", cite[place[1]:publisher[0]]):
+                break
+            seek, publisher = place[0] + 1, None
+        if not place or not publisher:
+            return {}, [("imprint", "the place and the publisher are not printed as place: publisher" if found_any
+                         else "place not found in the citation")]
+        pairs.append({"place": place[2], "publisher": publisher[2], "offset": place[0]})
+        at = publisher[1]
+        # The reader stops at a semicolon. What follows it is a distributor or manufacturer,
+        # which is not a publisher, or further publishers at the same place, which are.
+        while True:
+            more = re.match(r";\s*([^;,]+?)(?=[;,])", cite[at:])
+            if not more or re.match(r"(?:manufactured|distributed|distribution|printed)\b", more.group(1), re.I):
+                break
+            pairs.append({"place": place[2], "publisher": more.group(1), "offset": place[0]})
+            at += more.end()
+    if not pairs:
+        return {}, [("imprint", "no publication statement given")]
+    date = locate(rec.get("date") or "", cite, at)
+    if date is None or not YEARISH.search(date[2]):
+        return {}, [("imprint", "no date found in the citation after the publisher")]
+    # "1966, ©1959": the first is when this edition was published, which is what the
+    # statement records; the copyright date stays in the citation.
+    core = re.sub(r"\s*\[or\b.*$", "", date[2])                 # "©2003 [or ©2005?]": the bibliographer's doubt
+    core = re.split(r",\s*(?:©|\(p\))", core, maxsplit=1)[0]
+    if core.strip():
+        date = (date[0], date[0] + len(core), core)
+    # Two publishers are two statements, so a rule-made one that runs them together is changed.
+    same = len(pairs) == 1 and bare(pairs[0]["place"]) == bare(unit["place"]) \
+        and bare(pairs[0]["publisher"]) == bare(unit["publisher"]) and bare(date[2]) == bare(unit["date"])
+    got = {"imprint": {"value": pairs, "changed": not same},
+           "date": {"value": date[2], "in": "cite", "offset": date[0]}}
+    if not same:
+        got["imprint"]["rule"] = {"place": unit["place"], "publisher": unit["publisher"], "date": unit["date"]}
+        got["replace_rule_imprint"] = {"value": f"{unit['place']}: {unit['publisher']}, {unit['date']}"}
+    return got, []
+
+
+def unstated(unit, head, title_end):
+    """What to make of a rule-made imprint when the reader finds no statement in the citation.
+
+    Returns (outcome, row). The rules gave "[n.p.]" where the citation prints "[N.p., 1968?]":
+    that is no place and no publisher, and it stands. A lettered item under a heading that
+    prints the statement was given the heading's: that stands if it is printed there after
+    the title. If what the rules took is inside the title, it was never an imprint.
+    """
+    cite = clean(unit["cite"])
+    absent = {"n.p", "s.n", "np", "sn"}
+    if bare(unit["place"]).lower() in absent and bare(unit["publisher"]).lower() in absent:
+        return ("confirmed: neither place nor publisher is printed", None) if re.search(r"\bN\.p\.", cite, re.I) \
+            else ("left as the rules had it: no publication statement given", None)
+    place = locate(bare(unit["place"]), head)
+    publisher = locate(bare(unit["publisher"]), head, place[1]) if place else None
+    if place and publisher and re.fullmatch(r"[\]\?.\s]*:\s*\[?", head[place[1]:publisher[0]]):
+        if place[0] < title_end:
+            return "removed: what the rules took for an imprint is in the entry's title", \
+                {"value": f"{unit['place']}: {unit['publisher']}, {unit['date']}"}
+        return "confirmed: printed in the entry heading, which the item sits under", None
+    return "left as the rules had it: no publication statement given", None
+
+
+def imprint_said(row):
+    """An imprint as one line, for a reviewer to quote and for a refutation to name."""
+    return "; ".join(f"{p['place']}: {p['publisher']}" for p in row["value"])
+
+
 def resolve_titles(units, heads, checked):
     """Decide each edition's title from the verified spans. Returns {id: (span, where)} and notes.
 
@@ -295,6 +421,25 @@ def resolve_titles(units, heads, checked):
             else:
                 notes["left as the rules had it: the entry heading's title was not verified"] += 1
     return titles, notes
+
+
+def write_imprint_review(out_file):
+    """The readings that would change a rule-made imprint, each with the citation, for a reviewer."""
+    by_id = {u["id"]: u for u in read_units()}
+    rows = [json.loads(line) for line in (REVIEW / "accepted.jsonl").read_text(encoding="utf-8").splitlines()]
+    dates = {r["id"]: r["value"] for r in rows if r["field"] == "date"}
+    out = []
+    for r in rows:
+        if r["field"] == "imprint" and r.get("changed"):
+            out.append({"id": r["id"], "cite": clean(by_id[r["id"]]["cite"]),
+                        "rule": r["rule"], "proposed": {"imprint": imprint_said(r), "date": dates.get(r["id"])}})
+        elif r["field"] == "remove_rule_imprint":
+            u = by_id[r["id"]]
+            out.append({"id": r["id"], "cite": clean(u["cite"]), "head": read_entries()[u["entry"]]["heading"],
+                        "rule": {"place": u["place"], "publisher": u["publisher"], "date": u["date"]},
+                        "proposed": {"imprint": None, "date": None}})
+    Path(out_file).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
+    return {"proposals": len(out)}
 
 
 def repeated_headings(heads):
@@ -365,6 +510,52 @@ def verify():
             stats["accepted " + row["field"]] += 1
 
     titles, notes = resolve_titles(units, heads, checked)
+
+    # ---- the imprints the rules did split, read a second time without the rules' answer
+    imprint_notes = collections.Counter()
+    seen = set()
+    if (REVIEW / "llm_imprints.jsonl").exists():
+        for line in (REVIEW / "llm_imprints.jsonl").read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            unit = by_id.get(rec.get("id"))
+            if not unit or rec["id"] in seen or is_periodical(unit) or not has_imprint(unit) \
+                    or {"imprint", "drop_rule_imprint"} & set(checked.get(rec["id"], {})):
+                rejected.append({"id": rec.get("id"), "field": "imprint",
+                                 "reason": "not an edition whose imprint is under review"})
+                continue
+            seen.add(rec["id"])
+            own = titles.get(rec["id"])
+            after = own[0]["offset"] + len(own[0]["value"]) if own and own[1] == "cite" else 0
+            got, dropped = check_imprint(rec, unit, after)
+            for field, why in dropped:
+                if why in ("no publication statement given", "no publisher given"):
+                    head = heads[unit["entry"]]["heading"]
+                    in_head = titles.get("work:" + unit["entry"])
+                    outcome, row = unstated(unit, head, in_head[0]["offset"] + len(in_head[0]["value"]) if in_head else 0)
+                    imprint_notes[outcome] += 1
+                    if row:
+                        checked.setdefault(rec["id"], {})["remove_rule_imprint"] = row
+                    if outcome.startswith("left"):
+                        rejected.append({"id": rec["id"], "field": field, "said": rec.get("imprint"), "reason": why})
+                    continue
+                rejected.append({"id": rec["id"], "field": field, "said": rec.get("imprint"), "reason": why})
+                imprint_notes["left as the rules had it: " + why] += 1
+            if got:
+                against = refuted.get(f"{rec['id']}/imprint")
+                if got["imprint"]["changed"] and against and against["said"] == imprint_said(got["imprint"]):
+                    rejected.append({"id": rec["id"], "field": "imprint", "said": imprint_said(got["imprint"]),
+                                     "reason": "refuted in review: " + against["reason"]})
+                    imprint_notes["left as the rules had it: refuted in review"] += 1
+                    continue
+                imprint_notes["changed" if got["imprint"]["changed"] else "confirmed"] += 1
+                checked.setdefault(rec["id"], {}).update(got)
+        for u in units:
+            if not is_periodical(u) and has_imprint(u) and u["id"] not in seen \
+                    and not {"imprint", "drop_rule_imprint"} & set(checked.get(u["id"], {})):
+                imprint_notes["left as the rules had it: not read"] += 1
+
     for key, (span, where) in titles.items():
         work = key.startswith("work:")
         sec = heads[key[5:] if work else by_id[key]["entry"]]["sec"]
@@ -375,22 +566,23 @@ def verify():
         keep(row)
     for key, got in checked.items():
         sec = heads[key[5:] if key.startswith("work:") else by_id[key]["entry"]]["sec"]
-        for field in ("periodical", "date", "imprint", "drop_rule_imprint"):
+        for field in ("periodical", "date", "imprint", "drop_rule_imprint", "replace_rule_imprint", "remove_rule_imprint"):
             if field in got:
                 keep(dict({"id": key, "field": field, "sec": sec}, **got[field]))
     order = {u["id"]: n for n, u in enumerate(units)}
     accepted.sort(key=lambda r: (order.get(r["id"], len(order)), r["id"], r["field"]))
 
     asked = {t["id"]: t for t in tasks()}
-    changed = [a for a in accepted if a.get("changed")]
+    changed = [a for a in accepted if a["field"] == "title" and a.get("changed")]
     report = {
         "date": datetime.date.today().isoformat(),
         "asked": len(asked), "answered": len(checked), "not_answered": sorted(set(asked) - set(checked)),
         "counts": dict(sorted(stats.items())),
         "sequence": dict(sorted(notes.items())),
-        "edition_titles_confirmed": sum(1 for a in accepted if a.get("changed") is False),
+        "edition_titles_confirmed": sum(1 for a in accepted if a["field"] == "title" and a.get("changed") is False),
         "edition_titles_changed": len(changed),
         "edition_titles_changed_by_section": dict(sorted(collections.Counter(a["sec"] for a in changed).items())),
+        "imprints_the_rules_split": dict(sorted(imprint_notes.items())),
         "title_taken_from": dict(collections.Counter(
             a["in"] if a["in"] in ("cite", "head") else "an earlier edition" for a in accepted if a["field"] == "title")),
     }
@@ -406,6 +598,10 @@ if __name__ == "__main__":
         print(json.dumps(entries(*args)))
     elif command == "input":
         print(json.dumps(write_input(args[0], args[1], *(int(a) for a in args[2:]))))
+    elif command == "imprint-input":
+        print(json.dumps(write_imprint_input(args[0], *(int(a) for a in args[1:]))))
+    elif command == "imprint-review":
+        print(json.dumps(write_imprint_review(args[0])))
     elif command == "verify":
         print(json.dumps(verify(), indent=1, ensure_ascii=False))
     elif command == "apply":

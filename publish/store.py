@@ -249,7 +249,7 @@ def search_index(store, root):
         edition; the collection's own description of that edition is the 4.0 record it
         replaced, which records more (editors, illustrators) and is what the collector
         checked the copy against. Only where there is no such record is the edition's own
-        entry in the bibliography used, whose imprint was split by rule."""
+        entry in the bibliography used."""
         found = {}
         for step in (RECORD, "bf:itemOf"):
             for r in select(store, f"SELECT ?item ?value WHERE {{ ?item {step} ?r . {pattern} }}"):
