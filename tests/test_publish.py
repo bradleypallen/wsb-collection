@@ -36,7 +36,9 @@ def turtle(response):
 def test_item_uri_resolves_to_rdf_with_its_note(client):
     r = client.get(ITEM, headers={"Accept": "text/turtle"})
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/turtle")
-    assert r.headers["content-location"] == ITEM + ".ttl" and r.headers["vary"] == "Accept"
+    assert r.headers["content-location"] == ITEM + ".ttl"
+    # Newer Starlette releases add "Origin" for the CORS middleware; what matters is that Accept is there.
+    assert "Accept" in [v.strip() for v in r.headers["vary"].split(",")]
     g = turtle(r)
     assert (URIRef(st.BASE + ITEM), None, None) in g
     assert "Grove Press" in r.text                   # the note hangs off a blank node
