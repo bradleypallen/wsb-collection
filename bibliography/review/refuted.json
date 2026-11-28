@@ -1,0 +1,66 @@
+{
+ "B3/title": {
+  "said": "Brion Gysin/William Burroughs: Photographs from Here to Go, August 20– Sept. 19",
+  "reason": "drops the opening descriptor [Promotional Postcard], which is followed directly by the title"
+ },
+ "B8/title": {
+  "said": "William S. Burroughs, October 21–November 26, 1988",
+  "reason": "drops the opening descriptor [Promotional Postcard], which is followed directly by the title"
+ },
+ "B9/title": {
+  "said": "William S. Burroughs: Recent Paintings",
+  "reason": "drops the opening descriptor [Promotional Postcard], which is followed directly by the title"
+ },
+ "B14/title": {
+  "said": "William Burroughs: Paintings, Sept 30–Nov 11, 1989",
+  "reason": "drops the opening descriptor [Promotional Postcard], which is followed directly by the title"
+ },
+ "B20/title": {
+  "said": "Prints and Prose: A Collaboration of Art and Text by Keith Haring & William S. Burroughs",
+  "reason": "drops the opening descriptor [Promotional Postcard], which is followed directly by the title"
+ },
+ "B22/title": {
+  "said": "William S. Burroughs",
+  "reason": "drops the opening descriptor [Promotional Postcard], which is followed directly by the title"
+ },
+ "B27/title": {
+  "said": "Word Falling – Photo Falling – Towers Open Fire!: Vintage Photographs, 1962-72",
+  "reason": "drops the opening descriptor [Promotional Postcard], which is followed directly by the title"
+ },
+ "B31/title": {
+  "said": "Life-File: The Private File-Folders of William S. Burroughs",
+  "reason": "drops the opening descriptor [Promotional Postcard], which is followed directly by the title"
+ },
+ "E22/title": {
+  "said": "Millions of Images”/“The Hipster Be-Bop Junkie",
+  "reason": "two separately quoted titles joined by a slash; only the first opening and last closing quotation marks were stripped, leaving unbalanced inner marks (keep all four or drop all four)"
+ },
+ "E61/title": {
+  "said": "Equation”/“Ineffect",
+  "reason": "two separately quoted titles joined by a slash; only the outermost quotation marks were stripped, leaving unbalanced inner marks"
+ },
+ "E65/title": {
+  "said": "Just One Fix (W.S.B.)”/“Quick Fix”/“Just One Fix (V.E.)",
+  "reason": "three separately quoted titles joined by slashes; only the outermost quotation marks were stripped, leaving unbalanced inner marks"
+ },
+ "E66/title": {
+  "said": "N.W.O. (Extended Dance Mix)”/“Fucked (Non-Album Track)”/ “Just One Fix (12” Edit)”/“Quick Fix (Remix of ‘Just One Fix’)",
+  "reason": "four separately quoted titles joined by slashes; only the outermost quotation marks were stripped, leaving unbalanced inner marks"
+ },
+ "E143a/title": {
+  "said": "The Retreat Diaries",
+  "reason": "taken from head although this item's own cite prints a different title of its own, Tagebuch eines Rückzugs"
+ },
+ "F19/title": {
+  "said": "Chris Marker’s La Jetée ... Plus: Samuel Beckett’s Film ... And: William S. Burroughs’ [i.e., Antony Balch’s] Towers Open Fire",
+  "reason": "keeps the bibliographer's interpolated remark [i.e., Antony Balch's], which is not title"
+ },
+ "G68b/title": {
+  "said": "William Burroughs–Brion Gysin a [sic] Genève du 24 au 28 Septembre. Exposition ‘The Process’ Galerie",
+  "reason": "keeps the bibliographer's remark [sic], which is not title"
+ },
+ "G97/title": {
+  "said": "[Promotional brochure for the “William S. Burroughs/S. Clay Wilson Collaborative Archive,” offered for sale by Ken Lopez Bookseller",
+  "reason": "unclear: the printed brackets are unbalanced, so the proposed title ends with its opening bracket unclosed and it cannot be told whether the descriptor stops at Bookseller or runs on through [2013-2014]"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "date": "2026-11-28",
+ "triples": 110600,
+ "in_file": {
+  "entry headings": 1600,
+  "reviewed titles": 1483,
+  "reviewed publication statements": 40,
+  "reviewed periodical titles": 34,
+  "rule imprints replaced": 7
+ },
+ "this_run": {
+  "dates of origin added": 7,
+  "edition titles set": 1289,
+  "edition titles that changed the file": 0,
+  "physical descriptions added": 3,
+  "publication statements added": 3,
+  "rule imprints removed": 7,
+  "work titles set": 817,
+  "work titles that changed the file": 0
+ },
+ "blocks_not_found": []
+}
