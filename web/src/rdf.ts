@@ -175,3 +175,10 @@ export class Graph {
     return hits;
   }
 }
+
+/** "abr50-a26b" is entry A26b of version 5.0; anything else has no number to show. */
+export function bibliographyNumber(path: string): string {
+  const m = path.match(/\/abr(40|50)-([a-i])([0-9][^/]*)$/);
+  if (!m) return "";
+  return `${m[2].toUpperCase()}${m[3]}${m[1] === "40" ? " (4.0)" : ""}`;
+}

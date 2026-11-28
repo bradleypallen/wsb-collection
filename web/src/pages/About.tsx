@@ -32,6 +32,31 @@ export function About() {
         )}
       </Await>
 
+      <h2>The bibliography</h2>
+      <Await of={index} what="the collection">
+        {(items) => (
+          <p>
+            Copies are identified against Brian E. C. Schottlaender’s{" "}
+            <a href="https://escholarship.org/uc/item/61h5s0mr">
+              <cite>Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs</cite>, version 5.0
+            </a>{" "}
+            (2023). Every entry of it has an address here, whether or not the collection holds a copy: its{" "}
+            <Link to="/data/Work">works</Link> and <Link to="/data/Instance">editions</Link> are published with the
+            citation as printed. {items.filter((i) => i.abr50.length > 0).length} of the {items.length} items are matched
+            to an edition in it.
+          </p>
+        )}
+      </Await>
+      <p>
+        That layer was made by program from the text of the bibliography. The citation on each edition is verbatim;
+        the title, imprint and date beside it were split from the citation by rule and have not been reviewed, so
+        where the two disagree the citation is right. The collector’s notes cite the numbers of version 4.0, most of
+        which changed in 5.0; each 4.0 number still resolves and points to the entry that replaced it. The bibliography
+        is used under its{" "}
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a>{" "}
+        licence.
+      </p>
+
       <h2>How the data is layered</h2>
       <p>
         The description written by hand is kept apart from what programs derived from it. Each layer is a named graph, so

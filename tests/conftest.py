@@ -18,6 +18,8 @@ def out(tmp_path_factory):
     out = tmp_path_factory.mktemp("enrich")
     for name in ("vocab.ttl", "shapes.ttl"):
         shutil.copy(REPO / name, out / name)
+    (out / "bibliography").mkdir()                   # read as it is by the service, not by the pipeline
+    shutil.copy(REPO / "bibliography" / "abr50.ttl", out / "bibliography" / "abr50.ttl")
     for folder, names in (("reconciliation", ["roles.csv"]),
                           ("extractions", ["llm.jsonl", "aliases.csv", "refuted.json"])):
         (out / folder).mkdir()

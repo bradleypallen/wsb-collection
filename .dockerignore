@@ -9,6 +9,10 @@
 !evidence.ttl
 !requirements-enrich.txt
 !requirements-publish.txt
+!bibliography
+bibliography/scripts
+bibliography/*.csv
+bibliography/*.md
 !reconciliation
 !extractions
 !enrich

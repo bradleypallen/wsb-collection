@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { rows } from "../api";
 import { Await } from "../components/common";
 import { useLoaded, useTitle } from "../hooks";
-import { BASE } from "../rdf";
+import { BASE, bibliographyNumber } from "../rdf";
 import { fold } from "../search";
 
 const TITLES: Record<string, string> = {
@@ -15,30 +15,45 @@ const TITLES: Record<string, string> = {
   Classification: "Sections of the bibliography",
 };
 
+// What the list is of, where the heading alone does not say.
+const NOTES: Record<string, string> = {
+  Work: "Entries of Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the entry that replaces it.",
+  Instance: "Editions listed in Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the edition that replaces it.",
+};
+
 interface Member {
   path: string;
   label: string;
+  number: string;
   kind: string;
   items: number;
   linked: boolean;
 }
 
-// Members of one class with a name, how many items each touches, and whether it is linked out.
-const query = (cls: string) => `
-SELECT ?s (SAMPLE(?name) AS ?label) (MAX(?person) AS ?isPerson) (MAX(?fromNote) AS ?minted)
-       (COUNT(DISTINCT ?item) AS ?items) (MAX(?wd) AS ?linked) WHERE {
+// Members of one class with a name and whether each is linked out. A record that a later
+// one replaces (a 4.0 number that 5.0 renumbered) is left to its successor's page.
+const membersQuery = (cls: string) => `
+SELECT ?s (SAMPLE(?name) AS ?label) (MAX(?person) AS ?isPerson) (MAX(?fromNote) AS ?minted) (MAX(?wd) AS ?linked) WHERE {
   ?s a ?type . FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
+  FILTER NOT EXISTS { ?newer dcterms:replaces ?s }
   OPTIONAL { ?s rdfs:label|dc:title ?name }
   OPTIONAL { ?s a bf:Person . BIND(1 AS ?person) }
   OPTIONAL { ?s wsbv:mintedFrom ?source . BIND(1 AS ?fromNote) }
   OPTIONAL { ?s skos:exactMatch|skos:closeMatch ?m . BIND(1 AS ?wd) }
-  OPTIONAL {
-    { ?item bf:itemOf ?i . { ?i bf:contribution/bf:agent ?s } UNION { ?i bf:instanceOf/bf:contribution/bf:agent ?s }
-      UNION { ?i bf:provisionActivity/bf:agent ?s } UNION { ?i bf:provisionActivity/bf:place ?s }
-      UNION { ?i bf:instanceOf ?s } UNION { ?i bf:classification/rdfs:subClassOf* ?s } }
-    UNION { ?item bf:itemOf ?s }
-    UNION { ?item (arma:hasActivity|arm:markedBy|armc:hasCustodialHistory|bf:hasPart)+/bf:agent ?s }
-  }
+} GROUP BY ?s`;
+
+// How many items touch each member. It starts from the items, of which there are a few
+// hundred, so it costs the same however many members the class has. An item's edition is the
+// one data.ttl names and, through dcterms:replaces, the 5.0 edition that took its place.
+const countsQuery = (cls: string) => `
+SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
+  { ?item bf:itemOf/(^dcterms:replaces)? ?i .
+    { ?i bf:instanceOf? ?s } UNION { ?i bf:classification/rdfs:subClassOf* ?s }
+    UNION { ?i bf:contribution/bf:agent ?s } UNION { ?i bf:instanceOf/bf:contribution/bf:agent ?s }
+    UNION { ?i bf:provisionActivity/bf:agent ?s } UNION { ?i bf:provisionActivity/bf:place ?s } }
+  UNION { ?item (arma:hasActivity|arm:markedBy|armc:hasCustodialHistory|bf:hasPart)+/bf:agent ?s }
+  ?item a bf:Item .
+  FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
 } GROUP BY ?s`;
 
 function List({ cls, members }: { cls: string; members: Member[] }) {
@@ -46,14 +61,16 @@ function List({ cls, members }: { cls: string; members: Member[] }) {
   const [onlyPresent, setOnlyPresent] = useState(cls === "Work" || cls === "Instance");
   const shown = useMemo(() => {
     const words = fold(filter).split(" ").filter(Boolean);
-    return members.filter((m) => (!onlyPresent || m.items > 0) && words.every((w) => ` ${fold(m.label)}`.includes(` ${w}`)));
+    return members.filter((m) => (!onlyPresent || m.items > 0) && words.every((w) => ` ${fold(m.label)} ${fold(m.number)}`.includes(` ${w}`)));
   }, [members, filter, onlyPresent]);
   const kinds = cls === "Agent";
+  const numbered = members.some((m) => m.number);
   return (
     <main className="page narrow">
       <h1>{TITLES[cls] ?? cls}</h1>
+      {NOTES[cls] && <p className="muted">{NOTES[cls]}</p>}
       <div className="search-bar">
-        <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter by name…" aria-label="Filter by name" />
+        <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={numbered ? "Filter by name or number…" : "Filter by name…"} aria-label="Filter by name" />
         <label className="check">
           <input type="checkbox" checked={onlyPresent} onChange={(e) => setOnlyPresent(e.target.checked)} /> Only those with items in the collection
         </label>
@@ -64,6 +81,7 @@ function List({ cls, members }: { cls: string; members: Member[] }) {
       <table className="members">
         <thead>
           <tr>
+            {numbered && <th>Number</th>}
             <th>Name</th>
             {kinds && <th>Kind</th>}
             <th className="num">Items</th>
@@ -73,6 +91,7 @@ function List({ cls, members }: { cls: string; members: Member[] }) {
         <tbody>
           {shown.map((m) => (
             <tr key={m.path}>
+              {numbered && <td className="muted nowrap">{m.number}</td>}
               <td>
                 <Link to={m.path}>{m.label}</Link>
               </td>
@@ -93,17 +112,19 @@ export function ClassList() {
   const safe = /^[A-Za-z]+$/.test(cls);
   const data = useLoaded(`class:${cls}`, async () => {
     if (!safe) return [];
-    const result = await rows(query(cls));
+    const [result, counted] = await Promise.all([rows(membersQuery(cls)), rows(countsQuery(cls))]);
+    const items = new Map(counted.map((r) => [r.s!, Number(r.items ?? 0)]));
     return result
       .map((r) => ({
         path: r.s!.slice(BASE.length),
         label: r.label ?? r.s!.slice(r.s!.lastIndexOf("/") + 1),
+        number: bibliographyNumber(r.s!),
         // Names met only in item notes carry no type beyond "agent".
         kind: r.isPerson ? "person" : r.minted ? "named in a note" : "publisher",
-        items: Number(r.items ?? 0),
+        items: items.get(r.s!) ?? 0,
         linked: Boolean(r.linked),
       }))
-      .sort((a, b) => fold(a.label).localeCompare(fold(b.label)));
+      .sort((a, b) => fold(a.label).localeCompare(fold(b.label)) || a.number.localeCompare(b.number, undefined, { numeric: true }));
   });
   return (
     <Await of={data} what="this list">

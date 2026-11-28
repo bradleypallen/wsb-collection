@@ -3,6 +3,13 @@ import { Graph } from "./rdf";
 /** Empty in production, where the app is served by the data service itself. */
 export const API: string = import.meta.env.VITE_API_BASE ?? "";
 
+/** An edition in the current bibliography (Anything But Routine 5.0) that an item's edition became. */
+export interface BibEntry {
+  path: string;
+  number: string;
+  title: string;
+}
+
 export interface IndexItem {
   id: string;
   path: string;
@@ -20,6 +27,7 @@ export interface IndexItem {
   owners: string[];
   features: string[];
   copy_types: string[];
+  abr50: BibEntry[];
 }
 
 let indexPromise: Promise<IndexItem[]> | undefined;

@@ -4751,13 +4751,13 @@ wsbi:abr40-g26a a bf:Instance ;
 wsbi:abr40-g24 a bf:Instance ;
     bf:hasItem wsbit:buffalo-cold-spring-precinct-2-1 .
 
-wsbi:abr40-g30 a bf:Instance ;
+wsbi:abr40-g37 a bf:Instance ;
     bf:hasItem wsbit:letter-out-of-nowhere-1 .
 
 wsbi:abr40-g31 a bf:Instance ;
     bf:hasItem wsbit:brion-gysin-let-the-mice-in-1 .
 
-wsbi:abr40-g45a a bf:Instance ;
+wsbi:abr40-g44 a bf:Instance ;
     bf:hasItem wsbit:le-colloque-de-tanger-1 .
 
 wsbi:abr40-g46 a bf:Instance ;
@@ -4766,7 +4766,7 @@ wsbi:abr40-g46 a bf:Instance ;
 wsbi:abr40-g50b a bf:Instance ;
     bf:hasItem wsbit:lee-and-the-boys-in-the-backro-1 .
 
-wsbi:abr40-g61 a bf:Instance ;
+wsbi:abr40-g69 a bf:Instance ;
     bf:hasItem wsbit:promotional-flyer-for-am-here-1 .
 
 wsbi:abr40-g62a a bf:Instance ;
@@ -5827,10 +5827,10 @@ wsbit:le-colloque-de-tanger-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-g45a ;
+    bf:itemOf wsbi:abr40-g44 ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "Geneva: Editions Ottezec, 1976. Ten black and white photos of Burroughs and Brion Gysin taken during the Colloque de Tanger symposium. Signed by Burroughs, Gysin, Francois Legarde (the photographer) and Gerard-Georges Lemaire (the symposium's organizer.) Number 19 of 75. Tear and wear to lower left corner of printed folder. Schottlaender G45a." ] ;
+            rdf:value "Geneva: Editions Ottezec, 1976. Ten black and white photos of Burroughs and Brion Gysin taken during the Colloque de Tanger symposium. Signed by Burroughs, Gysin, Francois Legarde (the photographer) and Gerard-Georges Lemaire (the symposium's organizer.) Number 19 of 75. Tear and wear to lower left corner of printed folder. Schottlaender G44." ] ;
     bf:originDate "1976" ;
     dc:title "Le Colloque de Tanger" .
 
@@ -5871,10 +5871,10 @@ wsbit:letter-out-of-nowhere-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-g30 ;
+    bf:itemOf wsbi:abr40-g37 ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "London: Anthony Harris, 1971. First. Per James Musser: \"Single sheet (done in the style of a letter) printing a cut-up by Burroughs of a Harris text.  Enclosed in a mailing envelope.  Slightly darkened from age, else fine (trivial wear to envelope).\" Schottlaender G30." ] ;
+            rdf:value "London: Anthony Harris, 1971. First. Per James Musser: \"Single sheet (done in the style of a letter) printing a cut-up by Burroughs of a Harris text.  Enclosed in a mailing envelope.  Slightly darkened from age, else fine (trivial wear to envelope).\" Schottlaender G37." ] ;
     bf:originDate "1971" ;
     dc:title "Letter Out Of Nowhere" .
 
@@ -6300,10 +6300,10 @@ wsbit:promotional-flyer-for-am-here-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-g61 ;
+    bf:itemOf wsbi:abr40-g69 ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "Ollon, Switzerland: Am Here Books, 1971. Fascimile of an untitled Burroughs manuscript page, revised text appearing later as \"Seeing Red\" in Exterminator!  Printed on the verso of a promotional announcement for Am Here Books, one of 70 printed. Folded and sealed with a Fluxus stamp as issued. Schottlaender G61." ] ;
+            rdf:value "Ollon, Switzerland: Am Here Books, 1971. Fascimile of an untitled Burroughs manuscript page, revised text appearing later as \"Seeing Red\" in Exterminator!  Printed on the verso of a promotional announcement for Am Here Books, one of 70 printed. Folded and sealed with a Fluxus stamp as issued. Schottlaender G69." ] ;
     bf:originDate "1971" ;
     dc:title "Promotional Flyer for Am Here Books" .
 
@@ -6872,7 +6872,7 @@ wsbit:the-final-academy-statements-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-g22 ;
+    bf:itemOf wsbi:abr40-g22-2 ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
             rdf:value "London: The Final Academy, 1982. First. Compiled by Roger Ely. Schottlaender G22." ] ;
@@ -11558,8 +11558,10 @@ wsbi:abr40-e22 a bf:Instance ;
         wsbit:the-priest-they-called-him-2 .
 
 wsbi:abr40-g22 a bf:Instance ;
-    bf:hasItem wsbit:meet-the-beats-poster-no-2-1,
-        wsbit:the-final-academy-statements-1 .
+    bf:hasItem wsbit:meet-the-beats-poster-no-2-1 .
+
+wsbi:abr40-g22-2 a bf:Instance ;
+    bf:hasItem wsbit:the-final-academy-statements-1 .
 
 wsbi:abr40-g35a a bf:Instance ;
     bf:hasItem wsbit:apocalypse-1,
