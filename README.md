@@ -24,7 +24,7 @@ Every identifier beginning `https://wsburroughs.link/data/` resolves. A browser 
 curl -H "Accept: text/turtle" https://wsburroughs.link/data/Item/naked-lunch-1
 ```
 
-- **SPARQL**: a read-only endpoint at [https://wsburroughs.link/sparql](https://wsburroughs.link/sparql), with a query page in the browser.
+- **SPARQL**: a read-only endpoint at [https://wsburroughs.link/sparql](https://wsburroughs.link/sparql). In a browser the same address is the Queries page, which lists thirty questions the data is meant to answer, grouped by who would ask them, and runs each at a click.
 - **Downloads**: everything as [N-Quads](https://wsburroughs.link/dumps/all.nq) or [TriG](https://wsburroughs.link/dumps/all.trig), and one Turtle file per layer.
 - **Description**: the dataset, its endpoint and its layers are described in [VoID](https://wsburroughs.link/.well-known/void).
 
@@ -74,6 +74,11 @@ python -m enrich all
 (cd web && npm ci && npm run build)
 python -m publish serve
 ```
+
+### Design and method
+
+- [ONTOLOGY.md](ONTOLOGY.md): which vocabularies are reused and how, which terms were added and the gap each fills, the decisions behind them, and thirty competency questions for six kinds of reader, each given as a query that a test runs on every build.
+- [WORKFLOWS.md](WORKFLOWS.md): how the resource was made by an AI coding agent under the owner's direction. It sets out the pattern of rule and model readers, a verifier, independent reviewers and the owner's decisions; the pipeline that pattern produced; and what each application of it yielded.
 
 ### License
 The software in this repository is made available under an [MIT License](https://github.com/bradleypallen/wsb-collection/blob/252e149277d7657007dc6ba8335c681938070012/LICENSE). The data contained in `data.ttl`, and the rendering of *Anything But Routine* 5.0 in `bibliography/` (derived from a work Brian E. C. Schottlaender published under the same licence), are separately made available under a

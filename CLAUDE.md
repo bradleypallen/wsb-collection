@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The William S. Burroughs Collection is a linked data project applying semantic web principles to descriptive bibliography: a hand-maintained RDF catalog of a personal collection (`data.ttl`), a machine-made rendering of the bibliography the collection is identified against (`bibliography/abr50.ttl`), an enrichment pipeline that derives machine layers from the catalog (`enrich/`), a linked data service over an embedded Oxigraph store (`publish/`) and a React interface to it (`web/`), published at wsburroughs.link.
 
+`ONTOLOGY.md` records the modelling decisions (what is reused, what is added and why, competency questions by role) and `WORKFLOWS.md` how the resource was made (the pattern of readers, verifier, reviewers and the owner's decisions, and what each application yielded). A change to the vocabulary or to how a layer is made belongs in them too.
+
 Software is MIT licensed; the data in `data.ttl` and `bibliography/` is CC BY-NC-SA 4.0 (`LICENSE_data`).
 
 ## Commands
@@ -134,6 +136,7 @@ A React single-page app that is a client of the service above and owns the HTML 
 - **Three data sources, no others.** `search-index.json` (every item, loaded once; search and facets run in memory in `src/search.ts`), the resource's own JSON-LD document (`fetchDoc` requests `{path}.jsonld`; `src/rdf.ts` reads the flat expanded JSON-LD pyoxigraph emits), and SPARQL for anything across resources (related items, class lists). Adding a field to browse or filter on means adding it to `search_index()` in `publish/store.py` first.
 - Item pages highlight the passages of the descriptive note that evidence nodes quote, using `wsbv:sourceOffset` and `wsbv:sourceQuote`.
 - Links to the dataset's own IRIs are router links; links to a format (`.ttl`, `.jsonld`) are plain anchors because they leave the app for the service.
+- **Competency questions live in one file**, `web/src/questions.json` (`roles`, and `questions` with `id`, `role`, `question`, `query`). Three things read it: the Queries page (`pages/Sparql.tsx`, the menu item once labelled "SPARQL") lists them by role and runs one from `/sparql?cq=B1`; `ONTOLOGY.md` prints each question and query and links each number to that address; and `tests/test_docs.py` runs every query and fails if the document and the file differ. Change a question in the file and in `ONTOLOGY.md` together. The address `/sparql` is the endpoint and stays; `?q=` still carries a whole query.
 - An effect must not return an expression's value (`useEffect(() => window.scrollTo(0, 0))` crashed navigation); use a block body.
 - Avoid directory names the root `.gitignore` swallows (`lib/`, `build/`, `dist/`, `bin/`, `env/`).
 
