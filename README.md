@@ -27,10 +27,36 @@ curl -H "Accept: text/turtle" https://wsburroughs.link/data/Item/naked-lunch-1
 
 The description written by hand (`data.ttl`) is kept apart from what programs derive from it. Each layer is a named graph: the bibliographic description, the links to other datasets, the copy-level evidence read from item notes, and the local vocabulary. Every derived fact quotes the passage it was read from, and every outbound link records how it was made. Links marked *close* are plausible but unconfirmed, and may be wrong.
 
-### How it is built
-- `data.ttl` is the hand-maintained source, described with [BIBFRAME](https://www.loc.gov/bibframe/) and the [Art and Rare Materials](https://github.com/Art-and-Rare-Materials-BF-Ext/arm) ontologies.
-- `enrich/` derives the other layers from it. See [ENRICH.md](ENRICH.md) for how it decides, and [REPORT.md](REPORT.md) for what the first run produced and what has not been verified.
-- `publish/` serves the layers from an embedded [Oxigraph](https://github.com/oxigraph/oxigraph) store, and `web/` is the React interface.
+### Architecture
+
+```mermaid
+flowchart LR
+    data["data.ttl<br/>written by hand"] --> enrich["enrich/<br/>derive, verify, validate"]
+    wikidata[("Wikidata")] -.-> enrich
+    enrich --> layers["layers<br/>data, links, evidence, vocab"]
+    layers --> service["publish/<br/>Oxigraph store + HTTP service"]
+    service --> sparql["SPARQL endpoint"]
+    service --> uris["resolvable identifiers<br/>HTML or RDF"]
+    service --> dumps["downloads and VoID"]
+    service --> web["web/<br/>React interface"]
+```
+
+**Source.** `data.ttl` is the catalogue itself, written by hand. It describes works, editions and the items in the collection with [BIBFRAME](https://www.loc.gov/bibframe/) and the [Art and Rare Materials](https://github.com/Art-and-Rare-Materials-BF-Ext/arm) ontologies. No program writes to it.
+
+**Enrichment** (`enrich/`). A pipeline derives everything else from the source, and can be rerun at any time:
+
+- It gives each person, publisher, place and role one identifier, in place of the unnamed nodes the source uses.
+- It reads facts about each copy (signatures, inscriptions, limitation, former owners, condition) out of the item notes. Every fact must quote the passage it came from, and anything that cannot be verified against the note is dropped.
+- It links people, publishers and places to Wikidata, and through it to VIAF, the Library of Congress and ISNI, recording how each link was made. The matching against Wikidata is a separate online run whose decisions are kept in the repository, so a build needs no network.
+- It validates the result, and a failed validation stops the build.
+
+[ENRICH.md](ENRICH.md) explains how it decides; [REPORT.md](REPORT.md) records what the first run produced and what has not been verified.
+
+**Service** (`publish/`). One small Python process loads the layers into an in-memory [Oxigraph](https://github.com/oxigraph/oxigraph) store, one named graph per layer, and serves everything from it: the SPARQL endpoint, each identifier as a page or as RDF, the downloads and the dataset description. It is read-only: there is no way to change the data through it. Because the store is rebuilt from the files at start-up, there is no database to maintain.
+
+**Interface** (`web/`). A React application served by the same process at the same addresses. It is a client of the public data like any other: it loads an index of the items for search and filtering, reads each record's own linked data document, and uses the SPARQL endpoint for anything that spans records. Record pages are readable without scripts.
+
+**Deployment.** A release, or a manual run of the Publish workflow, builds one container image holding the interface, the data and the service, and deploys it to Google Cloud Run. The new version first runs with no visitors and is checked from the outside; only if every check passes does it replace the live one. The service is capped at two instances.
 
 To run it locally:
 

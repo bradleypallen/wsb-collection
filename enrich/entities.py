@@ -23,6 +23,17 @@ NO_ENTITY = {"np", "sn", "nd"}          # "[n.p.]" etc. are statements of absenc
 YEAR = re.compile(r"\b(1[89]\d\d|20\d\d)\b")
 
 
+def ranked(counter):
+    """Most frequent first, equal counts in string order.
+
+    Counter.most_common leaves ties in the order the values were first met, which here
+    follows blank-node identifiers that change on every parse. Two spellings used equally
+    often ("Viking Penguin", "Viking/Penguin") then swapped places from build to build,
+    and with them the entity's name.
+    """
+    return [value for value, _ in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
 def split_place(label):
     return [p.strip() for p in label.split(";") if p.strip()]
 
@@ -68,7 +79,7 @@ def build(data_path, out_dir):
     path = {"person": "Agent", "publisher": "Agent", "place": "Place", "role": "Role"}
     uri_of, taken = {}, set()
     for (kind, key) in sorted(labels, key=lambda k: (k[0] != "person", k)):
-        pref = labels[(kind, key)].most_common(1)[0][0]
+        pref = ranked(labels[(kind, key)])[0]
         slug = slugify(pref)
         uri = WSBD[f"{path[kind]}/{slug}"]
         if uri in taken:                 # same name as person and as imprint
@@ -121,7 +132,7 @@ def build(data_path, out_dir):
 
     for (kind, key), uri in uri_of.items():
         counts = labels[(kind, key)]
-        pref = counts.most_common(1)[0][0]
+        pref = ranked(counts)[0]
         cls = {"person": [BF.Agent, BF.Person], "publisher": [BF.Agent],
                "place": [BF.Place], "role": [BF.Role]}[kind]
         for c in cls:
@@ -137,15 +148,15 @@ def build(data_path, out_dir):
     rows = []
     for (kind, key), uri in sorted(uri_of.items(), key=lambda kv: str(kv[1])):
         counts, c = labels[(kind, key)], ctx[uri]
-        pref = counts.most_common(1)[0][0]
+        pref = ranked(counts)[0]
         rows.append({
             "uri": str(uri), "kind": kind, "label": pref,
-            "variants": "|".join(a for a in counts if a != pref),
+            "variants": "|".join(a for a in ranked(counts) if a != pref),
             "nodes": sum(counts.values()),
             "first_year": min(c["years"]) if c["years"] else "",
             "last_year": max(c["years"]) if c["years"] else "",
-            "titles": "|".join(t for t, _ in c["titles"].most_common(8)),
-            "places": "|".join(p for p, _ in c["places"].most_common(4) if p),
+            "titles": "|".join(ranked(c["titles"])[:8]),
+            "places": "|".join(p for p in ranked(c["places"])[:4] if p),
         })
     (out_dir / "reconciliation").mkdir(parents=True, exist_ok=True)
     with open(out_dir / "reconciliation" / "entities.csv", "w", newline="", encoding="utf-8") as f:
