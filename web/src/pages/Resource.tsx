@@ -198,8 +198,9 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
         {fromBibliography && (
           <p className="muted">
             From Brian E. C. Schottlaender’s <Link to="/abr50">Anything But Routine 5.0</Link>.
-            {citation ? " The citation above is as printed; the" : " The"} title, imprint and other fields were split
-            from the printed entry by rule and have not been reviewed.
+            {citation ? " The citation above is as printed." : ""} The title was checked against the printed text
+            by a language model and kept only where it is found there word for word; the imprint and the other fields
+            were split by rule and have not been reviewed.
           </p>
         )}
         {replacedBy.length > 0 && (

@@ -1,0 +1,270 @@
+"""Write the reviewed values into ../abr50.ttl. Called as `python review.py apply`.
+
+The file is edited as text, one subject block at a time, so that a diff shows the labels
+that changed and nothing else: re-serializing 108,000 triples reorders every list of blank
+nodes. Each edit is to a line whose shape build_ttl.py always writes; a block that does not
+have that shape is left alone and reported.
+
+What is written:
+  - on every work, the entry heading as printed (dcterms:bibliographicCitation), so that a
+    title taken from the heading can be checked against the published data;
+  - the accepted title of an edition (rdfs:label and its bf:title), and of a work;
+  - for an edition the rules left with a citation only, the accepted publication statement.
+
+Values are set by identifier, whatever is there now, so applying twice changes nothing more.
+"""
+import collections
+import csv
+import datetime
+import json
+import re
+from pathlib import Path
+
+BIB = Path(__file__).resolve().parent.parent
+REVIEW = BIB / "review"
+YEAR = re.compile(r"(?<!\d)((?:1[89]|20)\d\d)(?!\d)")
+DESCRIPTION_NOTE = (" Titles, and the publication statements of editions the rules could not split, were then read"
+                    " by a language model; a value was kept only where it is found word for word in the citation"
+                    " or the entry heading. Each work carries its entry heading as printed.")
+
+
+def lit(text):
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def slug(ident):
+    return "abr50-" + ident.lower()
+
+
+def blocks(lines):
+    """Index of the subject line of every top-level block -> index of its last line."""
+    out, start = {}, None
+    for i, line in enumerate(lines):
+        if start is None and line and not line[0].isspace() and not line.startswith("@"):
+            start = i
+        if start is not None and line.endswith(" ."):
+            out[start] = i
+            start = None
+    return out
+
+
+def set_label(lines, start, end, value):
+    """The block's own rdfs:label (four spaces in) and the label inside its bf:title."""
+    done = 0
+    for i in range(start + 1, end + 1):
+        m = re.match(r'^( {4}rdfs:label )".*"( [;.])$', lines[i])
+        if m:
+            done += lines[i] != m.group(1) + lit(value) + m.group(2)
+            lines[i] = m.group(1) + lit(value) + m.group(2)
+        if lines[i] == "    bf:title [ a bf:Title ;" and i + 1 <= end:
+            m = re.match(r'^( {12}rdfs:label )".*"( \] [;.])$', lines[i + 1])
+            if m:
+                done += lines[i + 1] != m.group(1) + lit(value) + m.group(2)
+                lines[i + 1] = m.group(1) + lit(value) + m.group(2)
+    return done
+
+
+def insert_before(lines, start, end, prefixes, new):
+    """Put new lines before the first top-level statement starting with one of prefixes;
+    with none, after the block's last line, which then ends ';' instead of '.'."""
+    for i in range(start + 1, end + 1):
+        if any(lines[i].startswith("    " + p) for p in prefixes):
+            lines[i:i] = [line + " ;" for line in new]
+            return len(new)
+    lines[end] = lines[end][:-2] + " ;"
+    lines[end + 1:end + 1] = [line + (" ." if n == len(new) - 1 else " ;") for n, line in enumerate(new)]
+    return len(new)
+
+
+def provision(pairs, date):
+    """Lines for bf:provisionActivity, in the shape rdflib writes (no terminator on the last)."""
+    out = []
+    for n, pair in enumerate(pairs):
+        opening = "    bf:provisionActivity [ a bf:ProvisionActivity," if n == 0 else "        [ a bf:ProvisionActivity,"
+        node = [opening, "                bf:Publication ;"]
+        if pair.get("publisher"):
+            node += ["            bf:agent [ a bf:Agent ;", f"                    rdfs:label {lit(pair['publisher'])} ] ;"]
+        node.append(f"            bf:date {lit(date)}" + (" ;" if pair.get("place") else " ]"))
+        if pair.get("place"):
+            node += ["            bf:place [ a bf:Place ;", f"                    rdfs:label {lit(pair['place'])} ] ]"]
+        out.append(node)
+    lines = []
+    for n, node in enumerate(out):
+        if n < len(out) - 1:
+            node[-1] += ","
+        lines += node
+    # insert_before adds the terminator to every line it is given, so hand it one logical line
+    return ["\n".join(lines)]
+
+
+def apply():
+    path = BIB / "abr50.ttl"
+    lines = path.read_text(encoding="utf-8").split("\n")
+    accepted = collections.defaultdict(dict)
+    for line in (REVIEW / "accepted.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            accepted[row["id"]][row["field"]] = row
+    with open(BIB / "abr50_entries.csv", encoding="utf-8", newline="") as f:
+        heads = {r["id"]: r for r in csv.DictReader(f)}
+    with open(BIB / "abr50_instances.csv", encoding="utf-8", newline="") as f:
+        units = list(csv.DictReader(f))
+    lead = {}
+    for u in units:
+        lead.setdefault(u["entry"], u)
+
+    stats, skipped = collections.Counter(), []
+
+    index = None
+
+    def find(subject):
+        nonlocal index
+        if index is None:
+            index = {lines[i].split(" ", 1)[0]: i for i in blocks(lines)}
+        start = index.get(subject)
+        if start is None:
+            return None
+        end = start
+        while not lines[end].endswith(" ."):
+            end += 1
+        return start, end
+
+    def changed():
+        nonlocal index
+        index = None
+
+    # ---- editions
+    def statement(start, end, opening):
+        """Line range [i, j) of the top-level statement that begins with `opening`, or None."""
+        for i in range(start + 1, end + 1):
+            if lines[i].startswith("    " + opening):
+                j = i + 1
+                while j <= end and not re.match(r"^ {4}\S", lines[j]):
+                    j += 1
+                return i, j
+        return None
+
+    def binding_after(cite, date_row):
+        """The physical description: what the citation prints after the date, as build_ttl.py takes it."""
+        rest = cite[date_row["offset"] + len(date_row["value"]):]
+        rest = re.sub(r"\{M&M[^}]*\}", "", rest)
+        rest = re.sub(r"\s+", " ", rest).strip(" .,")
+        return rest if rest and len(rest) < 160 else None
+
+    for u in units:
+        got = accepted.get(u["id"], {})
+        at = find("wsbi:" + slug(u["id"]))
+        if at is None:
+            skipped.append(u["id"])
+            continue
+        start, end = at
+        if "title" in got:
+            n = set_label(lines, start, end, got["title"]["value"])
+            stats["edition titles set"] += 1
+            stats["edition titles that changed the file"] += bool(n)
+        if "drop_rule_imprint" in got:
+            # What the rules took for an imprint was part of the title, and the date and
+            # physical description they read after it are wrong with it. Take all three out.
+            for opening in ("bf:provisionActivity ", "bf:originDate ", "bf:hasPart [ a arm:Binding"):
+                found = statement(start, end, opening)
+                if found:
+                    assert found[1] <= end, f"{u['id']}: {opening} is the block's last statement"
+                    del lines[found[0]:found[1]]
+                    end -= found[1] - found[0]
+            stats["rule imprints removed"] += 1
+            changed()
+        issue = u["sec"] == "C" or bool(u["periodical"])
+        has_statement = statement(start, end, "bf:provisionActivity ") is not None
+        date = got.get("date")
+        year = YEAR.search(date["value"]).group(1) if date and YEAR.search(date["value"]) else None
+        new, binding = [], None
+        if not has_statement and "imprint" in got and date:
+            new = provision(got["imprint"]["value"], date["value"])
+            binding = binding_after(re.sub(r"\s+", " ", u["cite"]).strip(), date)
+            stats["publication statements added"] += 1
+        elif not has_statement and issue and year:
+            new = provision([{}], year)                    # an issue: its date, as build_ttl.py writes it
+            stats["issue dates added"] += 1
+        if year and (new or not issue) and statement(start, end, "bf:originDate ") is None:
+            new = [f"    bf:originDate {lit(year)}"] + new
+            stats["dates of origin added"] += 1
+        if new:
+            insert_before(lines, start, end, ["bf:title ", "dcterms:"], new)
+            changed()
+            start, end = find("wsbi:" + slug(u["id"]))
+        if binding and statement(start, end, "bf:hasPart [ a arm:Binding") is None:
+            insert_before(lines, start, end, ["bf:identifiedBy ", "bf:instanceOf ", "bf:note ", "bf:originDate "],
+                          ["    bf:hasPart [ a arm:Binding ;\n            bf:note [ a bf:Note,\n"
+                           "                        arm:DescriptiveNote ;\n"
+                           f"                    rdf:value {lit(binding + '.')} ] ]"])
+            stats["physical descriptions added"] += 1
+            changed()
+
+    # ---- works
+    for entry, head in heads.items():
+        at = find("wsbw:" + slug(entry))
+        if at is None:
+            skipped.append("work:" + entry)
+            continue
+        start, end = at
+        first = lead[entry]
+        title = None
+        if "work:" + entry in accepted and "title" in accepted["work:" + entry]:
+            title = accepted["work:" + entry]["title"]["value"]
+        elif not int(head["lettered"]) and "title" in accepted.get(first["id"], {}) \
+                and not (first["sec"] == "C" or first["periodical"]):
+            title = accepted[first["id"]]["title"]["value"]            # one edition: the work is named as it is
+        if title:
+            n = set_label(lines, start, end, title)
+            stats["work titles set"] += 1
+            stats["work titles that changed the file"] += bool(n)
+        serial = accepted.get(first["id"], {}).get("periodical", {}).get("value")
+        if serial and not any(lines[i].startswith("    bf:partOf") for i in range(start, end + 1)):
+            insert_before(lines, start, end, ["dcterms:"], [
+                "    bf:partOf [ a bf:Serial,\n                bf:Work ;\n            rdfs:label " + lit(serial) + " ]"])
+            stats["periodical titles added"] += 1
+            changed()
+            start, end = find("wsbw:" + slug(entry))
+        cite = "    dcterms:bibliographicCitation " + lit(head["heading"])
+        present = [i for i in range(start, end + 1) if lines[i].startswith("    dcterms:bibliographicCitation ")]
+        if present:
+            lines[present[0]] = cite + lines[present[0]][-2:]
+        else:
+            insert_before(lines, start, end, ["dcterms:replaces"], [cite])
+            stats["entry headings added"] += 1
+            changed()
+
+    # ---- the dataset's own description
+    text = "\n".join(lines)
+    if DESCRIPTION_NOTE not in text:
+        text = text.replace('the citation is kept verbatim on every instance." ;',
+                            'the citation is kept verbatim on every instance.' + DESCRIPTION_NOTE + '" ;', 1)
+    today = datetime.date.today().isoformat()
+    if "    dcterms:modified " in text:
+        text = re.sub(r'    dcterms:modified "[^"]*"\^\^xsd:date ;',
+                      f'    dcterms:modified "{today}"^^xsd:date ;', text, count=1)
+    else:
+        text = text.replace("    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;",
+                            f'    dcterms:modified "{today}"^^xsd:date ;\n'
+                            "    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;", 1)
+    path.write_text(text, encoding="utf-8")
+
+    # ---- the file must still parse, and says how many triples it holds
+    from rdflib import Graph
+    g = Graph()
+    g.parse(str(path), format="turtle")
+    text = re.sub(r"    void:triples \d+ ;", f"    void:triples {len(g)} ;", text, count=1)
+    path.write_text(text, encoding="utf-8")
+    fields = collections.Counter(field for got in accepted.values() for field in got)
+    report = {
+        "date": today, "triples": len(g),
+        # what the file now holds from the review, however many runs it took to get there
+        "in_file": {"entry headings": len(heads), "reviewed titles": fields["title"],
+                    "reviewed publication statements": fields["imprint"], "reviewed periodical titles": fields["periodical"],
+                    "rule imprints replaced": fields["drop_rule_imprint"]},
+        # what this run did; a second run sets the same values again and adds nothing
+        "this_run": dict(sorted(stats.items())),
+        "blocks_not_found": skipped,
+    }
+    (REVIEW / "apply_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return report

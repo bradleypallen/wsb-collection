@@ -48,9 +48,10 @@ export function About() {
         )}
       </Await>
       <p>
-        That layer was made by program from the text of the bibliography. The citation on each edition is verbatim;
-        the title, imprint and date beside it were split from the citation by rule and have not been reviewed, so
-        where the two disagree the citation is right. The collector’s notes cite the numbers of version 4.0, most of
+        That layer was made by program from the text of the bibliography. The citation on each edition, and the
+        heading on each work, are as printed. Titles were then read by a language model and kept only where they are
+        found word for word in the citation or the heading; the imprint and date beside them were split by rule and
+        have not been reviewed, so where a field and the citation disagree the citation is right. The collector’s notes cite the numbers of version 4.0, most of
         which changed in 5.0; each 4.0 number still resolves and points to the entry that replaced it. The bibliography
         is used under its{" "}
         <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a>{" "}

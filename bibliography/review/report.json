@@ -1,0 +1,39 @@
+{
+ "date": "2026-11-28",
+ "asked": 1571,
+ "answered": 1571,
+ "not_answered": [],
+ "counts": {
+  "accepted date": 79,
+  "accepted drop_rule_imprint": 7,
+  "accepted imprint": 40,
+  "accepted periodical": 34,
+  "accepted title": 1483,
+  "dropped: no verified date to go with it": 1,
+  "dropped: no year in it": 1,
+  "dropped: place then publisher not found in that order in the citation": 1,
+  "dropped: refuted in review": 12
+ },
+ "sequence": {
+  "dash editions given the preceding edition's title": 57,
+  "left as the rules had it: no title of its own after a variant title": 2,
+  "left as the rules had it: the entry heading's title was not verified": 2
+ },
+ "edition_titles_confirmed": 1004,
+ "edition_titles_changed": 285,
+ "edition_titles_changed_by_section": {
+  "A": 22,
+  "B": 18,
+  "D": 65,
+  "E": 41,
+  "F": 4,
+  "G": 87,
+  "H": 14,
+  "I": 34
+ },
+ "title_taken_from": {
+  "head": 432,
+  "cite": 994,
+  "an earlier edition": 57
+ }
+}
