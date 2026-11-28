@@ -242,11 +242,11 @@ wsbit:collecting-william-s-burrough-1  wsbv:inSeries  <…/data/Series/abr50-i14
 ```
 
 This follows the proposal "Issue, state and limitation series", with three choices its owner made
-on 28 November 2026. Only limitation series are minted. A copy is tied to its series by a derived
+on 28 November 2026. Only limitation series were minted at first. A copy is tied to its series by a derived
 statement with a record of why; `bf:itemOf` in `data.ttl` still names the edition. And the
 proposal's covering term, "bibliographic unit", is not used. It is not a bibliographer's term and
 could not be cited, so the vocabulary keeps to the levels themselves: a limitation series is a kind
-of issue, and a state or a variant, if ever minted, would be named as that. The series were
+of issue, and impressions, states and variants are named as that (next section). The series were
 published as "units" for a few hours in release 0.5; those addresses (`/data/Unit/…`) redirect.
 
 | | |
@@ -271,18 +271,95 @@ ties nothing.
 
 Not done here:
 
-- States, issues defined by binding, variants and later printings. About 14 editions' notes name
-  one. The proposal leaves open whether such a group's level follows the source's word or the
-  bibliographer's definition, and whether a state is a group to mint at all; those are for the
-  owner.
 - A series inside a series (*The Retreat Diaries*: 26 lettered copies within 100 in a colour
   jacket). Every series is a subdivision of its edition.
 - The notes the rules do not read, listed in `extractions/series_rejected.jsonl`: a count over
   several lines (A24a), ranges with no count ("numbered 1–40 and lettered A–O"), bracketed
   corrections (A34).
-- Groups that only the collector's note establishes. The copy once noted as a "third state" of the
-  1964 *Junkie* was examined on 28 November 2026 and is the 1973 third Ace printing, which the
-  entry's own note records ("Reprinted in 1970 and 1973"); later printings are not minted either.
+- Groups that only the collector's note establishes.
+
+## Impressions, issues, states and variants
+
+The same notes tell copies of an edition apart in other ways: "2nd printing, 1965", "Reprinted in
+1970 and 1973 (the latter with a different cover)", "1st state: .50¢ cover price; 2nd state: (Ace
+Star, 41841) and .60¢ cover price", "Two variants: one with red type on cover, one with brown".
+`enrich/impressions.py` gives each an address under `/data/{Impression,Issue,State,Variant}/` and
+writes them to `impressions.ttl`:
+
+```turtle
+<…/data/State/abr50-a1c.1>  a wsbv:State ;
+    rdfs:label "Junkie (A1c): 1st state" ;
+    wsbv:subdivisionOf wsbi:abr50-a1c ;  wsbv:ordinal 1 ;  wsbv:point ".50¢ cover price" ;
+    wsbv:establishedBy wsb:abr50 ;  wsbv:sourceQuote "1st state: .50¢ cover price" .
+<…/data/Impression/abr50-a1c.1973>  a wsbv:Impression ;
+    wsbv:subdivisionOf wsbi:abr50-a1c ;  bf:originDate "1973" ;  wsbv:point "with a different cover" .
+wsbit:junkie-4  wsbv:inState       <…/data/State/abr50-a1c.1> .
+wsbit:junkie-6  wsbv:inImpression  <…/data/Impression/abr50-a1c.1973> .
+```
+
+The terms are the bibliographer's and `vocab.ttl` cites a source for each: impression (a printing),
+issue, state, variant and point, from Carter and Barker's *ABC for Book Collectors* (8th ed., 2004),
+whose definitions of issue and state are Tanselle's (1975), and from the glossary of *Descriptive
+Cataloging of Rare Materials (RDA Edition)*. BIBFRAME and ARM have no term below the edition. Four
+choices were the owner's, made on 28 November 2026:
+
+- **Impression, not printing**, as the name of the class and in addresses, labelled "Impression
+  (printing)".
+- **All four get addresses.** A state is strictly of the sheet or casing that differs, not of the
+  whole book; the point says which part.
+- **The class follows the word the note uses** and is never re-judged here. "Reprinted" is an
+  impression of the entry it stands under, "Reissued" an issue. Where the bibliography holds the
+  word at arm's length (`“issues”` in its own quotation marks at A2a, A6a and A54a, "so-called" at
+  A5a) or says "variant", the class is `wsbv:Variant`, the word Carter and Barker recommend where
+  the standing of a difference is in doubt.
+- **Later printings of an entry now; text reprinted from elsewhere later.** A note such as
+  "Reprinted from Mayfair" links one entry to another and is not a printing of the entry it is on.
+
+Order is recorded (`wsbv:ordinal`) only where the note gives a number. For a printing the number
+counts printings; for a state or an issue it is the source's claim about which came first. The
+order in which a note lists two things is not recorded as an order: the two states of A9 have none.
+The point (`wsbv:point`) is the note's own words and is not classified.
+
+| | |
+| --- | --- |
+| Read | 198, on 100 editions: 166 impressions, 9 issues, 6 states, 17 variants |
+| Read by rule / by a language model | 186 / 12, both through the same check |
+| With a point | 66 |
+| With a number | 45; the other impressions are known by year |
+| Called a variant because the bibliography hedges "issue" | 7 |
+| Readings dropped | 3: one struck out by a reviewer (C123), one year printed three times (A2d, 1965), one printing read twice (A10d, 1978) |
+| Notes that name one and are not read | 25, in `extractions/impressions_rejected.jsonl` |
+| Notes about text reprinted from elsewhere | 34, in the same file, for the later step |
+| Copies in the collection tied | 5: three to a state, two to a printing |
+| Copies whose note names one and are not tied | 9 |
+
+A reading stands only on a passage that is in the note at its offset, uses the word for what it
+is, and contains its number, date and point (`grounded`). Seven forms are read by rule; twelve
+readings of irregular notes were made by a language model (`extractions/impressions_llm.jsonl`)
+and pass the same check. An independent reviewer then tried to refute the readings that carry a
+point, a number or a class other than impression (66 records, one run of printings standing for its
+members) and a sample of 14 plain lists of reprints: it struck out one, a "later state" at C123 that may describe the separate publication.
+
+A copy is tied only when its own note names a printing or a state and exactly one of its edition
+answers: by number, or, for a later printing the bibliography lists only by year, by the copy's
+own year (`wsbv:assignmentBasis "dated"`). So *Junkie* copies 4 and 5 are in the first and second
+state of A1c, copy 6 ("third printing", 1973) is of the 1973 reprint, and the second printing of
+*The Four Horsemen of the Apocalypse* is of the 1988 reprint. A copy of the Evergreen *Naked Lunch*
+noted as "Second printing" is tied to nothing, because the entry says only "Reprinted several (17?)
+times". The record of why is an `rdf:Statement` under the copy's evidence; `bf:itemOf` is untouched.
+
+Not done here:
+
+- Whether the bibliography's word is the right one. A1c's "2nd state" has a new series number and a
+  higher price, and the entry also records a 1970 reprint: they may be the same thing. Nothing here
+  decides that; `extractions/impressions_refuted.json` and a re-reading are how the owner would.
+- What a variant or state is a subdivision of when the note says "of first printing" (A2a, A54a):
+  each is recorded against its edition, not against that printing.
+- Notes whose parts are separate notes ("Two printings:" at A17a, "two variants:" at A19b, "Four
+  cover variations:" at C730), a year in which an entry was printed more than once, and printings
+  the note counts without dating ("Reprinted several (17?) times").
+- Copies tied to an issue or a variant. No copy's note names one by number yet.
+- Text reprinted from another publication.
 
 ## Crosswalk summary (4.0 instances)
 

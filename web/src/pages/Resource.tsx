@@ -17,6 +17,14 @@ const CITATION = NS.dcterms + "bibliographicCitation";
 const OUTGOING_WORDS: Record<string, string> = { [REPLACES]: "replaces (numbered in version 4.0)" };
 const FROM_BIBLIOGRAPHY = /^\/data\/(Work|Instance)\/abr50-/;
 const SERIES = /^\/data\/Series\//;
+// What a note of the bibliography tells apart within an edition, and the word for each.
+const WITHIN = /^\/data\/(Impression|Issue|State|Variant)\//;
+const WITHIN_WORDS: Record<string, [string, string]> = {
+  Impression: ["A printing of an edition", "A copy is listed here when its own note says which printing it is and this is the only one that answers."],
+  Issue: ["An issue of an edition", "The bibliography calls it an issue, or says the edition was reissued."],
+  State: ["A state", "The bibliography calls it a state: strictly a state is of the part of the book that differs, which the point names. A copy is listed here when its own note says which state it shows."],
+  Variant: ["A variant", "The bibliography calls it a variant, or calls it an issue in quotation marks of its own, so what the difference amounts to is left open."],
+};
 const SOURCE_NOTE = NS.wsbv + "sourceNote";
 const SOURCE_QUOTE = NS.wsbv + "sourceQuote";
 
@@ -37,6 +45,8 @@ SELECT DISTINCT ?item ?rel WHERE {
   UNION { ?item bf:itemOf/dcterms:replaces?/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
   UNION { ?item bf:itemOf/dcterms:replaces?/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
   UNION { ?item wsbv:inSeries <${iri}> . BIND("copy in this series" AS ?rel) }
+  UNION { ?item wsbv:inImpression <${iri}> . BIND("copy of this printing" AS ?rel) }
+  UNION { ?item wsbv:inState <${iri}> . BIND("copy in this state" AS ?rel) }
   UNION { ?item bf:genreForm <${iri}> . BIND("described with this term" AS ?rel) }
   UNION { ?item bf:heldBy <${iri}> . BIND("holder" AS ?rel) }
   UNION {
@@ -258,6 +268,16 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
               <Link to="/abr50">Anything But Routine 5.0</Link>, where it says “{g.text(iri, SOURCE_QUOTE)}”. The bibliography
               gives the series no number of its own. A copy is listed here when its own note gives a number or letter
               that picks out this series and no other.
+            </p>
+          </>
+        )}
+        {WITHIN.test(path) && g.text(iri, SOURCE_NOTE) && (
+          <>
+            <p className="citation">{g.text(iri, SOURCE_NOTE)}</p>
+            <p className="muted">
+              {WITHIN_WORDS[path.split("/")[2]][0]}, read from the note above in Brian E. C. Schottlaender’s{" "}
+              <Link to="/abr50">Anything But Routine 5.0</Link>, where it says “{g.text(iri, SOURCE_QUOTE)}”. What it is
+              called follows the word the note uses, and is not a judgement made here. {WITHIN_WORDS[path.split("/")[2]][1]}
             </p>
           </>
         )}

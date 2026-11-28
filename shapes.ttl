@@ -78,6 +78,45 @@ wsbs:SeriesMember a sh:NodeShape ;
     sh:property [ sh:path wsbv:inSeries ; sh:maxCount 1 ; sh:class wsbv:LimitationSeries ] ;
     sh:property [ sh:path [ sh:inversePath wsbv:assigns ] ; sh:minCount 1 ; sh:class wsbv:SeriesAssignment ] .
 
+# An impression, issue, state or variant names its edition and quotes the note it was read from.
+wsbs:WithinAnEdition a sh:NodeShape ;
+    sh:targetClass wsbv:Impression, wsbv:Issue, wsbv:State, wsbv:Variant ;
+    sh:property [ sh:path wsbv:subdivisionOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path wsbv:establishedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path wsbv:sourceNote ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path wsbv:sourceQuote ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path wsbv:ordinal ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path wsbv:point ; sh:maxCount 1 ] ;
+    sh:property [ sh:path bf:originDate ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# A copy is tied to an impression or a state only with a record of why: the statement, and its grounds.
+wsbs:CopyOfAnImpression a sh:NodeShape ;
+    sh:targetSubjectsOf wsbv:inImpression ;
+    sh:property [ sh:path wsbv:inImpression ; sh:maxCount 1 ; sh:class wsbv:Impression ] ;
+    sh:property [ sh:path [ sh:inversePath rdf:subject ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+                  sh:qualifiedValueShape [
+                      sh:class rdf:Statement ;
+                      sh:property [ sh:path rdf:predicate ; sh:hasValue wsbv:inImpression ] ;
+                      sh:property [ sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wsbv:Impression ] ;
+                      sh:property [ sh:path wsbv:assignmentBasis ; sh:minCount 1 ; sh:maxCount 1 ;
+                                    sh:in ( "stated" "dated" "observed" ) ] ;
+                      sh:property [ sh:path wsbv:sourceQuote ; sh:minCount 1 ; sh:maxCount 1 ] ;
+                      sh:property [ sh:path wsbv:sourceOffset ; sh:minCount 1 ; sh:maxCount 1 ] ] ] .
+
+wsbs:CopyInAState a sh:NodeShape ;
+    sh:targetSubjectsOf wsbv:inState ;
+    sh:property [ sh:path wsbv:inState ; sh:maxCount 1 ; sh:class wsbv:State ] ;
+    sh:property [ sh:path [ sh:inversePath rdf:subject ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+                  sh:qualifiedValueShape [
+                      sh:class rdf:Statement ;
+                      sh:property [ sh:path rdf:predicate ; sh:hasValue wsbv:inState ] ;
+                      sh:property [ sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wsbv:State ] ;
+                      sh:property [ sh:path wsbv:assignmentBasis ; sh:minCount 1 ; sh:maxCount 1 ;
+                                    sh:in ( "stated" "dated" "observed" ) ] ;
+                      sh:property [ sh:path wsbv:sourceQuote ; sh:minCount 1 ; sh:maxCount 1 ] ;
+                      sh:property [ sh:path wsbv:sourceOffset ; sh:minCount 1 ; sh:maxCount 1 ] ] ] .
+
 # Every outbound link has a record of how it was made.
 wsbs:Match a sh:NodeShape ;
     sh:targetClass wsbv:Match ;

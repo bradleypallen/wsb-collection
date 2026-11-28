@@ -178,8 +178,10 @@ export class Graph {
 
 /** "abr50-a26b" is entry A26b of version 5.0; anything else has no number to show. */
 export function bibliographyNumber(path: string): string {
-  // A limitation series is addressed under its edition: /data/Series/abr50-a2j.numbered-500 is in A2j.
-  const m = path.replace(/\.(numbered|lettered|roman)-\d+$/, "").match(/\/abr(40|50)-([a-i])([0-9][^/]*)$/);
+  // A limitation series, an impression, an issue, a state or a variant is addressed under its
+  // edition: /data/Series/abr50-a2j.numbered-500 and /data/State/abr50-a1c.1 are in A2j and A1c.
+  // An entry's own number can hold a full stop (G89.2), so only the last part is taken off, and only there.
+  const m = path.replace(/(\/data\/(?:Series|Impression|Issue|State|Variant)\/[^/]+)\.[^/.]+$/, "$1").match(/\/abr(40|50)-([a-i])([0-9][^/]*)$/);
   if (!m) return "";
   return `${m[2].toUpperCase()}${m[3]}${m[1] === "40" ? " (4.0)" : ""}`;
 }

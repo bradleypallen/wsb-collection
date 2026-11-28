@@ -7,19 +7,27 @@ import { BASE, bibliographyNumber } from "../rdf";
 import { fold } from "../search";
 
 const TITLES: Record<string, string> = {
-  Agent: "People and publishers",
+  Agent: "Agents",
   Work: "Works",
   Instance: "Editions",
   Place: "Places of publication",
   Role: "Roles",
   Classification: "Sections of the bibliography",
   Series: "Limitation series",
+  Impression: "Impressions (printings)",
+  Issue: "Issues",
+  State: "States",
+  Variant: "Variants",
 };
 
 // What the list is of, where the heading alone does not say.
 const NOTES: Record<string, string> = {
   Series: "Groups of numbered or lettered copies within an edition, read from the notes of Schottlaender’s Anything But Routine 5.0. A copy is listed under a series when its own note gives a number or letter that picks out exactly one.",
-  Agent: "Names from the collection and from Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
+  Impression: "Later printings of an edition that a note in Schottlaender’s Anything But Routine 5.0 names: by number (“2nd printing”) or by year (“Reprinted in 1970”). A copy is listed under one when its own note says which printing it is and exactly one answers.",
+  Issue: "Groups of copies that a note in Schottlaender’s Anything But Routine 5.0 calls an issue or a reissue. Limitation series are issues too, and have a list of their own.",
+  State: "Copies that a note in Schottlaender’s Anything But Routine 5.0 calls a state, with the point that tells them apart. A copy is listed under one when its own note says which state it shows.",
+  Variant: "Copies that a note in Schottlaender’s Anything But Routine 5.0 calls variants, or calls “issues” in quotation marks of its own. Which came first, or what the difference amounts to, is not settled.",
+  Agent: "People, publishers, booksellers and others named in the collection and in Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
   Place: "Places from the collection and from Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
   Work: "Entries of Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the entry that replaces it.",
   Instance: "Editions listed in Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the edition that replaces it.",
@@ -57,7 +65,7 @@ SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
     UNION { ?i bf:contribution/bf:agent ?s } UNION { ?i bf:instanceOf/bf:contribution/bf:agent ?s }
     UNION { ?i bf:provisionActivity/bf:agent ?s } UNION { ?i bf:provisionActivity/bf:place ?s } }
   UNION { ?item (arma:hasActivity|arm:markedBy|armc:hasCustodialHistory|bf:hasPart)+/bf:agent ?s }
-  UNION { ?item wsbv:inSeries ?s }
+  UNION { ?item wsbv:inSeries|wsbv:inImpression|wsbv:inState ?s }
   ?item a bf:Item .
   FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
 } GROUP BY ?s`;

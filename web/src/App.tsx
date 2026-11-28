@@ -41,7 +41,7 @@ export function App() {
           <NavLink to="/" end>
             Items
           </NavLink>
-          <NavLink to="/data/Agent">People &amp; publishers</NavLink>
+          <NavLink to="/data/Agent">Agents</NavLink>
           <NavLink to="/data/Work">Works</NavLink>
           <NavLink to="/data/Place">Places</NavLink>
           <NavLink to="/sparql">SPARQL</NavLink>

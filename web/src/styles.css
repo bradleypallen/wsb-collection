@@ -177,6 +177,18 @@ pre {
   color: var(--ink);
   border-bottom-color: var(--accent);
 }
+/* Below this width the six links do not fit beside one another at full size. */
+@media (max-width: 430px) {
+  .site-header nav {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+}
 .site-footer {
   display: flex;
   flex-wrap: wrap;

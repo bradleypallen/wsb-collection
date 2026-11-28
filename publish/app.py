@@ -198,7 +198,7 @@ def resource_html(node, quads, path, static_dir):
 SPARQL_FORM = """<h1>SPARQL endpoint</h1>
 <p>Queries only. The default graph is the union of all layers; use <code>GRAPH</code> to pick one
 (<code>wsbg:data</code>, <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:series</code>,
-<code>wsbg:vocab</code>, <code>wsbg:abr50</code>, <code>wsbg:meta</code>).</p>
+<code>wsbg:impressions</code>, <code>wsbg:vocab</code>, <code>wsbg:abr50</code>, <code>wsbg:meta</code>).</p>
 <form method="get" action="/sparql"><textarea name="query" rows="14">PREFIX bf: &lt;http://id.loc.gov/ontologies/bibframe/&gt;
 PREFIX arma: &lt;https://w3id.org/arm/activity/ontology/0.1/&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -275,6 +275,11 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         "book_places": count(f"{book} {{ ?s a bf:Place . FILTER(isIRI(?s)) }}"),
         "series": count("GRAPH wsbg:series { ?s a wsbv:LimitationSeries }"),
         "in_series": count("GRAPH wsbg:series { ?s wsbv:inSeries ?u }"),
+        "impressions": count("GRAPH wsbg:impressions { ?s a wsbv:Impression }"),
+        "issues": count("GRAPH wsbg:impressions { ?s a wsbv:Issue }"),
+        "states": count("GRAPH wsbg:impressions { ?s a wsbv:State }"),
+        "variants": count("GRAPH wsbg:impressions { ?s a wsbv:Variant }"),
+        "tied": count("GRAPH wsbg:impressions { ?s ?p ?o . FILTER(?p IN (wsbv:inImpression, wsbv:inState)) }"),
         "roles": count("?s a bf:Role . FILTER(isIRI(?s))"),
     }
     summary_html = (
@@ -283,7 +288,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         "version 5.0.</p>"
         f'<h2>The collection</h2><ul><li><a href="/data/Item">{counts["items"]:,} items</a>, '
         f'{counts["matched"]:,} of them matched to an edition in the bibliography</li>'
-        f'<li><a href="/data/Agent">{counts["agents"]:,} people and publishers</a></li>'
+        f'<li><a href="/data/Agent">{counts["agents"]:,} agents</a>: people, publishers, booksellers and former owners</li>'
         f'<li><a href="/data/Place">{counts["places"]:,} places of publication</a></li>'
         f'<li><a href="/data/Role">{counts["roles"]:,} roles</a></li></ul>'
         f'<h2>The bibliography</h2><ul><li><a href="/data/Work">{counts["entries"]:,} entries</a> and '
@@ -293,6 +298,10 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         "as the same records the collection uses where it has one</li>"
         f'<li><a href="/data/Series">{counts["series"]:,} limitation series</a> read from its notes, '
         f'{counts["in_series"]:,} copies in the collection tied to one</li>'
+        f'<li><a href="/data/Impression">{counts["impressions"]:,} later printings</a>, '
+        f'<a href="/data/Issue">{counts["issues"]:,} issues</a>, <a href="/data/State">{counts["states"]:,} states</a> '
+        f'and <a href="/data/Variant">{counts["variants"]:,} variants</a> that its notes tell apart, '
+        f'{counts["tied"]:,} copies in the collection tied to one</li>'
         f'<li>{counts["old_works"]:,} works and {counts["old_editions"]:,} editions described earlier under their '
         "version 4.0 numbers, each linked to the entry that replaces it</li></ul>"
         '<p><a href="/sparql">SPARQL endpoint</a> · <a href="/dumps/all.nq">Download everything (N-Quads)</a> · '
@@ -344,7 +353,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
                 if shell:
                     return shell_page(shell, "SPARQL · wsburroughs.link", SPARQL_FORM)
                 return Response(page("SPARQL endpoint", SPARQL_FORM), media_type="text/html")
-            return rdf_response(st.describe(store, st.DATASET), "text/turtle")
+            return rdf_response(st.void_description(store), "text/turtle")
         request.state.query = query
         if len(query) > MAX_QUERY_CHARS:
             return PlainTextResponse(f"Query longer than {MAX_QUERY_CHARS} characters.\n", 413)
@@ -401,7 +410,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
 
     async def home(request):
         accept = request.headers.get("accept")
-        quads = st.describe(store, st.DATASET)
+        quads = st.void_description(store)
         if negotiate(accept, ["text/html"] + list(RDF_TYPES), "text/html") != "text/html":
             return offer("/index", None, accept, quads, st.DATASET)
         shell = current_shell()
@@ -432,7 +441,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         return RedirectResponse("/", 303)
 
     async def void(request):
-        return rdf_response(st.describe(store, st.DATASET), "text/turtle")
+        return rdf_response(st.void_description(store), "text/turtle")
 
     async def graph_dump(request):
         name = MOVED_LAYERS.get(request.path_params["name"], request.path_params["name"])

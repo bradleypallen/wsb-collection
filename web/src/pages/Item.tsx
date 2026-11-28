@@ -17,6 +17,8 @@ const FACET_ORDER: [string, string][] = [
   ["ownership", "Former owner"],
   ["acquisition", "Acquisition"],
   ["limitation", "Limitation"],
+  ["impression", "Printing"],
+  ["state", "State"],
   ["annotation", "Marks and annotations"],
   ["laid_in", "Laid in"],
   ["housing", "Housing"],
@@ -93,6 +95,8 @@ function EvidenceRow({ g, e, active, onHover, terms }: {
   const activities = g.refs(e.id, NS.arma + "hasActivity");
   const text = g.text(e.id, NS.rdf + "value") ?? g.text(e.id, NS.rdfs + "label");
   const details = g.props(e.id).filter(([p]) => !HIDDEN.has(p));
+  // A copy tied to a printing or a state: the record is the statement itself, so name what it is tied to.
+  const tiedTo = e.facet === "impression" || e.facet === "state" ? g.refs(e.id, NS.rdf + "object")[0] : undefined;
   return (
     <li className={`evidence${active ? " active" : ""}`} onMouseEnter={() => onHover(e.id)} onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(e.id)} onBlur={() => onHover(null)}>
@@ -103,6 +107,7 @@ function EvidenceRow({ g, e, active, onHover, terms }: {
           </span>
         )}
         {text && text !== e.quote && <span className="evidence-text">{text}</span>}
+        {tiedTo && <span><Ref iri={tiedTo} graph={g} /></span>}
         {activities.map((a) => {
           const kind = g.types(a).map(localName)[0] ?? "";
           return (
@@ -127,7 +132,7 @@ function EvidenceRow({ g, e, active, onHover, terms }: {
       <div className="evidence-meta">
         <span className="chip quiet" title={e.method === "llm" ? "Read from the note by a language model, then verified against the text"
           : "Read from the note by a rule, then verified against the text"}>
-          {e.method === "llm" ? "language model" : e.method === "rules" ? "rule" : e.method ?? "unknown"}
+          {e.method === "llm" ? "language model" : ["rules", "series", "impressions"].includes(e.method ?? "") ? "rule" : e.method ?? "unknown"}
         </span>
         <Link to={e.id.slice(BASE.length)} className="quiet-link">
           record
@@ -172,6 +177,8 @@ function Edition({ edition, instance, record, index, self }: {
   const byId = new Map(index.map((i) => [i.id, i]));
   const current = byId.get(self)?.abr50 ?? [];
   const series = byId.get(self)?.series ?? [];
+  const impression = byId.get(self)?.impression ?? [];
+  const state = byId.get(self)?.state ?? [];
   const title = edition.label(instance);
   const citation = edition.text(instance, CITATION);
   return (
@@ -251,6 +258,32 @@ function Edition({ edition, instance, record, index, self }: {
                 <div key={u.path}>
                   <Link to={u.path}>{u.label}</Link>
                   <span className="muted"> — from this copy’s own number or letter</span>
+                </div>
+              ))}
+            </dd>
+          </>
+        )}
+        {impression.length > 0 && (
+          <>
+            <dt>Printing</dt>
+            <dd>
+              {impression.map((u) => (
+                <div key={u.path}>
+                  <Link to={u.path}>{u.label}</Link>
+                  <span className="muted"> — from what this copy’s own note says</span>
+                </div>
+              ))}
+            </dd>
+          </>
+        )}
+        {state.length > 0 && (
+          <>
+            <dt>State</dt>
+            <dd>
+              {state.map((u) => (
+                <div key={u.path}>
+                  <Link to={u.path}>{u.label}</Link>
+                  <span className="muted"> — from what this copy’s own note says</span>
                 </div>
               ))}
             </dd>

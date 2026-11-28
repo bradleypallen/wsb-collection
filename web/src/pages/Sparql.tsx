@@ -23,6 +23,16 @@ const EXAMPLES: { name: string; query: string }[] = [
 } ORDER BY ?item LIMIT 100`,
   },
   {
+    name: "States and issues of an edition, and what tells them apart",
+    query: `SELECT ?edition ?what ?label ?point ?copy WHERE {
+  GRAPH wsbg:impressions {
+    ?s a ?what ; wsbv:subdivisionOf ?edition ; rdfs:label ?label ; wsbv:point ?point .
+    FILTER(?what IN (wsbv:State, wsbv:Issue, wsbv:Variant))
+    OPTIONAL { ?copy wsbv:inState ?s }
+  }
+} ORDER BY ?edition ?label`,
+  },
+  {
     name: "Agents linked to Wikidata, and how",
     query: `SELECT ?agent ?wikidata ?relation ?method WHERE {
   GRAPH wsbg:links {
@@ -87,7 +97,7 @@ export function SparqlPage() {
       <p>
         Queries run against the public endpoint at <code>/sparql</code>, which any SPARQL client can use. It answers
         queries only. The default graph is every layer together; name one with <code>GRAPH wsbg:data</code>,{" "}
-        <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:series</code>, <code>wsbg:vocab</code> or <code>wsbg:abr50</code> (the
+        <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:series</code>, <code>wsbg:impressions</code>, <code>wsbg:vocab</code> or <code>wsbg:abr50</code> (the
         bibliography). Common prefixes
         (<code>bf:</code>, <code>arm:</code>, <code>arma:</code>, <code>armc:</code>, <code>wsbv:</code>, <code>prov:</code>,{" "}
         <code>skos:</code>, <code>wd:</code>) are already declared.

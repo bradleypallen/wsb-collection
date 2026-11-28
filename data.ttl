@@ -533,26 +533,44 @@ wsb: a void:Dataset ;
             rdfs:label "Bradley P. Allen" ;
             foaf:homepage <https://bradleypallen.org/> ;
             foaf:mbox <mailto:bradley.p.allen@gmail.com> ] ;
-    dcterms:description "An annotated bibliography of works by and about William S. Burroughs, rendered as a linked open data resource." ;
+    dcterms:description "A catalogue of a personal collection of works by and about William S. Burroughs, published as linked data together with every entry of Brian E. C. Schottlaender's Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Each copy in the collection is recorded against its edition in that bibliography. The description written by hand is kept apart, in named graphs, from what programs derive from it: one identifier for each person, publisher and place, with links to Wikidata and library authority files; facts about each copy read from the collector's notes, each quoting the passage it came from; and the limitation series, later printings, issues, states and variants that the bibliography's notes tell apart within an edition, each named by the word the note uses." ;
     dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode> ;
-    dcterms:modified "2020-06-22T17:30:00-07:00"^^xsd:dateTime ;
-    dcterms:source <https://escholarship.org/uc/item/0xj4d6bm> ;
+    dcterms:modified "2026-11-28"^^xsd:date ;
+    dcterms:source <https://escholarship.org/uc/item/0xj4d6bm>,
+        <https://escholarship.org/uc/item/61h5s0mr> ;
     dcterms:subject <http://dbpedia.org/resource/Beat_Generation>,
         <http://dbpedia.org/resource/Category:20th-century_American_novelists>,
         <http://dbpedia.org/resource/William_S._Burroughs>,
         <http://id.loc.gov/authorities/names/n79026862>,
         <http://id.loc.gov/authorities/names/no2008166023> ;
     dcterms:title "wsburroughs.link Bibliographical Dataset" ;
-    void:exampleResource wsbc:abr40-b,
-        wsbi:abr40-a3c,
+    void:exampleResource <https://wsburroughs.link/data/Agent/grove-press>,
+        <https://wsburroughs.link/data/Place/new-york>,
+        <https://wsburroughs.link/data/Impression/abr50-a1c.1973>,
+        <https://wsburroughs.link/data/Series/abr50-i14a.lettered-26>,
+        <https://wsburroughs.link/data/State/abr50-a1c.1>,
+        wsbc:abr50-a,
+        wsbi:abr50-a1a,
         wsbit:junkie-3,
-        wsbw:abr40-a8 ;
-    void:feature <http://www.w3.org/ns/formats/JSON-LD> ;
-    void:rootResource wsbc:abr40 ;
-    void:uriRegexPattern "^https://wsburroughs\\.link/(?P<class>.+)/(?P<id>.+)" ;
+        wsbw:abr50-a1 ;
+    void:feature <http://www.w3.org/ns/formats/JSON-LD>,
+        <http://www.w3.org/ns/formats/N-Quads>,
+        <http://www.w3.org/ns/formats/N-Triples>,
+        <http://www.w3.org/ns/formats/RDF_XML>,
+        <http://www.w3.org/ns/formats/TriG>,
+        <http://www.w3.org/ns/formats/Turtle> ;
+    void:rootResource wsbc:abr50 ;
+    void:uriRegexPattern "^https://wsburroughs\\.link/data/(?P<class>[^/]+)/(?P<id>.+)$" ;
+    void:uriSpace "https://wsburroughs.link/data/" ;
     void:vocabulary bf:,
+        <http://id.loc.gov/ontologies/bflc/>,
         dcterms:,
-        arm: ;
+        skos:,
+        <http://www.w3.org/ns/prov#>,
+        <https://w3id.org/arm/activity/ontology/0.1/>,
+        arm:,
+        <https://w3id.org/arm/custodial_history/ontology/0.1/>,
+        <https://wsburroughs.link/vocab/> ;
     foaf:homepage wsb: .
 
 wsbc:abr40-b a bf:Classification ;

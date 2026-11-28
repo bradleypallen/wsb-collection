@@ -387,7 +387,7 @@ def test_a_string_that_is_not_a_name_has_no_address(client):
 
 def test_the_home_page_counts_the_names_of_each_apart(app_client):
     text = app_client.get("/", headers={"Accept": BROWSER}).text
-    assert re.search(r'<a href="/data/Agent">20\d people and publishers</a>', text)
+    assert re.search(r'<a href="/data/Agent">20\d agents</a>: people, publishers', text)
     assert re.search(r"[78]\d\d publishers and authors and 2\d\d places named in them", text)
 
 
@@ -411,6 +411,47 @@ def test_a_limitation_series_has_an_address_and_lists_its_copies(client, out):
     assert index["ghost-of-chance-1"]["series"] == []
     # The edition's own page names its series.
     assert "abr50-i14a.numbered-174" in client.get("/data/Instance/abr50-i14a.ttl").text
+
+
+def test_a_state_and_a_later_printing_have_addresses_and_list_their_copies(client, out):
+    wsbv, bf = st.PREFIXES["wsbv"], st.PREFIXES["bf"]
+    state = URIRef(st.BASE + "/data/State/abr50-a1c.1")
+    g = turtle(client.get("/data/State/abr50-a1c.1.ttl"))
+    assert URIRef(wsbv + "State") in set(g.objects(state, URIRef(st.PREFIXES["rdf"] + "type")))
+    assert str(g.value(state, URIRef(wsbv + "point"))) == ".50¢ cover price"
+    assert g.value(state, URIRef(wsbv + "subdivisionOf")) == URIRef(st.BASE + "/data/Instance/abr50-a1c")
+    assert (URIRef(st.BASE + "/data/Item/junkie-4"), URIRef(wsbv + "inState"), state) in g      # the way back
+    printing = turtle(client.get("/data/Impression/abr50-a1c.1973.ttl"))
+    assert str(printing.value(URIRef(st.BASE + "/data/Impression/abr50-a1c.1973"), URIRef(bf + "originDate"))) == "1973"
+    # Which copies of an edition are in which state, and what tells the states apart.
+    rows = ask(client, """SELECT ?item ?n ?point WHERE {
+        ?item wsbv:inState ?s . ?s wsbv:subdivisionOf <%s/data/Instance/abr50-a1c> ; wsbv:ordinal ?n ; wsbv:point ?point
+        } ORDER BY ?n""" % st.BASE)
+    assert [(r["item"].rsplit("/", 1)[-1], r["n"]) for r in rows] == [("junkie-4", "1"), ("junkie-5", "2")]
+    # The copy's own document carries the record of why, and bf:itemOf still names the edition alone.
+    doc = turtle(client.get("/data/Item/junkie-6.ttl"))
+    why = URIRef(st.BASE + "/data/Evidence/junkie-6/impression-1")
+    assert str(doc.value(why, URIRef(wsbv + "sourceQuote"))) == "third printing"
+    assert list(doc.objects(URIRef(st.BASE + "/data/Item/junkie-6"), URIRef(bf + "itemOf"))) \
+        == [URIRef(st.BASE + "/data/Instance/abr50-a1c")]
+    records = json.loads((out / "build" / "publish" / "search-index.json").read_text(encoding="utf-8"))
+    index = {r["path"].rsplit("/", 1)[-1]: r for r in records}
+    assert index["junkie-6"]["impression"][0]["path"] == "/data/Impression/abr50-a1c.1973"
+    assert index["junkie-4"]["state"][0]["label"] == "Junkie (A1c): 1st state" and index["junkie-3"]["state"] == []
+    # The edition's page names what its notes tell apart, and each class has a list.
+    edition = client.get("/data/Instance/abr50-a1c.ttl").text
+    assert "abr50-a1c.1970" in edition and "abr50-a1c.2" in edition
+    for cls in ("Impression", "Issue", "State", "Variant"):
+        assert client.get(f"/data/{cls}.ttl").status_code == 200, cls
+    # The vocabulary says where each term comes from.
+    term = turtle(client.get("/vocab/State.ttl"))
+    assert "Tanselle" in str(term.value(URIRef(wsbv + "State"), URIRef(st.PREFIXES["skos"] + "scopeNote")))
+
+
+def test_the_home_page_counts_what_the_notes_tell_apart(app_client):
+    text = app_client.get("/", headers={"Accept": BROWSER}).text
+    assert re.search(r'<a href="/data/Impression">1\d\d later printings</a>, <a href="/data/Issue">\d+ issues</a>, '
+                     r'<a href="/data/State">\d+ states</a> and <a href="/data/Variant">\d+ variants</a>', text)
 
 
 def test_addresses_published_under_the_word_unit_still_answer(client):
@@ -439,6 +480,35 @@ def test_addresses_published_under_the_word_unit_still_answer(client):
 def test_the_home_page_counts_the_series(app_client):
     text = app_client.get("/", headers={"Accept": BROWSER}).text
     assert re.search(r'<a href="/data/Series">1\d\d limitation series</a> read from its notes, 3\d copies', text)
+
+
+def test_the_dataset_description_says_what_the_dataset_now_is(client):
+    g = turtle(client.get("/.well-known/void"))
+    void, dataset = "http://rdfs.org/ns/void#", URIRef(st.BASE + "/")
+    value = lambda s, p: g.value(s, URIRef(void + p))  # noqa: E731
+    assert "Anything But Routine" in str(g.value(dataset, URIRef(DCT + "description")))
+    assert URIRef("https://escholarship.org/uc/item/61h5s0mr") in set(g.objects(dataset, URIRef(DCT + "source")))
+    # Every example and root resource it names resolves, and the address pattern fits them.
+    pattern = re.compile(str(value(dataset, "uriRegexPattern")))
+    examples = list(g.objects(dataset, URIRef(void + "exampleResource"))) + [value(dataset, "rootResource")]
+    assert len(examples) >= 7
+    for example in examples:
+        assert pattern.match(str(example)), example
+        assert client.get(str(example)[len(st.BASE):] + ".ttl").status_code == 200, example
+    # The numbers are counted from the data, and the parts it names are described in the same document.
+    layers = [x for x in g.objects(dataset, URIRef(void + "subset")) if str(x).startswith(st.GRAPHS)]
+    assert int(value(dataset, "triples")) == sum(int(value(layer, "triples")) for layer in layers)
+    counts = {str(value(part, "class")).rsplit("/", 1)[-1]: int(value(part, "entities"))
+              for part in g.objects(dataset, URIRef(void + "classPartition"))}
+    assert counts["Item"] == 320 and counts["LimitationSeries"] > 100 and counts["Agent"] > 800
+    assert counts["Impression"] > 150 and counts["State"] >= 6 and counts["Variant"] > 10
+    assert counts["Issue"] == counts["LimitationSeries"] + 9          # a limitation series is an issue
+    linksets = list(g.subjects(URIRef(st.PREFIXES["rdf"] + "type"), URIRef(void + "Linkset")))
+    assert linksets and all(value(ls, "linkPredicate") and int(value(ls, "triples")) > 0 for ls in linksets)
+    assert URIRef(st.PREFIXES["wsbv"]) in set(g.objects(dataset, URIRef(void + "vocabulary")))
+    # The bibliography's own description says what has been reviewed.
+    book = str(g.value(URIRef(st.BASE + "/abr50"), URIRef(DCT + "description")))
+    assert "publication statements were then read" in book and "have not been reviewed" not in book
 
 
 def test_page_title_is_the_name_not_a_blank_node(app_client):
