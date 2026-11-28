@@ -8,6 +8,7 @@
   /dumps/...                 one Turtle file per layer, and everything as N-Quads and TriG
   /search-index.json         one record per item, for a browse interface
   /static/...                thumbnails
+  /item-summary-report       the old Datasette report's address, redirected to the item list
 
 The store is loaded into memory from the layer files at start-up. There is no update
 path: the store object is never written after loading, updates are refused before
@@ -20,6 +21,7 @@ import html
 import json
 import logging
 import re
+import sys
 import time
 import urllib.parse
 from pathlib import Path
@@ -129,7 +131,7 @@ code,textarea{{font:13px ui-monospace,monospace}}textarea{{width:100%}}nav a{{ma
 <a href="/sparql">SPARQL</a></nav>{body}</body></html>"""
 
 
-def resource_html(node, quads, path, static_dir):
+def _resource(node, quads, path, static_dir):
     by_subject = {}
     for q in quads:
         by_subject.setdefault(q.subject, {}).setdefault(q.predicate, [])
@@ -137,12 +139,13 @@ def resource_html(node, quads, path, static_dir):
             by_subject[q.subject][q.predicate].append(q.object)
     own = by_subject.get(node, {})
     names = [o.value for p, os in own.items() if p.value.endswith(("/title", "#label")) for o in os]
-    title = names[0] if names else compact(node.value)
+    title = names[0] if names else node.value.rsplit("/", 1)[-1] or compact(node.value)
     slug = node.value.rsplit("/", 1)[-1]
     thumb = ""
     if "/data/Item/" in node.value and (Path(static_dir) / "thumbnail" / f"{slug}.jpg").exists():
         thumb = f'<img src="/static/thumbnail/{html.escape(slug)}.jpg" alt="">'
-    others = [s for s in by_subject if s != node and isinstance(s, ox.NamedNode)]
+    others = [s for s in by_subject if s != node and isinstance(s, ox.NamedNode)
+              and not all(p in st.NAME_PREDICATES for p in by_subject[s])]
     sections = "".join(
         f'<h3><a href="{html.escape(href(s.value))}">{html.escape(compact(s.value))}</a></h3>'
         + subject_html(s, by_subject) for s in sorted(others, key=lambda s: s.value))
@@ -152,6 +155,16 @@ def resource_html(node, quads, path, static_dir):
     body = (f"{thumb}<h1>{html.escape(title)}</h1><p><code>{html.escape(node.value)}</code><br>As data: {formats}</p>"
             f"{subject_html(node, by_subject)}"
             + (f"<h2>Related statements</h2>{sections}" if sections else ""))
+    return title, body, alternates
+
+
+def resource_parts(node, quads, path, static_dir):
+    title, body, _ = _resource(node, quads, path, static_dir)
+    return title, body
+
+
+def resource_html(node, quads, path, static_dir):
+    title, body, alternates = _resource(node, quads, path, static_dir)
     return page(title, body, alternates)
 
 
@@ -170,15 +183,44 @@ SELECT ?signer (COUNT(DISTINCT ?item) AS ?copies) WHERE {
 
 
 # ------------------------------------------------------------------- the application
-def create_app(root=".", static_dir=None, built_dir=None, log_path=None):
+def shell_page(shell, title, fallback, jsonld=None, status=200, headers=None):
+    """The built web application's index.html, made useful before its script runs: the
+    page title, a plain rendering of the resource inside the root element (replaced when
+    the application mounts) and the resource's data as a JSON-LD island."""
+    doc = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(title)}</title>", shell, count=1, flags=re.S)
+    if jsonld:
+        island = jsonld.decode("utf-8").replace("</", "<\\/")
+        doc = doc.replace("</head>", f'<script type="application/ld+json">{island}</script></head>', 1)
+    doc = doc.replace('<div id="root"></div>', f'<div id="root"><div class="fallback">{fallback}</div></div>', 1)
+    return Response(doc, status_code=status, media_type="text/html", headers=headers)
+
+
+def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir=None):
     root = Path(root)
     static_dir = Path(static_dir) if static_dir else root / "static"
     built_dir = Path(built_dir) if built_dir else root / "build" / "publish"
+    web_dir = Path(web_dir) if web_dir else root / "web" / "dist"
     store = st.load(root)
+    shell_file = web_dir / "index.html"
+    cached = {"mtime": None, "text": None}
+
+    def current_shell():
+        """The built application's index.html, or None if it has not been built. Re-read when
+        it changes, so a rebuild (which renames the script and stylesheet) needs no restart."""
+        try:
+            mtime = shell_file.stat().st_mtime
+        except OSError:
+            return None
+        if mtime != cached["mtime"]:
+            cached.update(mtime=mtime, text=shell_file.read_text(encoding="utf-8"))
+        return cached["text"]
 
     if log_path:                                    # one JSON line per request, for later analysis
-        Path(log_path).parent.mkdir(parents=True, exist_ok=True)
-        handler = logging.FileHandler(log_path, encoding="utf-8")
+        if str(log_path) == "-":                    # a container's log collector reads standard output
+            handler = logging.StreamHandler(sys.stdout)
+        else:
+            Path(log_path).parent.mkdir(parents=True, exist_ok=True)
+            handler = logging.FileHandler(log_path, encoding="utf-8")
         handler.setFormatter(logging.Formatter("%(message)s"))
         log.addHandler(handler)
         log.setLevel(logging.INFO)
@@ -225,6 +267,9 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None):
         accept = params.get("format") or request.headers.get("accept")
         if not query:
             if negotiate(accept, ["text/html", "text/turtle"], "text/turtle") == "text/html":
+                shell = current_shell()
+                if shell:
+                    return shell_page(shell, "SPARQL · wsburroughs.link", SPARQL_FORM)
                 return Response(page("SPARQL endpoint", SPARQL_FORM), media_type="text/html")
             return rdf_response(st.describe(store, st.DATASET), "text/turtle")
         request.state.query = query
@@ -250,6 +295,11 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None):
         location = f"{path}.{'html' if media == 'text/html' else RDF_TYPES[media][1]}"
         headers = {"Vary": "Accept", "Content-Location": location}
         if media == "text/html":
+            shell = current_shell()
+            if shell:
+                title, body = resource_parts(node, quads, path, static_dir)
+                return shell_page(shell, f"{title} · wsburroughs.link", body,
+                                  st.serialize(quads, ox.RdfFormat.JSON_LD), headers=headers)
             return Response(resource_html(node, quads, path, static_dir), media_type="text/html", headers=headers)
         return rdf_response(quads, media, headers=headers)
 
@@ -261,10 +311,15 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None):
             path, ext = stem, suffix
         accept = request.headers.get("accept")
         node = ox.NamedNode(st.BASE + path)
-        quads = st.describe(store, node)
+        quads = st.describe(store, node, labels=True)
         if not quads and path.count("/") == 2 and path.startswith("/data/"):      # /data/{Class}
             quads = st.members(store, st.BASE + path + "/")
         if not quads:
+            wants_html = not ext and negotiate(accept, ["text/html", "text/turtle"], "text/turtle") == "text/html"
+            shell = current_shell() if wants_html else None
+            if shell:                                # let the application say so, with its navigation
+                return shell_page(shell, "Not found · wsburroughs.link",
+                                  f"<p>Nothing is known about {html.escape(node.value)}.</p>", status=404)
             return PlainTextResponse(f"Nothing is known about <{node.value}>.\n", 404)
         return offer(path, ext, accept, quads, node)
 
@@ -273,6 +328,11 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None):
         quads = st.describe(store, st.DATASET)
         if negotiate(accept, ["text/html"] + list(RDF_TYPES), "text/html") != "text/html":
             return offer("/index", None, accept, quads, st.DATASET)
+        shell = current_shell()
+        if shell:
+            return shell_page(shell, "The William S. Burroughs Collection of Bradley P. Allen",
+                              "<p>A catalogue of a collection of works by and about William S. Burroughs, "
+                              "published as linked data.</p>")
         sizes = "".join(f"<tr><th><a href='/dumps/{n}.ttl'>{n}</a></th><td>{c:,} triples</td>"
                         f"<td>{html.escape(st.LAYER_TITLES[n])}</td></tr>" for n, c in st.sizes(store).items())
         body = (f"<h1>The William S. Burroughs Collection of Bradley P. Allen</h1>"
@@ -282,6 +342,15 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None):
                 f"Dataset description: <a href='/.well-known/void'>VoID</a>. "
                 f"Item index for interfaces: <a href='/search-index.json'>search-index.json</a>.</p>")
         return Response(page("wsburroughs.link", body), media_type="text/html")
+
+    async def app_page(request):                    # routes that exist only in the web application
+        shell = current_shell()
+        if not shell:
+            return PlainTextResponse("The web application is not built: run `npm run build` in web/.\n", 404)
+        return shell_page(shell, "The William S. Burroughs Collection of Bradley P. Allen", "")
+
+    async def old_report(request):                  # the Datasette site's one custom page
+        return RedirectResponse("/", 302)
 
     async def void(request):
         return rdf_response(st.describe(store, st.DATASET), "text/turtle")
@@ -306,6 +375,10 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None):
         Route("/graph/{name}", graph_dump),
         Mount("/static", StaticFiles(directory=static_dir, check_dir=False)),
         Mount("/dumps", StaticFiles(directory=built_dir / "dumps", check_dir=False)),
+        Mount("/assets", StaticFiles(directory=web_dir / "assets", check_dir=False)),
+        Route("/about", app_page),
+        Route("/item-summary-report", old_report),
+        Route("/item-summary-report/", old_report),
         Route("/{path:path}", resource),
     ]
     app = Starlette(routes=routes, middleware=[

@@ -105,13 +105,18 @@ def evidence_prefix(node):
     return None
 
 
-def describe(store, node):
+MATCHES = BASE + "/data/Match/"
+NAME_PREDICATES = [ox.NamedNode(PREFIXES["rdfs"] + "label"), ox.NamedNode(PREFIXES["dc"] + "title")]
+
+
+def describe(store, node, labels=False):
     """The document served at a resource's URI, as quads.
 
     Outgoing statements, followed through blank nodes (SPARQL DESCRIBE stops at the
     first blank node, which here would drop every note, title and publication
     statement). For an item, also the evidence nodes minted under it. Incoming
-    statements from named resources, so a reader can navigate back.
+    statements from named resources, so a reader can navigate back. With labels, the
+    names of the resources mentioned, so the document can be displayed on its own.
     """
     own = evidence_prefix(node)
     seen, out, stack = set(), [], [node]
@@ -125,6 +130,8 @@ def describe(store, node):
         if isinstance(q.subject, ox.NamedNode):
             out.append(q)
             follow(q.subject)
+            if q.subject.value.startswith(MATCHES):      # how each outbound link was made
+                stack.append(q.subject)
     while stack:
         n = stack.pop()
         if n in seen:
@@ -133,13 +140,18 @@ def describe(store, node):
         for q in store.quads_for_pattern(n, None, None, None):
             out.append(q)
             follow(q.object)
+    if labels:
+        mentioned = {t for q in out for t in (q.subject, q.object) if isinstance(t, ox.NamedNode)}
+        for m in sorted(mentioned - seen, key=lambda t: t.value):
+            for p in NAME_PREDICATES:
+                out += list(store.quads_for_pattern(m, p, None, None))
     return list(dict.fromkeys(out))
 
 
 def members(store, class_iri_prefix):
     """Resources whose URI starts with the prefix, with type and name, for a class listing."""
     quads = []
-    names = (ox.NamedNode(PREFIXES["rdfs"] + "label"), ox.NamedNode(PREFIXES["dc"] + "title"))
+    names = NAME_PREDICATES
     for q in store.quads_for_pattern(None, RDF_TYPE, None, None):
         s = q.subject
         if isinstance(s, ox.NamedNode) and s.value.startswith(class_iri_prefix) \
@@ -203,7 +215,9 @@ def search_index(store, root):
             "id": r["item"], "path": "/data/Item/" + slug, "title": r["title"], "date": r["date"],
             "note": r["note"], "instance": r["instance"], "classification": [],
             "thumbnail": f"/static/thumbnail/{slug}.jpg" if (thumbs / f"{slug}.jpg").exists() else None,
-            "publishers": [], "places": [], "contributors": [], "signed_by": [], "evidence": [],
+            "year": int(r["date"][:4]) if r["date"] and r["date"][:4].isdigit() else None,
+            "publishers": [], "places": [], "contributors": [], "signed_by": [], "owners": [],
+            "features": [], "copy_types": [],
         })
         if r["classLabel"] and r["classLabel"] not in rec["classification"]:
             rec["classification"].append(r["classLabel"])
@@ -221,12 +235,18 @@ def search_index(store, root):
         ?c bf:agent/rdfs:label ?value }""")
     collect("signed_by", """SELECT ?item ?value WHERE {
         ?item arma:hasActivity ?a . ?a a arma:SignerActivity ; bf:agent/rdfs:label ?value }""")
-    collect("evidence", """SELECT DISTINCT ?item ?value WHERE {
-        GRAPH wsbg:evidence { ?e prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?q ; a ?t }
-        ?item a bf:Item . FILTER(?t != rdf:Statement)
-        BIND(REPLACE(STR(?t), "^.*[/#]", "") AS ?value) }""")
+    collect("owners", """SELECT ?item ?value WHERE {
+        ?item armc:hasCustodialHistory/bf:hasPart/arma:hasActivity ?a .
+        ?a a armc:OwnerActivity ; bf:agent/rdfs:label ?value }""")
+    # An evidence node is named after the facet it records: .../Evidence/{item}/{facet}-{n}
+    collect("features", """SELECT DISTINCT ?item ?value WHERE {
+        GRAPH wsbg:evidence { ?e prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?q }
+        ?item a bf:Item . BIND(REPLACE(STR(?e), "^.*/([a-z_]+)-[0-9]+$", "$1") AS ?value) }""")
+    collect("copy_types", """SELECT ?item ?value WHERE {
+        GRAPH wsbg:evidence { ?e a rdf:Statement ; rdf:subject ?item ; wsbv:sourceQuote ?q ; rdfs:label ?value } }""")
     for rec in items.values():
-        for field in ("classification", "publishers", "places", "contributors", "signed_by", "evidence"):
+        for field in ("classification", "publishers", "places", "contributors", "signed_by", "owners",
+                      "features", "copy_types"):
             rec[field].sort()
     return sorted(items.values(), key=lambda r: (r["date"] or "", r["id"]))
 
@@ -250,7 +270,7 @@ def build(root, out_dir=None):
     report = {
         "quads": len(store), "graphs": sizes(store), "items_indexed": len(index),
         "items_with_thumbnail": sum(1 for r in index if r["thumbnail"]),
-        "items_with_evidence": sum(1 for r in index if r["evidence"]),
+        "items_with_evidence": sum(1 for r in index if r["features"]),
         "files": {str(p.relative_to(out_dir)): p.stat().st_size
                   for p in sorted(out_dir.rglob("*")) if p.is_file() and p.name != "build_report.json"},
     }

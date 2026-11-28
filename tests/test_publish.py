@@ -156,3 +156,74 @@ def test_negotiate_prefers_the_highest_q_and_falls_back_to_the_default():
     assert negotiate(None, offers, "text/turtle") == "text/turtle"
     assert negotiate("application/pdf", offers, "text/turtle") == "text/turtle"
     assert negotiate("text/*", offers, "text/turtle") == "text/html"
+
+
+# ---- the web application's shell
+SHELL = ('<!doctype html><html><head><title>placeholder</title></head>'
+         '<body><div id="root"></div><script type="module" src="/assets/app.js"></script></body></html>')
+
+
+@pytest.fixture(scope="module")
+def app_client(out, tmp_path_factory):
+    """The service with a built web application present (a stand-in index.html)."""
+    web = tmp_path_factory.mktemp("web")
+    (web / "assets").mkdir()
+    (web / "index.html").write_text(SHELL, encoding="utf-8")
+    (web / "assets" / "app.js").write_text("// app", encoding="utf-8")
+    return TestClient(create_app(out, static_dir=REPO / "static", web_dir=web))
+
+
+def test_browser_gets_the_application_with_the_resource_inside(app_client):
+    r = app_client.get(ITEM, headers={"Accept": BROWSER})
+    assert r.status_code == 200 and "/assets/app.js" in r.text
+    assert "<title>Naked Lunch · wsburroughs.link</title>" in r.text
+    assert "Grove Press" in r.text                                   # readable before any script runs
+    island = r.text.split('<script type="application/ld+json">')[1].split("</script>")[0]
+    assert any(n["@id"] == st.BASE + ITEM for n in json.loads(island))
+
+
+def test_application_does_not_change_what_programs_get(app_client):
+    assert app_client.get(ITEM, headers={"Accept": "text/turtle"}).headers["content-type"].startswith("text/turtle")
+    assert app_client.get(ITEM + ".jsonld").headers["content-type"].startswith("application/ld+json")
+    assert app_client.get("/sparql", params={"query": COUNT_ITEMS}).json()["results"]["bindings"]
+    assert app_client.get("/assets/app.js").text == "// app"
+
+
+def test_application_routes_and_missing_resources(app_client):
+    for path in ("/", "/about", "/sparql"):
+        r = app_client.get(path, headers={"Accept": BROWSER})
+        assert r.status_code == 200 and "/assets/app.js" in r.text
+    r = app_client.get("/data/Item/no-such-item", headers={"Accept": BROWSER})
+    assert r.status_code == 404 and "/assets/app.js" in r.text       # the app explains, with its navigation
+    assert app_client.get("/data/Item/no-such-item", headers={"Accept": "text/turtle"}).status_code == 404
+
+
+def test_json_ld_island_cannot_close_its_script_element(app_client):
+    r = app_client.get("/data/Item/a-descriptive-catalogue-of-the-2", headers={"Accept": BROWSER})
+    island = r.text.split('<script type="application/ld+json">')[1].split("</script>")[0]
+    assert "</" not in island and json.loads(island)
+
+
+def test_documents_name_the_resources_they_mention(client):
+    g = turtle(client.get("/data/Instance/abr40-a2b.ttl"))
+    labels = {str(o) for o in g.objects(URIRef(st.BASE + "/data/Agent/grove-press"), None)}
+    assert "Grove Press" in labels
+
+
+def test_agent_document_says_how_its_links_were_made(client):
+    text = client.get("/data/Role/author.ttl").text
+    assert "exactMatch" in text and "static role table" in text
+
+
+def test_index_records_evidence_facets_for_filtering(client, out):
+    index = json.loads((out / "build" / "publish" / "search-index.json").read_text(encoding="utf-8"))
+    record = next(r for r in index if r["id"].endswith("/a-descriptive-catalogue-of-the-2"))
+    assert {"signature", "inscription", "ownership"} <= set(record["features"])
+    assert record["copy_types"] == ["presentation copy"] and record["year"] == 1973
+    assert "Richard Aaron" in record["owners"]
+
+
+def test_old_summary_report_address_redirects_to_the_item_list(client):
+    for path in ("/item-summary-report", "/item-summary-report/"):
+        r = client.get(path, follow_redirects=False)
+        assert r.status_code == 302 and r.headers["location"] == "/"

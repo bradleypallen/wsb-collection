@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-The William S. Burroughs Collection is a linked data project applying semantic web principles to descriptive bibliography: a hand-maintained RDF catalog of a personal collection (`data.ttl`), an enrichment pipeline that derives machine layers from it (`enrich/`), and a Datasette site published at wsburroughs.link.
+The William S. Burroughs Collection is a linked data project applying semantic web principles to descriptive bibliography: a hand-maintained RDF catalog of a personal collection (`data.ttl`), an enrichment pipeline that derives machine layers from it (`enrich/`), a linked data service over an embedded Oxigraph store (`publish/`) and a React interface to it (`web/`), published at wsburroughs.link.
 
 Software is MIT licensed; the data in `data.ttl` is CC BY-NC-SA 4.0 (`LICENSE_data`).
 
@@ -31,7 +31,16 @@ python -m enrich.audit . 30     # draw the fixed-seed accuracy sample into audit
 
 # Linked data service prototype (needs the layers written by `python -m enrich all`)
 python -m publish build         # dumps, VoID and the item index into build/publish/
-python -m publish serve         # SPARQL, resource URIs and dumps on http://127.0.0.1:8000
+python -m publish serve         # SPARQL, resource URIs, dumps and the web app on http://127.0.0.1:8000
+
+# Web application (web/, React + Vite + TypeScript). The service serves web/dist if it exists.
+cd web && npm ci
+npm test                        # vitest; one test: npx vitest run -t "round-trips a search"
+npm run build                   # type-check, then build into web/dist
+VITE_API_BASE=http://127.0.0.1:8000 npm run dev    # hot reload against a running service
+
+# Check a running copy of the service from the outside (local, or a Cloud Run candidate URL)
+python publish/smoke.py http://127.0.0.1:8000
 
 # Build and serve the Datasette site locally
 rdf-to-sqlite data.db data.ttl --format turtle --context context.json
@@ -44,7 +53,9 @@ datasette serve data.db --metadata metadata.json --template-dir=templates/ --sta
 
 `data.ttl` is edited by hand and is **read, never written** by any code. It describes `bf:Work` / `bf:Instance` / `bf:Item` resources (BIBFRAME plus the ARM ontologies) under `https://wsburroughs.link/data/{Work,Instance,Item,Classification}/`. Agents, places, roles and notes are blank nodes with `rdfs:label` / `rdf:value`; most copy-level description lives as free text in each item's `arm:DescriptiveNote`. Item slugs match the thumbnail filenames in `static/thumbnail/`.
 
-### Site
+### Datasette site (being replaced)
+
+Still what wsburroughs.link serves until a release or a promoted manual run of the Publish workflow moves traffic to the linked data service.
 
 `rdf-to-sqlite` turns the graph into SQLite using `context.json`: each RDF class becomes a table, and each multi-valued property becomes a `Class_property` join table (`subject`, `object`). `metadata.json` hides those join tables from the Datasette index, so a new property or class in the data usually needs a matching entry in both files. `templates/pages/item-summary-report.html` renders the summary report from an inline `sql()` call (the `datasette-template-sql` plugin), so its SQL depends on those generated table names.
 
@@ -72,20 +83,35 @@ Design rule throughout: **precision over recall** — anything uncertain is drop
 
 Regeneration is not byte-stable: `links.ttl` and `evidence.ttl` embed the run date, and the `titles` column of `reconciliation/entities.csv` reorders between runs. Expect that noise in diffs.
 
-### Linked data service (`publish/`, prototype)
+### Linked data service (`publish/`)
 
-A candidate replacement for the Datasette site; nothing deploys it yet. One Starlette process embeds an in-memory Oxigraph store (`pyoxigraph`), loaded at start-up from the layer files with **one named graph per layer** (`https://wsburroughs.link/graph/{data,links,evidence,vocab,meta}`).
+The replacement for the Datasette site, deployed by the Publish workflow. One Starlette process embeds an in-memory Oxigraph store (`pyoxigraph`), loaded at start-up from the layer files with **one named graph per layer** (`https://wsburroughs.link/graph/{data,links,evidence,vocab,meta}`).
 
 - `store.py` — loads the graphs, describes a resource, writes dumps and `search-index.json`. Resource documents are built by `describe()`, not SPARQL `DESCRIBE`, because the latter stops at blank nodes and would drop every note and publication statement. An item's document also includes the evidence nodes minted under it.
-- `app.py` — `/sparql` (queries only), content negotiation and extensions (`.ttl`, `.nt`, `.jsonld`, `.rdf`, `.trig`, `.nq`, `.html`) on `/data/...` and `/vocab/...`, `/.well-known/void`, `/dumps/`. The request path is mapped onto `https://wsburroughs.link`, so the dataset's own URIs resolve on any host. The HTML it renders is a placeholder for a future React interface.
+- `app.py` — `/sparql` (queries only), content negotiation and extensions (`.ttl`, `.nt`, `.jsonld`, `.rdf`, `.trig`, `.nq`, `.html`) on `/data/...` and `/vocab/...`, `/.well-known/void`, `/dumps/`. The request path is mapped onto `https://wsburroughs.link`, so the dataset's own URIs resolve on any host.
+- HTML responses: if `web/dist/index.html` exists, the service returns that application shell with the page title, a plain rendering of the resource inside `<div id="root">` and the resource as a JSON-LD island; otherwise it returns the plain rendering alone. `web/index.html` must keep `<div id="root"></div>` exactly, because the service replaces that string.
 - The endpoint is read-only by construction: update requests are refused before parsing, and `SERVICE` is refused because pyoxigraph would otherwise make outbound requests on a caller's behalf. Keep both refusals if the query handler changes.
 - Requests are logged as JSON lines to `build/publish/access.log`.
 
+### Web application (`web/`)
+
+A React single-page app that is a client of the service above and owns the HTML for the same paths (`/`, `/data/...`, `/vocab/...`, `/sparql`, `/about`), so routes in `src/App.tsx` and in `publish/app.py` have to stay in step.
+
+- **Three data sources, no others.** `search-index.json` (every item, loaded once; search and facets run in memory in `src/search.ts`), the resource's own JSON-LD document (`fetchDoc` requests `{path}.jsonld`; `src/rdf.ts` reads the flat expanded JSON-LD pyoxigraph emits), and SPARQL for anything across resources (related items, class lists). Adding a field to browse or filter on means adding it to `search_index()` in `publish/store.py` first.
+- Item pages highlight the passages of the descriptive note that evidence nodes quote, using `wsbv:sourceOffset` and `wsbv:sourceQuote`.
+- Links to the dataset's own IRIs are router links; links to a format (`.ttl`, `.jsonld`) are plain anchors because they leave the app for the service.
+- An effect must not return an expression's value (`useEffect(() => window.scrollTo(0, 0))` crashed navigation); use a block body.
+- Avoid directory names the root `.gitignore` swallows (`lib/`, `build/`, `dist/`, `bin/`, `env/`).
+
+### Container (`Dockerfile`)
+
+Two stages: Node builds `web/dist`; Python installs the enrich and publish requirements, runs `python -m enrich all` (offline, so `reconciliation/matches.csv` and `overrides.csv` as committed decide the links) and `python -m publish build`, then starts `python -m publish serve --host 0.0.0.0 --no-build --log -` as a non-root user on `$PORT`. A failed validation fails the image build. Nothing is written at run time. `.dockerignore` is an allowlist: a new top-level file or directory the image needs must be added both there and to a `COPY` line.
+
 ### CI (`.github/workflows/`)
 
-- **Test** — push/PR to `main`, Python 3.9: flake8 then bare `pytest`. Keep `enrich/` compatible with 3.9.
+- **Test** — push/PR to `main`. Python 3.9: flake8 then bare `pytest`; keep `enrich/` and `publish/` compatible with 3.9. Node 22: `npm ci`, `npm test`, `npm run build` in `web/`.
 - **Enrich** — manual dispatch, Python 3.11: runs the pipeline (online by default), then commits `links.ttl`, `evidence.ttl`, `reconciliation/` and `extractions/`.
-- **Publish** — on release: reruns the tests, builds `data.db` from `data.ttl` alone and deploys to Cloud Run with `datasette publish cloudrun`. The enriched layers are not published; `ENRICH.md` lists the workflow and template changes that would be needed.
+- **Publish** — on release, or by hand: runs the Test workflow's jobs, then `gcloud run deploy --source .` builds the `Dockerfile` with Cloud Build and deploys a revision of the `wsb-collection` service **with no traffic**, tagged `candidate`. `publish/smoke.py` checks the candidate's own URL; only if it passes is traffic moved (`update-traffic --to-latest`). A manual run stops after the check unless `promote` is ticked. This replaced the `datasette publish cloudrun` deployment; `metadata.json`, `templates/`, `context.json` and the Datasette entries in `requirements.txt` are kept only as a way back.
 
 ## Untracked scratch files
 

@@ -125,3 +125,6 @@ dmypy.json
 
 # enrichment pipeline build artifacts
 build/
+
+# web application
+node_modules/
