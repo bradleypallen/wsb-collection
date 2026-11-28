@@ -11,8 +11,9 @@ Software is MIT licensed; the data in `data.ttl` is CC BY-NC-SA 4.0 (`LICENSE_da
 ## Commands
 
 ```bash
-# Dependencies. requirements.txt covers the site; the enrich pipeline and its tests also need pyshacl.
-pip install -r requirements.txt -r requirements-enrich.txt
+# Dependencies. requirements.txt covers the Datasette site; the enrich pipeline needs pyshacl;
+# the linked data service needs pyoxigraph and starlette.
+pip install -r requirements.txt -r requirements-enrich.txt -r requirements-publish.txt
 pip install datasette-template-sql   # needed locally for the item summary report page
 
 # Tests. Always pass tests/ — see "Untracked scratch files" below.
@@ -28,7 +29,11 @@ python -m enrich all            # offline: collapse, extract, verify, emit, vali
 python -m enrich all --online   # the same, plus Wikidata reconciliation
 python -m enrich.audit . 30     # draw the fixed-seed accuracy sample into audit_sample.csv
 
-# Build and serve the site locally
+# Linked data service prototype (needs the layers written by `python -m enrich all`)
+python -m publish build         # dumps, VoID and the item index into build/publish/
+python -m publish serve         # SPARQL, resource URIs and dumps on http://127.0.0.1:8000
+
+# Build and serve the Datasette site locally
 rdf-to-sqlite data.db data.ttl --format turtle --context context.json
 datasette serve data.db --metadata metadata.json --template-dir=templates/ --static static:static/
 ```
@@ -66,6 +71,15 @@ Which files are which:
 Design rule throughout: **precision over recall** — anything uncertain is dropped and logged with a reason, not queued for review.
 
 Regeneration is not byte-stable: `links.ttl` and `evidence.ttl` embed the run date, and the `titles` column of `reconciliation/entities.csv` reorders between runs. Expect that noise in diffs.
+
+### Linked data service (`publish/`, prototype)
+
+A candidate replacement for the Datasette site; nothing deploys it yet. One Starlette process embeds an in-memory Oxigraph store (`pyoxigraph`), loaded at start-up from the layer files with **one named graph per layer** (`https://wsburroughs.link/graph/{data,links,evidence,vocab,meta}`).
+
+- `store.py` — loads the graphs, describes a resource, writes dumps and `search-index.json`. Resource documents are built by `describe()`, not SPARQL `DESCRIBE`, because the latter stops at blank nodes and would drop every note and publication statement. An item's document also includes the evidence nodes minted under it.
+- `app.py` — `/sparql` (queries only), content negotiation and extensions (`.ttl`, `.nt`, `.jsonld`, `.rdf`, `.trig`, `.nq`, `.html`) on `/data/...` and `/vocab/...`, `/.well-known/void`, `/dumps/`. The request path is mapped onto `https://wsburroughs.link`, so the dataset's own URIs resolve on any host. The HTML it renders is a placeholder for a future React interface.
+- The endpoint is read-only by construction: update requests are refused before parsing, and `SERVICE` is refused because pyoxigraph would otherwise make outbound requests on a caller's behalf. Keep both refusals if the query handler changes.
+- Requests are logged as JSON lines to `build/publish/access.log`.
 
 ### CI (`.github/workflows/`)
 

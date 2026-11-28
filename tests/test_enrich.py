@@ -1,36 +1,14 @@
 """Tests for the enrichment pipeline. Run from the repository root: pytest tests/test_enrich.py"""
-import shutil
 from pathlib import Path
 
-import pytest
 from rdflib import BNode, Graph, RDF
 
-from enrich import entities, evidence, extract, links, validate, verify
+from enrich import extract, validate, verify
 from enrich import reconcile as rc
 from enrich.common import BF, BFLC
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data.ttl"
-
-
-@pytest.fixture(scope="session")
-def out(tmp_path_factory):
-    """Run the offline pipeline into a scratch directory, so tests never touch the repo."""
-    out = tmp_path_factory.mktemp("enrich")
-    for name in ("vocab.ttl", "shapes.ttl"):
-        shutil.copy(REPO / name, out / name)
-    for folder, names in (("reconciliation", ["roles.csv"]),
-                          ("extractions", ["llm.jsonl", "aliases.csv", "refuted.json"])):
-        (out / folder).mkdir()
-        for name in names:
-            if (REPO / folder / name).exists():
-                shutil.copy(REPO / folder / name, out / folder / name)
-    entities.build(DATA, out)
-    extract.run(DATA, out)
-    verify.run(DATA, out)
-    evidence.build(DATA, out)
-    links.build(out)
-    return out
 
 
 def test_source_still_parses():
