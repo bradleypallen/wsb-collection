@@ -29,6 +29,9 @@ env:
   # The SPARQL endpoint is public. A flood of queries should make the site slow, not
   # expensive: Cloud Run would otherwise keep starting instances to absorb it.
   MAX_INSTANCES: 2
+  # Seconds one request may hold an instance. Queries are answered or refused within 20
+  # seconds by the service itself, and the largest download is under 4 MB.
+  REQUEST_TIMEOUT: 60
 
 jobs:
   test:
@@ -51,7 +54,7 @@ jobs:
       run: |
         gcloud run deploy "$SERVICE" --source . \
           --project "$PROJECT" --region "$REGION" --platform managed \
-          --allow-unauthenticated --max-instances "$MAX_INSTANCES" \
+          --allow-unauthenticated --max-instances "$MAX_INSTANCES" --timeout "$REQUEST_TIMEOUT" \
           --no-traffic --tag candidate --quiet
     - name: Check the candidate
       run: |
