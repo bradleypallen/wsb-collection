@@ -16,6 +16,9 @@ const CITATION = NS.dcterms + "bibliographicCitation";
 // Words for statements whose property name alone would mislead.
 const OUTGOING_WORDS: Record<string, string> = { [REPLACES]: "replaces (numbered in version 4.0)" };
 const FROM_BIBLIOGRAPHY = /^\/data\/(Work|Instance)\/abr50-/;
+const UNIT = /^\/data\/Unit\//;
+const SOURCE_NOTE = NS.wsbv + "sourceNote";
+const SOURCE_QUOTE = NS.wsbv + "sourceQuote";
 
 // Every way an item can be connected to another resource, with a word for the connection.
 // One query serves agents, places, works, editions, sections and rare-book terms.
@@ -33,6 +36,7 @@ SELECT DISTINCT ?item ?rel WHERE {
   UNION { ?item bf:itemOf/dcterms:replaces? <${iri}> . BIND("copy of this edition" AS ?rel) }
   UNION { ?item bf:itemOf/dcterms:replaces?/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
   UNION { ?item bf:itemOf/dcterms:replaces?/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
+  UNION { ?item wsbv:belongsToUnit <${iri}> . BIND("copy in this series" AS ?rel) }
   UNION { ?item bf:genreForm <${iri}> . BIND("described with this term" AS ?rel) }
   UNION { ?item bf:heldBy <${iri}> . BIND("holder" AS ?rel) }
   UNION {
@@ -245,6 +249,17 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
             by a language model and kept only where it is found there word for word; the imprint and the other fields
             were split by rule and have not been reviewed.
           </p>
+        )}
+        {UNIT.test(path) && g.text(iri, SOURCE_NOTE) && (
+          <>
+            <p className="citation">{g.text(iri, SOURCE_NOTE)}</p>
+            <p className="muted">
+              A group of copies within an edition, read by rule from the note above in Brian E. C. Schottlaender’s{" "}
+              <Link to="/abr50">Anything But Routine 5.0</Link>, where it says “{g.text(iri, SOURCE_QUOTE)}”. The bibliography
+              gives the series no number of its own. A copy is listed here when its own note gives a number or letter
+              that picks out this series and no other.
+            </p>
+          </>
         )}
         {replacedBy.length > 0 && (
           <p>

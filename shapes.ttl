@@ -55,6 +55,29 @@ wsbs:NewAgent a sh:NodeShape ;
     sh:targetSubjectsOf wsbv:mintedFrom ;
     sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] .
 
+# A limitation series says how many copies, how they are marked, and which edition it divides.
+wsbs:LimitationSeries a sh:NodeShape ;
+    sh:targetClass wsbv:LimitationSeries ;
+    sh:property [ sh:path wsbv:seriesSize ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path wsbv:designationScheme ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "arabic numerals" "letters" "roman numerals" ) ] ;
+    sh:property [ sh:path wsbv:subdivisionOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path wsbv:establishedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path wsbv:sourceNote ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# A copy is tied to a unit only with a record of why.
+wsbs:UnitAssignment a sh:NodeShape ;
+    sh:targetClass wsbv:UnitAssignment ;
+    sh:property [ sh:path wsbv:assigns ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path wsbv:toUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wsbv:LimitationSeries ] ;
+    sh:property [ sh:path wsbv:assignmentBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "stated" "observed" ) ] .
+
+wsbs:UnitMember a sh:NodeShape ;
+    sh:targetSubjectsOf wsbv:belongsToUnit ;
+    sh:property [ sh:path wsbv:belongsToUnit ; sh:maxCount 1 ; sh:class wsbv:LimitationSeries ] ;
+    sh:property [ sh:path [ sh:inversePath wsbv:assigns ] ; sh:minCount 1 ; sh:class wsbv:UnitAssignment ] .
+
 # Every outbound link has a record of how it was made.
 wsbs:Match a sh:NodeShape ;
     sh:targetClass wsbv:Match ;

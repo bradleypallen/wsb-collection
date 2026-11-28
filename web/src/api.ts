@@ -28,6 +28,8 @@ export interface IndexItem {
   features: string[];
   copy_types: string[];
   abr50: BibEntry[];
+  // The limitation series the copy belongs to, where its note picks out exactly one.
+  series: { path: string; label: string }[];
 }
 
 let indexPromise: Promise<IndexItem[]> | undefined;

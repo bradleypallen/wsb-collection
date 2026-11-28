@@ -10,12 +10,12 @@
 
 <https://wsburroughs.link/vocab/> a owl:Ontology ;
     dcterms:title "wsburroughs.link local vocabulary" ;
-    rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl) where BIBFRAME and the ARM ontologies have no term. Each term records the gap it fills, so the list doubles as a set of findings about copy-level description." .
+    rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl, units.ttl) where BIBFRAME and the ARM ontologies have no term. Each term records the gap it fills, so the list doubles as a set of findings about copy-level description." .
 
 # ---- provenance of machine assertions ---------------------------------------
 wsbv:sourceQuote a owl:DatatypeProperty ;
     rdfs:label "source quote" ;
-    rdfs:comment "The exact passage of the item's descriptive note that an assertion was read from. Always a verbatim substring of that note." .
+    rdfs:comment "The exact passage of the item's descriptive note that an assertion was read from. Always a verbatim substring of that note. For a unit read from the bibliography, a verbatim substring of the note given in wsbv:sourceNote." .
 wsbv:sourceOffset a owl:DatatypeProperty ;
     rdfs:label "source offset" ; rdfs:range xsd:integer ;
     rdfs:comment "Character offset of wsbv:sourceQuote within the note." .
@@ -42,7 +42,7 @@ wsbv:designationType a owl:DatatypeProperty ;
     rdfs:comment "number | letter | roman | unnumbered." .
 wsbv:seriesSize a owl:DatatypeProperty ;
     rdfs:label "series size" ; rdfs:range xsd:integer ;
-    rdfs:comment "The size of the series the copy is numbered within: the N of 'number 22 of N'." ;
+    rdfs:comment "The size of the series the copy is numbered within: the N of 'number 22 of N'. On a wsbv:LimitationSeries, the number of copies in the series." ;
     skos:scopeNote "Deliberately not called edition size: one edition often contains several series (26 lettered copies within an edition of 226), so this is not promoted to the Instance." .
 wsbv:statedEditionSize a owl:DatatypeProperty ;
     rdfs:label "stated edition size" ; rdfs:range xsd:integer ;
@@ -68,6 +68,48 @@ wsbv:LaidInNote a owl:Class ; rdfs:subClassOf bf:Note ;
 wsbv:DealerDescription a owl:Class ; rdfs:subClassOf bf:Note ;
     rdfs:label "Dealer description" ;
     rdfs:comment "A bookseller's or bibliographer's description of this copy, quoted in the collector's note and attributed with prov:wasAttributedTo." .
+
+# ---- units below the bibliography entry -------------------------------------
+wsbv:BibliographicUnit a owl:Class ; rdfs:subClassOf bf:Instance ;
+    rdfs:label "Bibliographic unit" ;
+    rdfs:comment "A group of copies that a bibliographer tells apart below an entry of the bibliography: an issue, a limitation series, a state." ;
+    skos:scopeNote "Gap: BIBFRAME and ARM have nothing between Instance and Item, so a copy's issue or series can only be said in a note. Only limitation series are minted so far; states, issues defined by binding, variants and later printings are not." .
+wsbv:LimitationSeries a owl:Class ; rdfs:subClassOf wsbv:BibliographicUnit ;
+    rdfs:label "Limitation series" ;
+    rdfs:comment "The copies of an edition that carry a number or a letter: '100 numbered copies signed by Burroughs', '26 lettered copies'. What a copy's 'Z of 26' is one of." .
+wsbv:subdivisionOf a owl:ObjectProperty ;
+    rdfs:label "subdivision of" ; rdfs:domain wsbv:BibliographicUnit ;
+    rdfs:comment "Every copy of this unit is also a copy of the edition, or broader unit, named." ;
+    skos:scopeNote "Gap: bf:partOf and bf:hasPart describe components of a resource, not subsets of its copies." .
+wsbv:unitLevel a owl:ObjectProperty ;
+    rdfs:label "unit level" ; rdfs:domain wsbv:BibliographicUnit ;
+    rdfs:comment "The analytical level of the unit. A limitation series is an issue: copies planned as a distinct group for sale." .
+wsbv:Issue a skos:Concept ;
+    rdfs:label "issue" ;
+    rdfs:comment "A group of copies of an edition planned as a distinct unit for sale: its own binding, paper or limitation." .
+wsbv:designationScheme a owl:DatatypeProperty ;
+    rdfs:label "designation scheme" ; rdfs:domain wsbv:LimitationSeries ;
+    rdfs:comment "How the copies of the series are marked: arabic numerals | letters | roman numerals." .
+wsbv:issuedSigned a owl:DatatypeProperty ;
+    rdfs:label "issued signed" ; rdfs:range xsd:boolean ; rdfs:domain wsbv:LimitationSeries ;
+    rdfs:comment "The passage that states the series says its copies are signed. Absent means the passage does not say, not that they are unsigned." .
+wsbv:establishedBy a owl:ObjectProperty ;
+    rdfs:label "established by" ; rdfs:domain wsbv:BibliographicUnit ;
+    rdfs:comment "The source that tells this unit apart. For a series read from a note in Anything But Routine 5.0, that bibliography." .
+wsbv:sourceNote a owl:DatatypeProperty ;
+    rdfs:label "source note" ;
+    rdfs:comment "The whole note that wsbv:sourceQuote is a passage of, at wsbv:sourceOffset. Given where the note has no address of its own: a note on a bibliography entry is an unnamed node." .
+wsbv:belongsToUnit a owl:ObjectProperty ;
+    rdfs:label "belongs to unit" ; rdfs:range wsbv:BibliographicUnit ;
+    rdfs:comment "The copy is one of this unit's copies. Derived, never recorded by hand: the reason is a wsbv:UnitAssignment." ;
+    skos:scopeNote "bf:itemOf is left naming the edition. A copy tied to a unit here is tied on its own note's evidence, and the tie can be dropped without touching the catalogue." .
+wsbv:UnitAssignment a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Unit assignment" ;
+    rdfs:comment "Record of why a copy is tied to a unit: the copy, the unit, the basis, and the passage of the copy's note it rests on." .
+wsbv:assigns a owl:ObjectProperty ; rdfs:domain wsbv:UnitAssignment .
+wsbv:toUnit a owl:ObjectProperty ; rdfs:domain wsbv:UnitAssignment ; rdfs:range wsbv:BibliographicUnit .
+wsbv:assignmentBasis a owl:DatatypeProperty ; rdfs:domain wsbv:UnitAssignment ;
+    rdfs:comment "stated: the copy's note gives a number or letter and a series size that one series of its edition has, and no other. (observed, for a copy that shows a unit's distinguishing points, is not yet used.)" .
 
 # ---- reconciliation ----------------------------------------------------------
 wsbv:Match a owl:Class ; rdfs:subClassOf prov:Entity ;

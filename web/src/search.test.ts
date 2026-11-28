@@ -7,7 +7,7 @@ function item(over: Partial<IndexItem>): IndexItem {
   return {
     id: "x", path: "/data/Item/x", title: "Untitled", date: null, year: null, note: null, instance: null,
     classification: [], thumbnail: null, publishers: [], places: [], contributors: [], signed_by: [],
-    owners: [], features: [], copy_types: [], abr50: [], ...over,
+    owners: [], features: [], copy_types: [], abr50: [], series: [], ...over,
   };
 }
 
