@@ -85,7 +85,7 @@ function haystack(item: IndexItem) {
   if (!h) {
     const title = ` ${fold(item.title)} `;
     const rest = [item.note ?? "", item.date ?? "", ...item.publishers, ...item.places, ...item.contributors,
-      ...item.signed_by, ...item.owners, ...item.copy_types];
+      ...item.signed_by, ...item.owners, ...item.copy_types, ...item.abr50.map((e) => e.number)];
     h = { title, all: `${title}${fold(rest.join(" "))} ` };
     haystacks.set(item, h);
   }

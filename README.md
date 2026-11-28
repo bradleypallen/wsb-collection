@@ -13,6 +13,7 @@ The collection is published at [https://wsburroughs.link](https://wsburroughs.li
 - **Browse and search** the items, with filters for decade, publisher, place, signer, former owner and what is recorded about each copy.
 - **Item pages** show the collector's note with the passages highlighted from which each structured fact (signature, inscription, limitation, former owner, condition) was read.
 - **People, publishers, places and works** have their own pages, linked to Wikidata, VIAF, the Library of Congress and ISNI where a match was found.
+- **The bibliography**: every entry of Brian E. C. Schottlaender's [*Anything But Routine* 5.0](https://escholarship.org/uc/item/61h5s0mr) has a page with its citation as printed, whether or not the collection holds a copy, and each copy is shown with the number its edition has there.
 
 ### The data
 Every identifier beginning `https://wsburroughs.link/data/` resolves. A browser gets a page; a program asking for RDF gets Turtle, JSON-LD, N-Triples, RDF/XML or TriG. Adding `.ttl` or `.jsonld` to an address picks a format by hand.
@@ -25,7 +26,7 @@ curl -H "Accept: text/turtle" https://wsburroughs.link/data/Item/naked-lunch-1
 - **Downloads**: everything as [N-Quads](https://wsburroughs.link/dumps/all.nq) or [TriG](https://wsburroughs.link/dumps/all.trig), and one Turtle file per layer.
 - **Description**: the dataset, its endpoint and its layers are described in [VoID](https://wsburroughs.link/.well-known/void).
 
-The description written by hand (`data.ttl`) is kept apart from what programs derive from it. Each layer is a named graph: the bibliographic description, the links to other datasets, the copy-level evidence read from item notes, and the local vocabulary. Every derived fact quotes the passage it was read from, and every outbound link records how it was made. Links marked *close* are plausible but unconfirmed, and may be wrong.
+The description written by hand (`data.ttl`) is kept apart from what programs derive from it. Each layer is a named graph: the bibliographic description, the links to other datasets, the copy-level evidence read from item notes, the local vocabulary, and the bibliography (*Anything But Routine* 5.0). Every derived fact quotes the passage it was read from, and every outbound link records how it was made. Links marked *close* are plausible but unconfirmed, and may be wrong.
 
 ### Architecture
 
@@ -35,6 +36,7 @@ flowchart LR
     wikidata[("Wikidata")] -.-> enrich
     enrich --> layers["layers<br/>data, links, evidence, vocab"]
     layers --> service["publish/<br/>Oxigraph store + HTTP service"]
+    abr["bibliography/abr50.ttl<br/>Anything But Routine 5.0"] --> service
     service --> sparql["SPARQL endpoint"]
     service --> uris["resolvable identifiers<br/>HTML or RDF"]
     service --> dumps["downloads and VoID"]
@@ -42,6 +44,8 @@ flowchart LR
 ```
 
 **Source.** `data.ttl` is the catalogue itself, written by hand. It describes works, editions and the items in the collection with [BIBFRAME](https://www.loc.gov/bibframe/) and the [Art and Rare Materials](https://github.com/Art-and-Rare-Materials-BF-Ext/arm) ontologies. No program writes to it.
+
+**Bibliography** (`bibliography/`). Every entry of *Anything But Routine* 5.0 as works and editions, made by program from the text of the bibliography and published as a layer of its own. Each edition keeps its citation as printed; the fields beside it were split by rule and have not been reviewed. Each edition also names the version 4.0 number it replaces. The catalogue records copies against 4.0 numbers, so that link is how a copy reaches its entry in 5.0, and why every 4.0 address still resolves. [bibliography/README.md](bibliography/README.md) describes the model, the crosswalk between the two versions and what is not yet done.
 
 **Enrichment** (`enrich/`). A pipeline derives everything else from the source, and can be rerun at any time:
 
@@ -68,5 +72,5 @@ python -m publish serve
 ```
 
 ### License
-The software in this repository is made available under an [MIT License](https://github.com/bradleypallen/wsb-collection/blob/252e149277d7657007dc6ba8335c681938070012/LICENSE). The data contained in `data.ttl` is separately made available under a
+The software in this repository is made available under an [MIT License](https://github.com/bradleypallen/wsb-collection/blob/252e149277d7657007dc6ba8335c681938070012/LICENSE). The data contained in `data.ttl`, and the rendering of *Anything But Routine* 5.0 in `bibliography/` (derived from a work Brian E. C. Schottlaender published under the same licence), are separately made available under a
 [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://github.com/bradleypallen/wsb-collection/blob/252e149277d7657007dc6ba8335c681938070012/LICENSE_data).

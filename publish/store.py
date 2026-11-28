@@ -4,6 +4,7 @@
   <https://wsburroughs.link/graph/links>     links.ttl
   <https://wsburroughs.link/graph/evidence>  evidence.ttl
   <https://wsburroughs.link/graph/vocab>     vocab.ttl
+  <https://wsburroughs.link/graph/abr50>     bibliography/abr50.ttl (Anything But Routine 5.0)
   <https://wsburroughs.link/graph/meta>      generated here: endpoint, dumps and graph sizes
 
 Keeping the layers apart lets a consumer query the hand-made description alone, or
@@ -25,13 +26,19 @@ LAYERS = {                                   # layer name -> file, relative to t
     "links": "links.ttl",
     "evidence": "evidence.ttl",
     "vocab": "vocab.ttl",
+    "abr50": "bibliography/abr50.ttl",
 }
 LAYER_TITLES = {
     "data": "Bibliographic description, with one URI per agent, place and role",
     "links": "Links from agents, places and roles to Wikidata and authority files",
     "evidence": "Copy-level facts read from item notes, each quoting its source",
     "vocab": "Local vocabulary used by the machine-generated layers",
+    "abr50": "Every entry of Schottlaender's Anything But Routine 5.0, rendered from its text by rule",
 }
+# A layer that is a rendering of a published source says so, and points at its own description.
+LAYER_SOURCES = {"abr50": BASE + "/abr50"}
+BIBLIOGRAPHY = "abr50"                       # the layer holding the bibliography items are matched to
+BIBLIOGRAPHY_ID_SOURCE = "Schottlaender v5.0"
 
 PREFIXES = {k: str(v) for k, v in ENRICH_PREFIXES.items()}
 PREFIXES.update({
@@ -66,7 +73,8 @@ def load(root):
     for name, rel in LAYERS.items():
         path = root / rel
         if not path.exists():
-            raise FileNotFoundError(f"{path} is missing; run `python -m enrich all` first")
+            hint = "it is part of the repository" if rel.startswith("bibliography/") else "run `python -m enrich all` first"
+            raise FileNotFoundError(f"{path} is missing; {hint}")
         store.load(path=str(path), format=ox.RdfFormat.TURTLE, to_graph=graph(name))
     store.extend(meta_quads(store))
     return store
@@ -93,6 +101,8 @@ def meta_quads(store):
             ox.Quad(layer, ox.NamedNode(VOID + "triples"), ox.Literal(str(count), datatype=XSD_INTEGER), g),
             ox.Quad(layer, ox.NamedNode(VOID + "dataDump"), ox.NamedNode(f"{BASE}/dumps/{name}.ttl"), g),
         ]
+        if name in LAYER_SOURCES:
+            quads.append(ox.Quad(layer, ox.NamedNode(DCT + "source"), ox.NamedNode(LAYER_SOURCES[name]), g))
     return quads
 
 
@@ -217,7 +227,7 @@ def search_index(store, root):
             "thumbnail": f"/static/thumbnail/{slug}.jpg" if (thumbs / f"{slug}.jpg").exists() else None,
             "year": int(r["date"][:4]) if r["date"] and r["date"][:4].isdigit() else None,
             "publishers": [], "places": [], "contributors": [], "signed_by": [], "owners": [],
-            "features": [], "copy_types": [],
+            "features": [], "copy_types": [], "abr50": [],
         })
         if r["classLabel"] and r["classLabel"] not in rec["classification"]:
             rec["classification"].append(r["classLabel"])
@@ -244,11 +254,61 @@ def search_index(store, root):
         ?item a bf:Item . BIND(REPLACE(STR(?e), "^.*/([a-z_]+)-[0-9]+$", "$1") AS ?value) }""")
     collect("copy_types", """SELECT ?item ?value WHERE {
         GRAPH wsbg:evidence { ?e a rdf:Statement ; rdf:subject ?item ; wsbv:sourceQuote ?q ; rdfs:label ?value } }""")
+    for item, entries in bibliography_entries(store).items():
+        if item in items:
+            items[item]["abr50"] = entries
     for rec in items.values():
         for field in ("classification", "publishers", "places", "contributors", "signed_by", "owners",
                       "features", "copy_types"):
             rec[field].sort()
     return sorted(items.values(), key=lambda r: (r["date"] or "", r["id"]))
+
+
+def bibliography_entries(store):
+    """For each item, the edition(s) of the current bibliography that its edition became.
+
+    data.ttl records each copy against an edition numbered as in version 4.0. The
+    bibliography layer says which 4.0 edition each of its own replaces, so the step from
+    a copy to its 5.0 number is two hops and nothing is copied into either file.
+    """
+    out = {}
+    rows = select(store, f"""
+        SELECT ?item ?edition ?number ?title WHERE {{
+          GRAPH wsbg:data {{ ?item a bf:Item ; bf:itemOf ?old }}
+          GRAPH wsbg:{BIBLIOGRAPHY} {{
+            ?edition dcterms:replaces ?old ; rdfs:label ?title ;
+                     bf:identifiedBy [ bf:source "{BIBLIOGRAPHY_ID_SOURCE}" ; rdf:value ?number ] }}
+        }} ORDER BY ?item ?edition""")
+    for r in rows:
+        entry = {"path": r["edition"][len(BASE):], "number": r["number"], "title": r["title"]}
+        if entry not in out.setdefault(r["item"], []):
+            out[r["item"]].append(entry)
+    return out
+
+
+def bibliography_report(store):
+    """What the bibliography layer holds and how far the collection is matched to it. Written
+    into build_report.json so a build that loses matches can be told from one that did not."""
+    def count(query):
+        return int(select(store, query)[0]["n"])
+    g = f"GRAPH wsbg:{BIBLIOGRAPHY}"
+    held = {r["old"] for r in select(
+        store, "SELECT DISTINCT ?old WHERE { GRAPH wsbg:data { ?item a bf:Item ; bf:itemOf ?old } }")}
+    matched = {r["old"] for r in select(store, f"""SELECT DISTINCT ?old WHERE {{
+        GRAPH wsbg:data {{ ?item a bf:Item ; bf:itemOf ?old }} {g} {{ ?new dcterms:replaces ?old }} }}""")}
+    several = select(store, f"""SELECT ?old (COUNT(DISTINCT ?new) AS ?n) WHERE {{
+        GRAPH wsbg:data {{ ?item a bf:Item ; bf:itemOf ?old }} {g} {{ ?new dcterms:replaces ?old }}
+        }} GROUP BY ?old HAVING (COUNT(DISTINCT ?new) > 1)""")
+    return {
+        "works": count(f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Work . FILTER(isIRI(?s)) }} }}"),
+        "editions": count(f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Instance }} }}"),
+        "editions_replacing_an_earlier_number": count(
+            f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Instance ; dcterms:replaces ?old }} }}"),
+        "held_editions": len(held),
+        "held_editions_matched": len(matched),
+        "held_editions_unmatched": sorted(u.rsplit("/", 1)[-1] for u in held - matched),
+        "held_editions_with_several_successors": sorted(r["old"].rsplit("/", 1)[-1] for r in several),
+    }
 
 
 def build(root, out_dir=None):
@@ -271,6 +331,8 @@ def build(root, out_dir=None):
         "quads": len(store), "graphs": sizes(store), "items_indexed": len(index),
         "items_with_thumbnail": sum(1 for r in index if r["thumbnail"]),
         "items_with_evidence": sum(1 for r in index if r["features"]),
+        "items_in_bibliography": sum(1 for r in index if r["abr50"]),
+        "bibliography": bibliography_report(store),
         "files": {str(p.relative_to(out_dir)): p.stat().st_size
                   for p in sorted(out_dir.rglob("*")) if p.is_file() and p.name != "build_report.json"},
     }

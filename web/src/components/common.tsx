@@ -1,13 +1,16 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { API, type IndexItem } from "../api";
-import { compact, pathOf, type Graph, type Term } from "../rdf";
+import { bibliographyNumber, compact, pathOf, type Graph, type Term } from "../rdf";
 import { FEATURE_LABELS } from "../search";
 import type { Loaded } from "../hooks";
 
 /** A link to a resource: a route change for the dataset's own IRIs, a new tab for others. */
 export function Ref({ iri, children, graph }: { iri: string; children?: ReactNode; graph?: Graph }) {
-  const text = children ?? graph?.label(iri) ?? compact(iri);
+  // Editions of one work share its title, so a work or edition is named with its number too.
+  const number = bibliographyNumber(iri);
+  const name = graph?.label(iri) ?? compact(iri);
+  const text = children ?? (number ? `${number} · ${name}` : name);
   const path = pathOf(iri);
   if (path) return <Link to={path}>{text}</Link>;
   return (

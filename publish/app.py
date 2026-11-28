@@ -145,7 +145,9 @@ def _resource(node, quads, path, static_dir):
         if q.object not in by_subject[q.subject][q.predicate]:
             by_subject[q.subject][q.predicate].append(q.object)
     own = by_subject.get(node, {})
-    names = [o.value for p, os in own.items() if p.value.endswith(("/title", "#label")) for o in os]
+    # Literals only: bf:title also ends in "/title", and its value is a blank node, not a name.
+    names = [o.value for p, os in sorted(own.items(), key=lambda kv: not kv[0].value.endswith("#label"))
+             if p.value.endswith(("/title", "#label")) for o in os if isinstance(o, ox.Literal)]
     title = names[0] if names else node.value.rsplit("/", 1)[-1] or compact(node.value)
     slug = node.value.rsplit("/", 1)[-1]
     thumb = ""
@@ -177,7 +179,8 @@ def resource_html(node, quads, path, static_dir):
 
 SPARQL_FORM = """<h1>SPARQL endpoint</h1>
 <p>Queries only. The default graph is the union of all layers; use <code>GRAPH</code> to pick one
-(<code>wsbg:data</code>, <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:vocab</code>, <code>wsbg:meta</code>).</p>
+(<code>wsbg:data</code>, <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:vocab</code>,
+<code>wsbg:abr50</code>, <code>wsbg:meta</code>).</p>
 <form method="get" action="/sparql"><textarea name="query" rows="14">PREFIX bf: &lt;http://id.loc.gov/ontologies/bibframe/&gt;
 PREFIX arma: &lt;https://w3id.org/arm/activity/ontology/0.1/&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -232,20 +235,41 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         log.addHandler(handler)
         log.setLevel(logging.INFO)
 
-    # What the collection holds, counted once: the store never changes after loading. A reader
-    # without scripts (a crawler, a text fetcher) sees this on the home page instead of an empty shell.
-    counted = {r["class"]: int(r["n"]) for r in st.select(store, """
-        SELECT ?class (COUNT(DISTINCT ?s) AS ?n) WHERE {
-          VALUES ?class { bf:Item bf:Work bf:Instance bf:Agent bf:Place bf:Role }
-          ?s a ?class . FILTER(isIRI(?s)) } GROUP BY ?class""")}
-    kinds = [("Item", "items"), ("Work", "works"), ("Instance", "editions"),
-             ("Agent", "people and publishers"), ("Place", "places of publication"), ("Role", "roles")]
+    # What is published, counted once: the store never changes after loading. A reader without
+    # scripts (a crawler, a text fetcher) sees this on the home page instead of an empty shell.
+    # The collection and the bibliography are counted apart: both describe works and editions,
+    # and one number for the two would say nothing about either.
+    def count(pattern):
+        return int(st.select(store, f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {pattern} }}")[0]["n"])
+
+    book = f"GRAPH wsbg:{st.BIBLIOGRAPHY}"
+    counts = {
+        "items": count("GRAPH wsbg:data { ?s a bf:Item }"),
+        "matched": count(f"GRAPH wsbg:data {{ ?s a bf:Item ; bf:itemOf ?old }} {book} {{ ?new dcterms:replaces ?old }}"),
+        "entries": count(f"{book} {{ ?s a bf:Work . FILTER(isIRI(?s)) }}"),
+        "editions": count(f"{book} {{ ?s a bf:Instance }}"),
+        "old_works": count("GRAPH wsbg:data { ?s a bf:Work }"),
+        "old_editions": count("GRAPH wsbg:data { ?s a bf:Instance }"),
+        "agents": count("?s a bf:Agent . FILTER(isIRI(?s))"),
+        "places": count("?s a bf:Place . FILTER(isIRI(?s))"),
+        "roles": count("?s a bf:Role . FILTER(isIRI(?s))"),
+    }
     summary_html = (
-        "<p>A catalogue of a collection of works by and about William S. Burroughs, published as linked data.</p><ul>"
-        + "".join(f'<li><a href="/data/{cls}">{counted.get(st.PREFIXES["bf"] + cls, 0):,} {word}</a></li>'
-                  for cls, word in kinds)
-        + '</ul><p><a href="/sparql">SPARQL endpoint</a> · <a href="/dumps/all.nq">Download everything (N-Quads)</a> · '
-          '<a href="/.well-known/void">Dataset description (VoID)</a></p>')
+        "<p>A catalogue of a collection of works by and about William S. Burroughs, published as linked data, "
+        "together with every entry of Brian E. C. Schottlaender's bibliography <i>Anything But Routine</i>, "
+        "version 5.0.</p>"
+        f'<h2>The collection</h2><ul><li><a href="/data/Item">{counts["items"]:,} items</a>, '
+        f'{counts["matched"]:,} of them matched to an edition in the bibliography</li>'
+        f'<li><a href="/data/Agent">{counts["agents"]:,} people and publishers</a></li>'
+        f'<li><a href="/data/Place">{counts["places"]:,} places of publication</a></li>'
+        f'<li><a href="/data/Role">{counts["roles"]:,} roles</a></li></ul>'
+        f'<h2>The bibliography</h2><ul><li><a href="/data/Work">{counts["entries"]:,} entries</a> and '
+        f'<a href="/data/Instance">{counts["editions"]:,} editions</a> in '
+        f'<a href="/abr50"><i>Anything But Routine</i> 5.0</a>, each with its citation as printed</li>'
+        f'<li>{counts["old_works"]:,} works and {counts["old_editions"]:,} editions described earlier under their '
+        "version 4.0 numbers, each linked to the entry that replaces it</li></ul>"
+        '<p><a href="/sparql">SPARQL endpoint</a> · <a href="/dumps/all.nq">Download everything (N-Quads)</a> · '
+        '<a href="/.well-known/void">Dataset description (VoID)</a></p>')
 
     def rdf_response(quads, media_type, status=200, headers=None):
         fmt, _ = RDF_TYPES[media_type]

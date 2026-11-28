@@ -121,6 +121,14 @@ pre {
   color: var(--muted);
   margin: 0 0 0.3rem;
 }
+
+/* A bibliography entry as printed: the one field of a 5.0 record nothing was done to. */
+.citation {
+  margin: 0.4rem 0 0.6rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--rule);
+  font-size: 1.05rem;
+}
 .count {
   font: 0.85rem var(--sans);
   color: var(--muted);

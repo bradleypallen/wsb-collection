@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-The William S. Burroughs Collection is a linked data project applying semantic web principles to descriptive bibliography: a hand-maintained RDF catalog of a personal collection (`data.ttl`), an enrichment pipeline that derives machine layers from it (`enrich/`), a linked data service over an embedded Oxigraph store (`publish/`) and a React interface to it (`web/`), published at wsburroughs.link.
+The William S. Burroughs Collection is a linked data project applying semantic web principles to descriptive bibliography: a hand-maintained RDF catalog of a personal collection (`data.ttl`), a machine-made rendering of the bibliography the collection is identified against (`bibliography/abr50.ttl`), an enrichment pipeline that derives machine layers from the catalog (`enrich/`), a linked data service over an embedded Oxigraph store (`publish/`) and a React interface to it (`web/`), published at wsburroughs.link.
 
-Software is MIT licensed; the data in `data.ttl` is CC BY-NC-SA 4.0 (`LICENSE_data`).
+Software is MIT licensed; the data in `data.ttl` and `bibliography/` is CC BY-NC-SA 4.0 (`LICENSE_data`).
 
 ## Commands
 
@@ -53,6 +53,15 @@ datasette serve data.db --metadata metadata.json --template-dir=templates/ --sta
 
 `data.ttl` is edited by hand and is **read, never written** by any code. It describes `bf:Work` / `bf:Instance` / `bf:Item` resources (BIBFRAME plus the ARM ontologies) under `https://wsburroughs.link/data/{Work,Instance,Item,Classification}/`. Agents, places, roles and notes are blank nodes with `rdfs:label` / `rdf:value`; most copy-level description lives as free text in each item's `arm:DescriptiveNote`. Item slugs match the thumbnail filenames in `static/thumbnail/`.
 
+### Bibliography (`bibliography/`)
+
+`abr50.ttl` is every entry of Schottlaender's *Anything But Routine* 5.0 (1,600 works, 2,081 instances) under `…/data/{Work,Instance,Classification}/abr50-…`, in the same shape as `data.ttl` (blank-node agents and places). It was built outside this repository by the scripts in `bibliography/scripts/` from the two PDFs, which are not here; treat it as a delivered file, **read and never written**, like `data.ttl`. `bibliography/README.md` has the model, the 4.0 to 5.0 crosswalk and the list of what is not done.
+
+- Only the service reads it. `enrich` does not: its agents and places are not collapsed into entity URIs and have no links.
+- Each instance keeps its citation verbatim (`dcterms:bibliographicCitation`). The title, imprint and date were split from it by rule and are often wrong, so show the citation and the number, not the label, where it matters.
+- Items are **not** re-pointed. `data.ttl` records a copy against a 4.0 edition (`abr40-…`), and each 5.0 instance says which 4.0 instance it `dcterms:replaces`. A copy's 5.0 edition is therefore `bf:itemOf/^dcterms:replaces`, and a wrong `bf:itemOf` gives a wrong 5.0 number. Queries that go from items to works, editions or sections use `bf:itemOf/(^dcterms:replaces)?` so both records list the copy.
+- Version 4.0 uses G22, G23, G24 and C102 twice; the second use is `abr40-g22-2` and so on.
+
 ### Datasette site (being replaced)
 
 Still what wsburroughs.link serves until a release or a promoted manual run of the Publish workflow moves traffic to the linked data service.
@@ -74,6 +83,7 @@ Still what wsburroughs.link serves until a release or a promoted manual run of t
 
 Which files are which:
 
+- **Delivered, not regenerated here:** `bibliography/abr50.ttl` and the two CSVs beside it.
 - **Hand-maintained inputs:** `data.ttl`, `vocab.ttl` (local `wsbv:` terms, each recording the BIBFRAME/ARM gap it fills), `shapes.ttl`, `reconciliation/roles.csv`, `extractions/aliases.csv`, optional `reconciliation/overrides.csv`.
 - **Language-model / reviewer inputs, not reproducible by the code:** `extractions/llm.jsonl`, `extractions/refuted.json`, `extractions/review_misses.json`. New facets needing judgement are appended to `llm.jsonl` and go through the same verifier.
 - **Generated and committed:** `links.ttl`, `evidence.ttl`, `extractions/{rules,accepted,rejected}.jsonl`, `reconciliation/entities*.csv`.
@@ -85,9 +95,9 @@ Regeneration is not byte-stable: `links.ttl` and `evidence.ttl` embed the run da
 
 ### Linked data service (`publish/`)
 
-The replacement for the Datasette site, deployed by the Publish workflow. One Starlette process embeds an in-memory Oxigraph store (`pyoxigraph`), loaded at start-up from the layer files with **one named graph per layer** (`https://wsburroughs.link/graph/{data,links,evidence,vocab,meta}`).
+The replacement for the Datasette site, deployed by the Publish workflow. One Starlette process embeds an in-memory Oxigraph store (`pyoxigraph`), loaded at start-up from the layer files with **one named graph per layer** (`https://wsburroughs.link/graph/{data,links,evidence,vocab,abr50,meta}`). The `abr50` graph is `bibliography/abr50.ttl` as it is; it is five times the size of the rest together.
 
-- `store.py` — loads the graphs, describes a resource, writes dumps and `search-index.json`. Resource documents are built by `describe()`, not SPARQL `DESCRIBE`, because the latter stops at blank nodes and would drop every note and publication statement. An item's document also includes the evidence nodes minted under it.
+- `store.py` — loads the graphs, describes a resource, writes dumps, `search-index.json` and `build_report.json` (which records how many held editions are matched to the bibliography, and lists any that are not). Resource documents are built by `describe()`, not SPARQL `DESCRIBE`, because the latter stops at blank nodes and would drop every note and publication statement. An item's document also includes the evidence nodes minted under it.
 - `app.py` — `/sparql` (queries only), content negotiation and extensions (`.ttl`, `.nt`, `.jsonld`, `.rdf`, `.trig`, `.nq`, `.html`) on `/data/...` and `/vocab/...`, `/.well-known/void`, `/dumps/`. The request path is mapped onto `https://wsburroughs.link`, so the dataset's own URIs resolve on any host.
 - HTML responses: if `web/dist/index.html` exists, the service returns that application shell with the page title, a plain rendering of the resource inside `<div id="root">` and the resource as a JSON-LD island; otherwise it returns the plain rendering alone. `web/index.html` must keep `<div id="root"></div>` exactly, because the service replaces that string.
 - The endpoint is read-only by construction: update requests are refused before parsing, and `SERVICE` is refused because pyoxigraph would otherwise make outbound requests on a caller's behalf. Keep both refusals if the query handler changes.
@@ -97,6 +107,7 @@ The replacement for the Datasette site, deployed by the Publish workflow. One St
 
 A React single-page app that is a client of the service above and owns the HTML for the same paths (`/`, `/data/...`, `/vocab/...`, `/sparql`, `/about`), so routes in `src/App.tsx` and in `publish/app.py` have to stay in step.
 
+- Works and editions exist twice: under 4.0 numbers in the `data` graph and under 5.0 numbers in `abr50`. The class lists leave out a record that a later one replaces, the home page counts the two apart, and a query that counts per member starts from the items (a few hundred), not from the members (thousands): the earlier single query took three seconds once the bibliography was loaded.
 - **Three data sources, no others.** `search-index.json` (every item, loaded once; search and facets run in memory in `src/search.ts`), the resource's own JSON-LD document (`fetchDoc` requests `{path}.jsonld`; `src/rdf.ts` reads the flat expanded JSON-LD pyoxigraph emits), and SPARQL for anything across resources (related items, class lists). Adding a field to browse or filter on means adding it to `search_index()` in `publish/store.py` first.
 - Item pages highlight the passages of the descriptive note that evidence nodes quote, using `wsbv:sourceOffset` and `wsbv:sourceQuote`.
 - Links to the dataset's own IRIs are router links; links to a format (`.ttl`, `.jsonld`) are plain anchors because they leave the app for the service.
@@ -105,7 +116,7 @@ A React single-page app that is a client of the service above and owns the HTML 
 
 ### Container (`Dockerfile`)
 
-Two stages: Node builds `web/dist`; Python installs the enrich and publish requirements, runs `python -m enrich all` (offline, so `reconciliation/matches.csv` and `overrides.csv` as committed decide the links) and `python -m publish build`, then starts `python -m publish serve --host 0.0.0.0 --no-build --log -` as a non-root user on `$PORT`. A failed validation fails the image build. Nothing is written at run time. `.dockerignore` is an allowlist: a new top-level file or directory the image needs must be added both there and to a `COPY` line.
+Two stages: Node builds `web/dist`; Python installs the enrich and publish requirements, runs `python -m enrich all` (offline, so `reconciliation/matches.csv` and `overrides.csv` as committed decide the links) and `python -m publish build`, then starts `python -m publish serve --host 0.0.0.0 --no-build --log -` as a non-root user on `$PORT`. A failed validation fails the image build. Nothing is written at run time. Of `bibliography/` only `abr50.ttl` is copied in. `.dockerignore` is an allowlist: a new top-level file or directory the image needs must be added both there and to a `COPY` line.
 
 ### CI (`.github/workflows/`)
 

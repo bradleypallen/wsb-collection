@@ -1,5 +1,6 @@
 """Tests for the linked data service. Run from the repository root: pytest tests/test_publish.py"""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -261,3 +262,75 @@ def test_layer_dumps_are_served_as_turtle(client):
     assert client.get("/dumps/evidence.ttl").headers["content-type"].startswith("text/turtle")
     assert client.get("/dumps/all.nq").headers["content-type"].startswith("application/n-quads")
     assert client.get("/dumps/all.trig").headers["content-type"].startswith("application/trig")
+
+
+# ---- the bibliography layer (Anything But Routine 5.0)
+DCT = "http://purl.org/dc/terms/"
+A64B = st.BASE + "/data/Instance/abr50-a64b"         # Ghost of Chance, High Risk Books, 1995; A66b in 4.0
+
+
+def ask(client, query):
+    r = client.get("/sparql", params={"query": query}, headers={"Accept": "application/sparql-results+json"})
+    assert r.status_code == 200, r.text
+    return [{k: v["value"] for k, v in row.items()} for row in r.json()["results"]["bindings"]]
+
+
+def test_every_bibliography_entry_has_an_address_and_its_citation(client):
+    g = turtle(client.get("/data/Instance/abr50-a64b.ttl"))
+    assert "High Risk Books, 1995" in str(g.value(URIRef(A64B), URIRef(DCT + "bibliographicCitation")))
+    assert "The Wild Boys" in client.get("/data/Work/abr50-a26.ttl").text
+    n = ask(client, """SELECT (COUNT(DISTINCT ?w) AS ?works) (COUNT(DISTINCT ?i) AS ?editions) (COUNT(DISTINCT ?c) AS ?cited)
+        WHERE { GRAPH wsbg:abr50 {
+          { ?w a bf:Work . FILTER(isIRI(?w)) }
+          UNION { ?i a bf:Instance . OPTIONAL { ?i dcterms:bibliographicCitation ?x . BIND(?i AS ?c) } } } }""")[0]
+    assert (int(n["works"]), int(n["editions"])) == (1600, 2081)
+    assert n["cited"] == n["editions"]                # no edition without the entry as printed
+
+
+def test_version_4_numbers_still_resolve_and_name_their_successor(client):
+    old = URIRef(st.BASE + "/data/Instance/abr40-a66b")
+    assert (URIRef(A64B), URIRef(DCT + "replaces"), old) in turtle(client.get("/data/Instance/abr40-a66b.ttl"))
+    # A 4.0 number data.ttl never described is known only as something a 5.0 edition replaces.
+    bare = ask(client, """SELECT ?old WHERE { GRAPH wsbg:abr50 { ?new a bf:Instance ; dcterms:replaces ?old }
+        FILTER NOT EXISTS { GRAPH wsbg:data { ?old ?p ?o } } } ORDER BY ?old LIMIT 1""")[0]["old"]
+    r = client.get(bare[len(st.BASE):] + ".ttl")
+    assert r.status_code == 200 and "replaces" in r.text
+
+
+def test_items_are_matched_to_the_current_bibliography(client, out):
+    built = out / "build" / "publish"
+    records = json.loads((built / "search-index.json").read_text(encoding="utf-8"))
+    index = {r["path"].rsplit("/", 1)[-1]: r for r in records}
+    assert [(e["path"], e["number"]) for e in index["ghost-of-chance-2"]["abr50"]] == [("/data/Instance/abr50-a64b", "A64b")]
+    assert [e["number"] for e in index["the-nova-convention-1"]["abr50"]] == ["G89.2"]      # a numbered part
+    assert [e["number"] for e in index["the-retreat-diaries-1"]["abr50"]] == ["A34"]         # A35 in 4.0
+    # Every item recorded against an edition is matched, and the build says so for later runs.
+    assert all(bool(r["abr50"]) == bool(r["instance"]) for r in index.values())
+    report = json.loads((built / "build_report.json").read_text(encoding="utf-8"))["bibliography"]
+    assert report["held_editions_unmatched"] == [] and report["held_editions_matched"] == report["held_editions"]
+
+
+def test_a_copy_is_listed_under_the_edition_that_replaced_its_own(client):
+    found = ask(client, "SELECT ?item WHERE { ?item bf:itemOf/(^dcterms:replaces)? <%s> }" % A64B)
+    assert [r["item"] for r in found] == [st.BASE + "/data/Item/ghost-of-chance-2"]
+
+
+def test_bibliography_layer_is_described_and_dumped(client):
+    void = client.get("/.well-known/void").text
+    assert "graph/abr50" in void or "wsbg:abr50" in void
+    assert "escholarship.org/uc/item/61h5s0mr" in client.get("/abr50.ttl").text      # where it came from
+    assert client.get("/dumps/abr50.ttl").headers["content-type"].startswith("text/turtle")
+    assert client.get("/graph/abr50", follow_redirects=False).headers["location"] == "/dumps/abr50.ttl"
+
+
+def test_home_page_counts_the_bibliography_apart_from_the_collection(app_client):
+    text = app_client.get("/", headers={"Accept": BROWSER}).text
+    assert "277 of them matched" in text
+    assert '<a href="/data/Work">1,600 entries</a>' in text and '<a href="/data/Instance">2,081 editions</a>' in text
+    # The records made under 4.0 numbers are counted on their own; how many changes with data.ttl.
+    assert re.search(r"85 works and 33\d editions described earlier under their version 4\.0 numbers", text)
+
+
+def test_page_title_is_the_name_not_a_blank_node(app_client):
+    text = app_client.get("/data/Instance/abr50-a64b", headers={"Accept": BROWSER}).text
+    assert "<title>Ghost of Chance · wsburroughs.link</title>" in text

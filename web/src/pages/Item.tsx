@@ -148,6 +148,9 @@ function Edition({ g, instance, index, self }: { g: Graph; instance: string; ind
   const related = g.refs(instance, BF + "relatedTo");
   const copies = g.refs(instance, BF + "hasItem").filter((i) => i !== self);
   const byId = new Map(index.map((i) => [i.id, i]));
+  // Where this edition stands in the current bibliography. The record above is numbered as in
+  // version 4.0, which is what the collector's notes cite; most numbers moved in 5.0.
+  const current = byId.get(self)?.abr50 ?? [];
   const title = g.label(instance);
   const described = publications.length + contributions.length + identifiers.length + notes.length > 0;
   return (
@@ -193,10 +196,19 @@ function Edition({ g, instance, index, self }: { g: Graph; instance: string; ind
             </dd>
           </>
         )}
-        {identifiers.length > 0 && (
+        {identifiers.length + current.length > 0 && (
           <>
             <dt>Bibliographies</dt>
             <dd>
+              {current.map((e) => (
+                <div key={e.path}>
+                  Schottlaender v5.0{" "}
+                  <strong>
+                    <Link to={e.path}>{e.number}</Link>
+                  </strong>
+                  <span className="muted"> — the current bibliography</span>
+                </div>
+              ))}
               {identifiers.map((i) => (
                 <div key={i}>
                   {g.text(i, BF + "source")} <strong>{g.text(i, NS.rdf + "value")}</strong>

@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { IndexItem } from "./api";
+import { bibliographyNumber } from "./rdf";
 import { emptyFilters, facetCounts, filterItems, fold, fromParams, sortItems, toggle, toParams } from "./search";
 
 function item(over: Partial<IndexItem>): IndexItem {
   return {
     id: "x", path: "/data/Item/x", title: "Untitled", date: null, year: null, note: null, instance: null,
     classification: [], thumbnail: null, publishers: [], places: [], contributors: [], signed_by: [],
-    owners: [], features: [], copy_types: [], ...over,
+    owners: [], features: [], copy_types: [], abr50: [], ...over,
   };
 }
 
@@ -88,5 +89,23 @@ describe("address bar", () => {
   it("leaves defaults out and ignores an unknown sort", () => {
     expect(toParams(emptyFilters()).toString()).toBe("");
     expect(fromParams(new URLSearchParams("sort=sideways")).sort).toBe("date");
+  });
+});
+
+describe("bibliography numbers", () => {
+  it("finds a copy by the number its edition has in the current bibliography", () => {
+    const held = [
+      ...items,
+      item({ id: "d", title: "Ghost of Chance", abr50: [{ path: "/data/Instance/abr50-a64b", number: "A64b", title: "Ghost of Chance" }] }),
+    ];
+    expect(filterItems(held, withQuery("a64b")).map((i) => i.id)).toEqual(["d"]);
+  });
+
+  it("reads the number out of an address", () => {
+    expect(bibliographyNumber("https://wsburroughs.link/data/Instance/abr50-a64b")).toBe("A64b");
+    expect(bibliographyNumber("/data/Instance/abr50-g89.2")).toBe("G89.2");
+    expect(bibliographyNumber("/data/Work/abr50-b26-2")).toBe("B26-2");
+    expect(bibliographyNumber("/data/Instance/abr40-a66b")).toBe("A66b (4.0)");
+    expect(bibliographyNumber("/data/Agent/grove-press")).toBe("");
   });
 });

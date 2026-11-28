@@ -13,6 +13,7 @@ import urllib.parse
 import urllib.request
 
 ITEM = "/data/Item/naked-lunch-1"
+EDITION = "/data/Instance/abr50-a1a"           # Junkie, Ace Books, 1953: the first edition listed
 BROWSER = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
 COUNT = "SELECT (COUNT(?i) AS ?n) WHERE { ?i a bf:Item }"
 
@@ -69,6 +70,16 @@ def run(base):
                          ("/static/thumbnail/naked-lunch-1.jpg", b"")):
         status, ctype, body = fetch(base, path)
         check(f"{path} is served", status == 200 and expect in body and len(body) > 0, f"{status}, {len(body)} bytes")
+
+    status, ctype, body = fetch(base, EDITION, "text/turtle")
+    check("an edition of the bibliography returns Turtle with its citation",
+          status == 200 and ctype.startswith("text/turtle") and b"bibliographicCitation" in body, f"{status} {ctype}")
+
+    matched = sum(1 for record in index if record.get("abr50"))
+    check("items are matched to the bibliography", matched > 0, f"{matched} of {len(index)}")
+
+    status, _, body = fetch(base, "/dumps/abr50.ttl")
+    check("/dumps/abr50.ttl is served", status == 200 and len(body) > 1_000_000, f"{status}, {len(body)} bytes")
 
     status, _, _ = fetch(base, "/data/Item/no-such-item", "text/turtle")
     check("an unknown URI is a 404", status == 404, status)

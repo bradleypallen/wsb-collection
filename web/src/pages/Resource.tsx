@@ -3,27 +3,34 @@ import { Link, useLocation } from "react-router-dom";
 import { fetchDoc, loadIndex, rows, type IndexItem } from "../api";
 import { Await, DataLinks, ItemRow, Ref, Value } from "../components/common";
 import { useLoaded, useTitle } from "../hooks";
-import { BASE, Graph, NS, RDF_TYPE, compact, humanize, localName, type Term } from "../rdf";
+import { BASE, Graph, NS, RDF_TYPE, bibliographyNumber, compact, humanize, localName, type Term } from "../rdf";
 
 const WSBV = NS.wsbv;
 const EXACT = NS.skos + "exactMatch";
 const CLOSE = NS.skos + "closeMatch";
 const NAMES = new Set([NS.rdfs + "label", NS.dc + "title"]);
+const REPLACES = NS.dcterms + "replaces";
+const CITATION = NS.dcterms + "bibliographicCitation";
+// Words for statements whose property name alone would mislead.
+const OUTGOING_WORDS: Record<string, string> = { [REPLACES]: "replaces (numbered in version 4.0)" };
+const FROM_BIBLIOGRAPHY = /^\/data\/(Work|Instance)\/abr50-/;
 
 // Every way an item can be connected to another resource, with a word for the connection.
 // One query serves agents, places, works, editions, sections and rare-book terms.
+// "bf:itemOf/(^dcterms:replaces)?" is the edition data.ttl names for a copy and also the
+// edition of the current bibliography that replaced it, so both records list the copy.
 const relatedQuery = (iri: string) => `
 SELECT DISTINCT ?item ?rel WHERE {
   {
-    ?item bf:itemOf ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
+    ?item bf:itemOf/(^dcterms:replaces)? ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
     ?c bf:agent <${iri}> . OPTIONAL { ?c bf:role/rdfs:label ?role }
     BIND(COALESCE(?role, "contributor") AS ?rel)
   }
-  UNION { ?item bf:itemOf/bf:provisionActivity/bf:agent <${iri}> . BIND("publisher" AS ?rel) }
-  UNION { ?item bf:itemOf/bf:provisionActivity/bf:place <${iri}> . BIND("place of publication" AS ?rel) }
-  UNION { ?item bf:itemOf <${iri}> . BIND("copy of this edition" AS ?rel) }
-  UNION { ?item bf:itemOf/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
-  UNION { ?item bf:itemOf/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
+  UNION { ?item bf:itemOf/(^dcterms:replaces)?/bf:provisionActivity/bf:agent <${iri}> . BIND("publisher" AS ?rel) }
+  UNION { ?item bf:itemOf/(^dcterms:replaces)?/bf:provisionActivity/bf:place <${iri}> . BIND("place of publication" AS ?rel) }
+  UNION { ?item bf:itemOf/(^dcterms:replaces)? <${iri}> . BIND("copy of this edition" AS ?rel) }
+  UNION { ?item bf:itemOf/(^dcterms:replaces)?/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
+  UNION { ?item bf:itemOf/(^dcterms:replaces)?/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
   UNION { ?item bf:genreForm <${iri}> . BIND("described with this term" AS ?rel) }
   UNION { ?item bf:heldBy <${iri}> . BIND("holder" AS ?rel) }
   UNION {
@@ -85,7 +92,7 @@ async function load(path: string): Promise<ResourceData | null> {
 }
 
 // Shown in the page heading or in the links section, so not repeated among the statements.
-const ELSEWHERE = new Set([...NAMES, EXACT, CLOSE, RDF_TYPE, NS.skos + "altLabel"]);
+const ELSEWHERE = new Set([...NAMES, EXACT, CLOSE, RDF_TYPE, NS.skos + "altLabel", CITATION]);
 
 function Nested({ g, node, terms, depth = 0 }: { g: Graph; node: string; terms: Map<string, string>; depth?: number }) {
   const props = g.props(node).filter(([p]) => !(depth === 0 && ELSEWHERE.has(p)));
@@ -94,7 +101,7 @@ function Nested({ g, node, terms, depth = 0 }: { g: Graph; node: string; terms: 
     <dl className={depth === 0 ? "facts" : "facts nested"}>
       {props.map(([p, values]) => (
         <div key={p} className="fact">
-          <dt title={p}>{terms.get(p) ?? (p === RDF_TYPE ? "type" : humanize(localName(p)))}</dt>
+          <dt title={p}>{terms.get(p) ?? OUTGOING_WORDS[p] ?? (p === RDF_TYPE ? "type" : humanize(localName(p)))}</dt>
           <dd>
             {values.map((v: Term, i) => (
               <div key={i}>
@@ -150,6 +157,13 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
   const label = g.label(iri) ?? g.text(iri, NS.rdf + "value") ?? compact(iri);
   useTitle(label);
   const kinds = g.types(iri).map((t) => humanize(localName(t)));
+  // A work or edition says which bibliography numbers it, and what the number is.
+  const numbers = g.refs(iri, NS.bf + "identifiedBy")
+    .map((i) => [g.text(i, NS.bf + "source"), g.text(i, NS.rdf + "value")].filter(Boolean).join(" "))
+    .filter(Boolean)
+    .sort((a, b) => Number(b.includes("v5.0")) - Number(a.includes("v5.0")) || a.localeCompare(b));
+  const citation = g.text(iri, CITATION);
+  const fromBibliography = FROM_BIBLIOGRAPHY.test(path);
   const variants = g.out(iri, NS.skos + "altLabel").map((t) => t.value);
   const byId = useMemo(() => new Map(index.map((i) => [i.id, i])), [index]);
 
@@ -167,17 +181,39 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
   }, [related, byId]);
 
   // Statements pointing here from other named resources, apart from evidence and match records shown above.
-  const incoming = g.inbound(iri).filter(({ s }) => !s.startsWith("_:") && !s.includes("/data/Evidence/") && !s.includes("/data/Match/"));
+  // The successor of a 4.0 record is named in the heading, so it is not repeated here.
+  const incoming = g.inbound(iri).filter(({ s, p }) => !s.startsWith("_:") && !s.includes("/data/Evidence/") && !s.includes("/data/Match/") && p !== REPLACES);
   const incomingBy = new Map<string, string[]>();
   for (const { s, p } of incoming) incomingBy.set(p, [...(incomingBy.get(p) ?? []), s]);
   const shownProps = g.props(iri).filter(([p]) => !ELSEWHERE.has(p));
+  const replacedBy = g.inbound(iri).filter(({ p, s }) => p === REPLACES && !s.startsWith("_:")).map(({ s }) => s);
   const evidenceItem = path.match(/^\/data\/Evidence\/([^/]+)\//)?.[1];
 
   return (
     <main className="page narrow">
       <header>
-        <p className="eyebrow">{kinds.join(" · ") || "Resource"}</p>
+        <p className="eyebrow">{[...kinds, ...numbers].join(" · ") || "Resource"}</p>
         <h1>{label}</h1>
+        {citation && <p className="citation">{citation}</p>}
+        {fromBibliography && (
+          <p className="muted">
+            From Brian E. C. Schottlaender’s <Link to="/abr50">Anything But Routine 5.0</Link>.
+            {citation ? " The citation above is as printed; the" : " The"} title, imprint and other fields were split
+            from the printed entry by rule and have not been reviewed.
+          </p>
+        )}
+        {replacedBy.length > 0 && (
+          <p>
+            Numbered as in version 4.0 of the bibliography. In version 5.0 this is{" "}
+            {replacedBy.map((s, i) => (
+              <span key={s}>
+                {i > 0 && ", "}
+                <Ref iri={s} graph={g}>{bibliographyNumber(s) || (g.label(s) ?? compact(s))}</Ref>
+              </span>
+            ))}
+            .
+          </p>
+        )}
         {variants.length > 0 && <p className="muted">Also written: {variants.join("; ")}</p>}
         {evidenceItem && (
           <p>
