@@ -12,7 +12,7 @@ The collection is published at [https://wsburroughs.link](https://wsburroughs.li
 
 - **Browse and search** the items, with filters for decade, publisher, place, signer, former owner and what is recorded about each copy.
 - **Item pages** show the collector's note with the passages highlighted from which each structured fact (signature, inscription, limitation, former owner, condition) was read.
-- **People, publishers, places and works** have their own pages, linked to Wikidata, VIAF, the Library of Congress and ISNI where a match was found.
+- **People, publishers, places and works** have their own pages, linked to Wikidata, VIAF, the Library of Congress and ISNI where a match was found. A publisher's page lists the copies in the collection and every edition the bibliography gives it.
 - **The bibliography**: every entry of Brian E. C. Schottlaender's [*Anything But Routine* 5.0](https://escholarship.org/uc/item/61h5s0mr) has a page with its citation as printed, whether or not the collection holds a copy, and each copy is shown with the number its edition has there.
 
 ### The data
@@ -36,7 +36,9 @@ flowchart LR
     wikidata[("Wikidata")] -.-> enrich
     enrich --> layers["layers<br/>data, links, evidence, vocab"]
     layers --> service["publish/<br/>Oxigraph store + HTTP service"]
-    abr["bibliography/abr50.ttl<br/>Anything But Routine 5.0"] --> service
+    abr["bibliography/abr50.ttl<br/>Anything But Routine 5.0"] --> enrich
+    enrich --> book["abr50 layer<br/>the bibliography with shared identifiers"]
+    book --> service
     service --> sparql["SPARQL endpoint"]
     service --> uris["resolvable identifiers<br/>HTML or RDF"]
     service --> dumps["downloads and VoID"]
@@ -49,7 +51,7 @@ flowchart LR
 
 **Enrichment** (`enrich/`). A pipeline derives everything else from the source, and can be rerun at any time:
 
-- It gives each person, publisher, place and role one identifier, in place of the unnamed nodes the source uses.
+- It gives each person, publisher, place and role one identifier, in place of the unnamed nodes the source uses. The bibliography's publishers, places and authors get the same identifiers, so Grove Press is one record whether or not the collection holds a copy; a string in the bibliography that is not safely a name is left as text and listed with the reason.
 - It reads facts about each copy (signatures, inscriptions, limitation, former owners, condition) out of the item notes. Every fact must quote the passage it came from, and anything that cannot be verified against the note is dropped.
 - It links people, publishers and places to Wikidata, and through it to VIAF, the Library of Congress and ISNI, recording how each link was made. The matching against Wikidata is a separate online run whose decisions are kept in the repository, so a build needs no network.
 - It validates the result, and a failed validation stops the build.

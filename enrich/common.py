@@ -67,8 +67,14 @@ def clean_label(label):
     return re.sub(r"\s+", " ", s).strip()
 
 
+# Letters that Unicode decomposition leaves whole, and marks used in romanised Cyrillic.
+# Without these "Wołowiec" would be addressed as "wo-owiec".
+SLUG_FOLD = str.maketrans({"ı": "i", "ł": "l", "Ł": "L", "ø": "o", "Ø": "O", "đ": "d", "Đ": "D", "ð": "d",
+                           "þ": "th", "ß": "ss", "æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE", "ʹ": "", "ʺ": ""})
+
+
 def slugify(label):
-    s = unicodedata.normalize("NFKD", clean_label(label))
+    s = unicodedata.normalize("NFKD", clean_label(label).translate(SLUG_FOLD))
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
     s = s.replace("&", " and ")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "x"

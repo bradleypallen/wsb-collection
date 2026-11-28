@@ -1,10 +1,11 @@
 """Step 1c. Write links.ttl: outbound links for the collapsed entities.
 
 Inputs (all under reconciliation/):
-  entities.csv   from entities.py
-  roles.csv      static role -> MARC relator mapping
-  matches.csv    from reconcile.py (optional: absent until the first online run)
-  overrides.csv  optional human corrections: uri,qid,decision  (always wins)
+  entities.csv, entities_evidence.csv   from entities.py and verify.py
+  entities_abr50.csv                    from bibliography.py: entities met only in the bibliography
+  roles.csv                             static role -> MARC relator mapping
+  matches.csv, matches_abr50.csv        from reconcile.py (optional: absent until an online run)
+  overrides.csv                         optional human corrections: uri,qid,decision  (always wins)
 
 Every link carries a wsbv:Match record saying how it was made, so a consumer
 can filter by method or drop the machine layer entirely.
@@ -42,9 +43,10 @@ def add_link(g, subject, relation, target, method, signals, date, n):
 
 def build(out_dir):
     rec = Path(out_dir) / "reconciliation"
-    entities = {e["uri"]: e for e in read(rec / "entities.csv") + read(rec / "entities_evidence.csv")}
+    entities = {e["uri"]: e for e in read(rec / "entities.csv") + read(rec / "entities_evidence.csv")
+                + read(rec / "entities_abr50.csv")}
     roles = {norm_key(r["label"]): r for r in read(rec / "roles.csv")}
-    matches = {m["uri"]: m for m in read(rec / "matches.csv")}
+    matches = {m["uri"]: m for m in read(rec / "matches.csv") + read(rec / "matches_abr50.csv")}
     for o in read(rec / "overrides.csv"):
         matches[o["uri"]] = dict(matches.get(o["uri"], {}), **o, signals='{"override": true}')
 

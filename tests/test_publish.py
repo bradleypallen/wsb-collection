@@ -331,6 +331,31 @@ def test_home_page_counts_the_bibliography_apart_from_the_collection(app_client)
     assert re.search(r"85 works and 33\d editions described earlier under their version 4\.0 numbers", text)
 
 
+def test_a_publisher_is_one_resource_for_the_collection_and_the_bibliography(client):
+    n = ask(client, """SELECT (COUNT(DISTINCT ?e) AS ?editions) (COUNT(DISTINCT ?item) AS ?items) WHERE {
+        { GRAPH wsbg:abr50 { ?e a bf:Instance ; bf:provisionActivity/bf:agent wsba:grove-press } }
+        UNION { GRAPH wsbg:data { ?item a bf:Item ; bf:itemOf/bf:provisionActivity/bf:agent wsba:grove-press } } }""")[0]
+    assert int(n["editions"]) == 37 and int(n["items"]) > 10
+    # Both layers describe it, with the one name.
+    assert [r["l"] for r in ask(client, "SELECT DISTINCT ?l WHERE { wsba:grove-press rdfs:label ?l }")] == ["Grove Press"]
+    # A publisher only the bibliography names has an address too, and no item.
+    r = client.get("/data/Agent/sub-rosa.ttl")
+    assert r.status_code == 200 and "Sub Rosa" in r.text
+    assert ask(client, "SELECT ?i WHERE { ?i a bf:Item ; bf:itemOf/bf:provisionActivity/bf:agent wsba:sub-rosa }") == []
+
+
+def test_a_string_that_is_not_a_name_has_no_address(client):
+    assert client.get("/data/Place/rat.ttl").status_code == 404           # a periodical's title, on an issue
+    assert client.get("/data/Place/carolina.ttl").status_code == 404      # struck out by a reviewer
+    assert "Carolina" in client.get("/data/Instance/abr50-i53.ttl").text  # still on the edition, as text
+
+
+def test_the_home_page_counts_the_names_of_each_apart(app_client):
+    text = app_client.get("/", headers={"Accept": BROWSER}).text
+    assert re.search(r'<a href="/data/Agent">20\d people and publishers</a>', text)
+    assert re.search(r"7\d\d publishers and authors and 2\d\d places named in them", text)
+
+
 def test_page_title_is_the_name_not_a_blank_node(app_client):
     text = app_client.get("/data/Instance/abr50-a64b", headers={"Accept": BROWSER}).text
     assert "<title>Ghost of Chance · wsburroughs.link</title>" in text

@@ -11,6 +11,7 @@
 !requirements-publish.txt
 !bibliography
 bibliography/scripts
+bibliography/review
 bibliography/*.csv
 bibliography/*.md
 !reconciliation

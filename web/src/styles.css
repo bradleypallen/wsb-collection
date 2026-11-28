@@ -655,3 +655,20 @@ mark.active {
     align-items: center;
   }
 }
+
+/* Editions of the bibliography that name a publisher, author or place. */
+.edition-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.edition-list li {
+  padding: 0.2rem 0;
+}
+
+.edition-list .nowrap {
+  display: inline-block;
+  min-width: 3.5rem;
+  white-space: nowrap;
+}

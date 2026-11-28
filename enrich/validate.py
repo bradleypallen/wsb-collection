@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from pyshacl import validate as shacl
-from rdflib import BNode, RDF, URIRef
+from rdflib import BNode, RDF, RDFS, URIRef
 
 from .common import BF, SKOS, WSBV, load, new_graph
 from .extract import load_items
@@ -38,7 +38,20 @@ def run(data_path, out_dir):
         if offset is None or note[int(offset):int(offset) + len(str(quote))] != str(quote):
             problems.append(f"{node}: source quote does not match the note at its offset")
 
+    # The bibliography's entities: each URI its statements name is described in the same graph.
     known = set(linked.subjects()) | set(evidence.subjects())
+    book_path = out_dir / "build" / "abr50.linked.ttl"
+    named = 0
+    if book_path.exists():
+        book = load(book_path)
+        described = set(book.subjects(RDFS.label, None))
+        used = {o for p in (BF.agent, BF.place, BF.role) for o in book.objects(None, p) if isinstance(o, URIRef)}
+        named = len(used)
+        if used - described:
+            problems.append(f"{len(used - described)} entities named in the bibliography have no label there")
+        known |= set(book.subjects())
+    else:
+        problems.append("build/abr50.linked.ttl is missing: the bibliography stage did not run")
     dangling = {o for g in (evidence, links) for o in g.objects(None, BF.agent) if o not in known}
     dangling |= {s for s in links.subjects(SKOS.exactMatch) if s not in known}
     dangling |= {s for s in links.subjects(SKOS.closeMatch) if s not in known}
@@ -54,7 +67,7 @@ def run(data_path, out_dir):
     if not conforms:
         problems.append("SHACL: " + text[:1500])
 
-    return {"ok": not problems, "problems": problems,
+    return {"ok": not problems, "problems": problems, "bibliography_entities_named": named,
             "source_quotes_checked": len(list(evidence.subject_objects(WSBV.sourceQuote)))}
 
 

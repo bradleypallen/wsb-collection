@@ -250,8 +250,11 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         "editions": count(f"{book} {{ ?s a bf:Instance }}"),
         "old_works": count("GRAPH wsbg:data { ?s a bf:Work }"),
         "old_editions": count("GRAPH wsbg:data { ?s a bf:Instance }"),
-        "agents": count("?s a bf:Agent . FILTER(isIRI(?s))"),
-        "places": count("?s a bf:Place . FILTER(isIRI(?s))"),
+        # The collection's own names are in its two graphs; the bibliography adds several times as many.
+        "agents": count("{ GRAPH wsbg:data { ?s a bf:Agent } } UNION { GRAPH wsbg:evidence { ?s a bf:Agent } } FILTER(isIRI(?s))"),
+        "places": count("GRAPH wsbg:data { ?s a bf:Place . FILTER(isIRI(?s)) }"),
+        "book_agents": count(f"{book} {{ ?s a bf:Agent . FILTER(isIRI(?s)) }}"),
+        "book_places": count(f"{book} {{ ?s a bf:Place . FILTER(isIRI(?s)) }}"),
         "roles": count("?s a bf:Role . FILTER(isIRI(?s))"),
     }
     summary_html = (
@@ -266,6 +269,8 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         f'<h2>The bibliography</h2><ul><li><a href="/data/Work">{counts["entries"]:,} entries</a> and '
         f'<a href="/data/Instance">{counts["editions"]:,} editions</a> in '
         f'<a href="/abr50"><i>Anything But Routine</i> 5.0</a>, each with its citation as printed</li>'
+        f'<li>{counts["book_agents"]:,} publishers and authors and {counts["book_places"]:,} places named in them, '
+        "as the same records the collection uses where it has one</li>"
         f'<li>{counts["old_works"]:,} works and {counts["old_editions"]:,} editions described earlier under their '
         "version 4.0 numbers, each linked to the entry that replaces it</li></ul>"
         '<p><a href="/sparql">SPARQL endpoint</a> · <a href="/dumps/all.nq">Download everything (N-Quads)</a> · '
