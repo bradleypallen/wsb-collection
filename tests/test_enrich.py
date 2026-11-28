@@ -136,3 +136,35 @@ def test_place_decisions():
     paris = [{"qid": "Q90", "type": {"capital city"}, "links": {"400"}},
              {"qid": "Q2", "type": {"city"}, "links": {"60"}}]
     assert rc.decide_place({"label": "Paris"}, paris)[0] == "exact"
+
+
+# ---- reconciliation: the query layer, with the network stubbed out
+def test_failed_batch_is_halved_until_the_bad_value_is_isolated(monkeypatch):
+    monkeypatch.setattr(rc, "PAUSE", 0)
+    asked = []
+
+    def fake(query, label="", retries=4):
+        asked.append(query)
+        if "bad" in query:
+            raise rc.QueryFailed(label)
+        return [{"v": query}]
+
+    monkeypatch.setattr(rc, "sparql", fake)
+    rows, failed = rc.batches("%(values)s", ["a", "bad", "c", "d"], " ".join, 4, "test")
+    assert failed == ["bad"]
+    assert sorted(r["v"] for r in rows) == ["a", "c d"]
+
+
+def test_incomplete_lookup_is_reported_not_decided(monkeypatch):
+    monkeypatch.setattr(rc, "PAUSE", 0)
+    item = "http://www.wikidata.org/entity/Q1"
+
+    def fake(query, label="", retries=4):
+        if "names" in label:
+            return [{"name": "Ann Example", "item": item}]
+        raise rc.QueryFailed(label)                  # the candidate's properties cannot be read
+
+    monkeypatch.setattr(rc, "sparql", fake)
+    cands, incomplete = rc.fetch("person", ["Ann Example"], anchor="http://www.wikidata.org/entity/Q0")
+    assert incomplete == {"Ann Example"}
+    assert [c["qid"] for c in cands["Ann Example"]] == ["Q1"]

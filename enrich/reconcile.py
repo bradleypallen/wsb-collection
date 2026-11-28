@@ -14,9 +14,11 @@ The decision functions are pure (no network) so they can be unit tested.
 import csv
 import datetime
 import json
+import logging
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -27,7 +29,13 @@ WDQS = "https://query.wikidata.org/sparql"
 UA = "wsb-collection-enrich/0.1 (https://github.com/bradleypallen/wsb-collection)"
 ANCHOR_LCNAF = "n79026862"      # William S. Burroughs, from the dataset's dcterms:subject
 LANGS = ("en", "fr", "de", "nl", "it")
-BATCH = 20
+NAME_BATCH = 20                 # names per candidate query (each is tried in every language)
+ITEM_BATCH = 100                # candidate items per detail query
+TIMEOUT = 90                    # seconds; the service's own limit is 60
+MAX_BYTES = 50_000_000          # no legitimate batch comes near this
+PAUSE = 1                       # seconds between queries
+
+log = logging.getLogger("enrich.reconcile")
 
 PERSON_OCC = re.compile(
     r"writer|poet|novelist|author|translator|editor|publisher|artist|painter|photograph|"
@@ -54,23 +62,52 @@ QUALIFIERS = {
 
 
 # --------------------------------------------------------------------------- network
-def sparql(query, retries=4):
+class QueryFailed(Exception):
+    """The service could not answer this query; a smaller batch might succeed."""
+
+
+def sparql(query, label="query", retries=4):
+    """POST one query. Every attempt is logged with its row count, size and duration."""
     data = urllib.parse.urlencode({"query": query}).encode()
     req = urllib.request.Request(WDQS, data=data, headers={
         "User-Agent": UA, "Accept": "application/sparql-results+json"})
-    for attempt in range(retries):
+    for attempt in range(1, retries + 1):
+        started = time.time()
+        wait = 5 * attempt
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                rows = json.load(r)["results"]["bindings"]
-                return [{k: v["value"] for k, v in row.items()} for row in rows]
-        except Exception as e:                       # 429 / 5xx / timeout: back off
-            if attempt == retries - 1:
-                raise
-            time.sleep(5 * (attempt + 1))
-    return []
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                body = r.read(MAX_BYTES + 1)
+            if len(body) > MAX_BYTES:
+                # A result this large is a runaway join, not an answer. Never retry it as is.
+                raise QueryFailed(f"{label}: response larger than {MAX_BYTES} bytes")
+            try:
+                rows = json.loads(body)["results"]["bindings"]
+            except (ValueError, KeyError):
+                # The service streams results and cuts the body off when it hits its time limit.
+                raise QueryFailed(f"{label}: truncated response ({len(body)} bytes)")
+            log.info("%s: %d rows, %d bytes, %.1fs", label, len(rows), len(body), time.time() - started)
+            return [{k: v["value"] for k, v in row.items()} for row in rows]
+        except QueryFailed as e:
+            log.warning("%s after %.1fs", e, time.time() - started)
+            raise
+        except urllib.error.HTTPError as e:
+            detail = e.read(2000).decode("utf-8", "replace")
+            log.warning("%s: HTTP %s on attempt %d after %.1fs: %s", label, e.code, attempt,
+                        time.time() - started, detail[:300].replace("\n", " "))
+            if e.code == 400:                        # malformed query: a bug here, not a transient
+                raise RuntimeError(f"{label}: the service rejected the query: {detail[:500]}") from e
+            if "TimeoutException" in detail:         # too much work for one query
+                raise QueryFailed(f"{label}: query timed out on the service") from e
+            if e.code == 429 and e.headers.get("Retry-After", "").isdigit():
+                wait = min(int(e.headers["Retry-After"]) + 1, 120)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            log.warning("%s: %s on attempt %d after %.1fs", label, e, attempt, time.time() - started)
+        if attempt < retries:
+            time.sleep(wait)
+    raise QueryFailed(f"{label}: no answer after {retries} attempts")
 
 
-def values_block(names):
+def name_values(names):
     lits = []
     for n in names:
         esc = n.replace("\\", "\\\\").replace('"', '\\"')
@@ -78,71 +115,121 @@ def values_block(names):
     return " ".join(lits)
 
 
+def item_values(uris):
+    return " ".join("wd:" + u.rsplit("/", 1)[-1] for u in uris)
+
+
 Q_ANCHOR = ('SELECT ?item ?label WHERE { ?item wdt:P244 "%s" ; rdfs:label ?label '
             'FILTER(LANG(?label) = "en") } LIMIT 1')
 
-Q_PERSON = """
-SELECT ?name ?item ?label ?desc ?born ?died ?viaf ?lcnaf ?isni ?occ ?links ?anchored ?work WHERE {
+# Candidates are found in two steps. Step A only resolves names to items. Step B reads
+# each candidate's properties as one (item, key, value) row per value. Asking for
+# everything in one row per candidate multiplies every multi-valued property by every
+# other, and one unbound variable in such a query matched every label in Wikidata.
+A_PERSON = """
+SELECT DISTINCT ?name ?item WHERE {
   VALUES ?name { %(values)s }
-  { ?item rdfs:label ?name } UNION { ?item skos:altLabel ?name }
-  ?item wdt:P31 wd:Q5 ; wikibase:sitelinks ?links .
-  OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") }
-  OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
-  OPTIONAL { ?item wdt:P569 ?born }
-  OPTIONAL { ?item wdt:P570 ?died }
-  OPTIONAL { ?item wdt:P214 ?viaf }
-  OPTIONAL { ?item wdt:P244 ?lcnaf }
-  OPTIONAL { ?item wdt:P213 ?isni }
-  OPTIONAL { ?item wdt:P106 ?o . ?o rdfs:label ?occ FILTER(LANG(?occ) = "en") }
-  OPTIONAL { ?w wdt:P50|wdt:P98|wdt:P110|wdt:P655 ?item ; rdfs:label ?work
-             FILTER(LANG(?work) IN ("en", "fr", "de")) }
-  BIND(EXISTS { ?item ?p1 <%(anchor)s> } || EXISTS { <%(anchor)s> ?p2 ?item } AS ?anchored)
+  ?item rdfs:label|skos:altLabel ?name ; wdt:P31 wd:Q5 .
 }"""
 
-Q_ORG = """
-SELECT ?name ?item ?label ?desc ?type ?inception ?place ?viaf ?lcnaf ?isni ?links WHERE {
+A_ORG = """
+SELECT DISTINCT ?name ?item WHERE {
   VALUES ?name { %(values)s }
-  { ?item rdfs:label ?name } UNION { ?item skos:altLabel ?name }
-  ?item wikibase:sitelinks ?links .
+  ?item rdfs:label|skos:altLabel ?name .
+  FILTER EXISTS { ?item wdt:P31 [] }
   FILTER NOT EXISTS { ?item wdt:P31 wd:Q5 }
-  ?item wdt:P31 ?t . ?t rdfs:label ?type FILTER(LANG(?type) = "en")
-  OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") }
-  OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
-  OPTIONAL { ?item wdt:P571 ?inception }
-  OPTIONAL { ?item wdt:P159|wdt:P131|wdt:P17 ?pl . ?pl rdfs:label ?place FILTER(LANG(?place) = "en") }
-  OPTIONAL { ?item wdt:P214 ?viaf }
-  OPTIONAL { ?item wdt:P244 ?lcnaf }
-  OPTIONAL { ?item wdt:P213 ?isni }
 }"""
 
-Q_PLACE = """
-SELECT ?name ?item ?label ?desc ?type ?admin ?links WHERE {
+A_PLACE = """
+SELECT DISTINCT ?name ?item WHERE {
   VALUES ?name { %(values)s }
-  { ?item rdfs:label ?name } UNION { ?item skos:altLabel ?name }
-  ?item wikibase:sitelinks ?links ; wdt:P31 ?t .
-  ?t rdfs:label ?type FILTER(LANG(?type) = "en")
-  OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") }
-  OPTIONAL { ?item schema:description ?desc FILTER(LANG(?desc) = "en") }
-  OPTIONAL { ?item (wdt:P131|wdt:P17) ?a1 . OPTIONAL { ?a1 wdt:P131 ?a2 }
-             { ?a1 rdfs:label ?admin } UNION { ?a2 rdfs:label ?admin }
-             FILTER(LANG(?admin) = "en") }
+  ?item rdfs:label|skos:altLabel ?name .
+  FILTER EXISTS { ?item wdt:P31 [] }
 }"""
 
+B_COMMON = """
+  { ?item wikibase:sitelinks ?v BIND("links" AS ?k) }
+  UNION { ?item rdfs:label ?v FILTER(LANG(?v) = "en") BIND("label" AS ?k) }
+  UNION { ?item schema:description ?v FILTER(LANG(?v) = "en") BIND("desc" AS ?k) }"""
 
-def fetch(template, names, **extra):
-    """Run a candidate query in batches; group rows into candidates per name."""
-    out = {}
-    for i in range(0, len(names), BATCH):
-        chunk = names[i:i + BATCH]
-        rows = sparql(template % dict(values=values_block(chunk), **extra))
-        for row in rows:
-            cand = out.setdefault(row["name"], {}).setdefault(row["item"], {})
-            for k, v in row.items():
-                if k not in ("name", "item"):
-                    cand.setdefault(k, set()).add(v)
-        time.sleep(1)
-    return {n: [dict(qid=q.rsplit("/", 1)[-1], **c) for q, c in cs.items()]
-            for n, cs in out.items()}
+B_AUTHORITY = """
+  UNION { ?item wdt:P214 ?v BIND("viaf" AS ?k) }
+  UNION { ?item wdt:P244 ?v BIND("lcnaf" AS ?k) }
+  UNION { ?item wdt:P213 ?v BIND("isni" AS ?k) }"""
+
+B_PERSON = """
+SELECT ?item ?k ?v WHERE {
+  VALUES ?item { %(values)s }""" + B_COMMON + B_AUTHORITY + """
+  UNION { ?item wdt:P569 ?v BIND("born" AS ?k) }
+  UNION { ?item wdt:P570 ?v BIND("died" AS ?k) }
+  UNION { ?item wdt:P106 ?o . ?o rdfs:label ?v FILTER(LANG(?v) = "en") BIND("occ" AS ?k) }
+  UNION { ?w wdt:P50|wdt:P98|wdt:P110|wdt:P655 ?item ; rdfs:label ?v
+          FILTER(LANG(?v) IN ("en", "fr", "de")) BIND("work" AS ?k) }
+  UNION { ?item ?p1 <%(anchor)s> BIND("anchored" AS ?k) BIND("true" AS ?v) }
+  UNION { <%(anchor)s> ?p2 ?item BIND("anchored" AS ?k) BIND("true" AS ?v) }
+}"""
+
+B_ORG = """
+SELECT ?item ?k ?v WHERE {
+  VALUES ?item { %(values)s }""" + B_COMMON + B_AUTHORITY + """
+  UNION { ?item wdt:P31 ?t . ?t rdfs:label ?v FILTER(LANG(?v) = "en") BIND("type" AS ?k) }
+  UNION { ?item wdt:P571 ?v BIND("inception" AS ?k) }
+  UNION { ?item wdt:P159|wdt:P131|wdt:P17 ?pl . ?pl rdfs:label ?v
+          FILTER(LANG(?v) = "en") BIND("place" AS ?k) }
+}"""
+
+B_PLACE = """
+SELECT ?item ?k ?v WHERE {
+  VALUES ?item { %(values)s }""" + B_COMMON + """
+  UNION { ?item wdt:P31 ?t . ?t rdfs:label ?v FILTER(LANG(?v) = "en") BIND("type" AS ?k) }
+  UNION { ?item wdt:P131|wdt:P17 ?a1 . ?a1 rdfs:label ?v
+          FILTER(LANG(?v) = "en") BIND("admin" AS ?k) }
+  UNION { ?item wdt:P131|wdt:P17 ?a1 . ?a1 wdt:P131 ?a2 . ?a2 rdfs:label ?v
+          FILTER(LANG(?v) = "en") BIND("admin" AS ?k) }
+}"""
+
+QUERIES = {"person": (A_PERSON, B_PERSON), "publisher": (A_ORG, B_ORG), "place": (A_PLACE, B_PLACE)}
+
+
+def batches(template, values, fmt, size, label, **extra):
+    """Run a query over values in batches. A batch the service cannot answer is halved
+    until it can; values that fail even alone are returned so the caller can refuse to
+    decide on incomplete data."""
+    rows, failed = [], []
+    queue = [values[i:i + size] for i in range(0, len(values), size)]
+    while queue:
+        chunk = queue.pop(0)
+        try:
+            rows += sparql(template % dict(values=fmt(chunk), **extra), f"{label} [{len(chunk)}]")
+        except QueryFailed:
+            if len(chunk) > 1:
+                mid = len(chunk) // 2
+                queue[:0] = [chunk[:mid], chunk[mid:]]
+            else:
+                log.error("%s: giving up on %s", label, chunk[0])
+                failed.append(chunk[0])
+        time.sleep(PAUSE)
+    return rows, failed
+
+
+def fetch(kind, names, **extra):
+    """Candidates per name, plus the names whose lookup was incomplete."""
+    q_names, q_details = QUERIES[kind]
+    found, failed_names = batches(q_names, names, name_values, NAME_BATCH, f"{kind} names")
+    items_of = {}
+    for row in found:
+        items_of.setdefault(row["name"], set()).add(row["item"])
+    items = sorted({i for s in items_of.values() for i in s})
+    details, failed_items = batches(q_details, items, item_values, ITEM_BATCH, f"{kind} details", **extra)
+    props = {i: {} for i in items}
+    for row in details:
+        props[row["item"]].setdefault(row["k"], set()).add(row["v"])
+    incomplete = set(failed_names) | {n for n, s in items_of.items() if s & set(failed_items)}
+    cands = {n: [dict(qid=i.rsplit("/", 1)[-1], **props[i]) for i in sorted(s)]
+             for n, s in items_of.items()}
+    log.info("%s: %d names, %d with candidates, %d candidate items, %d incomplete",
+             kind, len(names), len(cands), len(items), len(incomplete))
+    return cands, incomplete
 
 
 # --------------------------------------------------------------------------- decisions
@@ -261,47 +348,91 @@ def decide_place(entity, cands):
 
 
 # --------------------------------------------------------------------------- driver
+def start_log(out_dir):
+    """Keep a record of the run under build/ (one line per query) for later analysis."""
+    path = Path(out_dir) / "build" / "reconcile.log"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handler = logging.FileHandler(path, mode="w", encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    log.addHandler(handler)
+    log.setLevel(logging.INFO)
+    return handler
+
+
 def run(out_dir):
     out_dir = Path(out_dir)
+    handler = start_log(out_dir)
+    try:
+        return _run(out_dir)
+    finally:
+        log.removeHandler(handler)
+        handler.close()
+
+
+def _run(out_dir):
     entities = []
     for name in ("entities.csv", "entities_evidence.csv"):      # graph entities + agents met in notes
         path = out_dir / "reconciliation" / name
         if path.exists():
             with open(path, encoding="utf-8") as f:
                 entities += [r for r in csv.DictReader(f) if r["kind"] != "role"]
+    log.info("reconciling %d entities against %s", len(entities), WDQS)
 
     # The anchor is resolved from the dataset's own LCNAF subject, not hard-coded.
     # If it does not resolve to Burroughs the "linked to Burroughs" signal is switched off.
-    anchor = sparql(Q_ANCHOR % ANCHOR_LCNAF)
+    try:
+        anchor = sparql(Q_ANCHOR % ANCHOR_LCNAF, "anchor")
+    except QueryFailed:
+        anchor = []
     ok = bool(anchor) and "burroughs" in anchor[0].get("label", "").lower()
     anchor_uri = anchor[0]["item"] if ok else "http://www.wikidata.org/entity/Q0"
     anchor_qid = anchor_uri.rsplit("/", 1)[-1]
+    log.info("anchor: %s", anchor_uri if ok else "not resolved; the linked-to-Burroughs signal is off")
+
+    # Collection conventions ("Burroughs" means William S. Burroughs) apply to the names
+    # looked up, as they do in verify.py. Without them a bare surname is matched against
+    # every namesake in Wikidata.
+    aliases = {}
+    path = out_dir / "extractions" / "aliases.csv"
+    if path.exists():
+        with open(path, encoding="utf-8") as f:
+            aliases = {r["as_written"]: r["name"] for r in csv.DictReader(f)}
 
     def names_of(e):
-        return [e["label"]] + [v for v in e["variants"].split("|") if v]
+        if e["kind"] == "place":
+            return [split_place(e["label"])[0]]
+        names = [e["label"]] + [v for v in e["variants"].split("|") if v]
+        if e["kind"] == "person":
+            names = [aliases.get(n, n) for n in names]
+        return names
 
-    by_kind = {k: [e for e in entities if e["kind"] == k] for k in ("person", "publisher", "place")}
-    cands = {
-        "person": fetch(Q_PERSON, sorted({n for e in by_kind["person"] for n in names_of(e)}),
-                        anchor=anchor_uri),
-        "publisher": fetch(Q_ORG, sorted({n for e in by_kind["publisher"] for n in names_of(e)})),
-        "place": fetch(Q_PLACE, sorted({split_place(e["label"])[0] for e in by_kind["place"]})),
-    }
+    cands, incomplete = {}, {}
+    for kind in ("person", "publisher", "place"):
+        names = sorted({n for e in entities if e["kind"] == kind for n in names_of(e)})
+        extra = {"anchor": anchor_uri} if kind == "person" else {}
+        cands[kind], incomplete[kind] = fetch(kind, names, **extra)
 
+    with open(out_dir / "build" / "reconcile_candidates.json", "w", encoding="utf-8") as f:
+        json.dump(cands, f, ensure_ascii=False, indent=1, sort_keys=True,
+                  default=lambda v: sorted(v) if isinstance(v, (set, frozenset)) else str(v))
+
+    decide = {"person": lambda e, pool: decide_person(e, pool, anchor_qid),
+              "publisher": decide_org, "place": decide_place}
     today = datetime.date.today().isoformat()
     rows = []
     for e in entities:
-        if e["kind"] == "place":
-            pool = cands["place"].get(split_place(e["label"])[0], [])
-            decision, c, sig = decide_place(e, pool)
+        merged = {}
+        for n in names_of(e):
+            for c in cands[e["kind"]].get(n, []):
+                merged[c["qid"]] = c
+        pool = list(merged.values())
+        if incomplete[e["kind"]] & set(names_of(e)):
+            # Deciding on a partial candidate list could make an ambiguous name look unique.
+            decision, c, sig = "none", None, {"candidates": len(pool), "reason": "lookup failed"}
         else:
-            merged = {}
-            for n in names_of(e):
-                for c in cands[e["kind"]].get(n, []):
-                    merged[c["qid"]] = c
-            pool = list(merged.values())
-            decision, c, sig = (decide_person(e, pool, anchor_qid) if e["kind"] == "person"
-                                else decide_org(e, pool))
+            decision, c, sig = decide[e["kind"]](e, pool)
+        log.info("%s %s -> %s %s %s", e["kind"], e["label"], decision, c["qid"] if c else "-",
+                 json.dumps(sig, ensure_ascii=False, sort_keys=True))
         rows.append({
             "uri": e["uri"], "kind": e["kind"], "label": e["label"], "decision": decision,
             "qid": c["qid"] if c else "", "wd_label": first(c, "label") if c else "",
@@ -318,6 +449,9 @@ def run(out_dir):
     for r in rows:
         summary.setdefault(r["kind"], {}).setdefault(r["decision"], 0)
         summary[r["kind"]][r["decision"]] += 1
+    summary["lookups_failed"] = sum(len(v) for v in incomplete.values())
+    summary["anchor_resolved"] = ok
+    log.info("summary: %s", json.dumps(summary, sort_keys=True))
     return summary
 
 
