@@ -14,6 +14,7 @@ The collection is published at [https://wsburroughs.link](https://wsburroughs.li
 - **Item pages** show the collector's note with the passages highlighted from which each structured fact (signature, inscription, limitation, former owner, condition) was read.
 - **People, publishers, places and works** have their own pages, linked to Wikidata, VIAF, the Library of Congress and ISNI where a match was found. A publisher's page lists the copies in the collection and every edition the bibliography gives it.
 - **Limitation series**: where the bibliography says an edition includes "100 numbered copies signed by Burroughs" or "26 lettered copies", that group has a page of its own, and a copy whose note says "Z of 26" is listed under it.
+- **Printings, issues, states and variants**: where a note in the bibliography tells copies of an edition apart ("2nd printing, 1965", "Reprinted in 1970 and 1973", "1st state: .50¢ cover price"), each has a page of its own with the point that distinguishes it, in the note's words. What each is called follows the word the note uses. A copy whose own note says "second state" or "third printing" is listed under the one that answers.
 - **The bibliography**: every entry of Brian E. C. Schottlaender's [*Anything But Routine* 5.0](https://escholarship.org/uc/item/61h5s0mr) has a page with its citation as printed, whether or not the collection holds a copy, and each copy is shown with the number its edition has there.
 
 ### The data

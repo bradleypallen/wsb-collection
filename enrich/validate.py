@@ -58,29 +58,38 @@ def run(data_path, out_dir):
     if dangling:
         problems.append(f"{len(dangling)} references to entities that are not described anywhere")
 
-    # Limitation series: each quotes a note that its edition carries, at the offset it gives,
-    # and each copy tied to one is tied by a passage of its own note.
-    series_path = out_dir / "series.ttl"
-    series = load(series_path) if series_path.exists() else new_graph()
-    if not series_path.exists():
-        problems.append("series.ttl is missing: the series stage did not run")
-    checked = 0
-    for node, quote in series.subject_objects(WSBV.sourceQuote):
-        offset = int(series.value(node, WSBV.sourceOffset))
-        whole = series.value(node, WSBV.sourceNote)
-        if whole is not None:                                    # read from a note on a bibliography entry
-            checked += 1
-            edition = series.value(node, WSBV.subdivisionOf)
-            carried = book_path.exists() and any(str(book.value(n, RDF.value)) == str(whole) for n in book.objects(edition, BF.note))
-            if str(whole)[offset:offset + len(str(quote))] != str(quote) or not carried:
-                problems.append(f"{node}: the passage is not in a note of its edition at its offset")
-        else:                                                    # an assignment, read from the copy's own note
-            note = notes.get(str(series.value(node, WSBV.assigns)), "")
-            if note[offset:offset + len(str(quote))] != str(quote):
-                problems.append(f"{node}: source quote does not match the note at its offset")
+    # Limitation series, and impressions, issues, states and variants: each quotes a note that
+    # its edition carries, at the offset it gives, and each copy tied to one is tied by a
+    # passage of its own note.
+    read, checked = [], {}
+    for name in ("series", "impressions"):
+        path = out_dir / f"{name}.ttl"
+        layer = load(path) if path.exists() else new_graph()
+        read.append(layer)
+        if not path.exists():
+            problems.append(f"{name}.ttl is missing: the {name} stage did not run")
+        checked[name] = 0
+        for node, quote in layer.subject_objects(WSBV.sourceQuote):
+            offset = int(layer.value(node, WSBV.sourceOffset))
+            whole = layer.value(node, WSBV.sourceNote)
+            if whole is not None:                                    # read from a note on a bibliography entry
+                checked[name] += 1
+                edition = layer.value(node, WSBV.subdivisionOf)
+                carried = book_path.exists() and any(str(book.value(n, RDF.value)) == str(whole)
+                                                     for n in book.objects(edition, BF.note))
+                if str(whole)[offset:offset + len(str(quote))] != str(quote) or not carried:
+                    problems.append(f"{node}: the passage is not in a note of its edition at its offset")
+            else:                                                    # a tie, read from the copy's own note
+                item = layer.value(node, WSBV.assigns) or layer.value(node, RDF.subject)
+                note = notes.get(str(item), "")
+                if note[offset:offset + len(str(quote))] != str(quote):
+                    problems.append(f"{node}: source quote does not match the note at its offset")
+        for node, edition in layer.subject_objects(WSBV.subdivisionOf):
+            if book_path.exists() and (edition, RDF.type, BF.Instance) not in book:
+                problems.append(f"{node}: is of an edition the bibliography does not have")
 
     both = new_graph()
-    for g in (evidence, links, series):
+    for g in (evidence, links, *read):
         for t in g:
             both.add(t)
     shapes = load(out_dir / "shapes.ttl")
@@ -88,7 +97,8 @@ def run(data_path, out_dir):
     if not conforms:
         problems.append("SHACL: " + text[:1500])
 
-    return {"ok": not problems, "problems": problems, "bibliography_entities_named": named, "series_checked": checked,
+    return {"ok": not problems, "problems": problems, "bibliography_entities_named": named, "series_checked": checked["series"],
+            "impressions_issues_states_and_variants_checked": checked["impressions"],
             "source_quotes_checked": len(list(evidence.subject_objects(WSBV.sourceQuote)))}
 
 

@@ -79,6 +79,11 @@ def run(base):
     check("that edition names its publisher as a resource the collection shares",
           b"Agent/ace-books" in body or b"wsba:ace-books" in body, "Agent/ace-books")
 
+    # A state the bibliography's notes tell apart has an address, with the point in the note's words.
+    status, ctype, body = fetch(base, "/data/State/abr50-a1c.1", "text/turtle")
+    check("a state named in a note of the bibliography resolves with its point",
+          status == 200 and "cover price".encode() in body, f"{status} {ctype}")
+
     matched = sum(1 for record in index if record.get("abr50"))
     check("items are matched to the bibliography", matched > 0, f"{matched} of {len(index)}")
 

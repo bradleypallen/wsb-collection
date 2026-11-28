@@ -13,7 +13,7 @@
 
 wsb:abr50 a void:Dataset ;
     dcterms:created "2026-11-28"^^xsd:date ;
-    dcterms:description "A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by rule and have not been reviewed; the citation is kept verbatim on every instance. Titles, and the publication statements of editions the rules could not split, were then read by a language model; a value was kept only where it is found word for word in the citation or the entry heading. Each work carries its entry heading as printed." ;
+    dcterms:description "A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by rule. Titles and publication statements were then read by a language model, and a value was kept only where it is found word for word in the citation or the entry heading; the physical description has not been reviewed. Each instance carries its citation, and each work its entry heading, as printed." ;
     dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode> ;
     dcterms:modified "2026-11-28"^^xsd:date ;
     dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;

@@ -7,7 +7,7 @@ function item(over: Partial<IndexItem>): IndexItem {
   return {
     id: "x", path: "/data/Item/x", title: "Untitled", date: null, year: null, note: null, instance: null,
     classification: [], thumbnail: null, publishers: [], places: [], contributors: [], signed_by: [],
-    owners: [], features: [], copy_types: [], abr50: [], series: [], ...over,
+    owners: [], features: [], copy_types: [], abr50: [], series: [], impression: [], state: [], ...over,
   };
 }
 
@@ -105,6 +105,10 @@ describe("bibliography numbers", () => {
     expect(bibliographyNumber("https://wsburroughs.link/data/Instance/abr50-a64b")).toBe("A64b");
     expect(bibliographyNumber("/data/Instance/abr50-g89.2")).toBe("G89.2");
     expect(bibliographyNumber("/data/Work/abr50-b26-2")).toBe("B26-2");
+    // What a note tells apart within an edition is addressed under it, and carries its number.
+    expect(bibliographyNumber("/data/Series/abr50-a2j.numbered-500")).toBe("A2j");
+    expect(bibliographyNumber("/data/State/abr50-a1c.1")).toBe("A1c");
+    expect(bibliographyNumber("/data/Impression/abr50-g89.2.1970")).toBe("G89.2");
     expect(bibliographyNumber("/data/Instance/abr40-a66b")).toBe("A66b (4.0)");
     expect(bibliographyNumber("/data/Agent/grove-press")).toBe("");
   });

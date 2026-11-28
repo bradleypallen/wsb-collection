@@ -29,9 +29,12 @@ BIB = Path(__file__).resolve().parent.parent
 AUTHOR_SECTIONS = "EFGHI"                 # arranged by author; A to D are Burroughs's own
 REVIEW = BIB / "review"
 YEAR = re.compile(r"(?<!\d)((?:1[89]|20)\d\d)(?!\d)")
-DESCRIPTION_NOTE = (" Titles, and the publication statements of editions the rules could not split, were then read"
-                    " by a language model; a value was kept only where it is found word for word in the citation"
-                    " or the entry heading. Each work carries its entry heading as printed.")
+DESCRIPTION = ("A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated"
+               " Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered"
+               " edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by"
+               " rule. Titles and publication statements were then read by a language model, and a value was kept only"
+               " where it is found word for word in the citation or the entry heading; the physical description has not"
+               " been reviewed. Each instance carries its citation, and each work its entry heading, as printed.")
 
 
 def lit(text):
@@ -283,9 +286,12 @@ def apply():
 
     # ---- the dataset's own description
     text = "\n".join(lines)
-    if DESCRIPTION_NOTE not in text:
-        text = text.replace('the citation is kept verbatim on every instance." ;',
-                            'the citation is kept verbatim on every instance.' + DESCRIPTION_NOTE + '" ;', 1)
+    # The description says what has and has not been reviewed, so it is set whole each time.
+    head = text.index("wsb:abr50 a void:Dataset ;")
+    described = re.search(r'\n    dcterms:description "(?:[^"\\]|\\.)*" ;', text[head:head + 6000])
+    assert described, "the dataset node has no description"
+    text = text[:head + described.start()] + "\n    dcterms:description " + lit(DESCRIPTION) + " ;" \
+        + text[head + described.end():]
     today = datetime.date.today().isoformat()
     if "    dcterms:modified " in text:
         text = re.sub(r'    dcterms:modified "[^"]*"\^\^xsd:date ;',

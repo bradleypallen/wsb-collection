@@ -30,6 +30,10 @@ export interface IndexItem {
   abr50: BibEntry[];
   // The limitation series the copy belongs to, where its note picks out exactly one.
   series: { path: string; label: string }[];
+  // The printing the copy is of and the state it shows, where its note says so and the
+  // bibliography's notes name exactly one that answers.
+  impression: { path: string; label: string }[];
+  state: { path: string; label: string }[];
 }
 
 let indexPromise: Promise<IndexItem[]> | undefined;

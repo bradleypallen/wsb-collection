@@ -16,9 +16,8 @@ has nothing to point at. This stage mints that thing, from the bibliography's ow
 
 A limitation series is an issue in the bibliographer's sense: copies planned as a distinct
 group for sale. It is described in those terms, as a wsbv:LimitationSeries, which is a kind of
-wsbv:Issue. No covering term for "any group below an entry" is used: a state or a later
-printing, should they be minted, would each be named as what they are. Only limitation series
-are minted so far (see bibliography/README.md).
+wsbv:Issue. No covering term for "any group below an entry" is used: a state and a later
+printing are each named as what they are, and are read by enrich/impressions.py.
 
 Precision over recall. A series is minted only when a note states a count and says the
 copies are numbered or lettered, in one of a few plain forms; the passage is kept, and a

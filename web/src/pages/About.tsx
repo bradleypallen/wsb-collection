@@ -56,7 +56,10 @@ export function About() {
         and a string that is not safely a name is left as text. Each copy is recorded against its edition in version
         5.0. Where a note in the bibliography says an edition includes numbered or lettered copies, that group is
         a <Link to="/data/Series">limitation series</Link> with an address of its own, and a copy whose own note gives
-        its number or letter is listed under it. The collector’s notes cite the numbers of version 4.0, most of
+        its number or letter is listed under it. Where a note names a later <Link to="/data/Impression">printing</Link>,
+        an <Link to="/data/Issue">issue</Link>, a <Link to="/data/State">state</Link> or
+        a <Link to="/data/Variant">variant</Link>, that too has an address, with the point that tells it apart in the
+        note’s own words; what each is called follows the word the note uses. The collector’s notes cite the numbers of version 4.0, most of
         which changed in 5.0; each 4.0 number still resolves and points to the entry that replaced it. The bibliography
         is used under its{" "}
         <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a>{" "}

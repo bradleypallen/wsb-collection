@@ -4,6 +4,8 @@
   <https://wsburroughs.link/graph/links>     links.ttl
   <https://wsburroughs.link/graph/evidence>  evidence.ttl
   <https://wsburroughs.link/graph/series>    series.ttl (limitation series, and the copies that belong to them)
+  <https://wsburroughs.link/graph/impressions>  impressions.ttl (impressions, issues, states and variants,
+                                             and the copies whose notes say which they are)
   <https://wsburroughs.link/graph/vocab>     vocab.ttl
   <https://wsburroughs.link/graph/abr50>     build/abr50.linked.ttl (Anything But Routine 5.0, which is
                                              bibliography/abr50.ttl with entity URIs)
@@ -28,6 +30,7 @@ LAYERS = {                                   # layer name -> file, relative to t
     "links": "links.ttl",
     "evidence": "evidence.ttl",
     "series": "series.ttl",
+    "impressions": "impressions.ttl",
     "vocab": "vocab.ttl",
     "abr50": "build/abr50.linked.ttl",
 }
@@ -36,6 +39,8 @@ LAYER_TITLES = {
     "links": "Links from agents, places and roles to Wikidata and authority files",
     "evidence": "Copy-level facts read from item notes, each quoting its source",
     "series": "Limitation series read from the notes of Anything But Routine 5.0, and the copies that belong to them",
+    "impressions": "Impressions (printings), issues, states and variants read from the notes of Anything But "
+                   "Routine 5.0, and the copies whose own notes say which they are",
     "vocab": "Local vocabulary used by the machine-generated layers",
     "abr50": "Every entry of Schottlaender's Anything But Routine 5.0, rendered from its text by rule, "
              "with one URI per publisher, place and author",
@@ -112,6 +117,61 @@ def meta_quads(store):
         ]
         if name in LAYER_SOURCES:
             quads.append(ox.Quad(layer, ox.NamedNode(DCT + "source"), ox.NamedNode(LAYER_SOURCES[name]), g))
+    return quads + statistics(store, g)
+
+
+# What is counted for the dataset description. A class is counted over the whole dataset;
+# works and editions are counted in the bibliography and in the catalogue apart by the pages
+# that need that, so here they are simply all of them.
+COUNTED_CLASSES = ["bf:Item", "bf:Instance", "bf:Work", "bf:Agent", "bf:Place", "wsbv:LimitationSeries",
+                   "wsbv:Impression", "wsbv:Issue", "wsbv:State", "wsbv:Variant"]
+# Where the links go: a name for the address, the target's own home, and the start of its identifiers.
+LINK_TARGETS = [
+    ("wikidata", "https://www.wikidata.org/", "http://www.wikidata.org/entity/"),
+    ("viaf", "https://viaf.org/", "http://viaf.org/viaf/"),
+    ("lcnaf", "https://id.loc.gov/authorities/names", "http://id.loc.gov/authorities/names/"),
+    ("isni", "https://isni.org/", "https://isni.org/isni/"),
+    ("relators", "https://id.loc.gov/vocabulary/relators", "http://id.loc.gov/vocabulary/relators/"),
+]
+
+
+def statistics(store, g):
+    """VoID statistics: how large the dataset is, how many of each kind of thing it holds, and
+    one linkset per target and predicate. They are counted when the store is loaded, so they
+    cannot fall out of step with the data the way a hand-written number would."""
+    def number(n):
+        return ox.Literal(str(n), datatype=XSD_INTEGER)
+
+    def count(query):
+        return int(select(store, query)[0]["n"])
+
+    quads = [ox.Quad(DATASET, ox.NamedNode(VOID + "triples"),
+                     number(sum(n for name, n in sizes(store).items())), g)]
+    for cls in COUNTED_CLASSES:
+        n = count(f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ ?s a {cls} . FILTER(isIRI(?s)) }}")
+        prefix, local = cls.split(":")
+        part = ox.NamedNode(f"{BASE}/void/class/{local}")
+        quads += [
+            ox.Quad(DATASET, ox.NamedNode(VOID + "classPartition"), part, g),
+            ox.Quad(part, ox.NamedNode(VOID + "class"), ox.NamedNode(PREFIXES[prefix] + local), g),
+            ox.Quad(part, ox.NamedNode(VOID + "entities"), number(n), g),
+        ]
+    for name, home, space in LINK_TARGETS:
+        for predicate in ("exactMatch", "closeMatch"):
+            n = count(f"""SELECT (COUNT(*) AS ?n) WHERE {{ GRAPH wsbg:links {{ ?s skos:{predicate} ?o .
+                          FILTER(STRSTARTS(STR(?o), "{space}")) }} }}""")
+            if not n:
+                continue
+            linkset = ox.NamedNode(f"{BASE}/void/linkset/{name}-{predicate}")
+            quads += [
+                ox.Quad(DATASET, ox.NamedNode(VOID + "subset"), linkset, g),
+                ox.Quad(linkset, RDF_TYPE, ox.NamedNode(VOID + "Linkset"), g),
+                ox.Quad(linkset, ox.NamedNode(VOID + "subjectsTarget"), DATASET, g),
+                ox.Quad(linkset, ox.NamedNode(VOID + "objectsTarget"), ox.NamedNode(home), g),
+                ox.Quad(linkset, ox.NamedNode(VOID + "linkPredicate"), ox.NamedNode(PREFIXES["skos"] + predicate), g),
+                ox.Quad(linkset, ox.NamedNode(VOID + "triples"), number(n), g),
+                ox.Quad(ox.NamedNode(home), ox.NamedNode(VOID + "uriSpace"), ox.Literal(space), g),
+            ]
     return quads
 
 
@@ -165,6 +225,18 @@ def describe(store, node, labels=False):
             for p in NAME_PREDICATES:
                 out += list(store.quads_for_pattern(m, p, None, None))
     return list(dict.fromkeys(out))
+
+
+def void_description(store):
+    """The dataset description served at /.well-known/void: what data.ttl says about the
+    dataset, and everything in the meta graph. The layers, class partitions and linksets are
+    resources of their own, so describing the dataset alone would name them and say nothing
+    about them. A layer that renders a published source brings that source's description too."""
+    quads = describe(store, DATASET)
+    quads += list(store.quads_for_pattern(None, None, None, graph("meta")))
+    for source in LAYER_SOURCES.values():
+        quads += describe(store, ox.NamedNode(source))
+    return list(dict.fromkeys(quads))
 
 
 def members(store, class_iri_prefix):
@@ -235,7 +307,7 @@ def search_index(store, root):
             "thumbnail": f"/static/thumbnail/{slug}.jpg" if (thumbs / f"{slug}.jpg").exists() else None,
             "year": int(r["date"][:4]) if r["date"] and r["date"][:4].isdigit() else None,
             "publishers": [], "places": [], "contributors": [], "signed_by": [], "owners": [],
-            "features": [], "copy_types": [], "abr50": [], "series": [],
+            "features": [], "copy_types": [], "abr50": [], "series": [], "impression": [], "state": [],
         })
 
     def collect(field, query):
@@ -280,6 +352,14 @@ def search_index(store, root):
             GRAPH wsbg:series { ?item wsbv:inSeries ?series . ?series rdfs:label ?label } }"""):
         if r["item"] in items:
             items[r["item"]]["series"].append({"path": r["series"][len(BASE):], "label": r["label"]})
+    # The printing a copy is of and the state it shows, where its own note says so and the
+    # bibliography's notes name exactly one that answers.
+    for r in select(store, """SELECT ?item ?p ?of ?label WHERE {
+            GRAPH wsbg:impressions { ?item ?p ?of . ?of rdfs:label ?label
+                                     FILTER(?p IN (wsbv:inImpression, wsbv:inState)) } }"""):
+        if r["item"] in items:
+            field = "impression" if r["p"].endswith("inImpression") else "state"
+            items[r["item"]][field].append({"path": r["of"][len(BASE):], "label": r["label"]})
     for item, entries in bibliography_entries(store).items():
         if item in items:
             items[item]["abr50"] = entries
@@ -351,7 +431,7 @@ def build(root, out_dir=None):
                    from_graph=graph(name), prefixes=TIDY_PREFIXES)
     store.dump(output=str(dumps / "all.nq"), format=ox.RdfFormat.N_QUADS)
     store.dump(output=str(dumps / "all.trig"), format=ox.RdfFormat.TRIG, prefixes=TIDY_PREFIXES)
-    (out_dir / "void.ttl").write_bytes(serialize(describe(store, DATASET), ox.RdfFormat.TURTLE))
+    (out_dir / "void.ttl").write_bytes(serialize(void_description(store), ox.RdfFormat.TURTLE))
     index = search_index(store, root)
     (out_dir / "search-index.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -361,6 +441,8 @@ def build(root, out_dir=None):
         "items_with_evidence": sum(1 for r in index if r["features"]),
         "items_in_bibliography": sum(1 for r in index if r["abr50"]),
         "items_in_a_limitation_series": sum(1 for r in index if r["series"]),
+        "items_of_a_named_impression": sum(1 for r in index if r["impression"]),
+        "items_in_a_named_state": sum(1 for r in index if r["state"]),
         "bibliography": bibliography_report(store),
         "files": {str(p.relative_to(out_dir)): p.stat().st_size
                   for p in sorted(out_dir.rglob("*")) if p.is_file() and p.name != "build_report.json"},
