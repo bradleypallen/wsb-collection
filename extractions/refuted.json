@@ -1,0 +1,14 @@
+[
+ {
+  "id": "burroughs-i-junkie-auf-der-s-1/inscription-1",
+  "reason": "The text value is not the inscription the note quotes: it drops the opening salutation \"Dear William —\" (the only evidence for the recipient), and the recipient is asserted flatly as William S. Burroughs although the note itself only says the copy is \"presumably\" Burroughs' own."
+ },
+ {
+  "id": "mummies-1/limitation-1",
+  "reason": "The colophon quoted in the note reads \"Printed in 70 copies and 5 copies on Japan\", i.e. 70 plus 5 special copies, so a stated edition size of 70 misreports the limitation statement."
+ },
+ {
+  "id": "the-job-4/annotation-1",
+  "reason": "The note attributes the ownership signature to Ginsberg but does not say who wrote the notation \"Signed June 12, 1980 by WSB.\"; the value presents the notation as being by Allen Ginsberg, which the note does not state."
+ }
+]

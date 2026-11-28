@@ -1,0 +1,1470 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rel: <http://id.loc.gov/vocabulary/relators/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix wsba: <https://wsburroughs.link/data/Agent/> .
+@prefix wsbp: <https://wsburroughs.link/data/Place/> .
+@prefix wsbr: <https://wsburroughs.link/data/Role/> .
+@prefix wsbv: <https://wsburroughs.link/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://wsburroughs.link/data/Match/Agent-ace-books-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q536795 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:ace-books ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-alan-ansen-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q4066927 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:alan-ansen ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-allen-ginsberg-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q6711 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:allen-ginsberg ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 2, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": [\"yage letters\"]}" .
+
+<https://wsburroughs.link/data/Match/Agent-allen-ginsberg-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/108417923> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:allen-ginsberg ;
+    wsbv:method "via Wikidata Q6711" .
+
+<https://wsburroughs.link/data/Match/Agent-allen-ginsberg-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n79109040> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:allen-ginsberg ;
+    wsbv:method "via Wikidata Q6711" .
+
+<https://wsburroughs.link/data/Match/Agent-allen-ginsberg-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000109312869> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:allen-ginsberg ;
+    wsbv:method "via Wikidata Q6711" .
+
+<https://wsburroughs.link/data/Match/Agent-angela-carter-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q234519 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:angela-carter ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 4, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-ballantine-books-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q2881141 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:ballantine-books ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-bob-kaufman-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q888034 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:bob-kaufman ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 2, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-brion-gysin-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q917570 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:brion-gysin ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": [\"cat inside\", \"minutes to go\", \"third mind\"]}" .
+
+<https://wsburroughs.link/data/Match/Agent-brion-gysin-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/100267599> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:brion-gysin ;
+    wsbv:method "via Wikidata Q917570" .
+
+<https://wsburroughs.link/data/Match/Agent-brion-gysin-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n79026860> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:brion-gysin ;
+    wsbv:method "via Wikidata Q917570" .
+
+<https://wsburroughs.link/data/Match/Agent-brion-gysin-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000110317747> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:brion-gysin ;
+    wsbv:method "via Wikidata Q917570" .
+
+<https://wsburroughs.link/data/Match/Agent-burroughs-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q188176 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:burroughs ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"anchor\": true}" .
+
+<https://wsburroughs.link/data/Match/Agent-burroughs-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/108916275> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:burroughs ;
+    wsbv:method "via Wikidata Q188176" .
+
+<https://wsburroughs.link/data/Match/Agent-burroughs-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n79026862> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:burroughs ;
+    wsbv:method "via Wikidata Q188176" .
+
+<https://wsburroughs.link/data/Match/Agent-burroughs-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000120968287> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:burroughs ;
+    wsbv:method "via Wikidata Q188176" .
+
+<https://wsburroughs.link/data/Match/Agent-cape-goliard-press-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q138379524 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:cape-goliard-press ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [\"london\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-cape-goliard-press-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n88094002> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:cape-goliard-press ;
+    wsbv:method "via Wikidata Q138379524" .
+
+<https://wsburroughs.link/data/Match/Agent-carl-apfelschnitt-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q86699309 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:carl-apfelschnitt ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-carl-solomon-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q2067365 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:carl-solomon ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-carl-weissner-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1040995 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:carl-weissner ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-christof-kohlhofer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1084292 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:christof-kohlhofer ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-city-lights-books-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q2394278 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:city-lights-books ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [\"san francisco\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-city-lights-books-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/157249855> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:city-lights-books ;
+    wsbv:method "via Wikidata Q2394278" .
+
+<https://wsburroughs.link/data/Match/Agent-city-lights-books-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n92093760> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:city-lights-books ;
+    wsbv:method "via Wikidata Q2394278" .
+
+<https://wsburroughs.link/data/Match/Agent-city-lights-books-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000404917852> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:city-lights-books ;
+    wsbv:method "via Wikidata Q2394278" .
+
+<https://wsburroughs.link/data/Match/Agent-claude-pelieu-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q2978013 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:claude-pelieu ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-corgi-books-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q54820777 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:corgi-books ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": false, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-david-hockney-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q159907 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:david-hockney ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-diane-di-prima-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q438891 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:diane-di-prima ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-editions-de-l-herne-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q3203468 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:editions-de-l-herne ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-edward-dahlberg-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1292012 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:edward-dahlberg ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-eric-mottram-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q5387142 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:eric-mottram ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-flammarion-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q3117417 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:flammarion ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 7, \"inception_known\": true, \"place_match\": [\"paris\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-flammarion-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/154542374> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:flammarion ;
+    wsbv:method "via Wikidata Q3117417" .
+
+<https://wsburroughs.link/data/Match/Agent-flammarion-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n82120624> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:flammarion ;
+    wsbv:method "via Wikidata Q3117417" .
+
+<https://wsburroughs.link/data/Match/Agent-flammarion-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000115476501> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:flammarion ;
+    wsbv:method "via Wikidata Q3117417" .
+
+<https://wsburroughs.link/data/Match/Agent-francois-lagarde-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q56301265 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:francois-lagarde ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 6, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-george-condo-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q705880 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:george-condo ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-gerard-georges-lemaire-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q93431025 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:gerard-georges-lemaire ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-grenfell-press-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q110280182 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:grenfell-press ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-grove-press-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q3777164 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:grove-press ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-hanuman-books-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q21082920 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:hanuman-books ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-henri-chopin-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q2355139 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:henri-chopin ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-herbert-huncke-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1318001 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:herbert-huncke ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-high-risk-books-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q5756307 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:high-risk-books ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": false, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-holt-rinehart-and-winston-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q21809817 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:holt-rinehart-and-winston ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [\"new york\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-holt-rinehart-and-winston-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/135108302> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:holt-rinehart-and-winston ;
+    wsbv:method "via Wikidata Q21809817" .
+
+<https://wsburroughs.link/data/Match/Agent-holt-rinehart-and-winston-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n80057244> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:holt-rinehart-and-winston ;
+    wsbv:method "via Wikidata Q21809817" .
+
+<https://wsburroughs.link/data/Match/Agent-holt-rinehart-and-winston-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000092181988> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:holt-rinehart-and-winston ;
+    wsbv:method "via Wikidata Q21809817" .
+
+<https://wsburroughs.link/data/Match/Agent-j-g-ballard-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q140201 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:j-g-ballard ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": true, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-j-g-ballard-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/9842556> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:j-g-ballard ;
+    wsbv:method "via Wikidata Q140201" .
+
+<https://wsburroughs.link/data/Match/Agent-j-g-ballard-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n79043442> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:j-g-ballard ;
+    wsbv:method "via Wikidata Q140201" .
+
+<https://wsburroughs.link/data/Match/Agent-j-g-ballard-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/000000012095562X> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:j-g-ballard ;
+    wsbv:method "via Wikidata Q140201" .
+
+<https://wsburroughs.link/data/Match/Agent-jack-kerouac-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q160534 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:jack-kerouac ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": true, \"plausible\": 1, \"title_overlap\": [\"and the hippos were boiled in their tanks\"]}" .
+
+<https://wsburroughs.link/data/Match/Agent-jack-kerouac-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/27066713> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:jack-kerouac ;
+    wsbv:method "via Wikidata Q160534" .
+
+<https://wsburroughs.link/data/Match/Agent-jack-kerouac-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n80036674> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:jack-kerouac ;
+    wsbv:method "via Wikidata Q160534" .
+
+<https://wsburroughs.link/data/Match/Agent-jack-kerouac-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/000000012125127X> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:jack-kerouac ;
+    wsbv:method "via Wikidata Q160534" .
+
+<https://wsburroughs.link/data/Match/Agent-jack-micheline-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q3157275 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:jack-micheline ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-james-grauerholz-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q6134886 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:james-grauerholz ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-jean-helion-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q728088 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:jean-helion ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-john-ashbery-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q29418 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:john-ashbery ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-john-ciardi-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q947519 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:john-ciardi ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-jonathan-cape-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q3277534 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:jonathan-cape ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 2, \"inception_known\": true, \"place_match\": [\"london\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-jonathan-cape-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/121293281> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:jonathan-cape ;
+    wsbv:method "via Wikidata Q3277534" .
+
+<https://wsburroughs.link/data/Match/Agent-jonathan-cape-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/nr2002017924> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:jonathan-cape ;
+    wsbv:method "via Wikidata Q3277534" .
+
+<https://wsburroughs.link/data/Match/Agent-jonathan-cape-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000079483033> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:jonathan-cape ;
+    wsbv:method "via Wikidata Q3277534" .
+
+<https://wsburroughs.link/data/Match/Agent-kathy-acker-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q270641 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:kathy-acker ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": true, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-kathy-acker-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/94761998> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:kathy-acker ;
+    wsbv:method "via Wikidata Q270641" .
+
+<https://wsburroughs.link/data/Match/Agent-kathy-acker-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n81121869> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:kathy-acker ;
+    wsbv:method "via Wikidata Q270641" .
+
+<https://wsburroughs.link/data/Match/Agent-kathy-acker-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000121440329> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:kathy-acker ;
+    wsbv:method "via Wikidata Q270641" .
+
+<https://wsburroughs.link/data/Match/Agent-lawrence-ferlinghetti-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q314269 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:lawrence-ferlinghetti ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-liam-o-gallagher-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q16745019 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:liam-o-gallagher ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-lord-john-press-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q132014380 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:lord-john-press ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [\"northridge\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-lord-john-press-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n86015784> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:lord-john-press ;
+    wsbv:method "via Wikidata Q132014380" .
+
+<https://wsburroughs.link/data/Match/Agent-lucien-suel-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q3265721 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:lucien-suel ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-mary-beach-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q94531619 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:mary-beach ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 4, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-michael-barry-goodman-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q112446402 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:michael-barry-goodman ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-michael-montfort-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q94812131 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:michael-montfort ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-nelson-lyon-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q94660775 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:nelson-lyon ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-norman-mailer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q180962 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:norman-mailer ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 2, \"dates_known\": true, \"linked_to_burroughs\": true, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-norman-mailer-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/7393743> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:norman-mailer ;
+    wsbv:method "via Wikidata Q180962" .
+
+<https://wsburroughs.link/data/Match/Agent-norman-mailer-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n79084818> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:norman-mailer ;
+    wsbv:method "via Wikidata Q180962" .
+
+<https://wsburroughs.link/data/Match/Agent-norman-mailer-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000121192492> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:norman-mailer ;
+    wsbv:method "via Wikidata Q180962" .
+
+<https://wsburroughs.link/data/Match/Agent-olympia-press-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q532567 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:olympia-press ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-paul-bowles-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q358342 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:paul-bowles ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 3, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-penguin-books-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1336200 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:penguin-books ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-peter-orlovsky-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1983102 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:peter-orlovsky ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-philip-kaplan-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q125312525 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:philip-kaplan ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 2, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-raymond-foye-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q46212810 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:raymond-foye ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-roberto-altmann-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q16887835 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:roberto-altmann ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-serpent-s-tail-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q7455079 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:serpent-s-tail ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [\"london\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-serpent-s-tail-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/157362549> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:serpent-s-tail ;
+    wsbv:method "via Wikidata Q7455079" .
+
+<https://wsburroughs.link/data/Match/Agent-serpent-s-tail-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/nb2007012670> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:serpent-s-tail ;
+    wsbv:method "via Wikidata Q7455079" .
+
+<https://wsburroughs.link/data/Match/Agent-sinclair-beiles-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q7522011 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:sinclair-beiles ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-small-press-distribution-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q17088391 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:small-press-distribution ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [\"berkeley\"], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-small-press-distribution-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/130506539> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:small-press-distribution ;
+    wsbv:method "via Wikidata Q17088391" .
+
+<https://wsburroughs.link/data/Match/Agent-small-press-distribution-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/no98120684> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:small-press-distribution ;
+    wsbv:method "via Wikidata Q17088391" .
+
+<https://wsburroughs.link/data/Match/Agent-ted-joans-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q719766 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:ted-joans ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-terry-southern-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q591270 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:terry-southern ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-v-vale-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q7906293 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:v-vale ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": true, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-v-vale-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/50841321> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:v-vale ;
+    wsbv:method "via Wikidata Q7906293" .
+
+<https://wsburroughs.link/data/Match/Agent-v-vale-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n90612706> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:v-vale ;
+    wsbv:method "via Wikidata Q7906293" .
+
+<https://wsburroughs.link/data/Match/Agent-v-vale-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000063902467> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:v-vale ;
+    wsbv:method "via Wikidata Q7906293" .
+
+<https://wsburroughs.link/data/Match/Agent-viking-penguin-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q921536 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:viking-penguin ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-viking-press-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q921536 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:viking-press ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"inception_known\": true, \"place_match\": [], \"plausible\": 1}" .
+
+<https://wsburroughs.link/data/Match/Agent-will-self-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q261054 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsba:will-self ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
+
+<https://wsburroughs.link/data/Match/Agent-william-s-burroughs-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q188176 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:william-s-burroughs ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"anchor\": true}" .
+
+<https://wsburroughs.link/data/Match/Agent-william-s-burroughs-2> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://viaf.org/viaf/108916275> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:william-s-burroughs ;
+    wsbv:method "via Wikidata Q188176" .
+
+<https://wsburroughs.link/data/Match/Agent-william-s-burroughs-3> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <http://id.loc.gov/authorities/names/n79026862> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:william-s-burroughs ;
+    wsbv:method "via Wikidata Q188176" .
+
+<https://wsburroughs.link/data/Match/Agent-william-s-burroughs-4> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject <https://isni.org/isni/0000000120968287> ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsba:william-s-burroughs ;
+    wsbv:method "via Wikidata Q188176" .
+
+<https://wsburroughs.link/data/Match/Place-berkeley-calif-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q484678 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:berkeley-calif ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 37, \"qualifier\": \"California\"}" .
+
+<https://wsburroughs.link/data/Match/Place-bonn-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q586 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:bonn ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 26, \"runner_up\": 0, \"sitelinks\": 163}" .
+
+<https://wsburroughs.link/data/Match/Place-caen-france-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q41185 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:caen-france ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 10, \"qualifier\": \"France\"}" .
+
+<https://wsburroughs.link/data/Match/Place-charleston-w-va-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q44564 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:charleston-w-va ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 68, \"qualifier\": \"West Virginia\"}" .
+
+<https://wsburroughs.link/data/Match/Place-columbus-ohio-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q16567 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:columbus-ohio ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 103, \"qualifier\": \"Ohio\"}" .
+
+<https://wsburroughs.link/data/Match/Place-dusseldorf-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1718 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:dusseldorf ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 12, \"runner_up\": 0, \"sitelinks\": 174}" .
+
+<https://wsburroughs.link/data/Match/Place-encinitas-calif-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q532711 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:encinitas-calif ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 2, \"qualifier\": \"California\"}" .
+
+<https://wsburroughs.link/data/Match/Place-flint-michigan-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q490584 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:flint-michigan ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 55, \"qualifier\": \"Michigan\"}" .
+
+<https://wsburroughs.link/data/Match/Place-geneva-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q71 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsbp:geneva ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 57, \"runner_up\": 44, \"sitelinks\": 200}" .
+
+<https://wsburroughs.link/data/Match/Place-gottingen-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q3033 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:gottingen ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 10, \"runner_up\": 9, \"sitelinks\": 125}" .
+
+<https://wsburroughs.link/data/Match/Place-lawrence-kansas-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q493840 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:lawrence-kansas ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 78, \"qualifier\": \"Kansas\"}" .
+
+<https://wsburroughs.link/data/Match/Place-london-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q84 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsbp:london ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 150, \"runner_up\": 86, \"sitelinks\": 357}" .
+
+<https://wsburroughs.link/data/Match/Place-louisville-ky-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q43668 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:louisville-ky ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 26, \"qualifier\": \"Kentucky\"}" .
+
+<https://wsburroughs.link/data/Match/Place-madras-india-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1352 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:madras-india ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 25, \"qualifier\": \"India\"}" .
+
+<https://wsburroughs.link/data/Match/Place-new-york-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q60 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:new-york ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 213, \"runner_up\": 45, \"sitelinks\": 326}" .
+
+<https://wsburroughs.link/data/Match/Place-ollon-switzerland-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q70115 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:ollon-switzerland ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 3, \"qualifier\": \"Switzerland\"}" .
+
+<https://wsburroughs.link/data/Match/Place-paris-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q90 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:paris ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 260, \"runner_up\": 60, \"sitelinks\": 367}" .
+
+<https://wsburroughs.link/data/Match/Place-rouen-france-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q30974 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:rouen-france ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 36, \"qualifier\": \"France\"}" .
+
+<https://wsburroughs.link/data/Match/Place-san-francisco-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q62 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:san-francisco ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 374, \"runner_up\": 27, \"sitelinks\": 239}" .
+
+<https://wsburroughs.link/data/Match/Place-santa-barbara-calif-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q159288 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:santa-barbara-calif ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 135, \"qualifier\": \"California\"}" .
+
+<https://wsburroughs.link/data/Match/Place-santa-fe-n-m-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q38555 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:santa-fe-n-m ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 140, \"qualifier\": \"New Mexico\"}" .
+
+<https://wsburroughs.link/data/Match/Place-secaucus-n-j-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q1013249 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:secaucus-n-j ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 3, \"qualifier\": \"New Jersey\"}" .
+
+<https://wsburroughs.link/data/Match/Place-st-paul-minn-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q28848 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:st-paul-minn ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 80, \"qualifier\": \"Minnesota\"}" .
+
+<https://wsburroughs.link/data/Match/Place-sudbury-mass-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q591591 ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbp:sudbury-mass ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 24, \"qualifier\": \"Massachusetts\"}" .
+
+<https://wsburroughs.link/data/Match/Place-tangier-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject wd:Q126148 ;
+    wsbv:matchRelation skos:closeMatch ;
+    wsbv:matchSubject wsbp:tangier ;
+    wsbv:method "wikidata reconciliation" ;
+    wsbv:signals "{\"candidates\": 25, \"runner_up\": 30, \"sitelinks\": 125}" .
+
+<https://wsburroughs.link/data/Match/Role-adapter-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:adp ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:adapter ;
+    wsbv:method "static role table" ;
+    wsbv:signals "MARC relator list (not checked online)" .
+
+<https://wsburroughs.link/data/Match/Role-artist-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:art ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:artist ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-author-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:aut ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:author ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-binder-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:bnd ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:binder ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-book-designer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:bkd ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:book-designer ;
+    wsbv:method "static role table" ;
+    wsbv:signals "MARC relator list (not checked online)" .
+
+<https://wsburroughs.link/data/Match/Role-calligrapher-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:cll ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:calligrapher ;
+    wsbv:method "static role table" ;
+    wsbv:signals "MARC relator list (not checked online)" .
+
+<https://wsburroughs.link/data/Match/Role-compiler-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:com ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:compiler ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-contributor-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:ctb ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:contributor ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-depicted-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:dpc ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:depicted ;
+    wsbv:method "static role table" ;
+    wsbv:signals "MARC relator list (not checked online)" .
+
+<https://wsburroughs.link/data/Match/Role-designer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:dsr ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:designer ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-editor-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:edt ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:editor ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-illustrator-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:ill ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:illustrator ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-interviewee-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:ive ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:interviewee ;
+    wsbv:method "static role table" ;
+    wsbv:signals "MARC relator list (not checked online)" .
+
+<https://wsburroughs.link/data/Match/Role-interviewer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:ivr ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:interviewer ;
+    wsbv:method "static role table" ;
+    wsbv:signals "MARC relator list (not checked online)" .
+
+<https://wsburroughs.link/data/Match/Role-photographer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:pht ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:photographer ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-printer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:prt ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:printer ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-translator-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:trl ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:translator ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM activity ontology" .
+
+<https://wsburroughs.link/data/Match/Role-writer-of-introduction-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-27"^^xsd:date ;
+    wsbv:matchObject rel:win ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:writer-of-introduction ;
+    wsbv:method "static role table" ;
+    wsbv:signals "MARC relator list (not checked online)" .
+
+wsba:ace-books skos:closeMatch wd:Q536795 .
+
+wsba:alan-ansen skos:closeMatch wd:Q4066927 .
+
+wsba:angela-carter skos:closeMatch wd:Q234519 .
+
+wsba:ballantine-books skos:closeMatch wd:Q2881141 .
+
+wsba:bob-kaufman skos:closeMatch wd:Q888034 .
+
+wsba:carl-apfelschnitt skos:closeMatch wd:Q86699309 .
+
+wsba:carl-solomon skos:closeMatch wd:Q2067365 .
+
+wsba:carl-weissner skos:closeMatch wd:Q1040995 .
+
+wsba:christof-kohlhofer skos:closeMatch wd:Q1084292 .
+
+wsba:claude-pelieu skos:closeMatch wd:Q2978013 .
+
+wsba:corgi-books skos:closeMatch wd:Q54820777 .
+
+wsba:david-hockney skos:closeMatch wd:Q159907 .
+
+wsba:diane-di-prima skos:closeMatch wd:Q438891 .
+
+wsba:editions-de-l-herne skos:closeMatch wd:Q3203468 .
+
+wsba:edward-dahlberg skos:closeMatch wd:Q1292012 .
+
+wsba:eric-mottram skos:closeMatch wd:Q5387142 .
+
+wsba:francois-lagarde skos:closeMatch wd:Q56301265 .
+
+wsba:george-condo skos:closeMatch wd:Q705880 .
+
+wsba:gerard-georges-lemaire skos:closeMatch wd:Q93431025 .
+
+wsba:grenfell-press skos:closeMatch wd:Q110280182 .
+
+wsba:grove-press skos:closeMatch wd:Q3777164 .
+
+wsba:hanuman-books skos:closeMatch wd:Q21082920 .
+
+wsba:henri-chopin skos:closeMatch wd:Q2355139 .
+
+wsba:herbert-huncke skos:closeMatch wd:Q1318001 .
+
+wsba:high-risk-books skos:closeMatch wd:Q5756307 .
+
+wsba:jack-micheline skos:closeMatch wd:Q3157275 .
+
+wsba:james-grauerholz skos:closeMatch wd:Q6134886 .
+
+wsba:jean-helion skos:closeMatch wd:Q728088 .
+
+wsba:john-ashbery skos:closeMatch wd:Q29418 .
+
+wsba:john-ciardi skos:closeMatch wd:Q947519 .
+
+wsba:lawrence-ferlinghetti skos:closeMatch wd:Q314269 .
+
+wsba:liam-o-gallagher skos:closeMatch wd:Q16745019 .
+
+wsba:lucien-suel skos:closeMatch wd:Q3265721 .
+
+wsba:mary-beach skos:closeMatch wd:Q94531619 .
+
+wsba:michael-barry-goodman skos:closeMatch wd:Q112446402 .
+
+wsba:michael-montfort skos:closeMatch wd:Q94812131 .
+
+wsba:nelson-lyon skos:closeMatch wd:Q94660775 .
+
+wsba:olympia-press skos:closeMatch wd:Q532567 .
+
+wsba:paul-bowles skos:closeMatch wd:Q358342 .
+
+wsba:penguin-books skos:closeMatch wd:Q1336200 .
+
+wsba:peter-orlovsky skos:closeMatch wd:Q1983102 .
+
+wsba:philip-kaplan skos:closeMatch wd:Q125312525 .
+
+wsba:raymond-foye skos:closeMatch wd:Q46212810 .
+
+wsba:roberto-altmann skos:closeMatch wd:Q16887835 .
+
+wsba:sinclair-beiles skos:closeMatch wd:Q7522011 .
+
+wsba:ted-joans skos:closeMatch wd:Q719766 .
+
+wsba:terry-southern skos:closeMatch wd:Q591270 .
+
+wsba:viking-penguin skos:closeMatch wd:Q921536 .
+
+wsba:viking-press skos:closeMatch wd:Q921536 .
+
+wsba:will-self skos:closeMatch wd:Q261054 .
+
+wsbp:berkeley-calif skos:exactMatch wd:Q484678 .
+
+wsbp:bonn skos:exactMatch wd:Q586 .
+
+wsbp:caen-france skos:exactMatch wd:Q41185 .
+
+wsbp:charleston-w-va skos:exactMatch wd:Q44564 .
+
+wsbp:columbus-ohio skos:exactMatch wd:Q16567 .
+
+wsbp:dusseldorf skos:exactMatch wd:Q1718 .
+
+wsbp:encinitas-calif skos:exactMatch wd:Q532711 .
+
+wsbp:flint-michigan skos:exactMatch wd:Q490584 .
+
+wsbp:geneva skos:closeMatch wd:Q71 .
+
+wsbp:gottingen skos:exactMatch wd:Q3033 .
+
+wsbp:lawrence-kansas skos:exactMatch wd:Q493840 .
+
+wsbp:london skos:closeMatch wd:Q84 .
+
+wsbp:louisville-ky skos:exactMatch wd:Q43668 .
+
+wsbp:madras-india skos:exactMatch wd:Q1352 .
+
+wsbp:new-york skos:exactMatch wd:Q60 .
+
+wsbp:ollon-switzerland skos:exactMatch wd:Q70115 .
+
+wsbp:paris skos:exactMatch wd:Q90 .
+
+wsbp:rouen-france skos:exactMatch wd:Q30974 .
+
+wsbp:san-francisco skos:exactMatch wd:Q62 .
+
+wsbp:santa-barbara-calif skos:exactMatch wd:Q159288 .
+
+wsbp:santa-fe-n-m skos:exactMatch wd:Q38555 .
+
+wsbp:secaucus-n-j skos:exactMatch wd:Q1013249 .
+
+wsbp:st-paul-minn skos:exactMatch wd:Q28848 .
+
+wsbp:sudbury-mass skos:exactMatch wd:Q591591 .
+
+wsbp:tangier skos:closeMatch wd:Q126148 .
+
+wsbr:adapter skos:exactMatch rel:adp .
+
+wsbr:artist skos:exactMatch rel:art .
+
+wsbr:author skos:exactMatch rel:aut .
+
+wsbr:binder skos:exactMatch rel:bnd .
+
+wsbr:book-designer skos:exactMatch rel:bkd .
+
+wsbr:calligrapher skos:exactMatch rel:cll .
+
+wsbr:compiler skos:exactMatch rel:com .
+
+wsbr:contributor skos:exactMatch rel:ctb .
+
+wsbr:depicted skos:exactMatch rel:dpc .
+
+wsbr:designer skos:exactMatch rel:dsr .
+
+wsbr:editor skos:exactMatch rel:edt .
+
+wsbr:illustrator skos:exactMatch rel:ill .
+
+wsbr:interviewee skos:exactMatch rel:ive .
+
+wsbr:interviewer skos:exactMatch rel:ivr .
+
+wsbr:photographer skos:exactMatch rel:pht .
+
+wsbr:printer skos:exactMatch rel:prt .
+
+wsbr:translator skos:exactMatch rel:trl .
+
+wsbr:writer-of-introduction skos:exactMatch rel:win .
+
+wsba:cape-goliard-press skos:exactMatch <http://id.loc.gov/authorities/names/n88094002>,
+        wd:Q138379524 .
+
+wsba:lord-john-press skos:exactMatch <http://id.loc.gov/authorities/names/n86015784>,
+        wd:Q132014380 .
+
+wsba:serpent-s-tail skos:exactMatch <http://id.loc.gov/authorities/names/nb2007012670>,
+        <http://viaf.org/viaf/157362549>,
+        wd:Q7455079 .
+
+wsba:small-press-distribution skos:exactMatch <http://id.loc.gov/authorities/names/no98120684>,
+        <http://viaf.org/viaf/130506539>,
+        wd:Q17088391 .
+
+wsba:allen-ginsberg skos:exactMatch <http://id.loc.gov/authorities/names/n79109040>,
+        <http://viaf.org/viaf/108417923>,
+        wd:Q6711,
+        <https://isni.org/isni/0000000109312869> .
+
+wsba:brion-gysin skos:exactMatch <http://id.loc.gov/authorities/names/n79026860>,
+        <http://viaf.org/viaf/100267599>,
+        wd:Q917570,
+        <https://isni.org/isni/0000000110317747> .
+
+wsba:burroughs skos:exactMatch <http://id.loc.gov/authorities/names/n79026862>,
+        <http://viaf.org/viaf/108916275>,
+        wd:Q188176,
+        <https://isni.org/isni/0000000120968287> .
+
+wsba:city-lights-books skos:exactMatch <http://id.loc.gov/authorities/names/n92093760>,
+        <http://viaf.org/viaf/157249855>,
+        wd:Q2394278,
+        <https://isni.org/isni/0000000404917852> .
+
+wsba:flammarion skos:exactMatch <http://id.loc.gov/authorities/names/n82120624>,
+        <http://viaf.org/viaf/154542374>,
+        wd:Q3117417,
+        <https://isni.org/isni/0000000115476501> .
+
+wsba:holt-rinehart-and-winston skos:exactMatch <http://id.loc.gov/authorities/names/n80057244>,
+        <http://viaf.org/viaf/135108302>,
+        wd:Q21809817,
+        <https://isni.org/isni/0000000092181988> .
+
+wsba:j-g-ballard skos:exactMatch <http://id.loc.gov/authorities/names/n79043442>,
+        <http://viaf.org/viaf/9842556>,
+        wd:Q140201,
+        <https://isni.org/isni/000000012095562X> .
+
+wsba:jack-kerouac skos:exactMatch <http://id.loc.gov/authorities/names/n80036674>,
+        <http://viaf.org/viaf/27066713>,
+        wd:Q160534,
+        <https://isni.org/isni/000000012125127X> .
+
+wsba:jonathan-cape skos:exactMatch <http://id.loc.gov/authorities/names/nr2002017924>,
+        <http://viaf.org/viaf/121293281>,
+        wd:Q3277534,
+        <https://isni.org/isni/0000000079483033> .
+
+wsba:kathy-acker skos:exactMatch <http://id.loc.gov/authorities/names/n81121869>,
+        <http://viaf.org/viaf/94761998>,
+        wd:Q270641,
+        <https://isni.org/isni/0000000121440329> .
+
+wsba:norman-mailer skos:exactMatch <http://id.loc.gov/authorities/names/n79084818>,
+        <http://viaf.org/viaf/7393743>,
+        wd:Q180962,
+        <https://isni.org/isni/0000000121192492> .
+
+wsba:v-vale skos:exactMatch <http://id.loc.gov/authorities/names/n90612706>,
+        <http://viaf.org/viaf/50841321>,
+        wd:Q7906293,
+        <https://isni.org/isni/0000000063902467> .
+
+wsba:william-s-burroughs skos:exactMatch <http://id.loc.gov/authorities/names/n79026862>,
+        <http://viaf.org/viaf/108916275>,
+        wd:Q188176,
+        <https://isni.org/isni/0000000120968287> .
+

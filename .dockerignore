@@ -1,0 +1,20 @@
+# Only what the Dockerfile copies goes into the build context. The repository root also
+# holds scratch files and a large PDF that have no place in an image.
+*
+!data.ttl
+!vocab.ttl
+!shapes.ttl
+!context.json
+!links.ttl
+!evidence.ttl
+!requirements-enrich.txt
+!requirements-publish.txt
+!reconciliation
+!extractions
+!enrich
+!publish
+!static
+!web
+web/node_modules
+web/dist
+**/__pycache__

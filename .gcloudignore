@@ -1,0 +1,9 @@
+# What `gcloud run deploy --source .` leaves out of the upload to Cloud Build.
+# The Dockerfile's own .dockerignore then narrows the build context further.
+.git
+.github
+.claude
+tests
+templates
+*.pdf
+#!include:.gitignore
