@@ -6,7 +6,32 @@ Run against `data.ttl` as cloned from GitHub (320 items, 17,863 triples). `data.
 
 **Entities (step 1).** 1,767 blank nodes collapsed into 228 URIs: 73 persons, 100 publishers, 37 places, 18 roles. No blank agent, place or role is left. All 228 transcribed place statements are kept verbatim as `bflc:simplePlace`.
 
-**Links.** 18 role links to LC relator terms. No Wikidata, VIAF or LCNAF links yet: this workspace could not reach those services, so `enrich/reconcile.py` has not been run against them.
+**Links (step 2).** 155 links in `links.ttl`, each with a `wsbv:Match` record.
+
+- 18 role links to LC relator terms.
+- 92 Wikidata links from the first run of `enrich/reconcile.py` against the live service: 39 `skos:exactMatch` and 53 `skos:closeMatch`.
+- 45 authority links carried over from the exact matches only: 17 LCNAF, 15 VIAF, 13 ISNI.
+
+243 entities were looked up (103 persons, 103 publishers, 37 places). 151 have no link.
+
+| | Exact | Close | No link |
+|---|---|---|---|
+| Persons | 9 | 38 | 56 |
+| Publishers | 8 | 12 | 83 |
+| Places | 22 | 3 | 12 |
+
+Why entities got no link, as the reconciler recorded it in `reconciliation/matches.csv`:
+
+| Reason | Persons | Publishers | Places |
+|---|---|---|---|
+| No plausible candidate in Wikidata | 37 | 70 | 1 |
+| Several plausible candidates | 13 | 7 | |
+| One candidate, nothing to corroborate it | 4 | 6 | |
+| Qualifier did not select one candidate | | | 9 |
+| No dominant candidate (Cambridge, Holland) | | | 2 |
+| Close match removed by override | 2 | | |
+
+The two overrides are in `reconciliation/overrides.csv`. `matches.csv` still shows both as close, because it records what the reconciler decided; the override applies when `links.ttl` is written.
 
 **Evidence (step 3).** 389 assertions on 163 of the 320 items, 4,290 triples.
 
@@ -33,19 +58,26 @@ Run against `data.ttl` as cloned from GitHub (320 items, 17,863 triples). `data.
    - an inscription whose text was truncated and whose recipient the note only presumes;
    - a stated edition size of 70 where the colophon says 70 plus 5;
    - a notation attributed to Ginsberg that the note does not attribute.
-3. **Final gate.** SHACL shapes, offset checks and dangling-reference checks pass. 13 unit tests pass.
-4. **Site build.** The merged graph builds into a Datasette database with `rdf-to-sqlite` and the repository's context.
+3. **Final gate.** SHACL shapes, offset checks and dangling-reference checks pass, with the Wikidata links included. 15 unit tests pass.
+4. **Site build.** The merged graph built into a Datasette database with `rdf-to-sqlite` and the repository's context. That build predates the Wikidata links and has not been repeated with them.
+5. **Reconciliation.** All 94 Wikidata links from the run were read through once against the Wikidata label and description. Three were wrong, all in the close tier, all a lone namesake accepted without corroboration:
+   - "Burroughs", a bare surname on two agent nodes in `data.ttl`, matched the painter Bryson Burroughs. Person lookups now apply `extractions/aliases.csv`, and it resolves to William S. Burroughs as an exact match.
+   - Bob Gale, who drew for The Book of Breething, matched the screenwriter and film director. Removed by override.
+   - Brad Morrow, addressee of a James Grauerholz inscription, matched an actor (1942-1997). Removed by override.
+
+   No lookup failed. Every query is logged in `build/reconcile.log`, and the candidates each decision was made from are in `build/reconcile_candidates.json`.
 
 The reviewer also listed 10 facts the extraction missed (in `extractions/review_misses.json`). They were not added, because they have not been through review themselves. Three concern the Book of Breething publisher's archive, which has no assertions at all.
 
 ## Not verified
 
-- **Wikidata reconciliation has never run against the live service.** The decision logic is unit-tested with synthetic candidates; the SPARQL queries are untested. Expect to fix something on the first run of the Enrich workflow.
+- **The Wikidata links have had one read-through, not a check.** No link was compared with an outside source. The close tier is the weak one: 3 of the 56 links it first produced were wrong on sight, and others may be wrong less visibly. Four close matches have no Wikidata description to read against (Mary Beach, Philip Kaplan, Raymond Foye, Michael Barry Goodman).
+- **The reconciliation run is one run on one day.** Wikidata changes, and the eight titles per entity that feed the title-overlap signal are not chosen in a stable order, so a later run can decide a few entities differently.
 - **Seven relator codes** (`win`, `ivr`, `ive`, `cll`, `dpc`, `adp`, `bkd`) come from the MARC relator list from memory. The other eleven were checked against the ARM activity ontology. `reconciliation/roles.csv` marks which is which.
 - **`bflc:simplePlace` and `bflc:simpleAgent`** are used from memory of LC's BIBFRAME extension; the copy of the BIBFRAME ontology available here does not define them.
 - **RBMS terms** (`bf:genreForm` on items: presentation copy, association copy, proofs, autographs, inscriptions) use the URIs published in the ARM repository. LC now hosts the RBMS vocabularies; those URIs were not looked up.
 - **Accuracy.** The checks above measure grounding and agreement between two machine readers, not truth. The audit sample is what turns that into a precision figure.
-- **The Enrich workflow file** has not been executed.
+- **The Enrich workflow file** has not been executed. The pipeline it runs has now been run by hand with `--online`.
 
 ## Decisions made without asking
 
@@ -55,6 +87,10 @@ The reviewer also listed 10 facts the extraction missed (in `extractions/review_
 - Name normalisations made by the language-model pass and accepted by the reviewer: Wiessner to Carl Weissner, Hunke to Herbert Huncke, Monfort to Michael Montfort, Legarde to François Lagarde, Vale to V. Vale, Ansen to Alan Ansen, "Robert and Donna Jackson" to Robert H. Jackson. The written form is kept on each node as `wsbv:agentAsWritten`.
 - Two signers stay as written, with no entity: "Wilson" (Bastard) and "De Sana" (Submission).
 - "John Calder" is two entities, the person and the imprint, because `data.ttl` types them differently.
+- The reconciliation queries were rewritten to run at all (the place query as written returned 1.6 GB and was cut off). The decision rules were not changed.
+- Collection aliases apply to the names looked up in Wikidata, as they already did in the verifier.
+- An entity whose lookup cannot be completed gets no link, not a decision on a partial candidate list.
+- The two wrong close matches were removed through `overrides.csv`, with the owner's agreement, not by tightening the rule that produced them. That rule is still in place and will make the same kind of mistake for the next lone namesake.
 
 ## Findings worth keeping for the paper
 
@@ -69,3 +105,11 @@ The reviewer also listed 10 facts the extraction missed (in `extractions/review_
 - Many instance records are stubs (type and `hasItem` only), so "signed by the author" can rarely be confirmed from the graph, and most signed copies get the general RBMS term "Autographs" where "Authors' autographs" would be more exact.
 - Publishing the merged graph needs a one-line change to the item summary report's SQL, or it shows 411 rows for 320 items. `ENRICH.md` has the query.
 - Item notes spell one photographer two ways (Legarde, Lagarde) and another as "Monfort" where the bibliography data has "Montfort".
+- Wikidata has no statement linking Allen Ginsberg or Brion Gysin to Burroughs. The "linked to Burroughs" signal fires for only five persons (Ballard, Kerouac, Acker, Mailer, Vale); Ginsberg and Gysin are exact on a shared title, and the remaining two exact matches are Burroughs himself. This is why most well-known persons are close, not exact.
+- Grove Press, Ace Books and Ballantine Books are close, not exact, because the collection says "New York" and Wikidata says "New York City". Olympia Press and Penguin Books miss for a similar reason: Wikidata gives only a country or a different city.
+- Nine places with a qualifier got no link, for four different reasons:
+  - Birmingham, Brighton and Ingatestone (both forms): the qualifier ("England", "Essex") is further up Wikidata's administrative chain than the two levels the query reads.
+  - Berguette and Cherry Valley: two candidates fit the qualifier.
+  - Sussex: only towns named Sussex are considered once any exist, so the English county is never a candidate.
+  - Forest Knolls and Northridge: no settlement of that name in the stated region is among the candidates. One publication statement in `data.ttl` reads "Northridge, [UK]", while an item note for Lord John Press reads "Northridge, CA"; the press itself was matched exactly on "Northridge" alone.
+- Two agent nodes in `data.ttl` are labelled "Burroughs" alone, so the linked graph has a second entity for him beside "William S. Burroughs". Both now link to the same Wikidata item.
