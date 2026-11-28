@@ -1282,6 +1282,8 @@ wsbi:abr40-a23b a bf:Instance ;
                     rdfs:label "Carl Weissner" ] ;
             bf:role [ a bf:Role ;
                     rdfs:label "translator" ] ] ;
+    bf:hasItem wsbit:ali-s-smile-2,
+        wsbit:ali-s-smile-3 ;
     bf:hasPart [ a arm:Binding ;
             bf:note [ a bf:Note,
                         arm:DescriptiveNote ;
@@ -4921,10 +4923,10 @@ wsbit:ali-s-smile-2 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-a22b ;
+    bf:itemOf wsbi:abr40-a23b ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "Bonn, Germany: Expanded Media Editions, 1973. First German. Bilingual English/German text. Number 22 of 100, signed by Burroughs. Schottlaender A22b." ] ;
+            rdf:value "Bonn, Germany: Expanded Media Editions, 1973. First German. Bilingual English/German text. Number 22 of 100, signed by Burroughs. Schottlaender A23b." ] ;
     bf:originDate "1973" ;
     dc:title "Ali's Smile" .
 
@@ -4932,10 +4934,10 @@ wsbit:ali-s-smile-3 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-a22b ;
+    bf:itemOf wsbi:abr40-a23b ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "Bonn, Germany: Expanded Media Editions, 1973. First German. Bilingual English/German text. Number 24 of 100, signed by Burroughs. Slight bend in bottom edge. Schottlaender A22b." ] ;
+            rdf:value "Bonn, Germany: Expanded Media Editions, 1973. First German. Bilingual English/German text. Number 24 of 100, signed by Burroughs. Slight bend in bottom edge. Schottlaender A23b." ] ;
     bf:originDate "1973" ;
     dc:title "Ali's Smile" .
 
@@ -13584,9 +13586,7 @@ wsbi:abr40-a22b a bf:Instance ;
                     rdfs:label "William S. Burroughs" ] ;
             bf:role [ a bf:Role ;
                     rdfs:label "author" ] ] ;
-    bf:hasItem wsbit:ali-s-smile-2,
-        wsbit:ali-s-smile-3,
-        wsbit:the-last-words-of-dutch-schult-3 ;
+    bf:hasItem wsbit:the-last-words-of-dutch-schult-3 ;
     bf:hasPart [ a arm:Binding ;
             bf:note [ a bf:Note,
                         arm:DescriptiveNote ;

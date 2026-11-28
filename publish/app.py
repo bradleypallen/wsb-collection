@@ -5,6 +5,7 @@
   /data/{Class}              the resources of one class
   /vocab/, /vocab/{term}     the local vocabulary
   /  and /.well-known/void   the dataset description (endpoint, dumps, layers)
+  /data                      the identifier namespace itself: redirected to the dataset
   /dumps/...                 one Turtle file per layer, and everything as N-Quads and TriG
   /search-index.json         one record per item, for a browse interface
   /static/...                thumbnails
@@ -20,6 +21,7 @@ import hashlib
 import html
 import json
 import logging
+import mimetypes
 import re
 import sys
 import time
@@ -59,6 +61,11 @@ SOLUTION_TYPES = {
     "application/json": ox.QueryResultsFormat.JSON,
 }
 BOOLEAN_TYPES = {k: v for k, v in SOLUTION_TYPES.items() if "sparql-results" in k or k == "application/json"}
+
+# The per-layer dumps are static files, typed by extension. Linux images do not know
+# .ttl, so without this Cloud Run served them as application/octet-stream.
+for _media, (_, _ext) in RDF_TYPES.items():
+    mimetypes.add_type(_media, "." + _ext)
 
 SERVICE = re.compile(r"\bSERVICE\b", re.I)
 log = logging.getLogger("publish.access")
@@ -225,6 +232,21 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         log.addHandler(handler)
         log.setLevel(logging.INFO)
 
+    # What the collection holds, counted once: the store never changes after loading. A reader
+    # without scripts (a crawler, a text fetcher) sees this on the home page instead of an empty shell.
+    counted = {r["class"]: int(r["n"]) for r in st.select(store, """
+        SELECT ?class (COUNT(DISTINCT ?s) AS ?n) WHERE {
+          VALUES ?class { bf:Item bf:Work bf:Instance bf:Agent bf:Place bf:Role }
+          ?s a ?class . FILTER(isIRI(?s)) } GROUP BY ?class""")}
+    kinds = [("Item", "items"), ("Work", "works"), ("Instance", "editions"),
+             ("Agent", "people and publishers"), ("Place", "places of publication"), ("Role", "roles")]
+    summary_html = (
+        "<p>A catalogue of a collection of works by and about William S. Burroughs, published as linked data.</p><ul>"
+        + "".join(f'<li><a href="/data/{cls}">{counted.get(st.PREFIXES["bf"] + cls, 0):,} {word}</a></li>'
+                  for cls, word in kinds)
+        + '</ul><p><a href="/sparql">SPARQL endpoint</a> · <a href="/dumps/all.nq">Download everything (N-Quads)</a> · '
+          '<a href="/.well-known/void">Dataset description (VoID)</a></p>')
+
     def rdf_response(quads, media_type, status=200, headers=None):
         fmt, _ = RDF_TYPES[media_type]
         return Response(st.serialize(quads, fmt), status_code=status,
@@ -330,9 +352,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
             return offer("/index", None, accept, quads, st.DATASET)
         shell = current_shell()
         if shell:
-            return shell_page(shell, "The William S. Burroughs Collection of Bradley P. Allen",
-                              "<p>A catalogue of a collection of works by and about William S. Burroughs, "
-                              "published as linked data.</p>")
+            return shell_page(shell, "The William S. Burroughs Collection of Bradley P. Allen", summary_html)
         sizes = "".join(f"<tr><th><a href='/dumps/{n}.ttl'>{n}</a></th><td>{c:,} triples</td>"
                         f"<td>{html.escape(st.LAYER_TITLES[n])}</td></tr>" for n, c in st.sizes(store).items())
         body = (f"<h1>The William S. Burroughs Collection of Bradley P. Allen</h1>"
@@ -351,6 +371,11 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
 
     async def old_report(request):                  # the Datasette site's one custom page
         return RedirectResponse("/", 302)
+
+    async def namespace_root(request):
+        """/data is where every identifier lives but names nothing itself (and was the old
+        site's database page). Send it to the dataset, which describes what is under it."""
+        return RedirectResponse("/", 303)
 
     async def void(request):
         return rdf_response(st.describe(store, st.DATASET), "text/turtle")
@@ -379,6 +404,8 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         Route("/about", app_page),
         Route("/item-summary-report", old_report),
         Route("/item-summary-report/", old_report),
+        Route("/data", namespace_root),
+        Route("/data/", namespace_root),
         Route("/{path:path}", resource),
     ]
     app = Starlette(routes=routes, middleware=[
