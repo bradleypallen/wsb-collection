@@ -390,6 +390,33 @@ def test_the_home_page_counts_the_names_of_each_apart(app_client):
     assert re.search(r"7\d\d publishers and authors and 2\d\d places named in them", text)
 
 
+def test_a_limitation_series_has_an_address_and_lists_its_copies(client, out):
+    unit = st.BASE + "/data/Unit/abr50-i14a.lettered-26"
+    g = turtle(client.get("/data/Unit/abr50-i14a.lettered-26.ttl"))
+    wsbv = st.PREFIXES["wsbv"]
+    assert int(g.value(URIRef(unit), URIRef(wsbv + "seriesSize"))) == 26
+    assert g.value(URIRef(unit), URIRef(wsbv + "subdivisionOf")) == URIRef(st.BASE + "/data/Instance/abr50-i14a")
+    assert "26 lettered and signed copies" in str(g.value(URIRef(unit), URIRef(wsbv + "sourceQuote")))
+    # The census question: which copies of the series are located, and which letter each bears.
+    rows = ask(client, """SELECT ?item ?letter WHERE {
+        ?item wsbv:belongsToUnit <%s> ; bf:note ?n . ?n a arm:LimitationNote ; wsbv:copyDesignation ?letter }""" % unit)
+    assert [(r["item"].rsplit("/", 1)[-1], r["letter"]) for r in rows] == [("collecting-william-s-burrough-1", "Z")]
+    # The copy's own document carries the record of why it is tied to the series.
+    doc = client.get("/data/Item/collecting-william-s-burrough-1.ttl").text
+    assert "UnitAssignment" in doc and "letter Z of 26" in doc
+    records = json.loads((out / "build" / "publish" / "search-index.json").read_text(encoding="utf-8"))
+    index = {r["path"].rsplit("/", 1)[-1]: r for r in records}
+    assert index["collecting-william-s-burrough-1"]["series"][0]["path"] == "/data/Unit/abr50-i14a.lettered-26"
+    assert index["ghost-of-chance-1"]["series"] == []
+    # The edition's own page names its series.
+    assert "abr50-i14a.numbered-174" in client.get("/data/Instance/abr50-i14a.ttl").text
+
+
+def test_the_home_page_counts_the_series(app_client):
+    text = app_client.get("/", headers={"Accept": BROWSER}).text
+    assert re.search(r'<a href="/data/Unit">1\d\d limitation series</a> read from its notes, 3\d copies', text)
+
+
 def test_page_title_is_the_name_not_a_blank_node(app_client):
     text = app_client.get("/data/Instance/abr50-a64b", headers={"Accept": BROWSER}).text
     assert "<title>Ghost of Chance · wsburroughs.link</title>" in text

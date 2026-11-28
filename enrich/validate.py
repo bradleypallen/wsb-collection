@@ -58,8 +58,29 @@ def run(data_path, out_dir):
     if dangling:
         problems.append(f"{len(dangling)} references to entities that are not described anywhere")
 
+    # Units: each series quotes a note that its edition carries, at the offset it gives, and
+    # each copy tied to one is tied by a passage of its own note.
+    units_path = out_dir / "units.ttl"
+    units = load(units_path) if units_path.exists() else new_graph()
+    if not units_path.exists():
+        problems.append("units.ttl is missing: the units stage did not run")
+    series = 0
+    for unit, quote in units.subject_objects(WSBV.sourceQuote):
+        offset = int(units.value(unit, WSBV.sourceOffset))
+        whole = units.value(unit, WSBV.sourceNote)
+        if whole is not None:                                    # read from a note on a bibliography entry
+            series += 1
+            edition = units.value(unit, WSBV.subdivisionOf)
+            carried = book_path.exists() and any(str(book.value(n, RDF.value)) == str(whole) for n in book.objects(edition, BF.note))
+            if str(whole)[offset:offset + len(str(quote))] != str(quote) or not carried:
+                problems.append(f"{unit}: the passage is not in a note of its edition at its offset")
+        else:                                                    # an assignment, read from the copy's own note
+            note = notes.get(str(units.value(unit, WSBV.assigns)), "")
+            if note[offset:offset + len(str(quote))] != str(quote):
+                problems.append(f"{unit}: source quote does not match the note at its offset")
+
     both = new_graph()
-    for g in (evidence, links):
+    for g in (evidence, links, units):
         for t in g:
             both.add(t)
     shapes = load(out_dir / "shapes.ttl")
@@ -67,7 +88,7 @@ def run(data_path, out_dir):
     if not conforms:
         problems.append("SHACL: " + text[:1500])
 
-    return {"ok": not problems, "problems": problems, "bibliography_entities_named": named,
+    return {"ok": not problems, "problems": problems, "bibliography_entities_named": named, "series_checked": series,
             "source_quotes_checked": len(list(evidence.subject_objects(WSBV.sourceQuote)))}
 
 

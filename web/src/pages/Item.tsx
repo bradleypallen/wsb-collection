@@ -171,6 +171,7 @@ function Edition({ edition, instance, record, index, self }: {
   const copies = edition.inbound(instance).filter(({ p, s }) => p === ITEM_OF && s !== self).map(({ s }) => s);
   const byId = new Map(index.map((i) => [i.id, i]));
   const current = byId.get(self)?.abr50 ?? [];
+  const series = byId.get(self)?.series ?? [];
   const title = edition.label(instance);
   const citation = edition.text(instance, CITATION);
   return (
@@ -239,6 +240,19 @@ function Edition({ edition, instance, record, index, self }: {
                   <Ref iri={record.iri} graph={record.g}>The record made under the version 4.0 number</Ref>
                 </div>
               )}
+            </dd>
+          </>
+        )}
+        {series.length > 0 && (
+          <>
+            <dt>Series</dt>
+            <dd>
+              {series.map((u) => (
+                <div key={u.path}>
+                  <Link to={u.path}>{u.label}</Link>
+                  <span className="muted"> — from this copy’s own number or letter</span>
+                </div>
+              ))}
             </dd>
           </>
         )}

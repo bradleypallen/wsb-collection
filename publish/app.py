@@ -179,8 +179,8 @@ def resource_html(node, quads, path, static_dir):
 
 SPARQL_FORM = """<h1>SPARQL endpoint</h1>
 <p>Queries only. The default graph is the union of all layers; use <code>GRAPH</code> to pick one
-(<code>wsbg:data</code>, <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:vocab</code>,
-<code>wsbg:abr50</code>, <code>wsbg:meta</code>).</p>
+(<code>wsbg:data</code>, <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:units</code>,
+<code>wsbg:vocab</code>, <code>wsbg:abr50</code>, <code>wsbg:meta</code>).</p>
 <form method="get" action="/sparql"><textarea name="query" rows="14">PREFIX bf: &lt;http://id.loc.gov/ontologies/bibframe/&gt;
 PREFIX arma: &lt;https://w3id.org/arm/activity/ontology/0.1/&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -255,6 +255,8 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         "places": count("GRAPH wsbg:data { ?s a bf:Place . FILTER(isIRI(?s)) }"),
         "book_agents": count(f"{book} {{ ?s a bf:Agent . FILTER(isIRI(?s)) }}"),
         "book_places": count(f"{book} {{ ?s a bf:Place . FILTER(isIRI(?s)) }}"),
+        "series": count("GRAPH wsbg:units { ?s a wsbv:LimitationSeries }"),
+        "in_series": count("GRAPH wsbg:units { ?s wsbv:belongsToUnit ?u }"),
         "roles": count("?s a bf:Role . FILTER(isIRI(?s))"),
     }
     summary_html = (
@@ -271,6 +273,8 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         f'<a href="/abr50"><i>Anything But Routine</i> 5.0</a>, each with its citation as printed</li>'
         f'<li>{counts["book_agents"]:,} publishers and authors and {counts["book_places"]:,} places named in them, '
         "as the same records the collection uses where it has one</li>"
+        f'<li><a href="/data/Unit">{counts["series"]:,} limitation series</a> read from its notes, '
+        f'{counts["in_series"]:,} copies in the collection tied to one</li>'
         f'<li>{counts["old_works"]:,} works and {counts["old_editions"]:,} editions described earlier under their '
         "version 4.0 numbers, each linked to the entry that replaces it</li></ul>"
         '<p><a href="/sparql">SPARQL endpoint</a> · <a href="/dumps/all.nq">Download everything (N-Quads)</a> · '

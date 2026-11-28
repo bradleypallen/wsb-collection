@@ -194,6 +194,56 @@ matched to a township of that name ("Germany" to Germany Township, Pennsylvania)
 counted as exact however obscure. A close match is a plausible, unique candidate that nothing
 independent confirms, and may be wrong.
 
+## Limitation series
+
+The bibliography describes groups of copies below its entries and gives them no identifier: "Includes
+125 numbered copies signed by Burroughs", "Limited to 174 numbered copies and 26 lettered and signed
+copies". A copy's "Z of 26" therefore had nothing to point at. `python -m enrich all` now mints each
+such group as a unit of its edition and writes them to `units.ttl` (`enrich/units.py`):
+
+```
+wsbu:abr50-i14a.lettered-26  a wsbv:LimitationSeries ;
+    wsbv:subdivisionOf wsbi:abr50-i14a ;  wsbv:seriesSize 26 ;  wsbv:designationScheme "letters" ;
+    wsbv:sourceQuote "26 lettered and signed copies" .
+wsbit:collecting-william-s-burrough-1  wsbv:belongsToUnit  wsbu:abr50-i14a.lettered-26 .
+```
+
+This follows the proposal "Issue, state and limitation series", with two choices its owner made on
+28 November 2026. Only limitation series are minted. And a copy is tied to its series by a derived
+statement with a record of why; `bf:itemOf` in `data.ttl` still names the edition.
+
+| | |
+| --- | --- |
+| Series minted | 128, on 101 editions |
+| How the copies are marked | 107 in arabic numerals, 20 lettered, 1 in roman numerals |
+| Said to be signed | 55 |
+| Readings dropped | 6: 2 struck out by a reviewer, 4 where one edition states two series of the same kind and size (H16a) |
+| Notes that mention numbered or lettered copies and yield nothing | 25: 4 say the numbering did not happen; 21 are in a form the rules do not read, or are not about copies ("hand-lettered labels") |
+| Copies in the collection tied to a series | 37 of the 55 whose note gives a series size |
+| Copies not tied | 18: 7 give no number or letter, 6 whose edition's notes yield no series, 3 not recorded against an edition, 2 where no series has that size and kind |
+
+A series is read only where a note states a count and says the copies are numbered or lettered, in
+one of three plain forms, and the passage is kept with it. A note that says the numbering did not
+happen yields nothing. All the readings were read once against their notes; two were struck out
+(`extractions/units_refuted.json`): A33, where another note doubts any copy was numbered, and
+A58a, whose 133 copies the note goes on to divide into 1–115 and i–xviii.
+
+A copy is tied to a series only when its own note gives a number or letter of the same kind and
+a size that exactly one series of its edition has. "One of 160" names a size and no number, and
+ties nothing.
+
+Not done here:
+
+- States, issues defined by binding, variants and later printings. About 14 editions' notes name
+  one. The proposal leaves open whether a unit's level follows the source's word or the
+  bibliographer's definition, and whether states are units at all; those are for the owner.
+- A series inside a series (*The Retreat Diaries*: 26 lettered copies within 100 in a colour
+  jacket). Every unit is a subdivision of its edition.
+- The notes the rules do not read, listed in `extractions/units_rejected.jsonl`: a count over
+  several lines (A24a), ranges with no count ("numbered 1–40 and lettered A–O"), bracketed
+  corrections (A34).
+- Units that only the collector's note establishes, such as the third state of the 1964 *Junkie*.
+
 ## Crosswalk summary (4.0 instances)
 
 | Status | Count |
