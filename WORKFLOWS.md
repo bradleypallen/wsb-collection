@@ -211,8 +211,8 @@ asked:
 6. promotion to live traffic only if every check passed, and the same checks run again against
    the live site.
 
-Sixteen pull requests went through this loop in the two days. The repository now has 164 Python
-tests and 13 web tests, among them one that runs every competency question in
+Sixteen pull requests went through this loop in the two days. The repository now has more than 160
+Python tests and 13 web tests, among them one that runs every competency question in
 [ONTOLOGY.md](ONTOLOGY.md) as a query.
 
 Two files carry the agent's standing instructions between sessions: `CLAUDE.md`, which records how

@@ -287,13 +287,13 @@ Common prefixes (`bf:`, `arm:`, `arma:`, `armc:`, `wsbv:`, `prov:`, `skos:`, `dc
 
 The owner of the collection, keeping track of what is held and what is wanted.
 
-| | Question | Terms it needs | Answer |
-| --- | --- | --- | --- |
-| [C1](https://wsburroughs.link/sparql?cq=C1) | Which of my copies are signed by Burroughs, and where does my note say so? | `arma:SignerActivity`, `wsbv:sourceQuote` | 81 copies, each with the passage that says so |
-| [C2](https://wsburroughs.link/sparql?cq=C2) | Which numbered or lettered copies do I hold, and which series is each one of? | `arm:LimitationNote`, `wsbv:copyDesignation`, `wsbv:seriesSize`, `wsbv:inSeries` | 48 copies; 37 of them tied to a series |
-| [C3](https://wsburroughs.link/sparql?cq=C3) | Which editions in section A of the bibliography do I not hold? | `bf:classification`, `bf:itemOf` | 170 editions |
-| [C4](https://wsburroughs.link/sparql?cq=C4) | Which of my copies have no edition in the bibliography? | `bf:itemOf` | 43 copies |
-| [C5](https://wsburroughs.link/sparql?cq=C5) | Which of my copies are of a named printing or show a named state? | `wsbv:inImpression`, `wsbv:inState`, `rdf:Statement`, `wsbv:assignmentBasis` | 5 copies: three in a state, two of a printing |
+| | Question | Terms it needs | Vocabulary | Answer |
+| --- | --- | --- | --- | --- |
+| [C1](https://wsburroughs.link/sparql?cq=C1) | Which of my copies are signed by Burroughs, and where does my note say so? | `arma:SignerActivity`, `wsbv:sourceQuote` | Local | 81 copies, each with the passage that says so |
+| [C2](https://wsburroughs.link/sparql?cq=C2) | Which numbered or lettered copies do I hold, and which series is each one of? | `arm:LimitationNote`, `wsbv:copyDesignation`, `wsbv:seriesSize`, `wsbv:inSeries` | Local | 48 copies; 37 of them tied to a series |
+| [C3](https://wsburroughs.link/sparql?cq=C3) | Which editions in section A of the bibliography do I not hold? | `bf:classification`, `bf:itemOf` | BIBFRAME and ARM | 170 editions |
+| [C4](https://wsburroughs.link/sparql?cq=C4) | Which of my copies have no edition in the bibliography? | `bf:itemOf` | Other standard | 43 copies |
+| [C5](https://wsburroughs.link/sparql?cq=C5) | Which of my copies are of a named printing or show a named state? | `wsbv:inImpression`, `wsbv:inState`, `rdf:Statement`, `wsbv:assignmentBasis` | Local | 5 copies: three in a state, two of a printing |
 
 <details>
 <summary>Queries for the collector's questions</summary>
@@ -351,14 +351,14 @@ SELECT ?item ?what ?label ?basis WHERE {
 
 Someone studying the publication history: editions, printings and states, and how the bibliography itself changed between versions.
 
-| | Question | Terms it needs | Answer |
-| --- | --- | --- | --- |
-| [B1](https://wsburroughs.link/sparql?cq=B1) | What does the bibliography tell apart within an edition, and what is the point of each? | `wsbv:subdivisionOf`, `wsbv:ordinal`, `wsbv:point` | For A2a: three printings, and two “issues” the bibliography puts in quotation marks, so variants |
-| [B2](https://wsburroughs.link/sparql?cq=B2) | Where does the bibliography tell states or issues apart without saying which came first? | `wsbv:State`, `wsbv:Variant`, absence of `wsbv:ordinal` | 14, on 7 editions |
-| [B3](https://wsburroughs.link/sparql?cq=B3) | What is entry A66b of version 4.0 called in version 5.0? | `dcterms:replaces`, `dcterms:bibliographicCitation` | A64b, *Ghost of Chance*, with its citation |
-| [B4](https://wsburroughs.link/sparql?cq=B4) | A census: which copies of a limitation series are located, and which letter does each bear? | `wsbv:inSeries`, `wsbv:designationScheme`, `wsbv:copyDesignation` | 6 lettered copies, each with its letter |
-| [B5](https://wsburroughs.link/sparql?cq=B5) | How many editions does the bibliography give each publisher, and how many of them are held? | `bf:provisionActivity`, `bf:agent`, `bf:itemOf` | Grove Press: 38 editions, 16 held |
-| [B6](https://wsburroughs.link/sparql?cq=B6) | Which editions were printed again, and in which years? | `wsbv:Impression`, `bf:originDate` | 82 editions, with the years |
+| | Question | Terms it needs | Vocabulary | Answer |
+| --- | --- | --- | --- | --- |
+| [B1](https://wsburroughs.link/sparql?cq=B1) | What does the bibliography tell apart within an edition, and what is the point of each? | `wsbv:subdivisionOf`, `wsbv:ordinal`, `wsbv:point` | Local | For A2a: three printings, and two “issues” the bibliography puts in quotation marks, so variants |
+| [B2](https://wsburroughs.link/sparql?cq=B2) | Where does the bibliography tell states or issues apart without saying which came first? | `wsbv:State`, `wsbv:Variant`, absence of `wsbv:ordinal` | Local | 14, on 7 editions |
+| [B3](https://wsburroughs.link/sparql?cq=B3) | What is entry A66b of version 4.0 called in version 5.0? | `dcterms:replaces`, `dcterms:bibliographicCitation` | Other standard | A64b, *Ghost of Chance*, with its citation |
+| [B4](https://wsburroughs.link/sparql?cq=B4) | A census: which copies of a limitation series are located, and which letter does each bear? | `wsbv:inSeries`, `wsbv:designationScheme`, `wsbv:copyDesignation` | Local | 6 lettered copies, each with its letter |
+| [B5](https://wsburroughs.link/sparql?cq=B5) | How many editions does the bibliography give each publisher, and how many of them are held? | `bf:provisionActivity`, `bf:agent`, `bf:itemOf` | BIBFRAME and ARM | Grove Press: 38 editions, 16 held |
+| [B6](https://wsburroughs.link/sparql?cq=B6) | Which editions were printed again, and in which years? | `wsbv:Impression`, `bf:originDate` | Local | 82 editions, with the years |
 
 <details>
 <summary>Queries for the bibliographer's questions</summary>
@@ -425,13 +425,13 @@ SELECT ?edition ?title (GROUP_CONCAT(?year; separator=", ") AS ?years) WHERE {
 
 A rare-books cataloguer or special-collections librarian describing copies: provenance, inscriptions and authority control.
 
-| | Question | Terms it needs | Answer |
-| --- | --- | --- | --- |
-| [L1](https://wsburroughs.link/sparql?cq=L1) | Who owned this copy before, and on what does each claim rest? | `armc:Ownership`, `wsbv:basis`, `arma:hasActivity` | 20 claims, each with its basis and passage |
-| [L2](https://wsburroughs.link/sparql?cq=L2) | Which copies are inscribed, by whom, to whom, and in what words? | `arm:Inscription`, `arma:InscriberActivity`, `arma:AddresseeActivity` | 24 inscriptions |
-| [L3](https://wsburroughs.link/sparql?cq=L3) | Which people and publishers are tied to a Library of Congress name authority record? | `skos:exactMatch` | 73 agents |
-| [L4](https://wsburroughs.link/sparql?cq=L4) | Which copies carry an RBMS provenance term, and which passage supports it? | `rdf:Statement`, `bf:genreForm`, RBMS terms | 9 copies |
-| [L5](https://wsburroughs.link/sparql?cq=L5) | Which copies are in the housing the publisher issued? | `wsbv:asIssued`, `arm:SlipCase`, `arm:Enclosure` | 4 copies |
+| | Question | Terms it needs | Vocabulary | Answer |
+| --- | --- | --- | --- | --- |
+| [L1](https://wsburroughs.link/sparql?cq=L1) | Who owned this copy before, and on what does each claim rest? | `armc:Ownership`, `wsbv:basis`, `arma:hasActivity` | Local | 20 claims, each with its basis and passage |
+| [L2](https://wsburroughs.link/sparql?cq=L2) | Which copies are inscribed, by whom, to whom, and in what words? | `arm:Inscription`, `arma:InscriberActivity`, `arma:AddresseeActivity` | Other standard | 24 inscriptions |
+| [L3](https://wsburroughs.link/sparql?cq=L3) | Which people and publishers are tied to a Library of Congress name authority record? | `skos:exactMatch` | Other standard | 73 agents |
+| [L4](https://wsburroughs.link/sparql?cq=L4) | Which copies carry an RBMS provenance term, and which passage supports it? | `rdf:Statement`, `bf:genreForm`, RBMS terms | Local | 9 copies |
+| [L5](https://wsburroughs.link/sparql?cq=L5) | Which copies are in the housing the publisher issued? | `wsbv:asIssued`, `arm:SlipCase`, `arm:Enclosure` | Local | 4 copies |
 
 <details>
 <summary>Queries for the cataloguer's questions</summary>
@@ -489,12 +489,12 @@ SELECT ?item ?kind ?quote WHERE {
 
 A dealer identifying a copy and describing it for sale.
 
-| | Question | Terms it needs | Answer |
-| --- | --- | --- | --- |
-| [D1](https://wsburroughs.link/sparql?cq=D1) | Which copies are described in a bookseller's words, and whose? | `wsbv:DealerDescription`, `prov:wasAttributedTo` | 6 dealers; James Musser most often, 8 times |
-| [D2](https://wsburroughs.link/sparql?cq=D2) | What tells the first state of this edition from the second? | `wsbv:State`, `wsbv:ordinal`, `wsbv:point` | A1c: a 50¢ cover price, then a new series number and 60¢ |
-| [D3](https://wsburroughs.link/sparql?cq=D3) | Which signed copies of a limited issue are there, with the size of the series? | `arma:SignerActivity`, `arm:LimitationNote`, `wsbv:seriesSize` | 38 copies |
-| [D4](https://wsburroughs.link/sparql?cq=D4) | Which facts about a copy rest on a dealer's statement, not on the collector's own observation? | `wsbv:statedBy` | 19 facts |
+| | Question | Terms it needs | Vocabulary | Answer |
+| --- | --- | --- | --- | --- |
+| [D1](https://wsburroughs.link/sparql?cq=D1) | Which copies are described in a bookseller's words, and whose? | `wsbv:DealerDescription`, `prov:wasAttributedTo` | Local | 6 dealers; James Musser most often, 8 times |
+| [D2](https://wsburroughs.link/sparql?cq=D2) | What tells the first state of this edition from the second? | `wsbv:State`, `wsbv:ordinal`, `wsbv:point` | Local | A1c: a 50¢ cover price, then a new series number and 60¢ |
+| [D3](https://wsburroughs.link/sparql?cq=D3) | Which signed copies of a limited issue are there, with the size of the series? | `arma:SignerActivity`, `arm:LimitationNote`, `wsbv:seriesSize` | Local | 38 copies |
+| [D4](https://wsburroughs.link/sparql?cq=D4) | Which facts about a copy rest on a dealer's statement, not on the collector's own observation? | `wsbv:statedBy` | Local | 19 facts |
 
 <details>
 <summary>Queries for the bookseller's questions</summary>
@@ -539,13 +539,13 @@ SELECT DISTINCT ?item ?fact ?dealer ?quote WHERE {
 
 A reader of Burroughs asking about translation, collaborators, places and periodicals.
 
-| | Question | Terms it needs | Answer |
-| --- | --- | --- | --- |
-| [S1](https://wsburroughs.link/sparql?cq=S1) | Into which languages was Naked Lunch translated, and in how many editions? | `bf:translationOf`, `bf:language` | 21 languages; German has most editions, 9 |
-| [S2](https://wsburroughs.link/sparql?cq=S2) | Who worked on the editions held, and in what role? | `bf:Contribution`, `bf:role` | 18 roles; 9 editors, 9 translators |
-| [S3](https://wsburroughs.link/sparql?cq=S3) | In which places was Burroughs published in the 1960s, and how often? | `bf:provisionActivity`, `bf:place`, `bf:originDate` | New York 21, Paris 15, London 10 |
-| [S4](https://wsburroughs.link/sparql?cq=S4) | Which periodicals carried Burroughs most often? | `bf:partOf` | *Crawdaddy* 31 entries, *Mayfair* 27 |
-| [S5](https://wsburroughs.link/sparql?cq=S5) | Who signed copies besides Burroughs? | `arma:SignerActivity` | Brion Gysin 11 copies, Allen Ginsberg 9 |
+| | Question | Terms it needs | Vocabulary | Answer |
+| --- | --- | --- | --- | --- |
+| [S1](https://wsburroughs.link/sparql?cq=S1) | Into which languages was Naked Lunch translated, and in how many editions? | `bf:translationOf`, `bf:language` | BIBFRAME and ARM | 21 languages; German has most editions, 9 |
+| [S2](https://wsburroughs.link/sparql?cq=S2) | Who worked on the editions held, and in what role? | `bf:Contribution`, `bf:role` | BIBFRAME and ARM | 18 roles; 9 editors, 9 translators |
+| [S3](https://wsburroughs.link/sparql?cq=S3) | In which places was Burroughs published in the 1960s, and how often? | `bf:provisionActivity`, `bf:place`, `bf:originDate` | BIBFRAME and ARM | New York 21, Paris 15, London 10 |
+| [S4](https://wsburroughs.link/sparql?cq=S4) | Which periodicals carried Burroughs most often? | `bf:partOf` | BIBFRAME and ARM | *Crawdaddy* 31 entries, *Mayfair* 27 |
+| [S5](https://wsburroughs.link/sparql?cq=S5) | Who signed copies besides Burroughs? | `arma:SignerActivity` | BIBFRAME and ARM | Brion Gysin 11 copies, Allen Ginsberg 9 |
 
 <details>
 <summary>Queries for the scholar's questions</summary>
@@ -598,13 +598,13 @@ SELECT ?name (COUNT(DISTINCT ?item) AS ?copies) WHERE {
 
 A developer or auditor asking where each statement came from and how far to trust it.
 
-| | Question | Terms it needs | Answer |
-| --- | --- | --- | --- |
-| [X1](https://wsburroughs.link/sparql?cq=X1) | For every derived fact about one copy: what kind, from which passage, read by what? | `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `wsbv:sourceQuote`, `wsbv:sourceOffset` | For one copy: 2 facts, one read by a rule and one by a language model |
-| [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | 214 exact and 218 close links |
-| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | 7 layers, from 154 to 102,924 triples |
-| [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | 293 by rule, 96 by a language model |
-| [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:DescriptiveNote` | 389 checked, none out of place |
+| | Question | Terms it needs | Vocabulary | Answer |
+| --- | --- | --- | --- | --- |
+| [X1](https://wsburroughs.link/sparql?cq=X1) | For every derived fact about one copy: what kind, from which passage, read by what? | `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `wsbv:sourceQuote`, `wsbv:sourceOffset` | Local | For one copy: 2 facts, one read by a rule and one by a language model |
+| [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 214 exact and 218 close links |
+| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 154 to 102,924 triples |
+| [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | Local | 293 by rule, 96 by a language model |
+| [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:DescriptiveNote` | Local | 389 checked, none out of place |
 
 <details>
 <summary>Queries for the data consumer's questions</summary>
@@ -654,6 +654,48 @@ SELECT (COUNT(?e) AS ?checked) (SUM(IF(SUBSTR(?note, xsd:integer(?offset) + 1, S
 ```
 
 </details>
+
+### What the questions need
+
+The "Vocabulary" column says what each query uses: BIBFRAME and ARM alone, another standard
+vocabulary as well, or a local term. It is worked out from the query, and the test checks it.
+
+| What the query needs | Count | Questions |
+| --- | --- | --- |
+| BIBFRAME and ARM only | 7 | C3, B5, S1, S2, S3, S4, S5 |
+| Another standard vocabulary, no local term | 5 | C4, B3, L2, L3, X3 |
+| A local term | 18 | C1, C2, C5, B1, B2, B4, B6, L1, L4, L5, D1, D2, D3, D4, X1, X2, X4, X5 |
+
+| Role | BIBFRAME and ARM | Other standard | Local |
+| --- | --- | --- | --- |
+| Scholar | 5 | 0 | 0 |
+| Collector | 1 | 1 | 3 |
+| Bibliographer | 1 | 1 | 4 |
+| Cataloguer | 0 | 2 | 3 |
+| Bookseller | 0 | 0 | 4 |
+| Data consumer | 0 | 1 | 4 |
+
+The reused vocabularies cover what was published, by whom, where and in what language, which is
+all the scholar's questions ask. The local terms are needed for what tells one copy from another
+and for why a statement can be trusted, which is what the bookseller and the data consumer ask.
+
+Three finer points:
+
+- **Of the five that need another standard vocabulary,** three need it essentially: B3 needs
+  `dcterms:replaces`, L3 needs `skos:exactMatch` and X3 needs VoID. C4 and L2 use `dc:title` and
+  `prov:wasDerivedFrom` for convenience and could be rewritten in BIBFRAME and ARM alone.
+- **Of the eighteen that need a local term,** fourteen cannot be asked without one: which copy
+  within a series (C2, B4, D3), anything within an edition (C5, B1, B2, B6, D2), a dealer's
+  description and what rests on it (D1, D4), housing as issued (L5), and where a statement came
+  from (X1, X2, X5). The other four are half answered by the reused vocabularies: ARM says which
+  copies Burroughs signed (C1) and who owned a copy (L1), BIBFRAME carries the RBMS term on a copy
+  (L4), and PROV-O says what read a fact (X4). The local terms add the passage each rests on and,
+  for ownership, the basis of the claim.
+- **The column describes the vocabulary a query uses, not where the data came from.** S5 (who
+  else signed copies) is pure ARM, but the signature records it counts were read out of the
+  collector's notes by the pipeline; the hand-written catalogue has none. C3, B5, S1, S3 and S4
+  are answered from the rendering of the bibliography. Of the seven, only S2 can be answered from
+  `data.ttl` as it was written by hand.
 
 ### Questions the model declines to answer
 
