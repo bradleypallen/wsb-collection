@@ -55,7 +55,7 @@ export function About() {
         and authors it names are the same <Link to="/data/Agent">records</Link> the collection uses where it has one,
         and a string that is not safely a name is left as text. Each copy is recorded against its edition in version
         5.0. Where a note in the bibliography says an edition includes numbered or lettered copies, that group is
-        a <Link to="/data/Unit">limitation series</Link> with an address of its own, and a copy whose own note gives
+        a <Link to="/data/Series">limitation series</Link> with an address of its own, and a copy whose own note gives
         its number or letter is listed under it. The collector’s notes cite the numbers of version 4.0, most of
         which changed in 5.0; each 4.0 number still resolves and points to the entry that replaced it. The bibliography
         is used under its{" "}

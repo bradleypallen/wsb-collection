@@ -178,7 +178,7 @@ export class Graph {
 
 /** "abr50-a26b" is entry A26b of version 5.0; anything else has no number to show. */
 export function bibliographyNumber(path: string): string {
-  // A unit is addressed under its edition: /data/Unit/abr50-a2j.numbered-500 is in A2j.
+  // A limitation series is addressed under its edition: /data/Series/abr50-a2j.numbered-500 is in A2j.
   const m = path.replace(/\.(numbered|lettered|roman)-\d+$/, "").match(/\/abr(40|50)-([a-i])([0-9][^/]*)$/);
   if (!m) return "";
   return `${m[2].toUpperCase()}${m[3]}${m[1] === "40" ? " (4.0)" : ""}`;

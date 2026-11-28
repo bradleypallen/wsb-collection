@@ -1,12 +1,12 @@
-"""Step 1e. Limitation series as units below the bibliography entry.
+"""Step 1e. Limitation series: the numbered and lettered copies within an edition.
 
 Reads   bibliography/abr50.ttl            the notes on each edition (never modified)
         extractions/accepted.jsonl        each copy's own limitation fact, from its note
-        extractions/units_refuted.json    readings a reviewer struck out (optional)
+        extractions/series_refuted.json   readings a reviewer struck out (optional)
         data.ttl                          which edition each copy belongs to
-Writes  units.ttl                         the units, and which copies belong to which
-        extractions/units.jsonl           every series read, with the passage it came from
-        extractions/units_rejected.jsonl  what was read and dropped, and notes that mention
+Writes  series.ttl                        the series, and which copies belong to which
+        extractions/series.jsonl          every series read, with the passage it came from
+        extractions/series_rejected.jsonl what was read and dropped, and notes that mention
                                           numbered or lettered copies and yielded nothing
 
 A bibliography entry is an edition. Below it, copies are sold and collected by the series
@@ -14,8 +14,11 @@ they belong to: "100 numbered copies signed by Burroughs", "26 lettered copies".
 bibliography says so in a note and gives the series no identifier, so a copy's "Z of 26"
 has nothing to point at. This stage mints that thing, from the bibliography's own words.
 
-Only limitation series are minted: groups of copies that carry a number or a letter.
-States, issues, variants and later printings are not (see bibliography/README.md).
+A limitation series is an issue in the bibliographer's sense: copies planned as a distinct
+group for sale. It is described in those terms, as a wsbv:LimitationSeries, which is a kind of
+wsbv:Issue. No covering term for "any group below an entry" is used: a state or a later
+printing, should they be minted, would each be named as what they are. Only limitation series
+are minted so far (see bibliography/README.md).
 
 Precision over recall. A series is minted only when a note states a count and says the
 copies are numbered or lettered, in one of a few plain forms; the passage is kept, and a
@@ -151,8 +154,8 @@ def build(repo, out_dir, source=None):
     book = source if source is not None else load(repo / SOURCE)
     data = load(repo / "data.ttl")
     refuted = {}
-    if (ex / "units_refuted.json").exists():
-        refuted = json.loads((ex / "units_refuted.json").read_text(encoding="utf-8"))
+    if (ex / "series_refuted.json").exists():
+        refuted = json.loads((ex / "series_refuted.json").read_text(encoding="utf-8"))
 
     # ---- 1. read and check ------------------------------------------------------------
     kept, rejected, silent = [], [], []
@@ -181,37 +184,36 @@ def build(repo, out_dir, source=None):
             else:
                 kept.append(r)
 
-    # ---- 2. the units -------------------------------------------------------------------
+    # ---- 2. the series ------------------------------------------------------------------
     g = new_graph()
-    g.bind("wsbu", WSBD["Unit/"])
+    g.bind("wsbls", WSBD["Series/"])
     today = datetime.date.today().isoformat()
-    run = WSBD["Run/units"]
+    run = WSBD["Run/series"]
     g.add((run, RDF.type, PROV.Activity))
     g.add((run, RDFS.label, Literal("Limitation series read by rule from the notes of Anything But Routine 5.0, "
                                     "and copies tied to them from their own limitation notes")))
     g.add((run, DCT.date, Literal(today, datatype=XSD.date)))
     by_edition = collections.defaultdict(list)
     for r in kept:
-        unit, edition = WSBD["Unit/" + r["id"]], WSBD["Instance/" + r["edition"]]
-        by_edition[edition].append((unit, r))
+        series, edition = WSBD["Series/" + r["id"]], WSBD["Instance/" + r["edition"]]
+        by_edition[edition].append((series, r))
         title = str(book.value(edition, RDFS.label) or r["edition"])
         what = {"arabic numerals": "numbered", "letters": "lettered", "roman numerals": "copies numbered in roman numerals"}
         label = f"{title}: {r['size']} {what[r['scheme']]}" + ("" if r["scheme"] == "roman numerals" else " copies")
-        for cls in (WSBV.LimitationSeries, WSBV.BibliographicUnit, BF.Instance):
-            g.add((unit, RDF.type, cls))
-        g.add((unit, RDFS.label, Literal(label)))
-        g.add((unit, WSBV.subdivisionOf, edition))
-        g.add((unit, WSBV.unitLevel, WSBV.Issue))
-        g.add((unit, WSBV.seriesSize, Literal(r["size"])))
-        g.add((unit, WSBV.designationScheme, Literal(r["scheme"])))
+        for cls in (WSBV.LimitationSeries, WSBV.Issue, BF.Instance):
+            g.add((series, RDF.type, cls))
+        g.add((series, RDFS.label, Literal(label)))
+        g.add((series, WSBV.subdivisionOf, edition))
+        g.add((series, WSBV.seriesSize, Literal(r["size"])))
+        g.add((series, WSBV.designationScheme, Literal(r["scheme"])))
         if r["signed"]:
-            g.add((unit, WSBV.issuedSigned, Literal(True)))
-        g.add((unit, WSBV.establishedBy, WSB["abr50"]))
-        g.add((unit, WSBV.sourceQuote, Literal(r["quote"])))
-        g.add((unit, WSBV.sourceOffset, Literal(r["offset"])))
-        g.add((unit, WSBV.sourceNote, Literal(r["note"])))      # a note on an entry has no address to point at
-        g.add((unit, PROV.wasDerivedFrom, edition))
-        g.add((unit, PROV.wasGeneratedBy, run))
+            g.add((series, WSBV.issuedSigned, Literal(True)))
+        g.add((series, WSBV.establishedBy, WSB["abr50"]))
+        g.add((series, WSBV.sourceQuote, Literal(r["quote"])))
+        g.add((series, WSBV.sourceOffset, Literal(r["offset"])))
+        g.add((series, WSBV.sourceNote, Literal(r["note"])))      # a note on an entry has no address to point at
+        g.add((series, PROV.wasDerivedFrom, edition))
+        g.add((series, PROV.wasGeneratedBy, run))
 
     # ---- 3. which copy belongs to which -------------------------------------------------
     facts = []
@@ -240,12 +242,12 @@ def build(repo, out_dir, source=None):
                 unassigned.append(dict(row, reason="no series of this edition has that size and kind" if not match
                                        else "more than one series fits"))
                 continue
-            unit, _ = match[0]
-            node = WSBD[f"Evidence/{fact['item']}/unit-1"]
-            g.add((item, WSBV.belongsToUnit, unit))
-            g.add((node, RDF.type, WSBV.UnitAssignment))
+            series, _ = match[0]
+            node = WSBD[f"Evidence/{fact['item']}/series-1"]
+            g.add((item, WSBV.inSeries, series))
+            g.add((node, RDF.type, WSBV.SeriesAssignment))
             g.add((node, WSBV.assigns, item))
-            g.add((node, WSBV.toUnit, unit))
+            g.add((node, WSBV.toSeries, series))
             g.add((node, WSBV.assignmentBasis, Literal("stated")))
             g.add((node, WSBV.sourceQuote, Literal(fact["span"])))
             g.add((node, WSBV.sourceOffset, Literal(fact["offset"])))
@@ -253,23 +255,23 @@ def build(repo, out_dir, source=None):
             g.add((node, PROV.wasGeneratedBy, run))
             if value.get("certainty"):
                 g.add((node, WSBV.certainty, Literal(value["certainty"])))
-            assigned.append(dict(row, unit=str(unit).rsplit("/", 1)[-1]))
-    write(g, out_dir / "units.ttl")
+            assigned.append(dict(row, series=str(series).rsplit("/", 1)[-1]))
+    write(g, out_dir / "series.ttl")
 
     # ---- 4. the record -------------------------------------------------------------------
     ex.mkdir(parents=True, exist_ok=True)
     keys = ("id", "edition", "size", "scheme", "signed", "quote", "offset", "note")
-    (ex / "units.jsonl").write_text(
+    (ex / "series.jsonl").write_text(
         "".join(json.dumps({k: r[k] for k in keys}, ensure_ascii=False) + "\n" for r in kept), encoding="utf-8")
     dropped = [{k: r.get(k) for k in ("edition", "size", "scheme", "quote", "note", "reason")} for r in rejected] + silent
-    (ex / "units_rejected.jsonl").write_text(
+    (ex / "series_rejected.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in dropped), encoding="utf-8")
-    with open(ex / "units_assignments.csv", "w", newline="", encoding="utf-8") as f:
+    with open(ex / "series_assignments.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["item", "edition", "said", "size", "designation", "unit", "reason"])
+        w.writerow(["item", "edition", "said", "size", "designation", "series", "reason"])
         for r in assigned + unassigned:
             w.writerow([r["item"], r["edition"], r["said"], r["size"], r["designation"],
-                        r.get("unit", ""), r.get("reason", "")])
+                        r.get("series", ""), r.get("reason", "")])
     unused = sorted(set(refuted) - {r["id"] for r in rejected})
     return {
         "editions_with_a_series": len(by_edition), "series": len(kept),

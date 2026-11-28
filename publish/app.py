@@ -167,6 +167,24 @@ def _resource(node, quads, path, static_dir):
     return title, body, alternates
 
 
+# Limitation series were published for a few hours (release 0.5) as "units": /data/Unit/…, with
+# terms named after that word. The word was dropped because it is not a bibliographer's term;
+# the old addresses still answer, by pointing at the new ones. Terms that were removed and
+# not renamed (BibliographicUnit, unitLevel) have no successor and are simply gone.
+MOVED_TERMS = {"/vocab/belongsToUnit": "/vocab/inSeries", "/vocab/UnitAssignment": "/vocab/SeriesAssignment",
+               "/vocab/toUnit": "/vocab/toSeries"}
+MOVED_LAYERS = {"units": "series"}
+
+
+def moved(path):
+    """The address a path was renamed to, or None."""
+    if path == "/data/Unit" or path.startswith("/data/Unit/"):
+        return "/data/Series" + path[len("/data/Unit"):]
+    if path.startswith("/data/Evidence/") and re.fullmatch(r"/data/Evidence/[^/]+/unit-\d+", path):
+        return path.replace("/unit-", "/series-")
+    return MOVED_TERMS.get(path)
+
+
 def resource_parts(node, quads, path, static_dir):
     title, body, _ = _resource(node, quads, path, static_dir)
     return title, body
@@ -179,7 +197,7 @@ def resource_html(node, quads, path, static_dir):
 
 SPARQL_FORM = """<h1>SPARQL endpoint</h1>
 <p>Queries only. The default graph is the union of all layers; use <code>GRAPH</code> to pick one
-(<code>wsbg:data</code>, <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:units</code>,
+(<code>wsbg:data</code>, <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:series</code>,
 <code>wsbg:vocab</code>, <code>wsbg:abr50</code>, <code>wsbg:meta</code>).</p>
 <form method="get" action="/sparql"><textarea name="query" rows="14">PREFIX bf: &lt;http://id.loc.gov/ontologies/bibframe/&gt;
 PREFIX arma: &lt;https://w3id.org/arm/activity/ontology/0.1/&gt;
@@ -255,8 +273,8 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         "places": count("GRAPH wsbg:data { ?s a bf:Place . FILTER(isIRI(?s)) }"),
         "book_agents": count(f"{book} {{ ?s a bf:Agent . FILTER(isIRI(?s)) }}"),
         "book_places": count(f"{book} {{ ?s a bf:Place . FILTER(isIRI(?s)) }}"),
-        "series": count("GRAPH wsbg:units { ?s a wsbv:LimitationSeries }"),
-        "in_series": count("GRAPH wsbg:units { ?s wsbv:belongsToUnit ?u }"),
+        "series": count("GRAPH wsbg:series { ?s a wsbv:LimitationSeries }"),
+        "in_series": count("GRAPH wsbg:series { ?s wsbv:inSeries ?u }"),
         "roles": count("?s a bf:Role . FILTER(isIRI(?s))"),
     }
     summary_html = (
@@ -273,7 +291,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         f'<a href="/abr50"><i>Anything But Routine</i> 5.0</a>, each with its citation as printed</li>'
         f'<li>{counts["book_agents"]:,} publishers and authors and {counts["book_places"]:,} places named in them, '
         "as the same records the collection uses where it has one</li>"
-        f'<li><a href="/data/Unit">{counts["series"]:,} limitation series</a> read from its notes, '
+        f'<li><a href="/data/Series">{counts["series"]:,} limitation series</a> read from its notes, '
         f'{counts["in_series"]:,} copies in the collection tied to one</li>'
         f'<li>{counts["old_works"]:,} works and {counts["old_editions"]:,} editions described earlier under their '
         "version 4.0 numbers, each linked to the entry that replaces it</li></ul>"
@@ -364,6 +382,9 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         stem, dot, suffix = path.rpartition(".")
         if dot and suffix in EXTENSIONS and "/" not in suffix:
             path, ext = stem, suffix
+        new = moved(path)
+        if new:                                      # an address that was public under another name
+            return RedirectResponse(new + ("." + ext if ext else ""), 301)
         accept = request.headers.get("accept")
         node = ox.NamedNode(st.BASE + path)
         quads = st.describe(store, node, labels=True)
@@ -414,10 +435,13 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         return rdf_response(st.describe(store, st.DATASET), "text/turtle")
 
     async def graph_dump(request):
-        name = request.path_params["name"]
+        name = MOVED_LAYERS.get(request.path_params["name"], request.path_params["name"])
         if name not in st.LAYERS:
             return PlainTextResponse("No such graph.\n", 404)
         return RedirectResponse(f"/dumps/{name}.ttl", 303)
+
+    async def old_dump(request):                    # /dumps/units.ttl, as release 0.5 named it
+        return RedirectResponse("/dumps/series.ttl", 301)
 
     async def index_file(request):
         path = built_dir / "search-index.json"
@@ -432,6 +456,7 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         Route("/search-index.json", index_file),
         Route("/graph/{name}", graph_dump),
         Mount("/static", StaticFiles(directory=static_dir, check_dir=False)),
+        Route("/dumps/units.ttl", old_dump),
         Mount("/dumps", StaticFiles(directory=built_dir / "dumps", check_dir=False)),
         Mount("/assets", StaticFiles(directory=web_dir / "assets", check_dir=False)),
         Route("/about", app_page),

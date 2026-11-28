@@ -3,7 +3,7 @@
   <https://wsburroughs.link/graph/data>      build/data.linked.ttl (data.ttl with entity URIs)
   <https://wsburroughs.link/graph/links>     links.ttl
   <https://wsburroughs.link/graph/evidence>  evidence.ttl
-  <https://wsburroughs.link/graph/units>     units.ttl (limitation series, and the copies that belong to them)
+  <https://wsburroughs.link/graph/series>    series.ttl (limitation series, and the copies that belong to them)
   <https://wsburroughs.link/graph/vocab>     vocab.ttl
   <https://wsburroughs.link/graph/abr50>     build/abr50.linked.ttl (Anything But Routine 5.0, which is
                                              bibliography/abr50.ttl with entity URIs)
@@ -27,7 +27,7 @@ LAYERS = {                                   # layer name -> file, relative to t
     "data": "build/data.linked.ttl",
     "links": "links.ttl",
     "evidence": "evidence.ttl",
-    "units": "units.ttl",
+    "series": "series.ttl",
     "vocab": "vocab.ttl",
     "abr50": "build/abr50.linked.ttl",
 }
@@ -35,7 +35,7 @@ LAYER_TITLES = {
     "data": "Bibliographic description, with one URI per agent, place and role",
     "links": "Links from agents, places and roles to Wikidata and authority files",
     "evidence": "Copy-level facts read from item notes, each quoting its source",
-    "units": "Limitation series read from the notes of Anything But Routine 5.0, and the copies that belong to them",
+    "series": "Limitation series read from the notes of Anything But Routine 5.0, and the copies that belong to them",
     "vocab": "Local vocabulary used by the machine-generated layers",
     "abr50": "Every entry of Schottlaender's Anything But Routine 5.0, rendered from its text by rule, "
              "with one URI per publisher, place and author",
@@ -276,10 +276,10 @@ def search_index(store, root):
     collect("copy_types", """SELECT ?item ?value WHERE {
         GRAPH wsbg:evidence { ?e a rdf:Statement ; rdf:subject ?item ; wsbv:sourceQuote ?q ; rdfs:label ?value } }""")
     # The limitation series a copy belongs to, where its own note picks out exactly one.
-    for r in select(store, """SELECT ?item ?unit ?label WHERE {
-            GRAPH wsbg:units { ?item wsbv:belongsToUnit ?unit . ?unit rdfs:label ?label } }"""):
+    for r in select(store, """SELECT ?item ?series ?label WHERE {
+            GRAPH wsbg:series { ?item wsbv:inSeries ?series . ?series rdfs:label ?label } }"""):
         if r["item"] in items:
-            items[r["item"]]["series"].append({"path": r["unit"][len(BASE):], "label": r["label"]})
+            items[r["item"]]["series"].append({"path": r["series"][len(BASE):], "label": r["label"]})
     for item, entries in bibliography_entries(store).items():
         if item in items:
             items[item]["abr50"] = entries
