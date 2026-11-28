@@ -1,11 +1,11 @@
 """Tests for the enrichment pipeline. Run from the repository root: pytest tests/test_enrich.py"""
 from pathlib import Path
 
-from rdflib import BNode, Graph, RDF
+from rdflib import BNode, Graph, RDF, RDFS
 
-from enrich import extract, validate, verify
+from enrich import entities, extract, validate, verify
 from enrich import reconcile as rc
-from enrich.common import BF, BFLC
+from enrich.common import BF, BFLC, SKOS
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data.ttl"
@@ -146,3 +146,27 @@ def test_incomplete_lookup_is_reported_not_decided(monkeypatch):
     cands, incomplete = rc.fetch("person", ["Ann Example"], anchor="http://www.wikidata.org/entity/Q0")
     assert incomplete == {"Ann Example"}
     assert [c["qid"] for c in cands["Ann Example"]] == ["Q1"]
+
+
+# ---- entities: the same input must always give the same names
+def test_entity_step_gives_the_same_result_every_time(tmp_path):
+    """Blank nodes get new identifiers on every parse, so anything that depends on the order
+    they are met in can change from one build to the next. Nothing in the output may."""
+    outputs = []
+    for run in ("a", "b", "c"):
+        out = tmp_path / run
+        (out / "reconciliation").mkdir(parents=True)
+        entities.build(DATA, out)
+        table = (out / "reconciliation" / "entities.csv").read_bytes()
+        g = Graph().parse(str(out / "build" / "data.linked.ttl"), format="turtle")
+        names = sorted((str(s), str(p), str(o)) for s, p, o in g
+                       if not isinstance(s, BNode) and p in (RDFS.label, SKOS.altLabel))
+        outputs.append((table, names))
+    assert outputs[0] == outputs[1] == outputs[2]
+
+
+def test_ties_are_broken_the_same_way_whatever_the_order():
+    import collections
+    one = collections.Counter(["Viking/Penguin", "Viking Penguin", "Viking Penguin", "Viking/Penguin", "Viking"])
+    other = collections.Counter(["Viking", "Viking Penguin", "Viking/Penguin", "Viking/Penguin", "Viking Penguin"])
+    assert entities.ranked(one) == entities.ranked(other) == ["Viking Penguin", "Viking/Penguin", "Viking"]
