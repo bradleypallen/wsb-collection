@@ -499,7 +499,7 @@ wsbit:william-s-burroughs-a-refere-1 a bf:Item,
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-i24 ;
+    bf:itemOf wsbi:abr40-i24a ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
             rdf:value "New York, N.Y.: Garland Publishing, Inc., 1990. Garland Reference Library of the Humanities, vol. 635. A bibliography compiled by Michael B. Goodman of SUNY, Stony Brook, assisted by Lemuel B. Coley. Without dust jacket as issued. First. Schottlaender I24." ] ;
@@ -1174,9 +1174,6 @@ wsbi:abr40-a1k a bf:Instance ;
     bf:title [ a bf:Title ;
             rdfs:label "Junky: The Definitive Text of “Junk”" ] .
 
-wsbi:abr40-a20b a bf:Instance ;
-    bf:hasItem wsbit:the-wild-boys-2 .
-
 wsbi:abr40-a22c a bf:Instance ;
     rdfs:label "The Last Words of Dutch Schultz" ;
     bf:classification wsbc:abr40-a ;
@@ -1600,6 +1597,7 @@ wsbi:abr40-a26b a bf:Instance ;
             bf:role [ a bf:Role ;
                     rdfs:label "author" ] ] ;
     bf:copyrightDate "1971" ;
+    bf:hasItem wsbit:the-wild-boys-2 ;
     bf:hasPart [ a arm:Binding ;
             bf:note [ a bf:Note,
                         arm:DescriptiveNote ;
@@ -1686,9 +1684,6 @@ wsbi:abr40-a26f a bf:Instance ;
     bf:title [ a bf:Title ;
             rdfs:label "The Wild Boys: A Book of the Dead" ] .
 
-wsbi:abr40-a27 a bf:Instance ;
-    bf:hasItem wsbit:exterminator-1 .
-
 wsbi:abr40-a27a a bf:Instance ;
     rdfs:label "Exterminator! A Novel" ;
     bf:classification wsbc:abr40-a ;
@@ -1698,6 +1693,7 @@ wsbi:abr40-a27a a bf:Instance ;
                     rdfs:label "William S. Burroughs" ] ;
             bf:role [ a bf:Role ;
                     rdfs:label "author" ] ] ;
+    bf:hasItem wsbit:exterminator-1 ;
     bf:hasPart [ a arm:Binding ;
             bf:note [ a bf:Note,
                         arm:DescriptiveNote ;
@@ -3707,9 +3703,6 @@ wsbi:abr40-a65a1b a bf:Instance ;
                     rdfs:label "Sudbury, Mass." ] ] ;
     bf:relatedTo wsbi:abr40-a65a .
 
-wsbi:abr40-a65b a bf:Instance ;
-    bf:hasItem wsbit:ghost-of-chance-2 .
-
 wsbi:abr40-a66a1 a bf:Instance ;
     rdfs:label "Prospectus for Ghost of Chance" ;
     bf:classification wsbc:abr40-a ;
@@ -4668,6 +4661,9 @@ wsbi:abr40-c34 a bf:Instance ;
 wsbi:abr40-c38 a bf:Instance ;
     bf:hasItem wsbit:evergreen-review-6-22-1 .
 
+wsbi:abr40-c415 a bf:Instance ;
+    bf:hasItem wsbit:the-world-no-30-1 .
+
 wsbi:abr40-c421 a bf:Instance ;
     bf:hasItem wsbit:the-coevolution-quarterly-16-1 .
 
@@ -4710,7 +4706,7 @@ wsbi:abr40-c8 a bf:Instance ;
 wsbi:abr40-c89 a bf:Instance ;
     bf:hasItem wsbit:my-own-mag-9-1 .
 
-wsbi:abr40-d123 a bf:Instance ;
+wsbi:abr40-d123a a bf:Instance ;
     bf:hasItem wsbit:le-ticket-qui-explosa-1 .
 
 wsbi:abr40-d143 a bf:Instance ;
@@ -4752,6 +4748,9 @@ wsbi:abr40-g17 a bf:Instance ;
 wsbi:abr40-g26a a bf:Instance ;
     bf:hasItem wsbit:sidetripping-1 .
 
+wsbi:abr40-g24 a bf:Instance ;
+    bf:hasItem wsbit:buffalo-cold-spring-precinct-2-1 .
+
 wsbi:abr40-g30 a bf:Instance ;
     bf:hasItem wsbit:letter-out-of-nowhere-1 .
 
@@ -4770,8 +4769,11 @@ wsbi:abr40-g50b a bf:Instance ;
 wsbi:abr40-g61 a bf:Instance ;
     bf:hasItem wsbit:promotional-flyer-for-am-here-1 .
 
-wsbi:abr40-g62 a bf:Instance ;
+wsbi:abr40-g62a a bf:Instance ;
     bf:hasItem wsbit:the-nova-convention-1 .
+
+wsbi:abr40-i24a a bf:Instance ;
+    bf:hasItem wsbit:william-s-burroughs-a-refere-1 .
 
 wsbi:abr40-g77 a bf:Instance ;
     bf:hasItem wsbit:william-s-burroughs-time-pl-1 .
@@ -5572,7 +5574,7 @@ wsbit:exterminator-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-a27 ;
+    bf:itemOf wsbi:abr40-a27a ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
             rdf:value "New York: The Viking Press, Inc., 1973. First. Dust jacket slightly soiled. Schottlaender A27, Maynard & Miles A23a." ] ;
@@ -5649,10 +5651,10 @@ wsbit:ghost-of-chance-2 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-a65b ;
+    bf:itemOf wsbi:abr40-a66b ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "New York: High Risk Books, 1995. First trade edition. Schottlaender A65b." ] ;
+            rdf:value "New York: High Risk Books, 1995. First trade edition. Schottlaender A66b." ] ;
     bf:originDate "1995" ;
     dc:title "Ghost of Chance" .
 
@@ -5836,7 +5838,7 @@ wsbit:le-ticket-qui-explosa-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-d123 ;
+    bf:itemOf wsbi:abr40-d123a ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
             rdf:value "Paris: Christian Bourgois Editeur, 1969. First French. Wrappers yellowed on spine. Schottlaender D123, Maynard & Miles D13." ] ;
@@ -7101,7 +7103,7 @@ wsbit:the-nova-convention-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-g62 ;
+    bf:itemOf wsbi:abr40-g62a ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
             rdf:value "New York: Entermedia, 1978. First. Inscribed by James Grauerholz 'For Brad Morrow \"You shoulda been there!\" James Grauerholz'. Schottlaender G62." ] ;
@@ -7409,10 +7411,10 @@ wsbit:the-wild-boys-2 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
-    bf:itemOf wsbi:abr40-a20b ;
+    bf:itemOf wsbi:abr40-a26b ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "London: Calder and Boyars, 1972. First English. Slightly soiled dust jacket. Schottlaender A20b, Maynard & Miles A20b." ] ;
+            rdf:value "London: Calder and Boyars, 1972. First English. Slightly soiled dust jacket. Schottlaender A26b, Maynard & Miles A20b." ] ;
     bf:originDate "1972" ;
     dc:title "The Wild Boys" .
 
@@ -10797,6 +10799,7 @@ wsbi:abr40-a66b a bf:Instance ;
                     rdfs:label "George Condo" ] ;
             bf:role [ a bf:Role ;
                     rdfs:label "illustrator" ] ] ;
+    bf:hasItem wsbit:ghost-of-chance-2 ;
     bf:hasPart [ a arm:Binding ;
             bf:note [ a bf:Note,
                         arm:DescriptiveNote ;
