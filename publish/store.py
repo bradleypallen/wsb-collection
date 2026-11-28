@@ -40,6 +40,10 @@ LAYER_TITLES = {
 # A layer that is a rendering of a published source says so, and points at its own description.
 LAYER_SOURCES = {"abr50": BASE + "/abr50"}
 BIBLIOGRAPHY = "abr50"                       # the layer holding the bibliography items are matched to
+# From an item to the collection's own record of its edition: the 4.0 record that the 5.0
+# edition replaced. In the other direction a query uses bf:itemOf/dcterms:replaces?, which
+# reaches the 5.0 edition and the record(s) it replaced.
+RECORD = "bf:itemOf/^dcterms:isReplacedBy"
 BIBLIOGRAPHY_ID_SOURCE = "Schottlaender v5.0"
 
 PREFIXES = {k: str(v) for k, v in ENRICH_PREFIXES.items()}
@@ -214,13 +218,12 @@ def search_index(store, root):
     thumbs = Path(root) / "static" / "thumbnail"
     items = {}
     for r in select(store, """
-        SELECT ?item ?title ?date ?note ?instance ?class ?classLabel WHERE {
+        SELECT ?item ?title ?date ?note ?instance WHERE {
           GRAPH wsbg:data {
             ?item a bf:Item ; dc:title ?title .
             OPTIONAL { ?item bf:originDate ?date }
             OPTIONAL { ?item bf:note ?n . ?n a arm:DescriptiveNote ; rdf:value ?note }
-            OPTIONAL { ?item bf:itemOf ?instance .
-                       OPTIONAL { ?instance bf:classification ?class . ?class rdfs:label ?classLabel } }
+            OPTIONAL { ?item bf:itemOf ?instance }
           } }"""):
         slug = r["item"].rsplit("/", 1)[-1]
         rec = items.setdefault(r["item"], {
@@ -231,8 +234,6 @@ def search_index(store, root):
             "publishers": [], "places": [], "contributors": [], "signed_by": [], "owners": [],
             "features": [], "copy_types": [], "abr50": [],
         })
-        if r["classLabel"] and r["classLabel"] not in rec["classification"]:
-            rec["classification"].append(r["classLabel"])
 
     def collect(field, query):
         for r in select(store, query):
@@ -240,11 +241,26 @@ def search_index(store, root):
             if rec is not None and r["value"] and r["value"] not in rec[field]:
                 rec[field].append(r["value"])
 
-    collect("publishers", """SELECT ?item ?value WHERE { ?item bf:itemOf/bf:provisionActivity/bf:agent/rdfs:label ?value }""")
-    collect("places", """SELECT ?item ?value WHERE { ?item bf:itemOf/bf:provisionActivity/bf:place/rdfs:label ?value }""")
-    collect("contributors", """SELECT ?item ?value WHERE {
-        ?item bf:itemOf ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
-        ?c bf:agent/rdfs:label ?value }""")
+    def collect_described(field, pattern):
+        """A field read from the description of the item's edition. An item names a 5.0
+        edition; the collection's own description of that edition is the 4.0 record it
+        replaced, which records more (editors, illustrators) and is what the collector
+        checked the copy against. Only where there is no such record is the edition's own
+        entry in the bibliography used, whose imprint was split by rule."""
+        found = {}
+        for step in (RECORD, "bf:itemOf"):
+            for r in select(store, f"SELECT ?item ?value WHERE {{ ?item {step} ?r . {pattern} }}"):
+                if r["value"]:
+                    found.setdefault(r["item"], {}).setdefault(step, []).append(r["value"])
+        for item, by_step in found.items():
+            if item in items:
+                items[item][field] = list(dict.fromkeys(by_step.get(RECORD) or by_step["bf:itemOf"]))
+
+    collect_described("classification", "?r bf:classification/rdfs:label ?value")
+    collect_described("publishers", "?r bf:provisionActivity/bf:agent/rdfs:label ?value")
+    collect_described("places", "?r bf:provisionActivity/bf:place/rdfs:label ?value")
+    collect_described("contributors", """{ ?r bf:contribution ?c } UNION { ?r bf:instanceOf/bf:contribution ?c }
+        ?c bf:agent/rdfs:label ?value""")
     collect("signed_by", """SELECT ?item ?value WHERE {
         ?item arma:hasActivity ?a . ?a a arma:SignerActivity ; bf:agent/rdfs:label ?value }""")
     collect("owners", """SELECT ?item ?value WHERE {
@@ -267,18 +283,14 @@ def search_index(store, root):
 
 
 def bibliography_entries(store):
-    """For each item, the edition(s) of the current bibliography that its edition became.
-
-    data.ttl records each copy against an edition numbered as in version 4.0. The
-    bibliography layer says which 4.0 edition each of its own replaces, so the step from
-    a copy to its 5.0 number is two hops and nothing is copied into either file.
-    """
+    """For each item, the edition of the current bibliography it is a copy of, with its
+    number and title there. data.ttl names that edition directly (bf:itemOf)."""
     out = {}
     rows = select(store, f"""
         SELECT ?item ?edition ?number ?title WHERE {{
-          GRAPH wsbg:data {{ ?item a bf:Item ; bf:itemOf ?old }}
+          GRAPH wsbg:data {{ ?item a bf:Item ; bf:itemOf ?edition }}
           GRAPH wsbg:{BIBLIOGRAPHY} {{
-            ?edition dcterms:replaces ?old ; rdfs:label ?title ;
+            ?edition a bf:Instance ; rdfs:label ?title ;
                      bf:identifiedBy [ bf:source "{BIBLIOGRAPHY_ID_SOURCE}" ; rdf:value ?number ] }}
         }} ORDER BY ?item ?edition""")
     for r in rows:
@@ -294,13 +306,18 @@ def bibliography_report(store):
     def count(query):
         return int(select(store, query)[0]["n"])
     g = f"GRAPH wsbg:{BIBLIOGRAPHY}"
-    held = {r["old"] for r in select(
-        store, "SELECT DISTINCT ?old WHERE { GRAPH wsbg:data { ?item a bf:Item ; bf:itemOf ?old } }")}
-    matched = {r["old"] for r in select(store, f"""SELECT DISTINCT ?old WHERE {{
-        GRAPH wsbg:data {{ ?item a bf:Item ; bf:itemOf ?old }} {g} {{ ?new dcterms:replaces ?old }} }}""")}
-    several = select(store, f"""SELECT ?old (COUNT(DISTINCT ?new) AS ?n) WHERE {{
-        GRAPH wsbg:data {{ ?item a bf:Item ; bf:itemOf ?old }} {g} {{ ?new dcterms:replaces ?old }}
-        }} GROUP BY ?old HAVING (COUNT(DISTINCT ?new) > 1)""")
+    held = {r["e"] for r in select(
+        store, "SELECT DISTINCT ?e WHERE { GRAPH wsbg:data { ?item a bf:Item ; bf:itemOf ?e } }")}
+    matched = {r["e"] for r in select(store, f"""SELECT DISTINCT ?e WHERE {{
+        GRAPH wsbg:data {{ ?item a bf:Item ; bf:itemOf ?e }} {g} {{ ?e a bf:Instance }} }}""")}
+    described = {r["e"] for r in select(store, """SELECT DISTINCT ?e WHERE {
+        GRAPH wsbg:data { ?item a bf:Item ; bf:itemOf ?e . ?record dcterms:isReplacedBy ?e } }""")}
+    # data.ttl says which edition replaced each of its 4.0 records, and the bibliography says
+    # which 4.0 edition each of its own replaces. They are the same statement made in two
+    # files, so a link in one that the other does not make is a mistake in one of them.
+    unconfirmed = select(store, f"""SELECT ?old WHERE {{
+        GRAPH wsbg:data {{ ?old dcterms:isReplacedBy ?new }}
+        FILTER NOT EXISTS {{ {g} {{ ?new dcterms:replaces ?old }} }} }} ORDER BY ?old""")
     return {
         "works": count(f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Work . FILTER(isIRI(?s)) }} }}"),
         "editions": count(f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Instance }} }}"),
@@ -309,7 +326,8 @@ def bibliography_report(store):
         "held_editions": len(held),
         "held_editions_matched": len(matched),
         "held_editions_unmatched": sorted(u.rsplit("/", 1)[-1] for u in held - matched),
-        "held_editions_with_several_successors": sorted(r["old"].rsplit("/", 1)[-1] for r in several),
+        "held_editions_with_an_earlier_record_in_the_collection": len(described),
+        "successor_links_the_bibliography_does_not_make": [r["old"].rsplit("/", 1)[-1] for r in unconfirmed],
     }
 
 

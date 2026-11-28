@@ -80,5 +80,22 @@ def slugify(label):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "x"
 
 
+def edition_records(g, item):
+    """The records in data.ttl that describe an item's edition.
+
+    An item names an edition of the current bibliography (5.0), which data.ttl does not
+    describe. The description the collection has of that edition is the version 4.0 record
+    it replaced, which says so itself (dcterms:isReplacedBy); that is where the editor,
+    illustrator and translator of a copy are recorded. An item recorded against an edition
+    data.ttl does describe gets that record, as before.
+    """
+    out = []
+    for p in (BF.itemOf, BF.instanceOf):
+        for edition in g.objects(item, p):
+            out.append(edition)
+            out += sorted(g.subjects(DCT.isReplacedBy, edition))
+    return out
+
+
 def local(uri):
     return str(uri).rstrip("/").rsplit("/", 1)[-1]

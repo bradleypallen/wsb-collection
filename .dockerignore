@@ -14,6 +14,7 @@ bibliography/scripts
 bibliography/review
 bibliography/*.csv
 bibliography/*.md
+bibliography/*.json
 !reconciliation
 !extractions
 !enrich

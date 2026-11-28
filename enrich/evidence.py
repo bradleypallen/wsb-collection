@@ -11,7 +11,7 @@ from pathlib import Path
 
 from rdflib import Literal, Namespace, RDF, RDFS, URIRef, XSD
 
-from .common import (ARM, ARMA, ARMC, BF, DCT, PROV, RBPROV, WSBD, WSBV, load, new_graph, write)
+from .common import (ARM, ARMA, ARMC, BF, DCT, PROV, RBPROV, WSBD, WSBV, edition_records, load, new_graph, write)
 
 RBPUB = Namespace("https://w3id.org/arm/core/vocabularies/rbms_printing_and_publishing/")
 HOUSING_CLASS = {"slipcase": ARM.SlipCase, "dust jacket": ARM.DustJacket, "frame": ARM.Frame,
@@ -98,12 +98,11 @@ def build(data_path, out_dir):
     def contributors(slug):
         names = set()
         it = item_uri(slug)
-        for p in (BF.itemOf, BF.instanceOf):
-            for inst in data.objects(it, p):
-                for res in [inst] + list(data.objects(inst, BF.instanceOf)):
-                    for c in data.objects(res, BF.contribution):
-                        for a in data.objects(c, BF.agent):
-                            names.add(str(data.value(a, RDFS.label)))
+        for inst in edition_records(data, it):
+            for res in [inst] + list(data.objects(inst, BF.instanceOf)):
+                for c in data.objects(res, BF.contribution):
+                    for a in data.objects(c, BF.agent):
+                        names.add(str(data.value(a, RDFS.label)))
         return names
 
     histories = {}

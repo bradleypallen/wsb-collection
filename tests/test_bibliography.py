@@ -180,3 +180,83 @@ def test_a_title_is_widened_to_pair_its_quotation_marks():
     assert span[2] == "“Curse Go Back”/“Interview with Mr. Martin.”"
     plain = "“The Burroughs Adding Machine.” (Discoveries and Inventions)"
     assert review.balanced(review.locate("The Burroughs Adding Machine", plain), plain)[2] == "The Burroughs Adding Machine"
+
+
+# ---- re-pointing the collection's items (bibliography/scripts/repoint.py)
+import repoint  # noqa: E402
+
+FRAGMENT = """wsbit:junkie-1 a bf:Item ;
+    bf:itemOf wsbi:abr40-a1a ;
+    dc:title "Junkie" .
+
+wsbit:orphan-1 a bf:Item ;
+    bf:itemOf wsbi:abr40-a38 ;
+    dc:title "Not in 5.0" .
+
+wsbi:abr40-a1a a bf:Instance ;
+    rdfs:label "Junkie" ;
+    bf:hasItem wsbit:junkie-1,
+        wsbit:junkie-2 ;
+    bf:title [ a bf:Title ;
+            rdfs:label "Junkie" ] .
+
+wsbi:abr40-b11 a bf:Instance ;
+    bf:hasItem wsbit:paintings-1 .
+
+wsbi:abr40-a38 a bf:Instance ;
+    bf:hasItem wsbit:orphan-1 .
+
+wsbw:abr40-a1 a bf:Text,
+        bf:Work ;
+    rdfs:label "Junkie" .
+"""
+SUCCESSORS = {("Instance", "abr40-a1a"): ["abr50-a1a"], ("Instance", "abr40-b11"): ["abr50-b17"],
+              ("Work", "abr40-a1"): ["abr50-a1"]}
+
+
+def test_an_item_is_repointed_and_its_old_record_says_what_replaced_it():
+    text, report = repoint.repoint(FRAGMENT, SUCCESSORS)
+    assert "wsbit:junkie-1 a bf:Item ;\n    bf:itemOf wsbi:abr50-a1a ;" in text
+    record = text[text.index("wsbi:abr40-a1a a bf:Instance"):].split("\n\n")[0]
+    assert "bf:hasItem" not in record
+    assert record.endswith('            rdfs:label "Junkie" ] ;\n    dcterms:isReplacedBy wsbi:abr50-a1a .')
+    # A record that was only an identifier keeps its type and gains the link.
+    assert "wsbi:abr40-b11 a bf:Instance ;\n    dcterms:isReplacedBy wsbi:abr50-b17 ." in text
+    assert 'bf:Work ;\n    rdfs:label "Junkie" ;\n    dcterms:isReplacedBy wsbw:abr50-a1 .' in text
+    assert report["changed"]["items re-pointed"] == 1
+
+
+def test_a_record_with_no_successor_is_left_exactly_as_it_is():
+    text, report = repoint.repoint(FRAGMENT, SUCCESSORS)
+    assert "wsbit:orphan-1 a bf:Item ;\n    bf:itemOf wsbi:abr40-a38 ;" in text
+    assert "wsbi:abr40-a38 a bf:Instance ;\n    bf:hasItem wsbit:orphan-1 ." in text
+    assert report["left_alone"]["items left on a 4.0 edition with no single successor"] == ["orphan-1 (abr40-a38)"]
+
+
+def test_repointing_twice_changes_nothing_more():
+    once, _ = repoint.repoint(FRAGMENT, SUCCESSORS)
+    twice, report = repoint.repoint(once, SUCCESSORS)
+    assert twice == once and report["changed"] == {}
+
+
+def test_every_item_in_the_catalogue_names_an_edition_the_bibliography_has():
+    text = (REPO / "data.ttl").read_text(encoding="utf-8")
+    book = (BIB / "abr50.ttl").read_text(encoding="utf-8")
+    named = re.findall(r"^    bf:itemOf wsbi:(\S+) ;$", text, flags=re.M)
+    assert len(named) == 277 and set(named) <= set(re.findall(r"^wsbi:(abr50-\S+) a bf:Instance ;$", book, flags=re.M))
+    assert "bf:hasItem" not in text
+
+    def links(source, subject, predicate):
+        """{subject: object} of one predicate, read block by block."""
+        out = {}
+        for block in source.split("\n\n"):
+            s = re.match(r"wsbi:(%s\S+) a bf:Instance ;" % subject, block)
+            o = re.search(r"^    %s wsbi:(\S+) [;.]$" % predicate, block, flags=re.M)
+            if s and o:
+                out[s.group(1)] = o.group(1)
+        return out
+
+    # Each 4.0 record names the edition that replaced it, and the bibliography says the same.
+    forward = links(text, "abr40-", "dcterms:isReplacedBy")
+    back = links(book, "abr50-", "dcterms:replaces")
+    assert len(forward) == 327 and all(back.get(new) == old for old, new in forward.items())

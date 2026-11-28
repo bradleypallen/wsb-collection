@@ -17,7 +17,8 @@ and a description here, whether or not the collection holds a copy.
 | `abr50_entries.csv` | One row per numbered entry with its heading as printed. |
 | `review/` | The model review of titles and unsplit imprints: what the model said, what a reviewer refuted, what was accepted and what was dropped; and the authors removed by rule. See below. |
 | `abr_instance_crosswalk_40_to_50.csv` | Every 4.0 instance (1,567) with its 5.0 successor, a status, the basis, and how it was decided. |
-| `scripts/` | The six scripts that rebuild the files above from the two PDFs, and `review.py`, which checks and applies the review. |
+| `scripts/` | The six scripts that rebuild the files above from the two PDFs, `review.py`, which checks and applies the review, and `repoint.py`, which re-pointed the collection's items (run once). |
+| `repoint_report.json` | What `repoint.py` changed in `data.ttl`, and what it left alone. |
 
 Nothing in this directory is written by the `enrich` pipeline or by the service. The pipeline reads
 `abr50.ttl` and writes what it derives under `build/` and `reconciliation/`.
@@ -46,23 +47,35 @@ Nothing in this directory is written by the `enrich` pipeline or by the service.
 
 ## How the collection is tied to it
 
-`data.ttl` records each copy against an edition numbered as in version 4.0, which is what the
-collector's notes cite. Nothing in `data.ttl` was changed to adopt 5.0. The step from a copy to its
-5.0 edition is two statements, one in each file:
+`data.ttl` names, for each copy, the edition of 5.0 it is a copy of. It used to name an edition
+numbered as in version 4.0, which is what the collector's notes cite; on 28 November 2026 the 277
+items that named one were re-pointed, each to the one 5.0 edition that replaced it
+(`scripts/repoint.py`, with what it did in `repoint_report.json`). The records `data.ttl` holds
+under 4.0 numbers were kept. Each now says which 5.0 record replaced it, and no longer claims
+the copies:
 
 ```
-wsbit:ghost-of-chance-2  bf:itemOf        wsbi:abr40-a66b .     # data.ttl
-wsbi:abr50-a64b          dcterms:replaces wsbi:abr40-a66b .     # abr50.ttl
+wsbit:ghost-of-chance-2  bf:itemOf             wsbi:abr50-a64b .     # data.ttl
+wsbi:abr40-a66b          dcterms:isReplacedBy  wsbi:abr50-a64b .     # data.ttl
+wsbi:abr50-a64b          dcterms:replaces      wsbi:abr40-a66b .     # abr50.ttl
 ```
 
-The service follows that path (`bf:itemOf/^dcterms:replaces`) for the item index, the item page and
-the lists of copies under a 5.0 work or edition. A 4.0 address keeps resolving: one that `data.ttl`
-describes shows that description and names its successor, and one it never described answers with
-the 5.0 edition that replaces it. `build/publish/build_report.json` records how many held editions
-are matched and lists any that are not.
+The last two lines are one statement made in two files. `build/publish/build_report.json` lists any
+link `data.ttl` makes that the bibliography does not, and a test fails on one.
 
-A wrong `bf:itemOf` in `data.ttl` therefore gives a wrong 5.0 number. The link is only as good as the
-4.0 number the copy was recorded against.
+The 4.0 record is still what describes a copy's edition where it says anything: it names the
+editor and illustrator, and it is what the collector checked the copy against. 115 of the 220
+editions held have such a record (158 items). For the other 105 (119 items), whose 4.0 record was
+only an identifier, the item index and the item page now take the section, publisher, place and
+author from the 5.0 entry.
+Those come from imprints split by rule and not reviewed.
+
+A 4.0 address keeps resolving: one that `data.ttl` describes shows that description and names its
+successor, and one it never described answers with the 5.0 edition that replaces it. Seven 4.0
+editions and one work that `data.ttl` describes have no successor in 5.0 and were left as they
+were; no item names one of them.
+
+The collector's notes still cite 4.0 numbers ("Schottlaender A66b"). Nothing rewrites a note.
 
 ## Review of titles and unsplit imprints
 
@@ -222,8 +235,8 @@ Version 4.0 itself uses four numbers twice (C102, G22, G23, G24). The crosswalk 
   stop, and every editor, translator and illustrator.
 - Periodicals (731 titles on section C entries) are still labelled blank nodes.
 - No SHACL shapes have been run over `abr50.ttl`.
-- Items in `data.ttl` still name 4.0 editions. Re-pointing them at `abr50-…` identifiers is a change
-  to the hand-maintained file and has not been made.
+- A new copy should be recorded against its 5.0 edition directly (`bf:itemOf wsbi:abr50-…`). It
+  then has no 4.0 record, and its edition is described by the 5.0 entry alone.
 - 5.0 will be superseded in turn, and numbers will move again. The crosswalk has to be rebuilt then.
 
 ## Rebuilding

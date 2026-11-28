@@ -48,7 +48,7 @@ def test_item_uri_resolves_to_rdf_with_its_note(client):
 def test_item_document_carries_its_evidence_and_the_way_back(client):
     r = client.get("/data/Item/a-descriptive-catalogue-of-the-2.ttl")
     assert "A presentation copy from Brion Gysin" in r.text          # a quoted source span
-    assert "hasItem" in r.text                                       # the instance that holds it
+    assert "itemOf" in r.text and "abr50-" in r.text                # the edition it is a copy of
 
 
 def test_browser_gets_html_and_curl_gets_turtle(client):
@@ -249,13 +249,18 @@ def test_home_page_counts_entities_not_blank_nodes(app_client):
     assert 'href="/dumps/all.nq"' in text and 'href="/.well-known/void"' in text
 
 
+def copies_under(client, record):
+    """The items whose edition is the one that replaced this 4.0 record."""
+    rows = client.get("/sparql", params={"query": "SELECT ?item WHERE { ?item bf:itemOf/dcterms:replaces wsbi:%s }" % record},
+                      headers={"Accept": "application/sparql-results+json"}).json()["results"]["bindings"]
+    return {r["item"]["value"] for r in rows}
+
+
 def test_german_alis_smile_copies_belong_to_their_own_edition(client):
-    g = turtle(client.get("/data/Instance/abr40-a23b.ttl"))
-    items = {str(o) for o in g.objects(URIRef(st.BASE + "/data/Instance/abr40-a23b"), URIRef(st.PREFIXES["bf"] + "hasItem"))}
-    assert items == {st.BASE + "/data/Item/ali-s-smile-2", st.BASE + "/data/Item/ali-s-smile-3"}
-    dutch = turtle(client.get("/data/Instance/abr40-a22b.ttl"))
-    kept = {str(o) for o in dutch.objects(URIRef(st.BASE + "/data/Instance/abr40-a22b"), URIRef(st.PREFIXES["bf"] + "hasItem"))}
-    assert kept == {st.BASE + "/data/Item/the-last-words-of-dutch-schult-3"}
+    assert copies_under(client, "abr40-a23b") == {st.BASE + "/data/Item/ali-s-smile-2", st.BASE + "/data/Item/ali-s-smile-3"}
+    assert copies_under(client, "abr40-a22b") == {st.BASE + "/data/Item/the-last-words-of-dutch-schult-3"}
+    # The 4.0 record no longer claims the copies itself: they belong to the edition that replaced it.
+    assert "hasItem" not in client.get("/data/Instance/abr40-a23b.ttl").text
 
 
 def test_layer_dumps_are_served_as_turtle(client):
@@ -310,9 +315,35 @@ def test_items_are_matched_to_the_current_bibliography(client, out):
     assert report["held_editions_unmatched"] == [] and report["held_editions_matched"] == report["held_editions"]
 
 
-def test_a_copy_is_listed_under_the_edition_that_replaced_its_own(client):
-    found = ask(client, "SELECT ?item WHERE { ?item bf:itemOf/(^dcterms:replaces)? <%s> }" % A64B)
-    assert [r["item"] for r in found] == [st.BASE + "/data/Item/ghost-of-chance-2"]
+def test_a_copy_is_listed_under_its_edition_and_under_the_record_that_edition_replaced(client):
+    copy = [st.BASE + "/data/Item/ghost-of-chance-2"]
+    for record in (A64B, st.BASE + "/data/Instance/abr40-a66b"):
+        found = ask(client, "SELECT ?item WHERE { ?item bf:itemOf/dcterms:replaces? <%s> }" % record)
+        assert [r["item"] for r in found] == copy, record
+    # data.ttl names the 5.0 edition, and its 4.0 record says which edition replaced it.
+    g = turtle(client.get("/data/Item/ghost-of-chance-2.ttl"))
+    assert g.value(URIRef(copy[0]), URIRef(st.PREFIXES["bf"] + "itemOf")) == URIRef(A64B)
+    old = turtle(client.get("/data/Instance/abr40-a66b.ttl"))
+    assert old.value(URIRef(st.BASE + "/data/Instance/abr40-a66b"), URIRef(DCT + "isReplacedBy")) == URIRef(A64B)
+
+
+def test_an_items_edition_is_described_by_the_earlier_record_where_there_is_one(client, out):
+    records = json.loads((out / "build" / "publish" / "search-index.json").read_text(encoding="utf-8"))
+    index = {r["path"].rsplit("/", 1)[-1]: r for r in records}
+    # The 4.0 record names the illustrator and editor; the 5.0 entry has only the author.
+    assert {"George Condo", "James Grauerholz"} <= set(index["ghost-of-chance-2"]["contributors"])
+    assert index["ghost-of-chance-2"]["publishers"] == ["Serpent’s Tail/High Risk Books"]
+    # A copy whose 4.0 record was only an identifier is described by its 5.0 entry.
+    assert index["takis-1"]["publishers"] == ["Galleria Schwarz"] and index["takis-1"]["places"] == ["Milan"]
+    # Every copy recorded against an edition now has that edition's section.
+    assert all(r["classification"] for r in records if r["instance"])
+    assert all("/Instance/abr50-" in r["instance"] for r in records if r["instance"])
+
+
+def test_the_two_files_agree_on_which_edition_replaced_which(client, out):
+    report = json.loads((out / "build" / "publish" / "build_report.json").read_text(encoding="utf-8"))["bibliography"]
+    assert report["successor_links_the_bibliography_does_not_make"] == []
+    assert report["held_editions_with_an_earlier_record_in_the_collection"] == report["held_editions"]
 
 
 def test_bibliography_layer_is_described_and_dumped(client):
@@ -334,14 +365,17 @@ def test_home_page_counts_the_bibliography_apart_from_the_collection(app_client)
 def test_a_publisher_is_one_resource_for_the_collection_and_the_bibliography(client):
     n = ask(client, """SELECT (COUNT(DISTINCT ?e) AS ?editions) (COUNT(DISTINCT ?item) AS ?items) WHERE {
         { GRAPH wsbg:abr50 { ?e a bf:Instance ; bf:provisionActivity/bf:agent wsba:grove-press } }
-        UNION { GRAPH wsbg:data { ?item a bf:Item ; bf:itemOf/bf:provisionActivity/bf:agent wsba:grove-press } } }""")[0]
+        UNION { ?item a bf:Item ; bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:agent wsba:grove-press } }""")[0]
     assert int(n["editions"]) == 37 and int(n["items"]) > 10
     # Both layers describe it, with the one name.
     assert [r["l"] for r in ask(client, "SELECT DISTINCT ?l WHERE { wsba:grove-press rdfs:label ?l }")] == ["Grove Press"]
-    # A publisher only the bibliography names has an address too, and no item.
+    # A publisher only the bibliography names has an address too. Sub Rosa has a copy, reached
+    # through the 5.0 edition; Moloko Print has none.
     r = client.get("/data/Agent/sub-rosa.ttl")
     assert r.status_code == 200 and "Sub Rosa" in r.text
-    assert ask(client, "SELECT ?i WHERE { ?i a bf:Item ; bf:itemOf/bf:provisionActivity/bf:agent wsba:sub-rosa }") == []
+    assert client.get("/data/Agent/moloko-print.ttl").status_code == 200
+    held = "SELECT ?i WHERE { ?i a bf:Item ; bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:agent wsba:%s }"
+    assert len(ask(client, held % "sub-rosa")) == 1 and ask(client, held % "moloko-print") == []
 
 
 def test_a_string_that_is_not_a_name_has_no_address(client):
