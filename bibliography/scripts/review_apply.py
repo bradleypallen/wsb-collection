@@ -11,6 +11,9 @@ What is written:
   - the accepted title of an edition (rdfs:label and its bf:title), and of a work;
   - for an edition the rules left with a citation only, the accepted publication statement.
 
+What is taken out: in sections E to I, an author that the heading an entry repeats does not
+print (see review.repeated_headings). The rules had carried it forward through "———.".
+
 Values are set by identifier, whatever is there now, so applying twice changes nothing more.
 """
 import collections
@@ -20,7 +23,10 @@ import json
 import re
 from pathlib import Path
 
+from review import author_is_printed, repeated_headings
+
 BIB = Path(__file__).resolve().parent.parent
+AUTHOR_SECTIONS = "EFGHI"                 # arranged by author; A to D are Burroughs's own
 REVIEW = BIB / "review"
 YEAR = re.compile(r"(?<!\d)((?:1[89]|20)\d\d)(?!\d)")
 DESCRIPTION_NOTE = (" Titles, and the publication statements of editions the rules could not split, were then read"
@@ -113,7 +119,8 @@ def apply():
     for u in units:
         lead.setdefault(u["entry"], u)
 
-    stats, skipped = collections.Counter(), []
+    stats, skipped, removed_authors = collections.Counter(), [], []
+    repeated = repeated_headings(heads)
 
     index = None
 
@@ -225,6 +232,21 @@ def apply():
             stats["periodical titles added"] += 1
             changed()
             start, end = find("wsbw:" + slug(entry))
+        if head["sec"] in AUTHOR_SECTIONS:
+            found = statement(start, end, "bf:contribution ")
+            if found:
+                names = [m.group(1) for i in range(*found)
+                         for m in [re.match(r'^ {20}rdfs:label "(.*)" \] ;$', lines[i])] if m]
+                assert len(names) == 1 and found[1] <= end, f"{entry}: unexpected contribution"
+                name = names[0].replace('\\"', '"').replace("\\\\", "\\")
+                if not author_is_printed(name, repeated[entry]):
+                    del lines[found[0]:found[1]]
+                    removed_authors.append({"entry": entry, "author": name,
+                                            "heading_repeated": repeated[entry][:80]})
+                    changed()
+                    start, end = find("wsbw:" + slug(entry))
+                else:
+                    stats["authors printed in the heading the entry repeats"] += 1
         cite = "    dcterms:bibliographicCitation " + lit(head["heading"])
         present = [i for i in range(start, end + 1) if lines[i].startswith("    dcterms:bibliographicCitation ")]
         if present:
@@ -256,6 +278,15 @@ def apply():
     text = re.sub(r"    void:triples \d+ ;", f"    void:triples {len(g)} ;", text, count=1)
     path.write_text(text, encoding="utf-8")
     fields = collections.Counter(field for got in accepted.values() for field in got)
+    # Once an author is out of the file a later run cannot see that it was there, so the
+    # record of what was removed is kept and added to, never rebuilt.
+    log = REVIEW / "authors_removed.jsonl"
+    record = {}
+    if log.exists():
+        record = {r["entry"]: r for r in map(json.loads, log.read_text(encoding="utf-8").splitlines())}
+    for row in removed_authors:
+        record.setdefault(row["entry"], dict(row, date=today))
+    log.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in record.values()), encoding="utf-8")
     report = {
         "date": today, "triples": len(g),
         # what the file now holds from the review, however many runs it took to get there
@@ -264,6 +295,7 @@ def apply():
                     "rule imprints replaced": fields["drop_rule_imprint"]},
         # what this run did; a second run sets the same values again and adds nothing
         "this_run": dict(sorted(stats.items())),
+        "authors_removed": len(record),
         "blocks_not_found": skipped,
     }
     (REVIEW / "apply_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

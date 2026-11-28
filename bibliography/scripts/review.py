@@ -16,6 +16,9 @@ anywhere. `apply` sets values by edition, so running it twice changes nothing mo
 
 What the model said is an input that code cannot reproduce: ../review/llm.jsonl. A reviewer's
 refutations go in ../review/refuted.json and are dropped before anything is applied.
+
+One correction needs no model: `apply` also takes out an author the rules attached to an
+entry in sections E to I when the heading that entry repeats does not print that name.
 """
 import collections
 import csv
@@ -292,6 +295,33 @@ def resolve_titles(units, heads, checked):
             else:
                 notes["left as the rules had it: the entry heading's title was not verified"] += 1
     return titles, notes
+
+
+def repeated_headings(heads):
+    """For each entry, the heading that prints its author. Returns {id: heading}.
+
+    Sections E to I are arranged by author, and an entry whose author is the one before it
+    is headed "———." So an entry's author is printed in its own heading or, for a dash, in
+    the nearest heading before it in the section that is not itself a dash. The rules
+    carried a name forward only when it was written surname first, so a run of dashes
+    under "Various Artists." or "Takis." was given the last such name before it (E83 to
+    E128 were all Tony Trischka's). Entries are read in printed order, which is the order
+    of abr50_entries.csv.
+    """
+    out, last, section = {}, None, None
+    for ident, head in heads.items():
+        if head["sec"] != section:
+            section, last = head["sec"], None
+        if head["heading"].startswith(DASH):
+            out[ident] = last or ""
+        else:
+            out[ident] = last = head["heading"]
+    return out
+
+
+def author_is_printed(label, heading):
+    """Whether the heading that an entry repeats opens with this author statement."""
+    return bool(label) and clean(heading).startswith(clean(label))
 
 
 def verify():
