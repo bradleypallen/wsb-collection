@@ -5880,8 +5880,8 @@ wsbit:junkie-6 a bf:Item ;
     bf:itemOf wsbi:abr50-a1c ;
     bf:note [ a bf:Note,
                 arm:DescriptiveNote ;
-            rdf:value "New York, NY: Ace Books, 1972. First American, third state. Schottlaender A1c, Maynard & Miles A1c." ] ;
-    bf:originDate "1964" ;
+            rdf:value "New York, NY: Ace Books, 1973. First American, third printing. Schottlaender A1c, Maynard & Miles A1c." ] ;
+    bf:originDate "1973" ;
     dc:title "Junkie" .
 
 wsbit:junky-queer-naked-lunch-1 a bf:Item ;

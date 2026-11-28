@@ -274,7 +274,9 @@ Not done here:
 - The notes the rules do not read, listed in `extractions/units_rejected.jsonl`: a count over
   several lines (A24a), ranges with no count ("numbered 1–40 and lettered A–O"), bracketed
   corrections (A34).
-- Units that only the collector's note establishes, such as the third state of the 1964 *Junkie*.
+- Units that only the collector's note establishes. The copy once noted as a "third state" of the
+  1964 *Junkie* was examined on 28 November 2026 and is the 1973 third Ace printing, which the
+  entry's own note records ("Reprinted in 1970 and 1973"); later printings are not minted either.
 
 ## Crosswalk summary (4.0 instances)
 
