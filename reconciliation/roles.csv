@@ -1,20 +1,20 @@
 label,relator,checked_against
-author,aut,ARM activity ontology
-contributor,ctb,ARM activity ontology
-editor,edt,ARM activity ontology
-translator,trl,ARM activity ontology
-illustrator,ill,ARM activity ontology
+author,aut,id.loc.gov relator list (29 November 2026)
+contributor,ctb,id.loc.gov relator list (29 November 2026)
+editor,edt,id.loc.gov relator list (29 November 2026)
+translator,trl,id.loc.gov relator list (29 November 2026)
+illustrator,ill,id.loc.gov relator list (29 November 2026)
 writer of introduction,win,id.loc.gov relator list (29 November 2026)
-artist,art,ARM activity ontology
-photographer,pht,ARM activity ontology
+artist,art,id.loc.gov relator list (29 November 2026)
+photographer,pht,id.loc.gov relator list (29 November 2026)
 interviewer,ivr,id.loc.gov relator list (29 November 2026)
 calligrapher,cll,id.loc.gov relator list (29 November 2026)
-compiler,com,ARM activity ontology
+compiler,com,id.loc.gov relator list (29 November 2026)
 depicted,dpc,id.loc.gov relator list (29 November 2026)
-printer,prt,ARM activity ontology
-designer,dsr,ARM activity ontology
+printer,prt,id.loc.gov relator list (29 November 2026)
+designer,dsr,id.loc.gov relator list (29 November 2026)
 adapter,adp,id.loc.gov relator list (29 November 2026)
-binder,bnd,ARM activity ontology
+binder,bnd,id.loc.gov relator list (29 November 2026)
 interviewee,ive,id.loc.gov relator list (29 November 2026)
 book designer,bkd,id.loc.gov relator list (29 November 2026)
 writer of foreword,wfw,id.loc.gov relator list (29 November 2026)
@@ -28,3 +28,10 @@ curator,cur,id.loc.gov relator list (29 November 2026)
 cover designer,cov,id.loc.gov relator list (29 November 2026)
 screenwriter,aus,id.loc.gov relator list (29 November 2026)
 filmmaker,fmk,id.loc.gov relator list (29 November 2026)
+signer,sgn,id.loc.gov relator list (29 November 2026)
+inscriber,ins,id.loc.gov relator list (29 November 2026)
+dedicatee,dte,id.loc.gov relator list (29 November 2026)
+annotator,ann,id.loc.gov relator list (29 November 2026)
+former owner,fmo,id.loc.gov relator list (29 November 2026)
+transferer,https://w3id.org/arm/vocabularies/1.0/relator/transferer,ARM 1.0 relator vocabulary (29 November 2026)
+dealer,https://w3id.org/arm/vocabularies/1.0/relator/dealer,ARM 1.0 relator vocabulary (29 November 2026)

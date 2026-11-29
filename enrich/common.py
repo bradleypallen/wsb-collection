@@ -7,10 +7,13 @@ from rdflib import Graph, Namespace
 
 BF = Namespace("http://id.loc.gov/ontologies/bibframe/")
 BFLC = Namespace("http://id.loc.gov/ontologies/bflc/")
-ARM = Namespace("https://w3id.org/arm/core/ontology/0.1/")
-ARMA = Namespace("https://w3id.org/arm/activity/ontology/0.1/")
-ARMC = Namespace("https://w3id.org/arm/custodial_history/ontology/0.1/")
-RBPROV = Namespace("https://w3id.org/arm/core/vocabularies/rbms_provenance/")
+# ARM 1.0 (March 2021) is one ontology. Version 0.1 had three, for core, activities and custodial
+# history; 1.0 dropped the last two in favour of bf:Contribution and generic events.
+ARM = Namespace("https://w3id.org/arm/ontology/1.0/")
+ARMNOTE = Namespace("https://w3id.org/arm/vocabularies/1.0/note_types/")
+ARMREL = Namespace("https://w3id.org/arm/vocabularies/1.0/relator/")
+# The RBMS Controlled Vocabulary, as the Library of Congress publishes it.
+RBMS = Namespace("http://id.loc.gov/vocabulary/rbmscv/")
 DC = Namespace("http://purl.org/dc/elements/1.1/")
 DCT = Namespace("http://purl.org/dc/terms/")
 PROV = Namespace("http://www.w3.org/ns/prov#")
@@ -22,8 +25,8 @@ WSBD = Namespace("https://wsburroughs.link/data/")
 WSBV = Namespace("https://wsburroughs.link/vocab/")
 
 PREFIXES = {
-    "bf": BF, "bflc": BFLC, "arm": ARM, "arma": ARMA, "armc": ARMC,
-    "rbprov": RBPROV, "dc": DC, "dcterms": DCT, "prov": PROV, "skos": SKOS,
+    "bf": BF, "bflc": BFLC, "arm": ARM, "armnote": ARMNOTE, "armrel": ARMREL,
+    "rbms": RBMS, "dc": DC, "dcterms": DCT, "prov": PROV, "skos": SKOS,
     "wd": WD, "rel": REL, "wsb": WSB, "wsbv": WSBV,
     "wsbit": Namespace(WSBD + "Item/"), "wsbi": Namespace(WSBD + "Instance/"),
     "wsbw": Namespace(WSBD + "Work/"), "wsbc": Namespace(WSBD + "Classification/"),

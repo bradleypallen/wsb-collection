@@ -3,13 +3,13 @@ Usage: build_ttl.py abr50.json units50.json crosswalk.json out.ttl"""
 import json, re, sys, collections, datetime, unicodedata
 from rdflib import Graph, Namespace, URIRef, BNode, Literal, RDF, RDFS, XSD
 E = json.load(open(sys.argv[1])); U = json.load(open(sys.argv[2])); CW = json.load(open(sys.argv[3]))
-BF = Namespace('http://id.loc.gov/ontologies/bibframe/'); ARM = Namespace('https://w3id.org/arm/core/ontology/0.1/')
+BF = Namespace('http://id.loc.gov/ontologies/bibframe/'); ARM = Namespace('https://w3id.org/arm/ontology/1.0/'); ARMNOTE = Namespace('https://w3id.org/arm/vocabularies/1.0/note_types/')
 DCT = Namespace('http://purl.org/dc/terms/'); VOID = Namespace('http://rdfs.org/ns/void#'); SKOS = Namespace('http://www.w3.org/2004/02/skos/core#')
 PROV = Namespace('http://www.w3.org/ns/prov#')
 WSB = Namespace('https://wsburroughs.link/'); WSBC = Namespace('https://wsburroughs.link/data/Classification/')
 WSBI = Namespace('https://wsburroughs.link/data/Instance/'); WSBW = Namespace('https://wsburroughs.link/data/Work/')
 g = Graph()
-for p, n in (('bf', BF), ('arm', ARM), ('dcterms', DCT), ('void', VOID), ('skos', SKOS), ('prov', PROV), ('wsb', WSB), ('wsbc', WSBC), ('wsbi', WSBI), ('wsbw', WSBW)): g.bind(p, n)
+for p, n in (('bf', BF), ('arm', ARM), ('armnote', ARMNOTE), ('dcterms', DCT), ('void', VOID), ('skos', SKOS), ('prov', PROV), ('wsb', WSB), ('wsbc', WSBC), ('wsbi', WSBI), ('wsbw', WSBW)): g.bind(p, n)
 SECTIONS = {'A': 'BOOKS, BROADSIDES, AND PAMPHLETS', 'B': 'ART BOOKS, EXHIBITION CATALOGUES, AND RELATED ITEMS', 'C': 'CONTRIBUTIONS TO PERIODICALS', 'D': 'FOREIGN TRANSLATIONS', 'E': 'SOUND RECORDINGS AND AUDIO BOOKS', 'F': 'VIDEO RECORDINGS', 'G': 'MISCELLANEOUS', 'H': 'BIOGRAPHY, INTERVIEWS, AND LETTERS', 'I': 'BIBLIOGRAPHY AND CRITICISM'}
 WORKTYPE = {'E': BF.Audio, 'F': BF.MovingImage}
 SRC = URIRef('https://escholarship.org/uc/item/61h5s0mr')
@@ -131,7 +131,7 @@ for e in E:
         b = re.sub(r'^\[i\.e\., \d{4}\]\.?\s*', '', b)
         if b and len(b) < 160 and u['place']:
             part = BNode(); bn = BNode(); g.add((i, BF.hasPart, part)); g.add((part, RDF.type, ARM.Binding)); g.add((part, BF.note, bn))
-            g.add((bn, RDF.type, BF.Note)); g.add((bn, RDF.type, ARM.DescriptiveNote)); g.add((bn, RDF.value, Literal(b.rstrip('.') + '.')))
+            g.add((bn, RDF.type, BF.Note)); g.add((bn, ARM.hasType, ARMNOTE.descriptiveNote)); g.add((bn, RDF.value, Literal(b.rstrip('.') + '.')))
         for n in src.get('notes', []): note(i, clean(n)); stats['notes'] += 1
         for n in src.get('pieces', []): note(i, clean(n), 'contribution'); stats['contributions'] += 1
         if u['level'] != 'sub-item' and kind[0] != 'item':

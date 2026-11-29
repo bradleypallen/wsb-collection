@@ -18,7 +18,7 @@ from pathlib import Path
 
 from rdflib import Literal, RDF, RDFS, URIRef, XSD
 
-from .common import PROV, REL, SKOS, WD, WSBD, WSBV, local, new_graph, norm_key, write
+from .common import BF, PROV, REL, SKOS, WD, WSBD, WSBV, load, local, new_graph, norm_key, write
 
 
 def read(path):
@@ -53,13 +53,21 @@ def build(out_dir):
     g = new_graph()
     today = datetime.date.today().isoformat()
     stats = {"roles": 0, "exact": 0, "close": 0, "unlinked": 0}
+    # The roles people play on a copy (signer, former owner) are used only in the evidence layer,
+    # so they are in no entity table; they are linked from the same role table as the rest.
+    evidence = Path(out_dir) / "evidence.ttl"
+    if evidence.exists():
+        described = load(evidence)
+        for role in described.subjects(RDF.type, BF.Role):
+            entities.setdefault(str(role), {"kind": "role", "label": str(described.value(role, RDFS.label))})
     for uri, e in sorted(entities.items()):
         s = URIRef(uri)
         if e["kind"] == "role":
             r = roles.get(norm_key(e["label"]))
             if r:
-                add_link(g, s, SKOS.exactMatch, REL[r["relator"]], "static role table",
-                         r["checked_against"], today, 1)
+                # A three-letter code is a Library of Congress relator; anything else is the term's own address.
+                term = URIRef(r["relator"]) if r["relator"].startswith("http") else REL[r["relator"]]
+                add_link(g, s, SKOS.exactMatch, term, "static role table", r["checked_against"], today, 1)
                 stats["roles"] += 1
             continue
         m = matches.get(uri)

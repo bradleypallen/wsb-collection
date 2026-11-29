@@ -67,7 +67,7 @@ SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
     { ?i bf:instanceOf? ?s } UNION { ?i bf:classification/rdfs:subClassOf* ?s }
     UNION { ?i bf:contribution/bf:agent ?s } UNION { ?i bf:instanceOf/bf:contribution/bf:agent ?s }
     UNION { ?i bf:provisionActivity/bf:agent ?s } UNION { ?i bf:provisionActivity/bf:place ?s } }
-  UNION { ?item a bf:Item ; (arma:hasActivity|arm:markedBy|armc:hasCustodialHistory|bf:hasPart)+/bf:agent ?s }
+  UNION { ?item a bf:Item ; (arm:markedBy|arm:hasItemHistory|bf:hasPart)+/bf:contribution/bf:agent ?s }
   UNION { ?item a bf:Item ; wsbv:inSeries|wsbv:inImpression|wsbv:inState ?s }
   FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
 } GROUP BY ?s`;

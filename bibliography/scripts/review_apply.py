@@ -340,8 +340,8 @@ def apply():
             start, end = find("wsbi:" + slug(u["id"]))
         if binding and statement(start, end, "bf:hasPart [ a arm:Binding") is None:
             insert_before(lines, start, end, ["bf:identifiedBy ", "bf:instanceOf ", "bf:note ", "bf:originDate "],
-                          ["    bf:hasPart [ a arm:Binding ;\n            bf:note [ a bf:Note,\n"
-                           "                        arm:DescriptiveNote ;\n"
+                          ["    bf:hasPart [ a arm:Binding ;\n            bf:note [ a bf:Note ;\n"
+                           "                    arm:hasType armnote:descriptiveNote ;\n"
                            f"                    rdf:value {lit(binding + '.')} ] ]"])
             stats["physical descriptions added"] += 1
             changed()

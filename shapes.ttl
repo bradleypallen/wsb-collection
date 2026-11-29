@@ -3,9 +3,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
-@prefix arm: <https://w3id.org/arm/core/ontology/0.1/> .
-@prefix arma: <https://w3id.org/arm/activity/ontology/0.1/> .
-@prefix armc: <https://w3id.org/arm/custodial_history/ontology/0.1/> .
+@prefix arm: <https://w3id.org/arm/ontology/1.0/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix wsbv: <https://wsburroughs.link/vocab/> .
@@ -19,15 +17,30 @@ wsbs:Sourced a sh:NodeShape ;
     sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
     sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
 
-# An activity names its agent by URI, or failing that keeps the name as written.
-wsbs:Activity a sh:NodeShape ;
-    sh:targetClass arma:SignerActivity, arma:InscriberActivity, arma:AddresseeActivity,
-        armc:OwnerActivity, armc:TransfererActivity ;
+# Whoever did something to a copy is named by URI, or failing that as written, and in a role.
+# The contributions here are the ones on evidence nodes; the catalogue's own are not validated.
+wsbs:Contribution a sh:NodeShape ;
+    sh:targetClass bf:Contribution ;
+    sh:property [ sh:path bf:role ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
     sh:or ( [ sh:path bf:agent ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ]
             [ sh:path wsbv:agentAsWritten ; sh:minCount 1 ] ) .
 
+# A signature is a mark on the copy, with its signer. The one kind with nobody named is an owner's
+# signature the note does not attribute ("Owner's signature"), which says so in wsbv:markKind.
+wsbs:Autograph a sh:NodeShape ;
+    sh:targetClass arm:Autograph ;
+    sh:property [ sh:path [ sh:inversePath arm:markedBy ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:or ( [ sh:path bf:contribution ; sh:minCount 1 ; sh:class bf:Contribution ]
+            [ sh:path wsbv:markKind ; sh:minCount 1 ] ) .
+
+# A limitation note is a note of ARM's limitation type, and says a size.
 wsbs:Limitation a sh:NodeShape ;
-    sh:targetClass arm:LimitationNote ;
+    sh:targetSubjectsOf arm:hasType ;
+    sh:or ( [ sh:not [ sh:path arm:hasType ; sh:hasValue <https://w3id.org/arm/vocabularies/1.0/note_types/limitationNote> ] ]
+            wsbs:LimitationNote ) .
+
+wsbs:LimitationNote a sh:NodeShape ;
+    sh:class bf:Note ;
     sh:property [ sh:path rdf:value ; sh:minCount 1 ] ;
     sh:property [ sh:path wsbv:seriesSize ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
     sh:property [ sh:path wsbv:statedEditionSize ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
@@ -35,11 +48,23 @@ wsbs:Limitation a sh:NodeShape ;
     sh:or ( [ sh:path wsbv:seriesSize ; sh:minCount 1 ]
             [ sh:path wsbv:statedEditionSize ; sh:minCount 1 ] ) .
 
+# A claim of ownership is an event in the copy's custodial history, with an owner and a basis.
 wsbs:Ownership a sh:NodeShape ;
-    sh:targetClass armc:Ownership ;
-    sh:property [ sh:path arma:hasActivity ; sh:minCount 1 ] ;
-    sh:property [ sh:path wsbv:basis ; sh:minCount 1 ] ;
-    sh:property [ sh:path [ sh:inversePath bf:hasPart ] ; sh:minCount 1 ; sh:class armc:CustodialHistory ] .
+    sh:targetSubjectsOf wsbv:basis ;
+    sh:class arm:Event ;
+    sh:property [ sh:path bf:contribution ; sh:minCount 1 ] ;
+    sh:property [ sh:path [ sh:inversePath bf:hasPart ] ; sh:minCount 1 ; sh:class arm:CustodialHistory ] .
+
+# Whoever is called a former owner is called so on some basis: an event that names one says which.
+wsbs:OwnerHasBasis a sh:NodeShape ;
+    sh:targetClass arm:Event ;
+    sh:or ( [ sh:path wsbv:basis ; sh:minCount 1 ]
+            [ sh:not [ sh:path ( bf:contribution bf:role ) ; sh:hasValue <https://wsburroughs.link/data/Role/former-owner> ] ] ) .
+
+wsbs:CustodialHistory a sh:NodeShape ;
+    sh:targetClass arm:CustodialHistory ;
+    sh:property [ sh:path [ sh:inversePath arm:hasItemHistory ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path bf:hasPart ; sh:minCount 1 ; sh:class arm:Event ] .
 
 wsbs:Condition a sh:NodeShape ;
     sh:targetClass arm:PhysicalCondition ;

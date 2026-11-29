@@ -30,13 +30,13 @@
       "id": "C1",
       "role": "Collector",
       "question": "Which of my copies are signed by Burroughs, and where does my note say so?",
-      "query": "SELECT ?item ?title ?quote WHERE {\n  ?item a bf:Item ; dc:title ?title ; arma:hasActivity ?a .\n  ?a a arma:SignerActivity ; bf:agent wsba:william-s-burroughs ; wsbv:sourceQuote ?quote .\n} ORDER BY ?title"
+      "query": "SELECT ?item ?title ?quote WHERE {\n  ?item a bf:Item ; dc:title ?title ; arm:markedBy ?m .\n  ?m a arm:Autograph ; wsbv:sourceQuote ?quote ; bf:contribution ?c .\n  ?c bf:role wsbr:signer ; bf:agent wsba:william-s-burroughs .\n} ORDER BY ?title"
     },
     {
       "id": "C2",
       "role": "Collector",
       "question": "Which numbered or lettered copies do I hold, and which series is each one of?",
-      "query": "SELECT ?item ?designation ?size ?series WHERE {\n  ?item bf:note ?n . ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation .\n  OPTIONAL { ?n wsbv:seriesSize ?size }\n  OPTIONAL { ?item wsbv:inSeries ?series }\n} ORDER BY ?item"
+      "query": "SELECT ?item ?designation ?size ?series WHERE {\n  ?item bf:note ?n . ?n arm:hasType armnote:limitationNote ; wsbv:copyDesignation ?designation .\n  OPTIONAL { ?n wsbv:seriesSize ?size }\n  OPTIONAL { ?item wsbv:inSeries ?series }\n} ORDER BY ?item"
     },
     {
       "id": "C3",
@@ -55,6 +55,18 @@
       "role": "Collector",
       "question": "Which of my copies are of a named printing or show a named state?",
       "query": "SELECT ?item ?what ?label ?basis WHERE {\n  ?item ?p ?of . FILTER(?p IN (wsbv:inImpression, wsbv:inState))\n  ?of a ?what ; rdfs:label ?label . FILTER(?what IN (wsbv:Impression, wsbv:State))\n  ?why rdf:subject ?item ; rdf:object ?of ; wsbv:assignmentBasis ?basis .\n} ORDER BY ?item"
+    },
+    {
+      "id": "C6",
+      "role": "Collector",
+      "question": "Which first editions of the works in section A do I hold, and which do I lack?",
+      "query": "SELECT ?number ?title ?date ?edition ?held WHERE {\n  GRAPH wsbg:abr50 {\n    ?work a bf:Work ; bf:classification wsbc:abr50-a .\n    ?edition bf:instanceOf ?work ; rdfs:label ?title ;\n             bf:identifiedBy [ bf:source \"Schottlaender v5.0\" ; rdf:value ?number ] .\n    FILTER REGEX(?number, \"^A[0-9]+a?$\")\n    OPTIONAL { ?edition bf:originDate ?date }\n  }\n  BIND(EXISTS { ?item bf:itemOf ?edition } AS ?held)\n} ORDER BY ?date ?number"
+    },
+    {
+      "id": "C7",
+      "role": "Collector",
+      "question": "Which first editions of the works in section A are missing from my collection?",
+      "query": "SELECT ?number ?title ?date ?edition WHERE {\n  GRAPH wsbg:abr50 {\n    ?work a bf:Work ; bf:classification wsbc:abr50-a .\n    ?edition bf:instanceOf ?work ; rdfs:label ?title ;\n             bf:identifiedBy [ bf:source \"Schottlaender v5.0\" ; rdf:value ?number ] .\n    FILTER REGEX(?number, \"^A[0-9]+a?$\")\n    OPTIONAL { ?edition bf:originDate ?date }\n  }\n  FILTER NOT EXISTS { ?item bf:itemOf ?edition }\n} ORDER BY ?date ?number"
     },
     {
       "id": "B1",
@@ -78,7 +90,7 @@
       "id": "B4",
       "role": "Bibliographer",
       "question": "A census: which copies of a limitation series are located, and which letter does each bear?",
-      "query": "SELECT ?series ?size ?item ?designation WHERE {\n  ?item wsbv:inSeries ?series ; bf:note ?n .\n  ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation .\n  ?series wsbv:seriesSize ?size ; wsbv:designationScheme \"letters\" .\n} ORDER BY ?series ?designation"
+      "query": "SELECT ?series ?size ?item ?designation WHERE {\n  ?item wsbv:inSeries ?series ; bf:note ?n .\n  ?n arm:hasType armnote:limitationNote ; wsbv:copyDesignation ?designation .\n  ?series wsbv:seriesSize ?size ; wsbv:designationScheme \"letters\" .\n} ORDER BY ?series ?designation"
     },
     {
       "id": "B5",
@@ -96,13 +108,13 @@
       "id": "L1",
       "role": "Cataloguer",
       "question": "Who owned this copy before, and on what does each claim rest?",
-      "query": "SELECT ?item ?owner ?basis ?quote WHERE {\n  ?o a armc:Ownership ; prov:wasDerivedFrom ?item ; wsbv:basis ?basis ; wsbv:sourceQuote ?quote ;\n     arma:hasActivity/bf:agent/rdfs:label ?owner .\n} ORDER BY ?item"
+      "query": "SELECT DISTINCT ?item ?owner ?basis ?quote WHERE {\n  ?item arm:hasItemHistory/bf:hasPart ?e .\n  ?e a arm:Event ; wsbv:basis ?basis ; wsbv:sourceQuote ?quote ; bf:contribution ?c .\n  ?c bf:role wsbr:former-owner ; bf:agent/rdfs:label ?owner .\n} ORDER BY ?item"
     },
     {
       "id": "L2",
       "role": "Cataloguer",
       "question": "Which copies are inscribed, by whom, to whom, and in what words?",
-      "query": "SELECT DISTINCT ?item ?by ?to ?text WHERE {\n  ?i a arm:Inscription ; prov:wasDerivedFrom ?item .\n  OPTIONAL { ?i rdf:value ?text }\n  OPTIONAL { ?i arma:hasActivity ?a . ?a a arma:InscriberActivity ; bf:agent/rdfs:label ?by }\n  OPTIONAL { ?i arma:hasActivity ?b . ?b a arma:AddresseeActivity ; bf:agent/rdfs:label ?to }\n} ORDER BY ?item"
+      "query": "SELECT DISTINCT ?item ?by ?to ?text WHERE {\n  ?i a arm:Inscription ; prov:wasDerivedFrom ?item .\n  OPTIONAL { ?i rdf:value ?text }\n  OPTIONAL { ?i bf:contribution ?a . ?a bf:role wsbr:inscriber ; bf:agent/rdfs:label ?by }\n  OPTIONAL { ?i bf:contribution ?b . ?b bf:role wsbr:dedicatee ; bf:agent/rdfs:label ?to }\n} ORDER BY ?item"
     },
     {
       "id": "L3",
@@ -120,7 +132,7 @@
       "id": "L5",
       "role": "Cataloguer",
       "question": "Which copies are in the housing the publisher issued?",
-      "query": "SELECT ?item ?kind ?quote WHERE {\n  ?h wsbv:asIssued true ; a ?kind ; prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote .\n  FILTER(STRSTARTS(STR(?kind), STR(arm:)))\n}"
+      "query": "SELECT ?item ?kind ?type ?quote WHERE {\n  ?h wsbv:asIssued true ; a ?kind ; prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote .\n  FILTER(STRSTARTS(STR(?kind), STR(arm:)))\n  OPTIONAL { ?h arm:hasType ?type }\n}"
     },
     {
       "id": "D1",
@@ -138,7 +150,7 @@
       "id": "D3",
       "role": "Bookseller",
       "question": "Which signed copies of a limited issue are there, with the size of the series?",
-      "query": "SELECT ?item ?title ?designation ?size WHERE {\n  ?item dc:title ?title ; arma:hasActivity ?a ; bf:note ?n .\n  ?a a arma:SignerActivity ; bf:agent wsba:william-s-burroughs .\n  ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation ; wsbv:seriesSize ?size .\n} ORDER BY ?size"
+      "query": "SELECT ?item ?title ?designation ?size WHERE {\n  ?item dc:title ?title ; arm:markedBy ?m ; bf:note ?n .\n  ?m a arm:Autograph ; bf:contribution ?c . ?c bf:role wsbr:signer ; bf:agent wsba:william-s-burroughs .\n  ?n arm:hasType armnote:limitationNote ; wsbv:copyDesignation ?designation ; wsbv:seriesSize ?size .\n} ORDER BY ?size"
     },
     {
       "id": "D4",
@@ -174,7 +186,7 @@
       "id": "S5",
       "role": "Scholar",
       "question": "Who signed copies besides Burroughs?",
-      "query": "SELECT ?name (COUNT(DISTINCT ?item) AS ?copies) WHERE {\n  ?item arma:hasActivity ?a . ?a a arma:SignerActivity ; bf:agent ?p . ?p rdfs:label ?name .\n  FILTER(?p != wsba:william-s-burroughs)\n} GROUP BY ?name ORDER BY DESC(?copies) LIMIT 12"
+      "query": "SELECT ?name (COUNT(DISTINCT ?item) AS ?copies) WHERE {\n  ?item arm:markedBy ?m . ?m a arm:Autograph ; bf:contribution ?c .\n  ?c bf:role wsbr:signer ; bf:agent ?p . ?p rdfs:label ?name .\n  FILTER(?p != wsba:william-s-burroughs)\n} GROUP BY ?name ORDER BY DESC(?copies) LIMIT 12"
     },
     {
       "id": "S6",
@@ -210,7 +222,7 @@
       "id": "X5",
       "role": "Data consumer",
       "question": "Does every derived fact quote a passage that is really in its source at the stated offset?",
-      "query": "SELECT (COUNT(?e) AS ?checked) (SUM(IF(SUBSTR(?note, xsd:integer(?offset) + 1, STRLEN(?quote)) = ?quote, 0, 1)) AS ?mismatches) WHERE {\n  GRAPH wsbg:evidence { ?e prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote ; wsbv:sourceOffset ?offset }\n  GRAPH wsbg:data { ?item bf:note ?n . ?n a arm:DescriptiveNote ; rdf:value ?note }\n}"
+      "query": "SELECT (COUNT(?e) AS ?checked) (SUM(IF(SUBSTR(?note, xsd:integer(?offset) + 1, STRLEN(?quote)) = ?quote, 0, 1)) AS ?mismatches) WHERE {\n  GRAPH wsbg:evidence { ?e prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote ; wsbv:sourceOffset ?offset }\n  GRAPH wsbg:data { ?item bf:note ?n . ?n arm:hasType armnote:descriptiveNote ; rdf:value ?note }\n}"
     }
   ]
 }

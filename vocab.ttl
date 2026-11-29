@@ -1,6 +1,6 @@
 @prefix wsbv: <https://wsburroughs.link/vocab/> .
 @prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
-@prefix arm: <https://w3id.org/arm/core/ontology/0.1/> .
+@prefix arm: <https://w3id.org/arm/ontology/1.0/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -10,7 +10,7 @@
 
 <https://wsburroughs.link/vocab/> a owl:Ontology ;
     dcterms:title "wsburroughs.link local vocabulary" ;
-    rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl, series.ttl, impressions.ttl) where BIBFRAME and the ARM ontologies have no term. Each term records the gap it fills, so the list doubles as a set of findings about copy-level description." .
+    rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl, series.ttl, impressions.ttl) where BIBFRAME and ARM 1.0 have no term. Each term records the gap it fills, so the list doubles as a set of findings about copy-level description." .
 
 # ---- provenance of machine assertions ---------------------------------------
 wsbv:sourceQuote a owl:DatatypeProperty ;
@@ -34,9 +34,9 @@ wsbv:mintedFrom a owl:DatatypeProperty ;
 
 # ---- copy-level description: gaps in BIBFRAME / ARM --------------------------
 wsbv:copyDesignation a owl:DatatypeProperty ;
-    rdfs:label "copy designation" ; rdfs:domain arm:LimitationNote ;
+    rdfs:label "copy designation" ;
     rdfs:comment "The number or letter this copy bears within a limited series ('22', 'O', 'XVI')." ;
-    skos:scopeNote "Gap: arm:LimitationNote holds the statement only as a string, so 'which copy is this' cannot be queried." .
+    skos:scopeNote "Gap: a limitation note (a bf:Note typed with ARM 1.0's limitationNote concept) holds the statement only as a string, so 'which copy is this' cannot be queried." .
 wsbv:designationType a owl:DatatypeProperty ;
     rdfs:label "designation type" ;
     rdfs:comment "number | letter | roman | unnumbered." .
@@ -53,11 +53,11 @@ wsbv:location a owl:DatatypeProperty ;
 wsbv:markKind a owl:DatatypeProperty ;
     rdfs:label "kind of mark" ;
     rdfs:comment "drawing | notation | correction | bookplate | ownership signature." ;
-    skos:scopeNote "Gap: arm:Marking is defined around production and official marks; arm:Autograph explicitly excludes signatures added after production. Later marks by owners and authors are modelled here as arm:Inscription or arm:Marking plus this property, and signatures as arma:SignerActivity." .
+    skos:scopeNote "The word the note uses for a mark. ARM 1.0 has a class for most of them, and the mark is typed with it: arm:Bookplate, arm:Annotation for a notation or a correction, arm:Autograph for an ownership signature, arm:Marking for a drawing. The word is kept because 1.0's classes are coarser than the notes. Under ARM 0.1 this property carried the whole distinction, because 0.1's autograph excluded a signature added after production; 1.0 dropped that restriction, and a signature is now an arm:Autograph." .
 wsbv:basis a owl:DatatypeProperty ;
     rdfs:label "basis" ;
     rdfs:comment "What an ownership assertion rests on: personal copy, bookplate, ownership signature, presentation copy, dealer statement." ;
-    skos:scopeNote "Gap: armc:Ownership has no slot for the kind of evidence behind it." .
+    skos:scopeNote "Gap: ARM 1.0 records a former owner as a contributor to an arm:Event in the copy's custodial history, and has no place for the kind of evidence behind the claim." .
 wsbv:asIssued a owl:DatatypeProperty ;
     rdfs:label "as issued" ; rdfs:range xsd:boolean ;
     rdfs:comment "The slipcase, envelope or other housing is the one the publisher issued." .

@@ -25,8 +25,10 @@ NEEDS_RECONCILIATION = {"L3", "X2"}
 
 
 # Identifiers and graph names are data, not vocabulary; these prefixes are BIBFRAME, ARM and RDF itself.
-DATA_PREFIXES = {"wsba", "wsbi", "wsbit", "wsbw", "wsbc", "wsbg", "http", "https"}
-BIBFRAME_AND_ARM = {"bf", "arm", "arma", "armc", "rdf", "rdfs", "xsd"}
+# A role (wsbr:signer) is a record of the dataset, like an agent; armnote: and armrel: are ARM 1.0's own lists
+# of note types and relators.
+DATA_PREFIXES = {"wsba", "wsbi", "wsbit", "wsbw", "wsbc", "wsbg", "wsbr", "http", "https"}
+BIBFRAME_AND_ARM = {"bf", "arm", "armnote", "armrel", "rdf", "rdfs", "xsd"}
 
 
 def vocabulary_needed(query):
