@@ -175,6 +175,10 @@ def _resource(node, quads, path, static_dir):
 MOVED_TERMS = {"/vocab/belongsToUnit": "/vocab/inSeries", "/vocab/UnitAssignment": "/vocab/SeriesAssignment",
                "/vocab/toUnit": "/vocab/toSeries"}
 MOVED_LAYERS = {"units": "series"}
+# A record that turned out to be another under a misprinted name. The bibliography heads one
+# entry "Burroughs, William S. and Alan Ginsberg"; from release 0.5 to 0.7.1 that was a second
+# person. The name is now an alternative label of the one record, and the old address leads there.
+MOVED_RESOURCES = {"/data/Agent/alan-ginsberg": "/data/Agent/allen-ginsberg"}
 
 
 def moved(path):
@@ -183,7 +187,7 @@ def moved(path):
         return "/data/Series" + path[len("/data/Unit"):]
     if path.startswith("/data/Evidence/") and re.fullmatch(r"/data/Evidence/[^/]+/unit-\d+", path):
         return path.replace("/unit-", "/series-")
-    return MOVED_TERMS.get(path)
+    return MOVED_TERMS.get(path) or MOVED_RESOURCES.get(path)
 
 
 def resource_parts(node, quads, path, static_dir):

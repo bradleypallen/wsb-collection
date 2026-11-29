@@ -206,6 +206,14 @@ def build(repo, out_dir):
         for name in [row["label"]] + [v for v in row["variants"].split("|") if v]:
             existing.setdefault((row["kind"], key_of(name)), row["uri"])
     refuted = {(r["kind"], r["label"]): r["reason"] for r in read(rec / "abr50_refuted.csv")}
+    # A person's full name that the bibliography prints another way ("Alan Ginsberg") is the
+    # person the alias names. Only full names: "Miles" and "Ginsberg" alone are conventions of
+    # the collector's notes, not of a bibliography's headings.
+    aliases = {r["as_written"]: r["name"] for r in read(out_dir / "extractions" / "aliases.csv")
+               if len(r["as_written"].split()) > 1}
+
+    def person_key(name):
+        return agent_key(aliases.get(name, name))
 
     # ---- 2. which blank nodes name an entity, and which entity ---------------------------
     node_keys, skipped = {}, []          # skipped: (kind, label, reason, where)
@@ -263,9 +271,9 @@ def build(repo, out_dir):
                 if why:
                     skip(kind, label, why, work)
                 else:
-                    node_keys[agent] = [("person", agent_key(n), n) for n in names]
+                    node_keys[agent] = [("person", person_key(n), n) for n in names]
             else:
-                node_keys[agent] = [(kind, agent_key(label), label)]
+                node_keys[agent] = [(kind, person_key(label) if kind == "person" else agent_key(label), label)]
 
     # ---- 3. one entity per (kind, key): the collection's where it has one ----------------
     labels = collections.defaultdict(collections.Counter)

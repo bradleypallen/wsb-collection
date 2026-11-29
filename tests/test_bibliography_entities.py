@@ -95,6 +95,27 @@ def test_the_bibliography_uses_the_collections_own_resources(out):
     assert "Lawrence, Kans." in {str(o) for o in g.objects(URIRef(DATA + "Place/lawrence-kansas"), SKOS.altLabel)}
 
 
+def test_a_name_the_bibliography_misprints_is_the_person_it_means(out):
+    # One entry is headed "Burroughs, William S. and Alan Ginsberg". The alias list says who that
+    # is, so there is one Allen Ginsberg, with the printed form kept beside his name.
+    g = load(out / "build" / "abr50.linked.ttl")
+    allen = URIRef(DATA + "Agent/allen-ginsberg")
+    assert not list(g.predicate_objects(URIRef(DATA + "Agent/alan-ginsberg")))
+    assert str(g.value(allen, RDFS.label)) == "Allen Ginsberg"
+    assert "Alan Ginsberg" in {str(o) for o in g.objects(allen, SKOS.altLabel)}
+    work = URIRef(DATA + "Work/abr50-e150")
+    authors = {str(a).rsplit("/", 1)[-1] for c in g.objects(work, BF.contribution) for a in g.objects(c, BF.agent)}
+    assert authors == {"william-s-burroughs", "allen-ginsberg"}
+    # The citation is as printed, misprint and all.
+    cited = str(g.value(work, URIRef("http://purl.org/dc/terms/bibliographicCitation")))
+    assert cited.startswith("Burroughs, William S. and Alan Ginsberg. The Yage Letters.")
+    assert "alan-ginsberg" not in {r["uri"].rsplit("/", 1)[-1] for r in table(out / "reconciliation" / "entities_abr50.csv")}
+    # Only a full name is taken from the list: "Ginsberg" and "Miles" alone are conventions of
+    # the collector's notes, and a bibliography heading that read so would not be assumed to be them.
+    aliases = {r["as_written"]: r["name"] for r in table(out / "extractions" / "aliases.csv")}
+    assert aliases["Alan Ginsberg"] == "Allen Ginsberg" and aliases["Ginsberg"] == "Allen Ginsberg"
+
+
 def test_new_entities_do_not_take_an_address_the_collection_uses(out):
     rec = out / "reconciliation"
     new = table(rec / "entities_abr50.csv")
