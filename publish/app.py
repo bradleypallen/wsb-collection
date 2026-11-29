@@ -33,6 +33,7 @@ from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import FileResponse, PlainTextResponse, RedirectResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
@@ -479,6 +480,9 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         Middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "OPTIONS"],
                    allow_headers=["*"], expose_headers=["Content-Location"]),
         Middleware(AccessLog),
+        # Lists, the item index and query results are text of a few hundred kilobytes each: the
+        # agents list moved 1.3 MB uncompressed. Anything under 4 kB (a thumbnail) is left alone.
+        Middleware(GZipMiddleware, minimum_size=4096),
     ])
     app.state.store = store
     return app
