@@ -72,13 +72,15 @@ SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
   FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
 } GROUP BY ?s`;
 
-// How many editions of the bibliography name each publisher, author or place. An author is
-// recorded on the work, so the count is of that work's editions.
+// How many editions of the bibliography name each publisher, author, contributor or place. An
+// author is recorded on the work, so the count is of that work's editions; an editor or
+// translator is recorded on the edition that credits them.
 const editionsQuery = (cls: string) => `
 SELECT ?s (COUNT(DISTINCT ?e) AS ?editions) WHERE {
   GRAPH wsbg:abr50 {
     ?e a bf:Instance .
     { ?e bf:provisionActivity/(bf:agent|bf:place) ?s } UNION { ?e bf:instanceOf/bf:contribution/bf:agent ?s }
+    UNION { ?e bf:contribution/bf:agent ?s }
   }
   FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
 } GROUP BY ?s`;

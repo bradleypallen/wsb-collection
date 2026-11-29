@@ -389,7 +389,8 @@ def test_a_string_that_is_not_a_name_has_no_address(client):
 def test_the_home_page_counts_the_names_of_each_apart(app_client):
     text = app_client.get("/", headers={"Accept": BROWSER}).text
     assert re.search(r'<a href="/data/Agent">20\d agents</a>: people, publishers', text)
-    assert re.search(r"[78]\d\d publishers and authors and 2\d\d places named in them", text)
+    assert re.search(r"[34]\d\d authors, editors, translators and other contributors, 6\d\d publishers and 2\d\d places", text)
+    assert re.search(r"5\d\d credits read from its citations and notes", text)
 
 
 def test_a_limitation_series_has_an_address_and_lists_its_copies(client, out):
@@ -517,6 +518,18 @@ def test_a_record_merged_into_another_still_answers_at_its_old_address(client):
     allen = URIRef(st.BASE + "/data/Agent/allen-ginsberg")
     assert "Alan Ginsberg" in {str(o) for o in g.objects(allen, URIRef(st.PREFIXES["skos"] + "altLabel"))}
     assert ask(client, "SELECT ?s WHERE { ?s rdfs:label \"Alan Ginsberg\" }") == []
+
+
+def test_an_editor_or_translator_is_found_on_the_editions_that_credit_them(client):
+    edited = ask(client, """SELECT ?e WHERE { GRAPH wsbg:abr50 {
+        ?e a bf:Instance ; bf:contribution ?c . ?c bf:agent wsba:oliver-harris ; bf:role/rdfs:label "editor" } }""")
+    assert len(edited) > 10
+    # The role is a record with its Library of Congress term, and the person a record with a kind.
+    role = turtle(client.get("/data/Role/translator.ttl"))
+    assert (URIRef(st.BASE + "/data/Role/translator"), URIRef(st.PREFIXES["skos"] + "exactMatch"),
+            URIRef("http://id.loc.gov/vocabulary/relators/trl")) in role
+    kinds = ask(client, "SELECT ?t WHERE { wsba:lawrence-ferlinghetti a ?t }")
+    assert st.PREFIXES["bf"] + "Person" in {r["t"] for r in kinds}
 
 
 def test_the_home_page_counts_the_series(app_client):

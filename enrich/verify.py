@@ -108,7 +108,7 @@ class Resolver:
         kind = "organization" if ORG_WORDS.search(name) else "person"
         self.minted.setdefault(uri, {"uri": uri, "label": name, "kind": kind, "items": set()})
         self.minted[uri]["items"].add(item["item"])
-        return {"label": name, "uri": uri, "how": "new entity", "new": True}
+        return {"label": name, "uri": uri, "how": "new entity", "new": True, "kind": kind}
 
 
 def check(rec, item, quotes):

@@ -973,83 +973,103 @@
     prov:wasDerivedFrom <https://wsburroughs.link/data/Evidence/x-ray-man-1/signature-1> ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/derive> .
 
-wsba:angela-carter a bf:Agent ;
+wsba:angela-carter a bf:Agent,
+        bf:Person ;
     rdfs:label "Angela Carter" ;
     wsbv:mintedFrom "item note" .
 
-wsba:baroque-books a bf:Agent ;
+wsba:baroque-books a bf:Agent,
+        bf:Organization ;
     rdfs:label "Baroque Books" ;
     wsbv:mintedFrom "item note" .
 
-wsba:brad-morrow a bf:Agent ;
+wsba:brad-morrow a bf:Agent,
+        bf:Person ;
     rdfs:label "Brad Morrow" ;
     wsbv:mintedFrom "item note" .
 
-wsba:brewer-s-books a bf:Agent ;
+wsba:brewer-s-books a bf:Agent,
+        bf:Organization ;
     rdfs:label "Brewer's Books" ;
     wsbv:mintedFrom "item note" .
 
-wsba:burt-bretton a bf:Agent ;
+wsba:burt-bretton a bf:Agent,
+        bf:Person ;
     rdfs:label "Burt Bretton" ;
     wsbv:mintedFrom "item note" .
 
-wsba:diane-di-prima a bf:Agent ;
+wsba:diane-di-prima a bf:Agent,
+        bf:Person ;
     rdfs:label "Diane di Prima" ;
     wsbv:mintedFrom "item note" .
 
-wsba:donna-jackson a bf:Agent ;
+wsba:donna-jackson a bf:Agent,
+        bf:Person ;
     rdfs:label "Donna Jackson" ;
     wsbv:mintedFrom "item note" .
 
-wsba:edward-dahlberg a bf:Agent ;
+wsba:edward-dahlberg a bf:Agent,
+        bf:Person ;
     rdfs:label "Edward Dahlberg" ;
     wsbv:mintedFrom "item note" .
 
-wsba:edward-h-marshall a bf:Agent ;
+wsba:edward-h-marshall a bf:Agent,
+        bf:Person ;
     rdfs:label "Edward H. Marshall" ;
     wsbv:mintedFrom "item note" .
 
-wsba:gerald-holsinger a bf:Agent ;
+wsba:gerald-holsinger a bf:Agent,
+        bf:Person ;
     rdfs:label "Gerald Holsinger" ;
     wsbv:mintedFrom "item note" .
 
-wsba:jack-micheline a bf:Agent ;
+wsba:jack-micheline a bf:Agent,
+        bf:Person ;
     rdfs:label "Jack Micheline" ;
     wsbv:mintedFrom "item note" .
 
-wsba:john-ashbery a bf:Agent ;
+wsba:john-ashbery a bf:Agent,
+        bf:Person ;
     rdfs:label "John Ashbery" ;
     wsbv:mintedFrom "item note" .
 
-wsba:ken-lopez a bf:Agent ;
+wsba:ken-lopez a bf:Agent,
+        bf:Person ;
     rdfs:label "Ken Lopez" ;
     wsbv:mintedFrom "item note" .
 
-wsba:lilia-aaron a bf:Agent ;
+wsba:lilia-aaron a bf:Agent,
+        bf:Person ;
     rdfs:label "Lilia Aaron" ;
     wsbv:mintedFrom "item note" .
 
-wsba:michael-barry-goodman a bf:Agent ;
+wsba:michael-barry-goodman a bf:Agent,
+        bf:Person ;
     rdfs:label "Michael Barry Goodman" ;
     wsbv:mintedFrom "item note" .
 
-wsba:michael-henshaw a bf:Agent ;
+wsba:michael-henshaw a bf:Agent,
+        bf:Person ;
     rdfs:label "Michael Henshaw" ;
     wsbv:mintedFrom "item note" .
 
-wsba:nelson-lyon a bf:Agent ;
+wsba:nelson-lyon a bf:Agent,
+        bf:Person ;
     rdfs:label "Nelson Lyon" ;
     wsbv:mintedFrom "item note" .
 
-wsba:red-stodolsky a bf:Agent ;
+wsba:red-stodolsky a bf:Agent,
+        bf:Person ;
     rdfs:label "Red Stodolsky" ;
     wsbv:mintedFrom "item note" .
 
-wsba:roberto-altmann a bf:Agent ;
+wsba:roberto-altmann a bf:Agent,
+        bf:Person ;
     rdfs:label "Roberto Altmann" ;
     wsbv:mintedFrom "item note" .
 
-wsba:ted-joans a bf:Agent ;
+wsba:ted-joans a bf:Agent,
+        bf:Person ;
     rdfs:label "Ted Joans" ;
     wsbv:mintedFrom "item note" .
 
@@ -3220,31 +3240,38 @@ wsbit:white-subway-2 arm:hasPhysicalCondition <https://wsburroughs.link/data/Evi
 
 wsbit:william-burroughs-and-the-secr-1 bf:hasPart <https://wsburroughs.link/data/Evidence/william-burroughs-and-the-secr-1/housing-1> .
 
-wsba:bill-beckman a bf:Agent ;
+wsba:bill-beckman a bf:Agent,
+        bf:Person ;
     rdfs:label "Bill Beckman" ;
     wsbv:mintedFrom "item note" .
 
-wsba:francois-lagarde a bf:Agent ;
+wsba:francois-lagarde a bf:Agent,
+        bf:Person ;
     rdfs:label "François Lagarde" ;
     wsbv:mintedFrom "item note" .
 
-wsba:herbert-huncke a bf:Agent ;
+wsba:herbert-huncke a bf:Agent,
+        bf:Person ;
     rdfs:label "Herbert Huncke" ;
     wsbv:mintedFrom "item note" .
 
-wsba:lawrence-ferlinghetti a bf:Agent ;
+wsba:lawrence-ferlinghetti a bf:Agent,
+        bf:Person ;
     rdfs:label "Lawrence Ferlinghetti" ;
     wsbv:mintedFrom "item note" .
 
-wsba:owsley-stanley a bf:Agent ;
+wsba:owsley-stanley a bf:Agent,
+        bf:Person ;
     rdfs:label "Owsley Stanley" ;
     wsbv:mintedFrom "item note" .
 
-wsba:philip-kaplan a bf:Agent ;
+wsba:philip-kaplan a bf:Agent,
+        bf:Person ;
     rdfs:label "Philip Kaplan" ;
     wsbv:mintedFrom "item note" .
 
-wsba:v-vale a bf:Agent ;
+wsba:v-vale a bf:Agent,
+        bf:Person ;
     rdfs:label "V. Vale" ;
     wsbv:mintedFrom "item note" .
 
@@ -4562,15 +4589,18 @@ wsbit:william-burroughs-archive-fl-1 bf:note <https://wsburroughs.link/data/Evid
 wsbit:william-s-burroughs-a-biblio-2 bf:genreForm rbprov:rbprov37 ;
     arma:hasActivity <https://wsburroughs.link/data/Evidence/william-s-burroughs-a-biblio-2/signature-1> .
 
-wsba:any-amount-of-books a bf:Agent ;
+wsba:any-amount-of-books a bf:Agent,
+        bf:Organization ;
     rdfs:label "Any Amount of Books" ;
     wsbv:mintedFrom "item note" .
 
-wsba:eric-c-shoaf a bf:Agent ;
+wsba:eric-c-shoaf a bf:Agent,
+        bf:Person ;
     rdfs:label "Eric C. Shoaf" ;
     wsbv:mintedFrom "item note" .
 
-wsba:peter-orlovsky a bf:Agent ;
+wsba:peter-orlovsky a bf:Agent,
+        bf:Person ;
     rdfs:label "Peter Orlovsky" ;
     wsbv:mintedFrom "item note" .
 
@@ -4831,7 +4861,8 @@ wsbit:wouldn-t-you-polish-pine-floor-1 bf:genreForm rbprov:rbprov36 ;
     bf:note <https://wsburroughs.link/data/Evidence/wouldn-t-you-polish-pine-floor-1/limitation-1> ;
     arma:hasActivity <https://wsburroughs.link/data/Evidence/wouldn-t-you-polish-pine-floor-1/signature-1> .
 
-wsba:richard-aaron a bf:Agent ;
+wsba:richard-aaron a bf:Agent,
+        bf:Person ;
     rdfs:label "Richard Aaron" ;
     wsbv:mintedFrom "item note" .
 
@@ -5052,7 +5083,8 @@ wsbit:les-lettres-du-yage-1 bf:genreForm rbprov:rbprov37,
     arm:markedBy <https://wsburroughs.link/data/Evidence/les-lettres-du-yage-1/inscription-1> ;
     armc:hasCustodialHistory <https://wsburroughs.link/data/Evidence/les-lettres-du-yage-1/custodial-history> .
 
-wsba:brian-cassidy a bf:Agent ;
+wsba:brian-cassidy a bf:Agent,
+        bf:Person ;
     rdfs:label "Brian Cassidy" ;
     wsbv:mintedFrom "item note" .
 
@@ -5068,18 +5100,19 @@ wsbit:a-descriptive-catalogue-of-the-2 bf:genreForm rbprov:rbprov37,
         <https://wsburroughs.link/data/Evidence/a-descriptive-catalogue-of-the-2/inscription-1> ;
     armc:hasCustodialHistory <https://wsburroughs.link/data/Evidence/a-descriptive-catalogue-of-the-2/custodial-history> .
 
-wsba:james-musser a bf:Agent ;
+wsba:james-musser a bf:Agent,
+        bf:Person ;
     rdfs:label "James Musser" ;
     wsbv:mintedFrom "item note" .
 
 <https://wsburroughs.link/data/Run/llm> a prov:Activity ;
     rdfs:label "Language-model extraction from item notes, kept only where the automated verifier and an independent review pass found no fault" ;
-    dcterms:date "2026-11-27"^^xsd:date .
+    dcterms:date "2026-11-29"^^xsd:date .
 
 <https://wsburroughs.link/data/Run/derive> a prov:Activity ;
     rdfs:label "Provenance-evidence terms derived from accepted assertions" .
 
 <https://wsburroughs.link/data/Run/rules> a prov:Activity ;
     rdfs:label "Rule-based extraction from item notes (enrich/extract.py)" ;
-    dcterms:date "2026-11-27"^^xsd:date .
+    dcterms:date "2026-11-29"^^xsd:date .
 

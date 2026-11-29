@@ -1,6 +1,6 @@
 {
- "date": "2026-11-28",
- "triples": 109968,
+ "date": "2026-11-29",
+ "triples": 115443,
  "in_file": {
   "entry headings": 1600,
   "reviewed titles": 1483,
@@ -12,10 +12,12 @@
   "of those, removed": 2
  },
  "this_run": {
-  "authors printed in the heading the entry repeats": 237,
+  "authors printed in the heading the entry repeats": 287,
+  "contributions written on editions": 558,
   "dates of origin added": 30,
   "edition titles set": 1289,
   "edition titles that changed the file": 0,
+  "editions given their contributors": 422,
   "physical descriptions added": 25,
   "publication statements added": 26,
   "rule imprints removed": 7,

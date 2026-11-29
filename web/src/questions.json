@@ -177,6 +177,12 @@
       "query": "SELECT ?name (COUNT(DISTINCT ?item) AS ?copies) WHERE {\n  ?item arma:hasActivity ?a . ?a a arma:SignerActivity ; bf:agent ?p . ?p rdfs:label ?name .\n  FILTER(?p != wsba:william-s-burroughs)\n} GROUP BY ?name ORDER BY DESC(?copies) LIMIT 12"
     },
     {
+      "id": "S6",
+      "role": "Scholar",
+      "question": "Who translated Burroughs most often?",
+      "query": "SELECT ?translator (COUNT(DISTINCT ?edition) AS ?editions) WHERE {\n  GRAPH wsbg:abr50 { ?edition a bf:Instance ; bf:contribution ?c .\n                     ?c bf:role/rdfs:label \"translator\" ; bf:agent/rdfs:label ?translator }\n} GROUP BY ?translator ORDER BY DESC(?editions) ?translator LIMIT 15"
+    },
+    {
       "id": "X1",
       "role": "Data consumer",
       "question": "For every derived fact about one copy: what kind, from which passage, read by what?",

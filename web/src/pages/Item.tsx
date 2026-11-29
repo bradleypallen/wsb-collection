@@ -165,9 +165,11 @@ function Edition({ edition, instance, record, index, self }: {
   const bare = record !== null && !has(record.iri, record.g);
   const from = bare ? { g: edition, iri: instance } : { g, iri: source };
   const publications = from.g.refs(from.iri, BF + "provisionActivity");
-  const contributions = from.g.refs(from.iri, BF + "contribution").length > 0
-    ? from.g.refs(from.iri, BF + "contribution").map((c) => ({ c, graph: from.g }))
-    : edition.refs(instance, BF + "instanceOf").flatMap((w) => edition.refs(w, BF + "contribution").map((c) => ({ c, graph: edition })));
+  const own = from.g.refs(from.iri, BF + "contribution").map((c) => ({ c, graph: from.g }));
+  const ofWork = edition.refs(instance, BF + "instanceOf").flatMap((w) => edition.refs(w, BF + "contribution").map((c) => ({ c, graph: edition })));
+  // A 4.0 record names everyone on the edition. A 5.0 entry names the author on the work, and
+  // on the edition those its citation or notes credit (editor, translator), so both are shown.
+  const contributions = from.iri === instance ? [...ofWork, ...own] : own.length > 0 ? own : ofWork;
   const identifiers = from.g.refs(from.iri, BF + "identifiedBy").filter((i) => from.g.text(i, BF + "source") !== CURRENT_SOURCE);
   const notes = from.g.refs(from.iri, BF + "note").map((n) => from.g.text(n, NS.rdf + "value")).filter(Boolean) as string[];
   const works = edition.refs(instance, BF + "instanceOf");

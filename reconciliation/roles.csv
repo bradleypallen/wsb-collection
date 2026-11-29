@@ -4,16 +4,27 @@ contributor,ctb,ARM activity ontology
 editor,edt,ARM activity ontology
 translator,trl,ARM activity ontology
 illustrator,ill,ARM activity ontology
-writer of introduction,win,MARC relator list (not checked online)
+writer of introduction,win,id.loc.gov relator list (29 November 2026)
 artist,art,ARM activity ontology
 photographer,pht,ARM activity ontology
-interviewer,ivr,MARC relator list (not checked online)
-calligrapher,cll,MARC relator list (not checked online)
+interviewer,ivr,id.loc.gov relator list (29 November 2026)
+calligrapher,cll,id.loc.gov relator list (29 November 2026)
 compiler,com,ARM activity ontology
-depicted,dpc,MARC relator list (not checked online)
+depicted,dpc,id.loc.gov relator list (29 November 2026)
 printer,prt,ARM activity ontology
 designer,dsr,ARM activity ontology
-adapter,adp,MARC relator list (not checked online)
+adapter,adp,id.loc.gov relator list (29 November 2026)
 binder,bnd,ARM activity ontology
-interviewee,ive,MARC relator list (not checked online)
-book designer,bkd,MARC relator list (not checked online)
+interviewee,ive,id.loc.gov relator list (29 November 2026)
+book designer,bkd,id.loc.gov relator list (29 November 2026)
+writer of foreword,wfw,id.loc.gov relator list (29 November 2026)
+writer of preface,wpr,id.loc.gov relator list (29 November 2026)
+writer of supplementary textual content,wst,id.loc.gov relator list (29 November 2026)
+narrator,nrt,id.loc.gov relator list (29 November 2026)
+producer,pro,id.loc.gov relator list (29 November 2026)
+director,drt,id.loc.gov relator list (29 November 2026)
+composer,cmp,id.loc.gov relator list (29 November 2026)
+curator,cur,id.loc.gov relator list (29 November 2026)
+cover designer,cov,id.loc.gov relator list (29 November 2026)
+screenwriter,aus,id.loc.gov relator list (29 November 2026)
+filmmaker,fmk,id.loc.gov relator list (29 November 2026)

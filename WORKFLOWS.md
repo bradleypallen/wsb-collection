@@ -136,6 +136,8 @@ Each row is one use of the pattern. The figures are taken from the reports the s
 | 8 | One identifier for each publisher, place and author in the bibliography | Rules, with a list of strings struck out after one reading of all of them | All 348 proposed Wikidata links read: 8 wrong, and two faults in the place rule corrected | 5,193 unnamed nodes became 1,056 resources |
 | 9 | Limitation series from the bibliography's notes | Rules, three forms | A reviewer struck out 2 | 128 series on 101 editions; 37 copies tied |
 | 10 | Impressions, issues, states and variants from the same notes | Rules, 186; a model, 12 | A reviewer tried to refute 80 and struck out 1 | 198 on 100 editions; 5 copies tied |
+| 11 | Who edited, translated, introduced, illustrated, narrated or directed an edition | Rules, 473 statements; the role follows from the phrase by a fixed table, and is read by no one | Two reviewers tried to refute all 473 and refuted 3 | 558 credits on 422 editions; 245 people who were not records before |
+| 12 | The people at the head of an entry, where the rules read nobody | A model, 148 headings: the opening that names people and their role, or "none" | A check that the statement opens the heading and is followed by what its role prints dropped 1; a reviewer tried to refute all 47 and refuted none | 46 kept; 50 works given their authors, editors or compilers; 54 more people |
 
 ### An application in detail: what the notes tell apart within an edition
 
