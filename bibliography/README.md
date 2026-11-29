@@ -148,7 +148,10 @@ A reviewer that had not made the proposals tried to refute all 25 changes and re
 In a fixed sample of 40 confirmed statements read by eye afterwards, all 40 were right.
 
 Two rules need no model. A copyright year printed with the date ("1966, ©1959") is not when the
-edition was published, so the date is the first. And an issue of a periodical prints no imprint:
+edition was published, so the date is the first. The same holds for the year recorded as the
+edition's date of origin: where the date printed has no full year of its own ("[197?], ©1959",
+at D148), the edition has none, and `review.py apply` took out the 1959 the rules had given it
+(`review/origin_dates_removed.jsonl`). An edition that prints only a copyright year keeps it. And an issue of a periodical prints no imprint:
 eight issues whose title has a colon in it ("Rat: Subterranean News") had been given its two
 halves as place and publisher, and `review.py apply` takes those out.
 

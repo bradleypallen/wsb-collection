@@ -260,10 +260,10 @@ surprised.
   in a note are all plain `bf:Agent`; "publisher" is a role an agent plays in a publication
   statement, not a kind of agent.
 - **Periodical titles (731) are labelled blank nodes** in the bibliography, not resources.
-- **`bf:originDate` holds a copyright year on eleven editions of the bibliography.** For ten the
-  citation prints no other date. For one (D148, "[197?], ©1959") it prints an uncertain decade, so
-  a query that sorts by date puts that edition in 1959. The publication statement's `bf:date` keeps
-  the date as printed.
+- **`bf:originDate` holds a copyright year on ten editions of the bibliography,** those whose
+  citation prints no other date ("©1996"). Where a publication date is printed, the copyright
+  year is not used, and an edition dated only to a decade ("[197?], ©1959") has no
+  `bf:originDate`. The publication statement's `bf:date` always keeps the date as printed.
 - **The physical description of each edition was split by rule and has not been reviewed.** The
   citation is right where a field and the citation disagree.
 - **The class follows the source's word, so a source's loose usage is carried over.** One entry's

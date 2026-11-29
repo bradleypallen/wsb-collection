@@ -18,7 +18,7 @@ wsb:abr50 a void:Dataset ;
     dcterms:modified "2026-11-28"^^xsd:date ;
     dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;
     dcterms:title "Anything But Routine 5.0 as linked data" ;
-    void:triples 109969 ;
+    void:triples 109968 ;
     prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> .
 
 wsbi:abr50-a10a a bf:Instance ;
@@ -30044,7 +30044,6 @@ wsbi:abr50-d148 a bf:Instance ;
             rdf:value "Cover title: Alucinaçöes de um Drogado." ],
         [ a bf:Note ;
             rdf:value "Translated by Maria Emília Ferros Moura." ] ;
-    bf:originDate "1959" ;
     bf:provisionActivity [ a bf:ProvisionActivity,
                 bf:Publication ;
             bf:agent [ a bf:Agent ;
