@@ -17,6 +17,8 @@ Software is MIT licensed; the data in `data.ttl` and `bibliography/` is CC BY-NC
 # the linked data service needs pyoxigraph and starlette.
 pip install -r requirements.txt -r requirements-enrich.txt -r requirements-publish.txt
 pip install datasette-template-sql   # needed locally for the item summary report page
+# requirements-enrich.txt and requirements-publish.txt pin exact versions, the ones CI and the
+# container run. A machine with older ones can plan a SPARQL query differently and hide a slow one.
 
 # Tests. Always pass tests/ — see "Untracked scratch files" below.
 pytest tests/
