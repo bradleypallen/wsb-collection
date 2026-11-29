@@ -184,11 +184,17 @@ Books" stay apart.
 
 | | Named in the bibliography | Already in the collection | New |
 | --- | --- | --- | --- |
-| People | 143 | 17 | 126 |
+| People | 143 | 18 | 125 |
 | Publishers | 657 | 98 | 559 |
 | Places | 256 | 35 | 221 |
 
-5,193 blank nodes were replaced by these 1,056 resources and the one role, "author".
+5,193 blank nodes were replaced by these 1,056 names, which are 1,055 resources, and the one
+role, "author". One name is a misprint: entry E150 is headed "Burroughs, William S. and Alan
+Ginsberg". The citation is kept as printed, and `extractions/aliases.csv` says who is meant, so
+the name is an alternative label of Allen Ginsberg's record and not a second person. Only a full
+name is taken from that list for the bibliography; "Ginsberg" alone is a convention of the
+collector's notes. From release 0.5 to 0.7.1 there was a record for the misprint, and its address
+redirects.
 
 A publication statement can print something that is not one body's name, so a string is made an
 entity only where it is safe to call it a name. It is left as text, on the blank node it had, when
@@ -215,7 +221,7 @@ The new entities were reconciled against Wikidata by the rules the collection's 
 
 | New entities | Exact | Close, unconfirmed | No link |
 | --- | --- | --- | --- |
-| People (126) | 4 | 53 | 69 |
+| People (125) | 3 | 53 | 69 |
 | Publishers (559) | 66 | 75 | 418 |
 | Places (221) | 105 | 37 | 79 |
 

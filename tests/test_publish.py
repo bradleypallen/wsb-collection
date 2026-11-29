@@ -508,6 +508,17 @@ def test_addresses_published_under_the_word_unit_still_answer(client):
         || CONTAINS(STR(?p), "Unit") || CONTAINS(STR(?s), "/vocab/BibliographicUnit"))) } LIMIT 1""") == []
 
 
+def test_a_record_merged_into_another_still_answers_at_its_old_address(client):
+    for old, new in (("/data/Agent/alan-ginsberg", "/data/Agent/allen-ginsberg"),
+                     ("/data/Agent/alan-ginsberg.ttl", "/data/Agent/allen-ginsberg.ttl")):
+        response = client.get(old, follow_redirects=False)
+        assert response.status_code == 301 and response.headers["location"] == new, old
+    g = turtle(client.get("/data/Agent/alan-ginsberg", headers={"Accept": "text/turtle"}))
+    allen = URIRef(st.BASE + "/data/Agent/allen-ginsberg")
+    assert "Alan Ginsberg" in {str(o) for o in g.objects(allen, URIRef(st.PREFIXES["skos"] + "altLabel"))}
+    assert ask(client, "SELECT ?s WHERE { ?s rdfs:label \"Alan Ginsberg\" }") == []
+
+
 def test_the_home_page_counts_the_series(app_client):
     text = app_client.get("/", headers={"Accept": BROWSER}).text
     assert re.search(r'<a href="/data/Series">1\d\d limitation series</a> read from its notes, 3\d copies', text)

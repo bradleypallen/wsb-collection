@@ -40,35 +40,6 @@
     wsbv:method "wikidata reconciliation" ;
     wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": []}" .
 
-<https://wsburroughs.link/data/Match/Agent-alan-ginsberg-1> a wsbv:Match ;
-    prov:generatedAtTime "2026-11-28"^^xsd:date ;
-    wsbv:matchObject wd:Q6711 ;
-    wsbv:matchRelation skos:exactMatch ;
-    wsbv:matchSubject wsba:alan-ginsberg ;
-    wsbv:method "wikidata reconciliation" ;
-    wsbv:signals "{\"authority_id\": true, \"candidates\": 1, \"dates_known\": true, \"linked_to_burroughs\": false, \"plausible\": 1, \"title_overlap\": [\"yage letters\"]}" .
-
-<https://wsburroughs.link/data/Match/Agent-alan-ginsberg-2> a wsbv:Match ;
-    prov:generatedAtTime "2026-11-28"^^xsd:date ;
-    wsbv:matchObject <http://viaf.org/viaf/108417923> ;
-    wsbv:matchRelation skos:exactMatch ;
-    wsbv:matchSubject wsba:alan-ginsberg ;
-    wsbv:method "via Wikidata Q6711" .
-
-<https://wsburroughs.link/data/Match/Agent-alan-ginsberg-3> a wsbv:Match ;
-    prov:generatedAtTime "2026-11-28"^^xsd:date ;
-    wsbv:matchObject <http://id.loc.gov/authorities/names/n79109040> ;
-    wsbv:matchRelation skos:exactMatch ;
-    wsbv:matchSubject wsba:alan-ginsberg ;
-    wsbv:method "via Wikidata Q6711" .
-
-<https://wsburroughs.link/data/Match/Agent-alan-ginsberg-4> a wsbv:Match ;
-    prov:generatedAtTime "2026-11-28"^^xsd:date ;
-    wsbv:matchObject <https://isni.org/isni/0000000109312869> ;
-    wsbv:matchRelation skos:exactMatch ;
-    wsbv:matchSubject wsba:alan-ginsberg ;
-    wsbv:method "via Wikidata Q6711" .
-
 <https://wsburroughs.link/data/Match/Agent-allen-ginsberg-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-27"^^xsd:date ;
     wsbv:matchObject wd:Q6711 ;
@@ -5715,11 +5686,6 @@ wsba:volvox-globator skos:exactMatch <http://viaf.org/viaf/135995619>,
 wsba:walther-konig skos:exactMatch <http://id.loc.gov/authorities/names/nr97045531>,
         <http://viaf.org/viaf/137238356>,
         wd:Q998441 .
-
-wsba:alan-ginsberg skos:exactMatch <http://id.loc.gov/authorities/names/n79109040>,
-        <http://viaf.org/viaf/108417923>,
-        wd:Q6711,
-        <https://isni.org/isni/0000000109312869> .
 
 wsba:allen-ginsberg skos:exactMatch <http://id.loc.gov/authorities/names/n79109040>,
         <http://viaf.org/viaf/108417923>,
