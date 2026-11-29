@@ -1,6 +1,6 @@
 {
  "date": "2026-11-28",
- "triples": 109969,
+ "triples": 109968,
  "in_file": {
   "entry headings": 1600,
   "reviewed titles": 1483,
@@ -25,5 +25,6 @@
   "work titles that changed the file": 0
  },
  "authors_removed": 69,
+ "dates_of_origin_removed": 1,
  "blocks_not_found": []
 }

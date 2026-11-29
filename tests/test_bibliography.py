@@ -293,6 +293,46 @@ SUCCESSORS = {("Instance", "abr40-a1a"): ["abr50-a1a"], ("Instance", "abr40-b11"
               ("Work", "abr40-a1"): ["abr50-a1"]}
 
 
+def test_a_copyright_year_is_not_the_date_of_origin_where_a_date_is_printed():
+    import review_apply
+    # The year of an edition is the first full year before any copyright sign.
+    year_of = review_apply.year_of
+    assert year_of("1966, ©1959") == "1966" and year_of("[1964], ©1953") == "1964"
+    assert year_of("1973 [i.e., 1975]") == "1973" and year_of("1992?") == "1992"
+    # A date with no full year gives none, copyright year or not: the edition is of that decade.
+    assert review_apply.year_of("[197?], ©1959") is None and review_apply.year_of("[197x?]") is None
+    assert review_apply.year_of("[n.d.]") is None
+    # Where the copyright year is the only date printed, it stands in.
+    assert review_apply.year_of("©1996") == "1996" and review_apply.year_of("© 1998") == "1998"
+    assert review_apply.origin_is_copyright_year("[197?], ©1959", "1959")
+    assert not review_apply.origin_is_copyright_year("©1996", "1996")
+    assert not review_apply.origin_is_copyright_year("[1964], ©1953", "1964")
+    assert not review_apply.origin_is_copyright_year("[197x?]", "1959")
+
+
+def test_the_published_file_dates_no_edition_by_a_copyright_year_it_prints_after_a_date():
+    from rdflib import BNode, Graph, Namespace, RDF, URIRef
+    import review_apply
+    bf = Namespace("http://id.loc.gov/ontologies/bibframe/")
+    g = Graph().parse(BIB / "abr50.ttl")
+    d148 = URIRef("https://wsburroughs.link/data/Instance/abr50-d148")
+    # D148 prints "[197?], ©1959": a Lisbon edition of the 1970s, which the rules had dated 1959.
+    assert g.value(d148, bf.originDate) is None and str(g.value(d148, bf.copyrightDate)) == "1959"
+    assert [str(g.value(p, bf.date)) for p in g.objects(d148, bf.provisionActivity)] == ["[197?], ©1959"]
+    # An edition that prints only a copyright year keeps it; one dated to a decade has no year.
+    assert str(g.value(URIRef("https://wsburroughs.link/data/Instance/abr50-e136"), bf.originDate)) == "1996"
+    assert g.value(URIRef("https://wsburroughs.link/data/Instance/abr50-e7c"), bf.originDate) is None
+    for edition in g.subjects(RDF.type, bf.Instance):
+        origin = g.value(edition, bf.originDate)
+        for statement in g.objects(edition, bf.provisionActivity):
+            if origin is not None and not isinstance(edition, BNode):
+                printed = str(g.value(statement, bf.date) or "")
+                assert not review_apply.origin_is_copyright_year(printed, str(origin)), edition
+    log = (BIB / "review" / "origin_dates_removed.jsonl").read_text(encoding="utf-8")
+    removed = [json.loads(line) for line in log.splitlines()]
+    assert [(r["id"], r["removed"], r["date_printed"]) for r in removed] == [("D148", "1959", "[197?], ©1959")]
+
+
 def test_an_item_is_repointed_and_its_old_record_says_what_replaced_it():
     text, report = repoint.repoint(FRAGMENT, SUCCESSORS)
     assert "wsbit:junkie-1 a bf:Item ;\n    bf:itemOf wsbi:abr50-a1a ;" in text

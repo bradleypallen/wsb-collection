@@ -12,7 +12,9 @@ What is written:
   - for an edition the rules left with a citation only, the accepted publication statement.
 
 What is taken out: in sections E to I, an author that the heading an entry repeats does not
-print (see review.repeated_headings). The rules had carried it forward through "———.".
+print (see review.repeated_headings). The rules had carried it forward through "———.". And a
+date of origin that is the copyright year printed after a publication date with no full year
+of its own ("[197?], ©1959"): the rules took the first four digits they met.
 
 Values are set by identifier, whatever is there now, so applying twice changes nothing more.
 """
@@ -35,6 +37,33 @@ DESCRIPTION = ("A machine-made rendering of Brian E. C. Schottlaender, Anything 
                " rule. Titles and publication statements were then read by a language model, and a value was kept only"
                " where it is found word for word in the citation or the entry heading; the physical description has not"
                " been reviewed. Each instance carries its citation, and each work its entry heading, as printed.")
+
+
+def year_of(printed):
+    """The year an edition was published, from its date as printed: the first full year before
+    any copyright sign. The copyright year stands in only where it is the only date printed
+    ("©1996"); "[197?], ©1959" gives none, because the edition is of the 1970s.
+    """
+    core = (printed or "").split("©")[0]
+    found = YEAR.search(core)
+    if found:
+        return found.group(1)
+    if core.strip(" ,[]"):
+        return None
+    found = YEAR.search(printed or "")
+    return found.group(1) if found else None
+
+
+def origin_is_copyright_year(printed, origin):
+    """Is the year given as an edition's date of origin the copyright year printed after a
+    publication date that has no full year of its own?
+
+    "[197?], ©1959" with 1959 is: the edition is of the 1970s. "[1964], ©1953" with 1964 is not,
+    and nor is "©1996" with 1996, where the copyright year is the only date printed and there
+    is nothing better to give.
+    """
+    m = re.match(r"^(.*?),?\s*©\s?(\d{4})", printed or "")
+    return bool(m and m.group(1).strip() and not YEAR.search(m.group(1)) and m.group(2) == origin)
 
 
 def lit(text):
@@ -122,7 +151,7 @@ def apply():
     for u in units:
         lead.setdefault(u["entry"], u)
 
-    stats, skipped, removed_authors = collections.Counter(), [], []
+    stats, skipped, removed_authors, removed_origins = collections.Counter(), [], [], []
     repeated = repeated_headings(heads)
 
     index = None
@@ -196,9 +225,24 @@ def apply():
                     end -= found[1] - found[0]
             stats["rule imprints removed after review"] += 1
             changed()
+        # A copyright year is not when an edition was published. Where the publication date
+        # printed before it has no full year ("[197?], ©1959"), the rules gave the copyright
+        # year as the date of origin; an edition dated only to a decade has none.
+        found, origin = statement(start, end, "bf:provisionActivity "), statement(start, end, "bf:originDate ")
+        if found and origin:
+            printed = next((m.group(1) for i in range(*found) for m in [re.search(r'bf:date "([^"]*)"', lines[i])] if m), None)
+            given = re.search(r'bf:originDate "(\d{4})"', lines[origin[0]])
+            if given and origin_is_copyright_year(printed, given.group(1)):
+                assert origin[1] <= end, f"{u['id']}: the date of origin is the block's last statement"
+                del lines[origin[0]:origin[1]]
+                end -= origin[1] - origin[0]
+                removed_origins.append({"id": u["id"], "removed": given.group(1), "date_printed": printed,
+                                        "reason": "the copyright year, printed after a publication date with no full year"})
+                stats["dates of origin that were a copyright year removed"] += 1
+                changed()
         issue = u["sec"] == "C" or bool(u["periodical"])
         date = got.get("date")
-        year = YEAR.search(date["value"]).group(1) if date and YEAR.search(date["value"]) else None
+        year = year_of(date["value"]) if date else None
         if issue and (u["place"] or u["publisher"]):
             # An issue of a periodical prints no imprint. Where its title has a colon in it
             # ("Rat: Subterranean News"), the rules took the two halves for place and publisher.
@@ -318,6 +362,17 @@ def apply():
     for row in removed_authors:
         record.setdefault(row["entry"], dict(row, date=today))
     log.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in record.values()), encoding="utf-8")
+    # The same for dates of origin taken out: a later run finds nothing to remove.
+    origins_log = REVIEW / "origin_dates_removed.jsonl"
+    origins = {}
+    if origins_log.exists():
+        for line in origins_log.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                origins[row["id"]] = row
+    for row in removed_origins:
+        origins.setdefault(row["id"], dict(row, date=today))
+    origins_log.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in origins.values()), encoding="utf-8")
     report = {
         "date": today, "triples": len(g),
         # what the file now holds from the review, however many runs it took to get there
@@ -330,6 +385,7 @@ def apply():
         # what this run did; a second run sets the same values again and adds nothing
         "this_run": dict(sorted(stats.items())),
         "authors_removed": len(record),
+        "dates_of_origin_removed": len(origins),
         "blocks_not_found": skipped,
     }
     (REVIEW / "apply_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
