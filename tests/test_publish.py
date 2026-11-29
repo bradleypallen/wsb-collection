@@ -1,6 +1,7 @@
 """Tests for the linked data service. Run from the repository root: pytest tests/test_publish.py"""
 import json
 import re
+import time
 from pathlib import Path
 
 import pytest
@@ -446,6 +447,36 @@ def test_a_state_and_a_later_printing_have_addresses_and_list_their_copies(clien
     # The vocabulary says where each term comes from.
     term = turtle(client.get("/vocab/State.ttl"))
     assert "Tanselle" in str(term.value(URIRef(wsbv + "State"), URIRef(st.PREFIXES["skos"] + "scopeNote")))
+
+
+def test_a_large_response_is_compressed_for_a_client_that_accepts_it(client):
+    index = client.get("/search-index.json", headers={"Accept-Encoding": "gzip"})
+    assert index.headers.get("content-encoding") == "gzip" and len(index.json()) == 320
+    assert "accept-encoding" in index.headers.get("vary", "").lower()
+    # A client that does not ask gets it plain, and a small response is not worth compressing.
+    assert "content-encoding" not in client.get("/search-index.json", headers={"Accept-Encoding": "identity"}).headers
+    small = client.get("/data/Item/no-such-item.ttl", headers={"Accept-Encoding": "gzip"})
+    assert "content-encoding" not in small.headers
+
+
+def test_the_queries_behind_the_lists_start_from_the_items(client):
+    """The two queries a list page and a resource page wait on are written in the web application.
+    Each must say inside every branch that ?item is an item: stated once after the UNION, the store
+    works out every connection first, which took seconds for agents and for Burroughs."""
+    lists = (REPO / "web" / "src" / "pages" / "ClassList.tsx").read_text(encoding="utf-8")
+    pages = (REPO / "web" / "src" / "pages" / "Resource.tsx").read_text(encoding="utf-8")
+    counts = re.search(r"const countsQuery = \(cls: string\) => `(.*?)`;", lists, re.S).group(1)
+    related = re.search(r"const relatedQuery = \(iri: string\) => `(.*?)`;", pages, re.S).group(1)
+    for name, query in (("countsQuery", counts), ("relatedQuery", related)):
+        assert not re.search(r"\}\s*\?item a bf:Item \.\s*(FILTER|\})", query), f"{name} filters the items after the UNION"
+    for cls, least in (("Agent", 150), ("Place", 40), ("Work", 200), ("Instance", 300)):
+        started = time.perf_counter()
+        rows = ask(client, counts.replace("${BASE}", st.BASE).replace("${cls}", cls))
+        assert len(rows) >= least and time.perf_counter() - started < 0.5, cls
+    started = time.perf_counter()
+    rows = ask(client, related.replace("${BASE}", st.BASE).replace("${iri}", st.BASE + "/data/Agent/william-s-burroughs"))
+    assert len(rows) > 300 and time.perf_counter() - started < 0.5
+    assert {r["rel"] for r in rows} >= {"author", "SignerActivity"}
 
 
 def test_the_home_page_counts_what_the_notes_tell_apart(app_client):

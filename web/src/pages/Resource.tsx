@@ -32,30 +32,33 @@ const SOURCE_QUOTE = NS.wsbv + "sourceQuote";
 // One query serves agents, places, works, editions, sections and rare-book terms.
 // "bf:itemOf/dcterms:replaces?" is the edition of the current bibliography that data.ttl names
 // for a copy and also the version 4.0 record that edition replaced, so both records list the copy.
+// Each branch says first that ?item is an item. Stated once after the UNION, the store walked
+// back from the resource through everything that names it (1,553 editions for Burroughs) before
+// keeping the items: a second for him here, three on the live service, against a hundredth.
 const relatedQuery = (iri: string) => `
 SELECT DISTINCT ?item ?rel WHERE {
   {
-    ?item bf:itemOf/dcterms:replaces? ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
+    ?item a bf:Item ; bf:itemOf/dcterms:replaces? ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
     ?c bf:agent <${iri}> . OPTIONAL { ?c bf:role/rdfs:label ?role }
     BIND(COALESCE(?role, "contributor") AS ?rel)
   }
-  UNION { ?item bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:agent <${iri}> . BIND("publisher" AS ?rel) }
-  UNION { ?item bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:place <${iri}> . BIND("place of publication" AS ?rel) }
-  UNION { ?item bf:itemOf/dcterms:replaces? <${iri}> . BIND("copy of this edition" AS ?rel) }
-  UNION { ?item bf:itemOf/dcterms:replaces?/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
-  UNION { ?item bf:itemOf/dcterms:replaces?/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
-  UNION { ?item wsbv:inSeries <${iri}> . BIND("copy in this series" AS ?rel) }
-  UNION { ?item wsbv:inImpression <${iri}> . BIND("copy of this printing" AS ?rel) }
-  UNION { ?item wsbv:inState <${iri}> . BIND("copy in this state" AS ?rel) }
-  UNION { ?item bf:genreForm <${iri}> . BIND("described with this term" AS ?rel) }
-  UNION { ?item bf:heldBy <${iri}> . BIND("holder" AS ?rel) }
+  UNION { ?item a bf:Item ; bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:agent <${iri}> . BIND("publisher" AS ?rel) }
+  UNION { ?item a bf:Item ; bf:itemOf/dcterms:replaces?/bf:provisionActivity/bf:place <${iri}> . BIND("place of publication" AS ?rel) }
+  UNION { ?item a bf:Item ; bf:itemOf/dcterms:replaces? <${iri}> . BIND("copy of this edition" AS ?rel) }
+  UNION { ?item a bf:Item ; bf:itemOf/dcterms:replaces?/bf:instanceOf <${iri}> . BIND("copy of this work" AS ?rel) }
+  UNION { ?item a bf:Item ; bf:itemOf/dcterms:replaces?/bf:classification/rdfs:subClassOf* <${iri}> . BIND("in this section" AS ?rel) }
+  UNION { ?item a bf:Item ; wsbv:inSeries <${iri}> . BIND("copy in this series" AS ?rel) }
+  UNION { ?item a bf:Item ; wsbv:inImpression <${iri}> . BIND("copy of this printing" AS ?rel) }
+  UNION { ?item a bf:Item ; wsbv:inState <${iri}> . BIND("copy in this state" AS ?rel) }
+  UNION { ?item a bf:Item ; bf:genreForm <${iri}> . BIND("described with this term" AS ?rel) }
+  UNION { ?item a bf:Item ; bf:heldBy <${iri}> . BIND("holder" AS ?rel) }
   UNION {
     GRAPH wsbg:evidence { ?a bf:agent|prov:wasAttributedTo|wsbv:statedBy <${iri}> ; a ?t }
     FILTER(STRSTARTS(STR(?a), "${BASE}/data/Evidence/"))
     BIND(IRI(CONCAT("${BASE}/data/Item/", REPLACE(STR(?a), "^.*/data/Evidence/([^/]+)/.*$", "$1"))) AS ?item)
     BIND(REPLACE(STR(?t), "^.*[/#]", "") AS ?rel)
+    ?item a bf:Item .
   }
-  ?item a bf:Item .
 }`;
 
 // The editions of the bibliography that name a publisher, an author or a place, whether or

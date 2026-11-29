@@ -55,18 +55,20 @@ SELECT ?s (SAMPLE(?name) AS ?label) (MAX(?person) AS ?isPerson) (MAX(?fromNote) 
   OPTIONAL { ?s skos:exactMatch|skos:closeMatch ?m . BIND(1 AS ?wd) }
 } GROUP BY ?s`;
 
-// How many items touch each member. It starts from the items, of which there are a few
-// hundred, so it costs the same however many members the class has. An item's edition is the
+// How many items touch each member. Every branch starts from the items, of which there are a
+// few hundred, so it costs the same however many members the class has. The item pattern is
+// written inside each branch on purpose: stated once after the UNION, the store works out every
+// connection in the dataset first and only then keeps the items, which took 1.7 seconds for
+// agents (4.6 on the live service) against a few milliseconds this way. An item's edition is the
 // 5.0 edition data.ttl names and, through dcterms:replaces, the 4.0 record it took the place of.
 const countsQuery = (cls: string) => `
 SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
-  { ?item bf:itemOf/dcterms:replaces? ?i .
+  { ?item a bf:Item ; bf:itemOf/dcterms:replaces? ?i .
     { ?i bf:instanceOf? ?s } UNION { ?i bf:classification/rdfs:subClassOf* ?s }
     UNION { ?i bf:contribution/bf:agent ?s } UNION { ?i bf:instanceOf/bf:contribution/bf:agent ?s }
     UNION { ?i bf:provisionActivity/bf:agent ?s } UNION { ?i bf:provisionActivity/bf:place ?s } }
-  UNION { ?item (arma:hasActivity|arm:markedBy|armc:hasCustodialHistory|bf:hasPart)+/bf:agent ?s }
-  UNION { ?item wsbv:inSeries|wsbv:inImpression|wsbv:inState ?s }
-  ?item a bf:Item .
+  UNION { ?item a bf:Item ; (arma:hasActivity|arm:markedBy|armc:hasCustodialHistory|bf:hasPart)+/bf:agent ?s }
+  UNION { ?item a bf:Item ; wsbv:inSeries|wsbv:inImpression|wsbv:inState ?s }
   FILTER(STRSTARTS(STR(?s), "${BASE}/data/${cls}/"))
 } GROUP BY ?s`;
 
