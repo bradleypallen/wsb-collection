@@ -34,11 +34,15 @@ const SOURCE_QUOTE = NS.wsbv + "sourceQuote";
 // for a copy and also the version 4.0 record that edition replaced, so both records list the copy.
 // Each branch says first that ?item is an item. Stated once after the UNION, the store walked
 // back from the resource through everything that names it (1,553 editions for Burroughs) before
-// keeping the items: a second for him here, three on the live service, against a hundredth.
+// keeping the items: a second for him here, against a hundredth. The contributions of the items
+// are found in a sub-select of their own for the same reason: Oxigraph 0.5.13 otherwise starts
+// that branch from the agent's contributions whatever is said about ?item, though 0.5.11 did not.
 const relatedQuery = (iri: string) => `
 SELECT DISTINCT ?item ?rel WHERE {
   {
-    ?item a bf:Item ; bf:itemOf/dcterms:replaces? ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
+    { SELECT ?item ?c WHERE {
+        ?item a bf:Item ; bf:itemOf/dcterms:replaces? ?i . { ?i bf:contribution ?c } UNION { ?i bf:instanceOf/bf:contribution ?c }
+    } }
     ?c bf:agent <${iri}> . OPTIONAL { ?c bf:role/rdfs:label ?role }
     BIND(COALESCE(?role, "contributor") AS ?rel)
   }
