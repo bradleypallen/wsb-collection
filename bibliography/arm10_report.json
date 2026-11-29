@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-29",
+ "files": {
+  "data.ttl": {
+   "prefix": 1,
+   "notes": 529,
+   "vocabularies": 2,
+   "triples_before": 18019,
+   "triples_after": 18017,
+   "old_terms_left": 0
+  },
+  "abr50.ttl": {
+   "prefix": 1,
+   "notes": 1015,
+   "vocabularies": 0,
+   "triples_before": 115443,
+   "triples_after": 115443,
+   "old_terms_left": 0
+  }
+ }
+}

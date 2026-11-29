@@ -297,7 +297,7 @@ def search_index(store, root):
           GRAPH wsbg:data {
             ?item a bf:Item ; dc:title ?title .
             OPTIONAL { ?item bf:originDate ?date }
-            OPTIONAL { ?item bf:note ?n . ?n a arm:DescriptiveNote ; rdf:value ?note }
+            OPTIONAL { ?item bf:note ?n . ?n arm:hasType armnote:descriptiveNote ; rdf:value ?note }
             OPTIONAL { ?item bf:itemOf ?instance }
           } }"""):
         slug = r["item"].rsplit("/", 1)[-1]
@@ -337,10 +337,12 @@ def search_index(store, root):
     collect_described("contributors", """{ ?r bf:contribution ?c } UNION { ?r bf:instanceOf/bf:contribution ?c }
         ?c bf:agent/rdfs:label ?value""")
     collect("signed_by", """SELECT ?item ?value WHERE {
-        ?item arma:hasActivity ?a . ?a a arma:SignerActivity ; bf:agent/rdfs:label ?value }""")
+        ?item arm:markedBy ?m . ?m a arm:Autograph ; bf:contribution ?c .
+        ?c bf:role wsbr:signer ; bf:agent/rdfs:label ?value
+        FILTER NOT EXISTS { ?m wsbv:markKind ?kind } }""")            # an owner's signature is not a signing
     collect("owners", """SELECT ?item ?value WHERE {
-        ?item armc:hasCustodialHistory/bf:hasPart/arma:hasActivity ?a .
-        ?a a armc:OwnerActivity ; bf:agent/rdfs:label ?value }""")
+        ?item arm:hasItemHistory/bf:hasPart/bf:contribution ?c .
+        ?c bf:role wsbr:former-owner ; bf:agent/rdfs:label ?value }""")
     # An evidence node is named after the facet it records: .../Evidence/{item}/{facet}-{n}
     collect("features", """SELECT DISTINCT ?item ?value WHERE {
         GRAPH wsbg:evidence { ?e prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?q }

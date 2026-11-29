@@ -1,3 +1,4 @@
+@prefix armrel: <https://w3id.org/arm/vocabularies/1.0/relator/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rel: <http://id.loc.gov/vocabulary/relators/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -4675,13 +4676,21 @@
     wsbv:method "static role table" ;
     wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
+<https://wsburroughs.link/data/Match/Role-annotator-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-29"^^xsd:date ;
+    wsbv:matchObject rel:ann ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:annotator ;
+    wsbv:method "static role table" ;
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
+
 <https://wsburroughs.link/data/Match/Role-artist-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
     wsbv:matchObject rel:art ;
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:artist ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-author-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4689,7 +4698,7 @@
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:author ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-binder-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4697,7 +4706,7 @@
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:binder ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-book-designer-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4721,7 +4730,7 @@
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:compiler ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-composer-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4737,7 +4746,7 @@
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:contributor ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-cover-designer-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4755,6 +4764,22 @@
     wsbv:method "static role table" ;
     wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
+<https://wsburroughs.link/data/Match/Role-dealer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-29"^^xsd:date ;
+    wsbv:matchObject armrel:dealer ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:dealer ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM 1.0 relator vocabulary (29 November 2026)" .
+
+<https://wsburroughs.link/data/Match/Role-dedicatee-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-29"^^xsd:date ;
+    wsbv:matchObject rel:dte ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:dedicatee ;
+    wsbv:method "static role table" ;
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
+
 <https://wsburroughs.link/data/Match/Role-depicted-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
     wsbv:matchObject rel:dpc ;
@@ -4769,7 +4794,7 @@
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:designer ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-director-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4785,7 +4810,7 @@
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:editor ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-filmmaker-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4795,13 +4820,29 @@
     wsbv:method "static role table" ;
     wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
+<https://wsburroughs.link/data/Match/Role-former-owner-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-29"^^xsd:date ;
+    wsbv:matchObject rel:fmo ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:former-owner ;
+    wsbv:method "static role table" ;
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
+
 <https://wsburroughs.link/data/Match/Role-illustrator-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
     wsbv:matchObject rel:ill ;
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:illustrator ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
+
+<https://wsburroughs.link/data/Match/Role-inscriber-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-29"^^xsd:date ;
+    wsbv:matchObject rel:ins ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:inscriber ;
+    wsbv:method "static role table" ;
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-interviewee-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4833,7 +4874,7 @@
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:photographer ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-printer-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4841,7 +4882,7 @@
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:printer ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-producer-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -4859,13 +4900,29 @@
     wsbv:method "static role table" ;
     wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
+<https://wsburroughs.link/data/Match/Role-signer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-29"^^xsd:date ;
+    wsbv:matchObject rel:sgn ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:signer ;
+    wsbv:method "static role table" ;
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
+
+<https://wsburroughs.link/data/Match/Role-transferer-1> a wsbv:Match ;
+    prov:generatedAtTime "2026-11-29"^^xsd:date ;
+    wsbv:matchObject armrel:transferer ;
+    wsbv:matchRelation skos:exactMatch ;
+    wsbv:matchSubject wsbr:transferer ;
+    wsbv:method "static role table" ;
+    wsbv:signals "ARM 1.0 relator vocabulary (29 November 2026)" .
+
 <https://wsburroughs.link/data/Match/Role-translator-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
     wsbv:matchObject rel:trl ;
     wsbv:matchRelation skos:exactMatch ;
     wsbv:matchSubject wsbr:translator ;
     wsbv:method "static role table" ;
-    wsbv:signals "ARM activity ontology" .
+    wsbv:signals "id.loc.gov relator list (29 November 2026)" .
 
 <https://wsburroughs.link/data/Match/Role-writer-of-foreword-1> a wsbv:Match ;
     prov:generatedAtTime "2026-11-29"^^xsd:date ;
@@ -5615,6 +5672,8 @@ wsbp:zurich skos:exactMatch wd:Q72 .
 
 wsbr:adapter skos:exactMatch rel:adp .
 
+wsbr:annotator skos:exactMatch rel:ann .
+
 wsbr:artist skos:exactMatch rel:art .
 
 wsbr:author skos:exactMatch rel:aut .
@@ -5635,6 +5694,10 @@ wsbr:cover-designer skos:exactMatch rel:cov .
 
 wsbr:curator skos:exactMatch rel:cur .
 
+wsbr:dealer skos:exactMatch armrel:dealer .
+
+wsbr:dedicatee skos:exactMatch rel:dte .
+
 wsbr:depicted skos:exactMatch rel:dpc .
 
 wsbr:designer skos:exactMatch rel:dsr .
@@ -5645,7 +5708,11 @@ wsbr:editor skos:exactMatch rel:edt .
 
 wsbr:filmmaker skos:exactMatch rel:fmk .
 
+wsbr:former-owner skos:exactMatch rel:fmo .
+
 wsbr:illustrator skos:exactMatch rel:ill .
+
+wsbr:inscriber skos:exactMatch rel:ins .
 
 wsbr:interviewee skos:exactMatch rel:ive .
 
@@ -5660,6 +5727,10 @@ wsbr:printer skos:exactMatch rel:prt .
 wsbr:producer skos:exactMatch rel:pro .
 
 wsbr:screenwriter skos:exactMatch rel:aus .
+
+wsbr:signer skos:exactMatch rel:sgn .
+
+wsbr:transferer skos:exactMatch armrel:transferer .
 
 wsbr:translator skos:exactMatch rel:trl .
 

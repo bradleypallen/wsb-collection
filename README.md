@@ -24,7 +24,7 @@ Every identifier beginning `https://wsburroughs.link/data/` resolves. A browser 
 curl -H "Accept: text/turtle" https://wsburroughs.link/data/Item/naked-lunch-1
 ```
 
-- **SPARQL**: a read-only endpoint at [https://wsburroughs.link/sparql](https://wsburroughs.link/sparql). In a browser the same address is the Queries page, which lists thirty-one questions the data is meant to answer, grouped by who would ask them, and runs each at a click.
+- **SPARQL**: a read-only endpoint at [https://wsburroughs.link/sparql](https://wsburroughs.link/sparql). In a browser the same address is the Queries page, which lists thirty-three questions the data is meant to answer, grouped by who would ask them, and runs each at a click.
 - **Downloads**: everything as [N-Quads](https://wsburroughs.link/dumps/all.nq) or [TriG](https://wsburroughs.link/dumps/all.trig), and one Turtle file per layer.
 - **Description**: the dataset, its endpoint and its layers are described in [VoID](https://wsburroughs.link/.well-known/void).
 
@@ -77,7 +77,8 @@ python -m publish serve
 
 ### Design and method
 
-- [ONTOLOGY.md](ONTOLOGY.md): which vocabularies are reused and how, which terms were added and the gap each fills, the decisions behind them, and thirty-one competency questions for six kinds of reader, each given as a query that a test runs on every build.
+- [ONTOLOGY.md](ONTOLOGY.md): which vocabularies are reused and how, which terms were added and the gap each fills, the decisions behind them, and thirty-three competency questions for six kinds of reader, each given as a query that a test runs on every build.
+- [ARM_MIGRATION.md](ARM_MIGRATION.md): the move from version 0.1 to version 1.0 of the Art and Rare Materials extension to BIBFRAME, term by term, and the nine decisions it took.
 - [WORKFLOWS.md](WORKFLOWS.md): how the resource was made by an AI coding agent under the owner's direction. It sets out the pattern of rule and model readers, a verifier, independent reviewers and the owner's decisions; the pipeline that pattern produced; and what each application of it yielded.
 
 ### License

@@ -57,7 +57,12 @@ SELECT DISTINCT ?item ?rel WHERE {
   UNION { ?item a bf:Item ; bf:genreForm <${iri}> . BIND("described with this term" AS ?rel) }
   UNION { ?item a bf:Item ; bf:heldBy <${iri}> . BIND("holder" AS ?rel) }
   UNION {
-    GRAPH wsbg:evidence { ?a bf:agent|prov:wasAttributedTo|wsbv:statedBy <${iri}> ; a ?t }
+    # Named on a record of evidence: as a contributor in a role (signer, former owner), or as
+    # the one a description or a statement is attributed to.
+    GRAPH wsbg:evidence {
+      { ?a bf:agent <${iri}> ; bf:role/rdfs:label ?t }
+      UNION { ?a prov:wasAttributedTo|wsbv:statedBy <${iri}> ; a ?t }
+    }
     FILTER(STRSTARTS(STR(?a), "${BASE}/data/Evidence/"))
     BIND(IRI(CONCAT("${BASE}/data/Item/", REPLACE(STR(?a), "^.*/data/Evidence/([^/]+)/.*$", "$1"))) AS ?item)
     BIND(REPLACE(STR(?t), "^.*[/#]", "") AS ?rel)
@@ -97,13 +102,10 @@ interface Edition {
 }
 
 const RELATION_WORDS: Record<string, string> = {
-  SignerActivity: "signer",
-  InscriberActivity: "inscriber",
-  AddresseeActivity: "addressee of an inscription",
-  OwnerActivity: "former owner",
-  ArtistActivity: "maker of a mark or drawing",
-  DealerActivity: "dealer",
-  TransfererActivity: "source of the copy",
+  dedicatee: "addressee of an inscription",
+  artist: "maker of a mark or drawing",
+  annotator: "maker of a mark or drawing",
+  transferer: "source of the copy",
   DealerDescription: "author of a dealer description",
   Note: "",
 };

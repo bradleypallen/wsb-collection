@@ -25,18 +25,22 @@ const FACET_ORDER: [string, string][] = [
   ["condition", "Condition"],
   ["dealer_description", "Dealer description"],
 ];
-const ACTIVITY_WORDS: Record<string, string> = {
-  SignerActivity: "Signed by",
-  InscriberActivity: "Inscribed by",
-  AddresseeActivity: "Inscribed to",
-  OwnerActivity: "Owner",
-  ArtistActivity: "By",
-  DealerActivity: "Dealer",
-  TransfererActivity: "From",
+// Who did what to the copy is a contribution with a role (ARM 1.0); these are the words for
+// each role in a row of evidence.
+const ROLE_WORDS: Record<string, string> = {
+  signer: "Signed by",
+  inscriber: "Inscribed by",
+  dedicatee: "Inscribed to",
+  "former owner": "Owner",
+  artist: "By",
+  annotator: "By",
+  dealer: "Dealer",
+  transferer: "From",
 };
 // Shown elsewhere on the row, or bookkeeping a reader does not need repeated.
 const HIDDEN = new Set([
-  QUOTE, OFFSET, RDF_TYPE, NS.prov + "wasDerivedFrom", NS.prov + "wasGeneratedBy", NS.arma + "hasActivity",
+  QUOTE, OFFSET, RDF_TYPE, NS.prov + "wasDerivedFrom", NS.prov + "wasGeneratedBy", NS.bf + "contribution",
+  NS.arm + "hasType",
   NS.rdf + "subject", NS.rdf + "predicate", NS.rdf + "object", NS.rdfs + "label", NS.rdf + "value", NS.bf + "agent",
   WSBV + "agentAsWritten",
 ]);
@@ -90,9 +94,7 @@ function Agent({ g, node }: { g: Graph; node: string }) {
 function EvidenceRow({ g, e, active, onHover, terms }: {
   g: Graph; e: Evidence; active: boolean; onHover: (id: string | null) => void; terms: Map<string, string>;
 }) {
-  const types = g.types(e.id).map(localName);
-  const activityType = types.find((t) => t in ACTIVITY_WORDS);
-  const activities = g.refs(e.id, NS.arma + "hasActivity");
+  const contributions = g.refs(e.id, NS.bf + "contribution");
   const text = g.text(e.id, NS.rdf + "value") ?? g.text(e.id, NS.rdfs + "label");
   const details = g.props(e.id).filter(([p]) => !HIDDEN.has(p));
   // A copy tied to a printing or a state: the record is the statement itself, so name what it is tied to.
@@ -101,18 +103,13 @@ function EvidenceRow({ g, e, active, onHover, terms }: {
     <li className={`evidence${active ? " active" : ""}`} onMouseEnter={() => onHover(e.id)} onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(e.id)} onBlur={() => onHover(null)}>
       <div className="evidence-fact">
-        {activityType && (
-          <span>
-            {ACTIVITY_WORDS[activityType]} <Agent g={g} node={e.id} />
-          </span>
-        )}
         {text && text !== e.quote && <span className="evidence-text">{text}</span>}
         {tiedTo && <span><Ref iri={tiedTo} graph={g} /></span>}
-        {activities.map((a) => {
-          const kind = g.types(a).map(localName)[0] ?? "";
+        {contributions.map((c) => {
+          const role = g.refs(c, NS.bf + "role").map((r) => g.label(r) ?? localName(r).replace(/-/g, " "))[0] ?? "";
           return (
-            <span key={a}>
-              {ACTIVITY_WORDS[kind] ?? humanize(kind.replace(/Activity$/, ""))} <Agent g={g} node={a} />
+            <span key={c}>
+              {ROLE_WORDS[role] ?? humanize(role)} <Agent g={g} node={c} />
             </span>
           );
         })}
@@ -354,7 +351,7 @@ function ItemView({ path, data }: { path: string; data: ItemData }) {
   useTitle(title);
   const note = g
     .refs(iri, NS.bf + "note")
-    .filter((n) => g.isA(n, NS.arm + "DescriptiveNote"))
+    .filter((n) => g.refs(n, NS.arm + "hasType").includes(NS.armnote + "descriptiveNote"))
     .map((n) => g.text(n, NS.rdf + "value"))
     .find(Boolean);
   const evidence = useMemo(() => evidenceOf(g, iri), [g, iri]);
@@ -362,6 +359,11 @@ function ItemView({ path, data }: { path: string; data: ItemData }) {
   const instanceIri = g.refs(iri, NS.bf + "itemOf")[0];
   const holder = g.refs(iri, NS.bf + "heldBy")[0];
   const forms = g.refs(iri, NS.bf + "genreForm");
+  // An RBMS term's address is a number (cv00176); the record of the term on this copy has its name.
+  const termName = (f: string) => {
+    const record = g.inbound(f).find((r) => r.p === NS.rdf + "object");
+    return (record && g.label(record.s)) || localName(f);
+  };
   const groups = FACET_ORDER.map(([facet, heading]) => ({ heading, list: evidence.filter((e) => e.facet === facet) }))
     .concat([{ heading: "Other", list: evidence.filter((e) => !FACET_ORDER.some(([f]) => f === e.facet)) }])
     .filter((group) => group.list.length > 0);
@@ -415,7 +417,7 @@ function ItemView({ path, data }: { path: string; data: ItemData }) {
           ))}
           {forms.length > 0 && (
             <p className="muted small">
-              Rare-book terms: {forms.map((f, i) => <span key={f}>{i > 0 && ", "}<Ref iri={f} graph={g}>{localName(f)}</Ref></span>)}
+              Rare-book terms: {forms.map((f, i) => <span key={f}>{i > 0 && ", "}<Ref iri={f} graph={g}>{termName(f)}</Ref></span>)}
             </p>
           )}
         </section>

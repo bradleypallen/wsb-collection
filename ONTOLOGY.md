@@ -57,8 +57,9 @@ flowchart TB
     P -->|"bf:agent, bf:place"| A["bf:Agent, bf:Place<br/>one identifier each"]
     S["wsbv:Impression, wsbv:Issue,<br/>wsbv:State, wsbv:Variant,<br/>wsbv:LimitationSeries"] -->|"wsbv:subdivisionOf"| I
     IT -.->|"wsbv:inSeries, wsbv:inImpression,<br/>wsbv:inState (derived)"| S
-    IT -->|"bf:note"| N["arm:DescriptiveNote<br/>the collector's note"]
+    IT -->|"bf:note"| N["bf:Note of type<br/>armnote:descriptiveNote<br/>the collector's note"]
     E["Evidence node<br/>signature, inscription,<br/>limitation, ownership, ..."] -->|"prov:wasDerivedFrom"| IT
+    IT -->|"arm:markedBy,<br/>arm:hasItemHistory, ..."| E
     E -.->|"wsbv:sourceQuote<br/>wsbv:sourceOffset"| N
     A -.->|"skos:exactMatch<br/>skos:closeMatch"| X["Wikidata, VIAF,<br/>LCNAF, ISNI"]
     M["wsbv:Match<br/>how a link was made"] -->|"wsbv:matchSubject"| A
@@ -85,15 +86,14 @@ alone or add the derived layers to it:
 | Vocabulary | Used for | Notes |
 | --- | --- | --- |
 | [BIBFRAME 2](https://id.loc.gov/ontologies/bibframe.html) (`bf:`) | The backbone: `Work`, `Instance`, `Item`, titles, contributions, publication statements, identifiers, notes, classification | Both the catalogue and the bibliography use the same shapes, so one query reads either |
-| [ARM core 0.1](https://github.com/Art-and-Rare-Materials-BF-Ext/arm) (`arm:`) | Rare-materials description: `DescriptiveNote`, `Binding`, `LimitationNote`, `Inscription`, `Marking`, `PhysicalCondition`, `DustJacket`, `SlipCase`, `Enclosure` | The ARM repository now marks 0.1 as superseded by 1.0; the data has not been migrated |
-| ARM activity 0.1 (`arma:`) | Who did what to a copy: `SignerActivity`, `InscriberActivity`, `AddresseeActivity`, `ArtistActivity` | |
-| ARM custodial history 0.1 (`armc:`) | Provenance: `Ownership`, `OwnerActivity`, `CustodialHistory`, `Transfer`, `DealerActivity` | |
-| RBMS controlled vocabularies | Kinds of copy on `bf:genreForm`: presentation copy, association copy, author's copy, advance copy | Addressed by the URIs published in the ARM repository |
+| [ARM 1.0](https://w3id.org/arm/ontology/1.0/) (`arm:`) | Rare-materials description: `Binding`, `Enclosure`, `Frame`, `Mount`, `PhysicalCondition`; marks on a copy (`markedBy` an `Autograph`, `Inscription`, `Bookplate`, `Annotation` or `Marking`); a copy's history (`hasItemHistory` a `CustodialHistory` made of `Event`s); `hasType` for the type of a note or an enclosure | The data was moved from ARM 0.1 on 29 November 2026. 1.0 is one ontology where 0.1 was three, and it dropped 0.1's activity classes and note classes. [ARM_MIGRATION.md](ARM_MIGRATION.md) has the whole mapping and the owner's nine decisions |
+| ARM 1.0 note types (`armnote:`) and relators (`armrel:`) | The type of a note (`descriptiveNote`, `limitationNote`); two roles the Library of Congress list does not have (`transferer`, `dealer`) | The concept is used, not a literal, so that a type can be queried |
+| [RBMS Controlled Vocabulary](https://id.loc.gov/vocabulary/rbmscv.html) (`rbms:`) | Kinds of copy on `bf:genreForm` (presentation copy, association copy, author's copy, advance copy, authors' autographs); the type of an enclosure (dust jackets, slipcases) | As the Library of Congress publishes it. The thirteen addresses used before were in the ARM 0.1 repository and had stopped resolving |
 | [PROV-O](https://www.w3.org/TR/prov-o/) (`prov:`) | Where a derived statement came from: `wasDerivedFrom` (the copy or edition), `wasGeneratedBy` (the run), `wasAttributedTo` (a dealer quoted) | |
 | [SKOS](https://www.w3.org/TR/skos-reference/) (`skos:`) | Outbound links in two strengths (`exactMatch`, `closeMatch`); notes on local terms | A close match is plausible and unconfirmed |
 | Dublin Core terms (`dcterms:`) | `bibliographicCitation` (the citation as printed), `replaces` and `isReplacedBy` (between versions of the bibliography), dataset metadata | |
 | RDF reification (`rdf:Statement`) | A record attached to one derived triple: a kind of copy, or a copy's tie to a printing or state | Chosen over a new class for each kind of record |
-| LC relators | Roles of contributors | 29 roles, each linked to its term and each code looked up at id.loc.gov |
+| LC relators | Roles of contributors to a work or an edition, and of those who signed, inscribed, annotated or owned a copy | 34 roles, each linked to its term and each code looked up at id.loc.gov; two more are linked to ARM's relator list |
 | BFLC (`bflc:`) | `simplePlace`, `simpleAgent`: the transcribed form of a place or publisher, kept beside the identifier | Used from memory of LC's extension and not checked against a published copy (see `REPORT.md`) |
 | [VoID](https://www.w3.org/TR/void/) | The dataset description: layers as subsets, class partitions, linksets | Counts are computed, not written by hand |
 | [SHACL](https://www.w3.org/TR/shacl/) | The constraints the derived layers must satisfy (`shapes.ttl`) | A failed validation fails the build |
@@ -128,11 +128,34 @@ broader one is used (an afterword's writer is a "writer of supplementary textual
 An author stays on the work, as BIBFRAME has it; the others are on the edition, because it is the
 edition's citation that credits them.
 
-**A signature is an activity, not a mark.** `arm:Autograph` excludes signatures added after
-production, and `arm:Marking` is defined around official marks. An author signing a copy years
-later, the commonest fact in this collection, has no class in ARM core. It is modelled with
-`arma:SignerActivity`, which says who signed without claiming the signature is part of the book
-as issued.
+**A signature is a mark on the copy, with its signer.** A copy is `arm:markedBy` an
+`arm:Autograph`, and the autograph has a `bf:Contribution` whose role is signer. ARM 1.0 could
+also say "signed by" with a contribution straight on the copy; the mark was chosen because a
+signature here has a place on the copy, sometimes a date, and always a quoted passage, and those
+belong to the signature and not to the person's relation to the book. An inscription is the same
+shape, with an inscriber and the person it is to, and so are a bookplate (`arm:Bookplate`), a
+notation or correction (`arm:Annotation`) and a drawing (`arm:Marking`). Under ARM 0.1 a signature
+was an activity (`arma:SignerActivity`), because 0.1's autograph excluded a signature added after
+production; 1.0 defines an autograph as a person's name in their own hand and has no activity
+classes.
+
+**Whoever acts on a copy has a role from a published list.** The roles are the dataset's own role
+records, as for an author or an editor, each tied to a relator term: signer, inscriber, dedicatee,
+annotator, artist and former owner in the Library of Congress list, transferer and dealer in ARM's.
+The person an inscription is to is the dedicatee. No relator fits exactly ("addressee" is defined
+for correspondence, ARM's "recipient" for a bequest or gift), and dedicatee is the counterpart of
+inscriber, which the Library of Congress defines as the writer of a statement of dedication or gift.
+
+**A former owner is an event in the copy's custodial history.** A copy `arm:hasItemHistory` an
+`arm:CustodialHistory`, each claim of ownership is an `arm:Event` in it, and the owner is that
+event's contributor in the role former owner. An event is not typed by how the copy changed hands
+(sale, gift), because the notes rarely say; `wsbv:basis` says what the claim rests on instead.
+
+**A note or an enclosure says what type it is with a concept.** ARM 1.0 has no class for a
+descriptive note, a limitation note, a dust jacket or a slipcase: each is a `bf:Note` or an
+`arm:Enclosure` with `arm:hasType`. The collector's note is typed with ARM's `descriptiveNote`, a
+limitation with its `limitationNote`, and a jacket or slipcase with the RBMS term. An enclosure
+the RBMS list has no word for (a chemise, an envelope) has a label and no type.
 
 **A kind of copy is a reified statement.** "Presentation copy" is recorded as
 `bf:genreForm` with an RBMS term. The triple itself cannot carry the passage it rests on, so an
@@ -167,12 +190,12 @@ resolves, and each states the gap it fills.
 
 | Term | What it records | Gap |
 | --- | --- | --- |
-| `wsbv:copyDesignation`, `wsbv:designationType` | The number or letter a copy bears, and its kind | `arm:LimitationNote` holds the statement only as a string, so "which copy is this" cannot be queried |
+| `wsbv:copyDesignation`, `wsbv:designationType` | The number or letter a copy bears, and its kind | A limitation note (a `bf:Note` typed `armnote:limitationNote`) holds the statement only as a string, so "which copy is this" cannot be queried |
 | `wsbv:seriesSize` | The N of "number 22 of N" | Deliberately not an edition size: one edition often contains several series |
 | `wsbv:statedEditionSize` | An edition size a note states outright | |
 | `wsbv:location` | Where on the copy a signature or inscription sits | |
-| `wsbv:markKind` | Drawing, notation, correction, bookplate, ownership signature | ARM's marks are production and official marks |
-| `wsbv:basis` | What an ownership claim rests on | `armc:Ownership` has no slot for the kind of evidence |
+| `wsbv:markKind` | The note's word for a mark: drawing, notation, correction, bookplate, ownership signature | ARM 1.0 has a class for most of them and the mark is typed with it; the word is kept because the classes are coarser than the notes (a notation and a correction are both an `arm:Annotation`, an owner's signature and an author's both an `arm:Autograph`) |
+| `wsbv:basis` | What an ownership claim rests on | An `arm:Event` names the former owner and can be typed by how a copy changed hands; it has no place for the kind of evidence behind the claim |
 | `wsbv:asIssued` | The housing is the one the publisher issued | |
 | `wsbv:LaidInNote` | Material loosely inserted in a copy | `arm:Enclosure` is a container, not something enclosed |
 | `wsbv:DealerDescription` | A bookseller's description quoted in the note | |
@@ -243,6 +266,11 @@ within an edition" asks for `wsbv:subdivisionOf`.
 `shapes.ttl` states what the derived layers must satisfy, and the build fails if they do not:
 
 - every evidence node quotes a passage and names the copy it derives from;
+- a contribution has one role, and an agent or at least the name as written;
+- a signature is a mark on exactly one copy and names its signer, unless it is an owner's
+  signature the note does not attribute;
+- a claim of former ownership is an event in the custodial history of exactly one copy, and says
+  what it rests on;
 - a limitation series has a size, a scheme and exactly one edition;
 - an impression, issue, state or variant names exactly one edition, quotes its note, and has at
   most one ordinal, one point and one date;
@@ -264,6 +292,19 @@ surprised.
   states use `rdf:Statement`. The second avoids new classes and the first could be folded into it.
 - **A state or variant "of the first printing" is recorded against its edition,** not against that
   printing.
+- **"First edition" is read from an entry's number, not stated.** The edition lettered "a" is the
+  first the bibliography lists for a work, and questions C6 and C7 rely on that. The numbering is the
+  bibliography's own and agrees with the dates wherever both are given, but no statement in the
+  data says which edition is the first.
+- **A role in a copy's evidence is a record of the dataset, not the relator itself.** The
+  contribution's `bf:role` is `…/data/Role/signer`, which is tied to `relators:sgn` by
+  `skos:exactMatch` in the links layer, as an author's role is. A consumer who expects the relator
+  address on the contribution has one more step to take.
+- **"Dedicatee" is the nearest relator for the person an inscription is to, not an exact one.**
+- **Events of ownership are untyped,** where the ARM guidelines type an event with a term for a
+  sale or a gift. Two owner's signatures name nobody and are autographs with no contributor.
+- **ARM 1.0 may not be developed further.** Its guidelines (March 2021) say each sponsoring body
+  decides on adoption for itself, and no later statement was found.
 - **Publishers have no kind.** People are `bf:Person`, and the three bookshops named only in the
   collector's notes are `bf:Organization`, but the 660 agents that appear as publishers are plain
   `bf:Agent`. "Publisher" is a role an agent plays in a publication statement, the bibliography
@@ -283,15 +324,16 @@ surprised.
 
 The questions are grouped by who asks them. Each number is a link that runs the question on the
 live site, where the same list is on the [Queries](https://wsburroughs.link/sparql) page. Each was
-run against the data on 28 November 2026, and the last column records what came back then; a link
+run against the data on 28 November 2026 (the nine that use ARM terms again on 29 November, after
+the move to ARM 1.0, when C6 and C7 were added), and the last column records what came back then; a link
 answers from the data as it is now. The queries follow the tables. They are kept in one file,
 `web/src/questions.json`, which the Queries page lists, and `tests/test_docs.py` checks that this
 document says the same and runs every one of them, so a question that stops being answerable fails
 the build. (The two about links to Wikidata, L3 and X2, are only checked to be well-formed there, because
 the test build is made without the reconciliation decisions.)
 
-Common prefixes (`bf:`, `arm:`, `arma:`, `armc:`, `wsbv:`, `prov:`, `skos:`, `dcterms:`, `wsba:`,
-`wsbi:`, `wsbit:`, `wsbw:`, `wsbc:`, `wsbg:`) are supplied by the endpoint and need not be declared.
+Common prefixes (`bf:`, `arm:`, `armnote:`, `rbms:`, `wsbv:`, `prov:`, `skos:`, `dcterms:`, `wsba:`,
+`wsbr:`, `wsbi:`, `wsbit:`, `wsbw:`, `wsbc:`, `wsbg:`) are supplied by the endpoint and need not be declared.
 
 ### Collector
 
@@ -299,11 +341,13 @@ The owner of the collection, keeping track of what is held and what is wanted.
 
 | | Question | Terms it needs | Vocabulary | Answer |
 | --- | --- | --- | --- | --- |
-| [C1](https://wsburroughs.link/sparql?cq=C1) | Which of my copies are signed by Burroughs, and where does my note say so? | `arma:SignerActivity`, `wsbv:sourceQuote` | Local | 81 copies, each with the passage that says so |
-| [C2](https://wsburroughs.link/sparql?cq=C2) | Which numbered or lettered copies do I hold, and which series is each one of? | `arm:LimitationNote`, `wsbv:copyDesignation`, `wsbv:seriesSize`, `wsbv:inSeries` | Local | 48 copies; 37 of them tied to a series |
+| [C1](https://wsburroughs.link/sparql?cq=C1) | Which of my copies are signed by Burroughs, and where does my note say so? | `arm:Autograph`, `bf:contribution`, `wsbv:sourceQuote` | Local | 81 copies, each with the passage that says so |
+| [C2](https://wsburroughs.link/sparql?cq=C2) | Which numbered or lettered copies do I hold, and which series is each one of? | `arm:hasType`, `wsbv:copyDesignation`, `wsbv:seriesSize`, `wsbv:inSeries` | Local | 48 copies; 37 of them tied to a series |
 | [C3](https://wsburroughs.link/sparql?cq=C3) | Which editions in section A of the bibliography do I not hold? | `bf:classification`, `bf:itemOf` | BIBFRAME and ARM | 170 editions |
 | [C4](https://wsburroughs.link/sparql?cq=C4) | Which of my copies have no edition in the bibliography? | `bf:itemOf` | Other standard | 43 copies |
 | [C5](https://wsburroughs.link/sparql?cq=C5) | Which of my copies are of a named printing or show a named state? | `wsbv:inImpression`, `wsbv:inState`, `rdf:Statement`, `wsbv:assignmentBasis` | Local | 5 copies: three in a state, two of a printing |
+| [C6](https://wsburroughs.link/sparql?cq=C6) | Which first editions of the works in section A do I hold, and which do I lack? | `bf:classification`, `bf:instanceOf`, `bf:identifiedBy`, `bf:itemOf` | BIBFRAME and ARM | 85 first editions, one for each work; 74 held |
+| [C7](https://wsburroughs.link/sparql?cq=C7) | Which first editions of the works in section A are missing from my collection? | `bf:classification`, `bf:instanceOf`, `bf:identifiedBy`, `bf:itemOf` | BIBFRAME and ARM | 11 first editions: the wish list |
 
 <details>
 <summary>Queries for the collector's questions</summary>
@@ -312,8 +356,9 @@ The owner of the collection, keeping track of what is held and what is wanted.
 
 ```sparql
 SELECT ?item ?title ?quote WHERE {
-  ?item a bf:Item ; dc:title ?title ; arma:hasActivity ?a .
-  ?a a arma:SignerActivity ; bf:agent wsba:william-s-burroughs ; wsbv:sourceQuote ?quote .
+  ?item a bf:Item ; dc:title ?title ; arm:markedBy ?m .
+  ?m a arm:Autograph ; wsbv:sourceQuote ?quote ; bf:contribution ?c .
+  ?c bf:role wsbr:signer ; bf:agent wsba:william-s-burroughs .
 } ORDER BY ?title
 ```
 
@@ -321,7 +366,7 @@ SELECT ?item ?title ?quote WHERE {
 
 ```sparql
 SELECT ?item ?designation ?size ?series WHERE {
-  ?item bf:note ?n . ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation .
+  ?item bf:note ?n . ?n arm:hasType armnote:limitationNote ; wsbv:copyDesignation ?designation .
   OPTIONAL { ?n wsbv:seriesSize ?size }
   OPTIONAL { ?item wsbv:inSeries ?series }
 } ORDER BY ?item
@@ -354,6 +399,43 @@ SELECT ?item ?what ?label ?basis WHERE {
   ?why rdf:subject ?item ; rdf:object ?of ; wsbv:assignmentBasis ?basis .
 } ORDER BY ?item
 ```
+
+**C6.** Which first editions of the works in section A do I hold, and which do I lack?
+
+```sparql
+SELECT ?number ?title ?date ?edition ?held WHERE {
+  GRAPH wsbg:abr50 {
+    ?work a bf:Work ; bf:classification wsbc:abr50-a .
+    ?edition bf:instanceOf ?work ; rdfs:label ?title ;
+             bf:identifiedBy [ bf:source "Schottlaender v5.0" ; rdf:value ?number ] .
+    FILTER REGEX(?number, "^A[0-9]+a?$")
+    OPTIONAL { ?edition bf:originDate ?date }
+  }
+  BIND(EXISTS { ?item bf:itemOf ?edition } AS ?held)
+} ORDER BY ?date ?number
+```
+
+Nothing in the data says "first edition". The bibliography letters the editions of a work in the
+order they were published, so the first is the one lettered "a", or the only one where an entry
+has no letters, and the query reads that from the entry number. No work in section A has an edition
+dated earlier than the one this finds. A copy counts as held whichever printing of that edition it is.
+
+**C7.** Which first editions of the works in section A are missing from my collection?
+
+```sparql
+SELECT ?number ?title ?date ?edition WHERE {
+  GRAPH wsbg:abr50 {
+    ?work a bf:Work ; bf:classification wsbc:abr50-a .
+    ?edition bf:instanceOf ?work ; rdfs:label ?title ;
+             bf:identifiedBy [ bf:source "Schottlaender v5.0" ; rdf:value ?number ] .
+    FILTER REGEX(?number, "^A[0-9]+a?$")
+    OPTIONAL { ?edition bf:originDate ?date }
+  }
+  FILTER NOT EXISTS { ?item bf:itemOf ?edition }
+} ORDER BY ?date ?number
+```
+
+The wish list: C6 with only the first editions no copy names. "First" is read the same way.
 
 </details>
 
@@ -406,7 +488,7 @@ SELECT ?now ?title ?citation WHERE {
 ```sparql
 SELECT ?series ?size ?item ?designation WHERE {
   ?item wsbv:inSeries ?series ; bf:note ?n .
-  ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation .
+  ?n arm:hasType armnote:limitationNote ; wsbv:copyDesignation ?designation .
   ?series wsbv:seriesSize ?size ; wsbv:designationScheme "letters" .
 } ORDER BY ?series ?designation
 ```
@@ -437,11 +519,11 @@ A rare-books cataloguer or special-collections librarian describing copies: prov
 
 | | Question | Terms it needs | Vocabulary | Answer |
 | --- | --- | --- | --- | --- |
-| [L1](https://wsburroughs.link/sparql?cq=L1) | Who owned this copy before, and on what does each claim rest? | `armc:Ownership`, `wsbv:basis`, `arma:hasActivity` | Local | 20 claims, each with its basis and passage |
-| [L2](https://wsburroughs.link/sparql?cq=L2) | Which copies are inscribed, by whom, to whom, and in what words? | `arm:Inscription`, `arma:InscriberActivity`, `arma:AddresseeActivity` | Other standard | 24 inscriptions |
+| [L1](https://wsburroughs.link/sparql?cq=L1) | Who owned this copy before, and on what does each claim rest? | `arm:hasItemHistory`, `arm:Event`, `bf:contribution`, `wsbv:basis` | Local | 18 claims, each with its basis and passage |
+| [L2](https://wsburroughs.link/sparql?cq=L2) | Which copies are inscribed, by whom, to whom, and in what words? | `arm:Inscription`, `bf:contribution`, `bf:role` | Other standard | 19 inscriptions, one of them to two people |
 | [L3](https://wsburroughs.link/sparql?cq=L3) | Which people and publishers are tied to a Library of Congress name authority record? | `skos:exactMatch` | Other standard | 73 agents |
 | [L4](https://wsburroughs.link/sparql?cq=L4) | Which copies carry an RBMS provenance term, and which passage supports it? | `rdf:Statement`, `bf:genreForm`, RBMS terms | Local | 9 copies |
-| [L5](https://wsburroughs.link/sparql?cq=L5) | Which copies are in the housing the publisher issued? | `wsbv:asIssued`, `arm:SlipCase`, `arm:Enclosure` | Local | 4 copies |
+| [L5](https://wsburroughs.link/sparql?cq=L5) | Which copies are in the housing the publisher issued? | `wsbv:asIssued`, `arm:Enclosure`, `arm:hasType` | Local | 4 copies |
 
 <details>
 <summary>Queries for the cataloguer's questions</summary>
@@ -449,9 +531,10 @@ A rare-books cataloguer or special-collections librarian describing copies: prov
 **L1.** Who owned this copy before, and on what does each claim rest?
 
 ```sparql
-SELECT ?item ?owner ?basis ?quote WHERE {
-  ?o a armc:Ownership ; prov:wasDerivedFrom ?item ; wsbv:basis ?basis ; wsbv:sourceQuote ?quote ;
-     arma:hasActivity/bf:agent/rdfs:label ?owner .
+SELECT DISTINCT ?item ?owner ?basis ?quote WHERE {
+  ?item arm:hasItemHistory/bf:hasPart ?e .
+  ?e a arm:Event ; wsbv:basis ?basis ; wsbv:sourceQuote ?quote ; bf:contribution ?c .
+  ?c bf:role wsbr:former-owner ; bf:agent/rdfs:label ?owner .
 } ORDER BY ?item
 ```
 
@@ -461,8 +544,8 @@ SELECT ?item ?owner ?basis ?quote WHERE {
 SELECT DISTINCT ?item ?by ?to ?text WHERE {
   ?i a arm:Inscription ; prov:wasDerivedFrom ?item .
   OPTIONAL { ?i rdf:value ?text }
-  OPTIONAL { ?i arma:hasActivity ?a . ?a a arma:InscriberActivity ; bf:agent/rdfs:label ?by }
-  OPTIONAL { ?i arma:hasActivity ?b . ?b a arma:AddresseeActivity ; bf:agent/rdfs:label ?to }
+  OPTIONAL { ?i bf:contribution ?a . ?a bf:role wsbr:inscriber ; bf:agent/rdfs:label ?by }
+  OPTIONAL { ?i bf:contribution ?b . ?b bf:role wsbr:dedicatee ; bf:agent/rdfs:label ?to }
 } ORDER BY ?item
 ```
 
@@ -487,9 +570,10 @@ SELECT ?item ?term ?label ?quote WHERE {
 **L5.** Which copies are in the housing the publisher issued?
 
 ```sparql
-SELECT ?item ?kind ?quote WHERE {
+SELECT ?item ?kind ?type ?quote WHERE {
   ?h wsbv:asIssued true ; a ?kind ; prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote .
   FILTER(STRSTARTS(STR(?kind), STR(arm:)))
+  OPTIONAL { ?h arm:hasType ?type }
 }
 ```
 
@@ -503,7 +587,7 @@ A dealer identifying a copy and describing it for sale.
 | --- | --- | --- | --- | --- |
 | [D1](https://wsburroughs.link/sparql?cq=D1) | Which copies are described in a bookseller's words, and whose? | `wsbv:DealerDescription`, `prov:wasAttributedTo` | Local | 6 dealers; James Musser most often, 8 times |
 | [D2](https://wsburroughs.link/sparql?cq=D2) | What tells the first state of this edition from the second? | `wsbv:State`, `wsbv:ordinal`, `wsbv:point` | Local | A1c: a 50¢ cover price, then a new series number and 60¢ |
-| [D3](https://wsburroughs.link/sparql?cq=D3) | Which signed copies of a limited issue are there, with the size of the series? | `arma:SignerActivity`, `arm:LimitationNote`, `wsbv:seriesSize` | Local | 38 copies |
+| [D3](https://wsburroughs.link/sparql?cq=D3) | Which signed copies of a limited issue are there, with the size of the series? | `arm:Autograph`, `arm:hasType`, `wsbv:seriesSize` | Local | 38 copies |
 | [D4](https://wsburroughs.link/sparql?cq=D4) | Which facts about a copy rest on a dealer's statement, not on the collector's own observation? | `wsbv:statedBy` | Local | 19 facts |
 
 <details>
@@ -529,9 +613,9 @@ SELECT ?n ?point ?quote WHERE {
 
 ```sparql
 SELECT ?item ?title ?designation ?size WHERE {
-  ?item dc:title ?title ; arma:hasActivity ?a ; bf:note ?n .
-  ?a a arma:SignerActivity ; bf:agent wsba:william-s-burroughs .
-  ?n a arm:LimitationNote ; wsbv:copyDesignation ?designation ; wsbv:seriesSize ?size .
+  ?item dc:title ?title ; arm:markedBy ?m ; bf:note ?n .
+  ?m a arm:Autograph ; bf:contribution ?c . ?c bf:role wsbr:signer ; bf:agent wsba:william-s-burroughs .
+  ?n arm:hasType armnote:limitationNote ; wsbv:copyDesignation ?designation ; wsbv:seriesSize ?size .
 } ORDER BY ?size
 ```
 
@@ -555,7 +639,7 @@ A reader of Burroughs asking about translation, collaborators, places and period
 | [S2](https://wsburroughs.link/sparql?cq=S2) | Who worked on the editions held, and in what role? | `bf:Contribution`, `bf:role` | BIBFRAME and ARM | 18 roles; 9 editors, 9 translators |
 | [S3](https://wsburroughs.link/sparql?cq=S3) | In which places was Burroughs published in the 1960s, and how often? | `bf:provisionActivity`, `bf:place`, `bf:originDate` | BIBFRAME and ARM | New York 21, Paris 15, London 10 |
 | [S4](https://wsburroughs.link/sparql?cq=S4) | Which periodicals carried Burroughs most often? | `bf:partOf` | BIBFRAME and ARM | *Crawdaddy* 31 entries, *Mayfair* 27 |
-| [S5](https://wsburroughs.link/sparql?cq=S5) | Who signed copies besides Burroughs? | `arma:SignerActivity` | BIBFRAME and ARM | Brion Gysin 11 copies, Allen Ginsberg 9 |
+| [S5](https://wsburroughs.link/sparql?cq=S5) | Who signed copies besides Burroughs? | `arm:Autograph`, `bf:contribution` | BIBFRAME and ARM | Brion Gysin 11 copies, Allen Ginsberg 9 |
 | [S6](https://wsburroughs.link/sparql?cq=S6) | Who translated Burroughs most often? | `bf:Contribution`, `bf:role` | BIBFRAME and ARM | Giulio Saponaro, 17 editions; Mary Beach, 13 |
 
 <details>
@@ -598,7 +682,8 @@ SELECT ?periodical (COUNT(DISTINCT ?entry) AS ?entries) WHERE {
 
 ```sparql
 SELECT ?name (COUNT(DISTINCT ?item) AS ?copies) WHERE {
-  ?item arma:hasActivity ?a . ?a a arma:SignerActivity ; bf:agent ?p . ?p rdfs:label ?name .
+  ?item arm:markedBy ?m . ?m a arm:Autograph ; bf:contribution ?c .
+  ?c bf:role wsbr:signer ; bf:agent ?p . ?p rdfs:label ?name .
   FILTER(?p != wsba:william-s-burroughs)
 } GROUP BY ?name ORDER BY DESC(?copies) LIMIT 12
 ```
@@ -624,7 +709,7 @@ A developer or auditor asking where each statement came from and how far to trus
 | [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 214 exact and 218 close links |
 | [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 154 to 102,924 triples |
 | [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | Local | 293 by rule, 96 by a language model |
-| [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:DescriptiveNote` | Local | 389 checked, none out of place |
+| [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:hasType` | Local | 389 checked, none out of place |
 
 <details>
 <summary>Queries for the data consumer's questions</summary>
@@ -669,7 +754,7 @@ SELECT ?by (COUNT(?e) AS ?facts) WHERE {
 ```sparql
 SELECT (COUNT(?e) AS ?checked) (SUM(IF(SUBSTR(?note, xsd:integer(?offset) + 1, STRLEN(?quote)) = ?quote, 0, 1)) AS ?mismatches) WHERE {
   GRAPH wsbg:evidence { ?e prov:wasDerivedFrom ?item ; wsbv:sourceQuote ?quote ; wsbv:sourceOffset ?offset }
-  GRAPH wsbg:data { ?item bf:note ?n . ?n a arm:DescriptiveNote ; rdf:value ?note }
+  GRAPH wsbg:data { ?item bf:note ?n . ?n arm:hasType armnote:descriptiveNote ; rdf:value ?note }
 }
 ```
 
@@ -682,14 +767,14 @@ vocabulary as well, or a local term. It is worked out from the query, and the te
 
 | What the query needs | Count | Questions |
 | --- | --- | --- |
-| BIBFRAME and ARM only | 8 | C3, B5, S1, S2, S3, S4, S5, S6 |
+| BIBFRAME and ARM only | 10 | C3, C6, C7, B5, S1, S2, S3, S4, S5, S6 |
 | Another standard vocabulary, no local term | 5 | C4, B3, L2, L3, X3 |
 | A local term | 18 | C1, C2, C5, B1, B2, B4, B6, L1, L4, L5, D1, D2, D3, D4, X1, X2, X4, X5 |
 
 | Role | BIBFRAME and ARM | Other standard | Local |
 | --- | --- | --- | --- |
 | Scholar | 6 | 0 | 0 |
-| Collector | 1 | 1 | 3 |
+| Collector | 3 | 1 | 3 |
 | Bibliographer | 1 | 1 | 4 |
 | Cataloguer | 0 | 2 | 3 |
 | Bookseller | 0 | 0 | 4 |
@@ -713,8 +798,8 @@ Three finer points:
   for ownership, the basis of the claim.
 - **The column describes the vocabulary a query uses, not where the data came from.** S5 (who
   else signed copies) is pure ARM, but the signature records it counts were read out of the
-  collector's notes by the pipeline; the hand-written catalogue has none. C3, B5, S1, S3 and S4
-  are answered from the rendering of the bibliography. S6 counts credits read from the bibliography's citations and notes. Of the eight, only S2 can be answered from
+  collector's notes by the pipeline; the hand-written catalogue has none. C3, C6, C7, B5, S1, S3 and S4
+  are answered from the rendering of the bibliography. S6 counts credits read from the bibliography's citations and notes. Of the ten, only S2 can be answered from
   `data.ttl` as it was written by hand.
 
 ### Questions the model declines to answer

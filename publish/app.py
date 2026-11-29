@@ -205,11 +205,11 @@ SPARQL_FORM = """<h1>SPARQL endpoint</h1>
 (<code>wsbg:data</code>, <code>wsbg:links</code>, <code>wsbg:evidence</code>, <code>wsbg:series</code>,
 <code>wsbg:impressions</code>, <code>wsbg:vocab</code>, <code>wsbg:abr50</code>, <code>wsbg:meta</code>).</p>
 <form method="get" action="/sparql"><textarea name="query" rows="14">PREFIX bf: &lt;http://id.loc.gov/ontologies/bibframe/&gt;
-PREFIX arma: &lt;https://w3id.org/arm/activity/ontology/0.1/&gt;
+PREFIX arm: &lt;https://w3id.org/arm/ontology/1.0/&gt;
 PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
 SELECT ?signer (COUNT(DISTINCT ?item) AS ?copies) WHERE {
-  ?item arma:hasActivity ?a .
-  ?a a arma:SignerActivity ; bf:agent/rdfs:label ?signer .
+  ?item arm:markedBy ?m .
+  ?m a arm:Autograph ; bf:contribution/bf:agent/rdfs:label ?signer .
 } GROUP BY ?signer ORDER BY DESC(?copies) LIMIT 20</textarea>
 <p><button>Run</button> <label><input type="radio" name="format" value="text/csv" checked> CSV</label>
 <label><input type="radio" name="format" value="application/sparql-results+json"> JSON</label></p></form>"""

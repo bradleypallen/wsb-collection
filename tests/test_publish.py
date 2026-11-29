@@ -402,7 +402,7 @@ def test_a_limitation_series_has_an_address_and_lists_its_copies(client, out):
     assert "26 lettered and signed copies" in str(g.value(URIRef(series), URIRef(wsbv + "sourceQuote")))
     # The census question: which copies of the series are located, and which letter each bears.
     rows = ask(client, """SELECT ?item ?letter WHERE {
-        ?item wsbv:inSeries <%s> ; bf:note ?n . ?n a arm:LimitationNote ; wsbv:copyDesignation ?letter }""" % series)
+        ?item wsbv:inSeries <%s> ; bf:note ?n . ?n arm:hasType armnote:limitationNote ; wsbv:copyDesignation ?letter }""" % series)
     assert [(r["item"].rsplit("/", 1)[-1], r["letter"]) for r in rows] == [("collecting-william-s-burrough-1", "Z")]
     # The copy's own document carries the record of why it is tied to the series.
     doc = client.get("/data/Item/collecting-william-s-burrough-1.ttl").text
@@ -477,7 +477,7 @@ def test_the_queries_behind_the_lists_start_from_the_items(client):
     started = time.perf_counter()
     rows = ask(client, related.replace("${BASE}", st.BASE).replace("${iri}", st.BASE + "/data/Agent/william-s-burroughs"))
     assert len(rows) > 300 and time.perf_counter() - started < 0.5
-    assert {r["rel"] for r in rows} >= {"author", "SignerActivity"}
+    assert {r["rel"] for r in rows} >= {"author", "signer"}
 
 
 def test_the_home_page_counts_what_the_notes_tell_apart(app_client):
