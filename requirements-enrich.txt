@@ -1,1 +1,3 @@
-pyshacl>=0.25
+# The enrichment pipeline. Pinned for the same reason as requirements-publish.txt.
+rdflib==7.6.0
+pyshacl==0.40.2

@@ -17,7 +17,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY requirements-enrich.txt requirements-publish.txt ./
-RUN pip install --no-cache-dir "rdflib>=6.0.0" -r requirements-enrich.txt -r requirements-publish.txt
+RUN pip install --no-cache-dir -r requirements-enrich.txt -r requirements-publish.txt
 
 COPY data.ttl vocab.ttl shapes.ttl context.json links.ttl evidence.ttl ./
 COPY bibliography/abr50.ttl bibliography/abr50.ttl

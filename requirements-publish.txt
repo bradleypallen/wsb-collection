@@ -1,4 +1,8 @@
-pyoxigraph>=0.5
-starlette>=0.37
-uvicorn>=0.23
-httpx>=0.24
+# The linked data service. Pinned to exact versions so that a development machine, CI and the
+# container run the same ones: Oxigraph 0.5.11 and 0.5.13 plan the same SPARQL query differently,
+# and a query that was fast on one took over a second on the other. To move a version, change it
+# here, install, and run pytest tests/ before committing.
+pyoxigraph==0.5.13
+starlette==1.10.0
+uvicorn==0.55.0
+httpx==0.29.0
