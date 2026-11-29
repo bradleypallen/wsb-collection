@@ -276,7 +276,8 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         # The collection's own names are in its two graphs; the bibliography adds several times as many.
         "agents": count("{ GRAPH wsbg:data { ?s a bf:Agent } } UNION { GRAPH wsbg:evidence { ?s a bf:Agent } } FILTER(isIRI(?s))"),
         "places": count("GRAPH wsbg:data { ?s a bf:Place . FILTER(isIRI(?s)) }"),
-        "book_agents": count(f"{book} {{ ?s a bf:Agent . FILTER(isIRI(?s)) }}"),
+        "book_people": count(f"{book} {{ ?s a bf:Person . FILTER(isIRI(?s)) }}"),
+        "book_publishers": count(f"{book} {{ ?s a bf:Agent . FILTER(isIRI(?s)) FILTER NOT EXISTS {{ ?s a bf:Person }} }}"),
         "book_places": count(f"{book} {{ ?s a bf:Place . FILTER(isIRI(?s)) }}"),
         "series": count("GRAPH wsbg:series { ?s a wsbv:LimitationSeries }"),
         "in_series": count("GRAPH wsbg:series { ?s wsbv:inSeries ?u }"),
@@ -285,7 +286,9 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         "states": count("GRAPH wsbg:impressions { ?s a wsbv:State }"),
         "variants": count("GRAPH wsbg:impressions { ?s a wsbv:Variant }"),
         "tied": count("GRAPH wsbg:impressions { ?s ?p ?o . FILTER(?p IN (wsbv:inImpression, wsbv:inState)) }"),
-        "roles": count("?s a bf:Role . FILTER(isIRI(?s))"),
+        # The roles the collection's own records use; the bibliography's credits add more.
+        "roles": count("GRAPH wsbg:data { ?s a bf:Role . FILTER(isIRI(?s)) }"),
+        "book_credits": count(f"{book} {{ ?e a bf:Instance ; bf:contribution ?s }}"),
     }
     summary_html = (
         "<p>A catalogue of a collection of works by and about William S. Burroughs, published as linked data, "
@@ -299,8 +302,11 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         f'<h2>The bibliography</h2><ul><li><a href="/data/Work">{counts["entries"]:,} entries</a> and '
         f'<a href="/data/Instance">{counts["editions"]:,} editions</a> in '
         f'<a href="/abr50"><i>Anything But Routine</i> 5.0</a>, each with its citation as printed</li>'
-        f'<li>{counts["book_agents"]:,} publishers and authors and {counts["book_places"]:,} places named in them, '
+        f'<li>{counts["book_people"]:,} authors, editors, translators and other contributors, '
+        f'{counts["book_publishers"]:,} publishers and {counts["book_places"]:,} places named in them, '
         "as the same records the collection uses where it has one</li>"
+        f'<li>{counts["book_credits"]:,} credits read from its citations and notes: who edited, translated, '
+        "introduced, illustrated, narrated or directed an edition</li>"
         f'<li><a href="/data/Series">{counts["series"]:,} limitation series</a> read from its notes, '
         f'{counts["in_series"]:,} copies in the collection tied to one</li>'
         f'<li><a href="/data/Impression">{counts["impressions"]:,} later printings</a>, '

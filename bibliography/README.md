@@ -235,6 +235,87 @@ matched to a township of that name ("Germany" to Germany Township, Pennsylvania)
 counted as exact however obscure. A close match is a plausible, unique candidate that nothing
 independent confirms, and may be wrong.
 
+## Contributors
+
+The bibliography credits people in its citations ("Edited by James Grauerholz and Barry Miles.")
+and in its notes ("Translated by Maria Emília Ferros Moura."). Until 29 November 2026 only the
+author at the head of an entry was a record. `scripts/contributors.py` reads these statements of
+responsibility and `review.py apply` writes each onto the edition that prints it:
+
+```turtle
+wsbi:abr50-a2p  bf:contribution
+    [ a bf:Contribution ; bf:agent [ a bf:Agent, bf:Person ; rdfs:label "James Grauerholz" ] ;
+      bf:role [ a bf:Role ; rdfs:label "editor" ] ] ,
+    [ a bf:Contribution ; bf:agent [ a bf:Agent, bf:Person ; rdfs:label "Barry Miles" ] ;
+      bf:role [ a bf:Role ; rdfs:label "editor" ] ] .
+```
+
+A statement is read only in a plain form: a phrase from a fixed table, "by", and names that end
+where the statement ends. **The role is not read by anyone.** It follows from the phrase by that
+table, and every role is a term of the Library of Congress relator list, each code looked up there
+(`reconciliation/roles.csv`): an afterword's writer is a "writer of supplementary textual
+content", because the list has no narrower term. "Written by" and "A film by" are read only in
+the section of films. "Burroughs" alone is the bibliography's way of writing William S. Burroughs
+and is the one name of a single word that is read.
+
+| | |
+| --- | --- |
+| Statements read | 470, on 422 editions: 180 in citations, 290 in notes |
+| Credits | 558, to 290 names |
+| By role | translator 311, editor 52, writer of introduction 43, illustrator 33, producer 24, narrator 18, writer of preface 12, screenwriter 11, director 10, writer of foreword 7, photographer 6, composer 6, and seven others |
+| Refuted by a reviewer | 3 of 473 |
+| Not read: the names run on, are of one word, or are not names | 25 |
+| Not read: a sentence with "by" in it and no phrase from the table | 172, many of them not credits at all |
+
+Two reviewers that had not made the readings tried to refute all 473. They refuted three: a
+translator whose name the bibliography itself prints with a query (D93), a band read as a person
+(F4), and a translation of an accompanying piece by another writer (C60). A refuted statement is
+dropped whole, so F4 loses Ravi Shankar with The Fugs. What was read is
+`review/contributors.jsonl`, what was not and why `review/contributors_rejected.jsonl`, and the
+refutations `review/contributors_refuted.json`.
+
+In the copy the service loads, each person is a record (`enrich/bibliography.py`): 26 were already
+in the collection, 245 are new, and 11 roles the collection never used are new too. Initials
+printed with and without a space are one person ("J.G. Ballard" and "J. G. Ballard").
+
+### The people at the head of an entry
+
+In the sections arranged by author (E to I) the rules recognised one name written surname first.
+A heading that names several people ("Maynard, Joe, and Barry Miles, comps."), or gives a role,
+was left with nobody, and so was every entry it repeats with a dash. Telling a person's name from
+a title, a band or a periodical takes a reader, so the 148 such headings were read by a language
+model (`review/llm_authors.jsonl`): for each, the opening that names people and what they are, or
+"none". `contributors.check_author` keeps a reading only where the statement is the exact opening
+of the heading and what follows is what its role prints: a full stop for an author, "ed." or
+"eds." for an editor, "comp." or "comps." for a compiler.
+
+| | |
+| --- | --- |
+| Headings read | 148 |
+| Open with people's names | 47: 46 kept, 1 dropped by the check (H6, which prints a comma where the full stop should be) |
+| Open with a title, a band, a group, a periodical or a firm | 101 |
+| Refuted by a reviewer | 0 of 47 |
+| Works given the people at their head | 50, the 46 and four entries that repeat one with a dash |
+| By role | author 24, editor 18, compiler 3, editor and compiler 1 |
+
+The statement is written on the work as printed ("Maynard, Joe, and Barry Miles") and
+`enrich/bibliography.py` reads it into the people it names, as it does every author statement:
+54 more people are records. 171 of the 458 entries in these sections still have nobody at their
+head, because their headings open with a title, a band or the like.
+
+Not done here:
+
+- **The new people are not linked to Wikidata.** That needs an online run of the reconciliation.
+- **Some people are probably recorded twice under two printed forms:** J. M. and José Manuel
+  Álvarez Flórez; George and Giōrgos Goutas; Takaaki and Takaki Iida; Dragana and Dragana R.
+  Mašović; D. B., Dmitri B. and Dmitriia Volchek; H. and Hal Willner; Hiroo and Hirō Yamagata.
+  Nothing here decides that; a line in `extractions/aliases.csv` would.
+- **A shared surname is not completed** ("Translated by Katharina and Peter Behrens", ten
+  statements), and a statement that qualifies who did what is left alone ("translated by X and
+  “adapted” by Y").
+- **Credits with no relator term assigned:** cover notes, calligraphy, transcription, "Covers by".
+- **Entries headed by a band, a group or a firm** have nobody at their head (see below).
+
 ## Limitation series
 
 The bibliography describes groups of copies below its entries and gives them no identifier: "Includes
@@ -407,8 +488,9 @@ Version 4.0 itself uses four numbers twice (C102, G22, G23, G24). The crosswalk 
 - Variant forms of one body are separate entities where they differ by more than spelling:
   "Christian Bourgois" and "C. Bourgois", "Penguin" and "Penguin Books".
 - Authors the rules did not recognise have no entity: a heading that opens with a name not written
-  surname first ("DJ Spooky", "Mc Neill, Malcolm"), second and third authors beyond the first full
-  stop, and every editor, translator and illustrator.
+  surname first ("DJ Spooky", "Mc Neill, Malcolm"), and second and third authors beyond the first
+  full stop. Editors, translators and others credited in a citation or note now do (see
+  "Contributors").
 - Periodicals (731 titles on section C entries) are still labelled blank nodes.
 - No SHACL shapes have been run over `abr50.ttl`.
 - A new copy should be recorded against its 5.0 edition directly (`bf:itemOf wsbi:abr50-…`). It

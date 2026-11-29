@@ -11,6 +11,9 @@ What is written:
   - the accepted title of an edition (rdfs:label and its bf:title), and of a work;
   - for an edition the rules left with a citation only, the accepted publication statement.
 
+  - on an edition, the people its citation or its notes credit, with the role each is given
+    (bf:contribution), as contributors.py read them and no reviewer refuted.
+
 What is taken out: in sections E to I, an author that the heading an entry repeats does not
 print (see review.repeated_headings). The rules had carried it forward through "———.". And a
 date of origin that is the copyright year printed after a publication date with no full year
@@ -135,6 +138,68 @@ def provision(pairs, date):
     return ["\n".join(lines)]
 
 
+def contributions(people):
+    """Lines for bf:contribution on an edition, one node per (name, role), in the shape rdflib
+    writes (no terminator on the last)."""
+    out = []
+    for n, (name, role) in enumerate(people):
+        out.append(["    bf:contribution [ a bf:Contribution ;" if n == 0 else "        [ a bf:Contribution ;",
+                    "            bf:agent [ a bf:Agent,",
+                    "                        bf:Person ;",
+                    f"                    rdfs:label {lit(name)} ] ;",
+                    "            bf:role [ a bf:Role ;",
+                    f"                    rdfs:label {lit(role)} ] ]"])
+    lines = []
+    for n, node in enumerate(out):
+        if n < len(out) - 1:
+            node[-1] += ","
+        lines += node
+    return ["\n".join(lines)]
+
+
+def head_contribution(statement, roles):
+    """One line for bf:contribution on a work: the people at the head of its entry, as printed,
+    with the role or roles the heading gives them. The shape is the one build_ttl.py writes."""
+    lines = ["    bf:contribution [ a bf:Contribution ;",
+             "            bf:agent [ a bf:Agent,",
+             "                        bf:Person ;",
+             f"                    rdfs:label {lit(statement)} ] ;"]
+    for n, role in enumerate(roles):
+        lines += ["            bf:role [ a bf:Role ;" if n == 0 else "                [ a bf:Role ;",
+                  f"                    rdfs:label {lit(role)} ]" + ("," if n < len(roles) - 1 else " ]")]
+    return "\n".join(lines)
+
+
+def head_people():
+    """The people at the head of an entry that the rules did not read, by the heading that names
+    them: {heading: (statement, [role])}. Read from review/authors.jsonl."""
+    out = {}
+    path = REVIEW / "authors.jsonl"
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                out[row["heading"]] = (row["statement"], {"author": ["author"], "editor": ["editor"], "compiler": ["compiler"],
+                                                         "editor and compiler": ["editor", "compiler"]}[row["role"]])
+    return out
+
+
+def stated_contributors():
+    """Who each edition's citation and notes credit, and as what: {id: [(name, role)]}, in the
+    order printed, each pair once. Read from review/contributors.jsonl."""
+    out = collections.defaultdict(list)
+    path = REVIEW / "contributors.jsonl"
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                for person in row["names"]:
+                    for role in row["roles"]:
+                        if (person["name"], role) not in out[row["id"]]:
+                            out[row["id"]].append((person["name"], role))
+    return out
+
+
 def apply():
     path = BIB / "abr50.ttl"
     lines = path.read_text(encoding="utf-8").split("\n")
@@ -152,6 +217,8 @@ def apply():
         lead.setdefault(u["entry"], u)
 
     stats, skipped, removed_authors, removed_origins = collections.Counter(), [], [], []
+    credited = stated_contributors()
+    at_head = head_people()
     repeated = repeated_headings(heads)
 
     index = None
@@ -278,6 +345,21 @@ def apply():
                            f"                    rdf:value {lit(binding + '.')} ] ]"])
             stats["physical descriptions added"] += 1
             changed()
+        # The people the edition's citation and notes credit. Whatever is there is replaced, so
+        # that a reading withdrawn later goes out of the file as well.
+        start, end = find("wsbi:" + slug(u["id"]))
+        found = statement(start, end, "bf:contribution ")
+        if found:
+            assert found[1] <= end, f"{u['id']}: the contributions are the block's last statement"
+            del lines[found[0]:found[1]]
+            end -= found[1] - found[0]
+            changed()
+        if credited.get(u["id"]):
+            insert_before(lines, start, end, ["bf:copyrightDate ", "bf:hasPart ", "bf:identifiedBy ", "bf:instanceOf "],
+                          contributions(credited[u["id"]]))
+            stats["editions given their contributors"] += 1
+            stats["contributions written on editions"] += len(credited[u["id"]])
+            changed()
 
     # ---- works
     for entry, head in heads.items():
@@ -306,6 +388,16 @@ def apply():
             start, end = find("wsbw:" + slug(entry))
         if head["sec"] in AUTHOR_SECTIONS:
             found = statement(start, end, "bf:contribution ")
+            if not found and repeated[entry] in at_head:
+                # The rules read nobody at the head of this entry, or of the one it repeats; a
+                # reader did, and the reading passed the check (contributors.check_author).
+                who, roles = at_head[repeated[entry]]
+                insert_before(lines, start, end, ["bf:hasInstance ", "bf:identifiedBy "], [head_contribution(who, roles)])
+                stats["works given the people at the head of their entry"] += 1
+                lines[:] = "\n".join(lines).split("\n")       # what was inserted is one string of several lines
+                changed()
+                start, end = find("wsbw:" + slug(entry))
+                found = statement(start, end, "bf:contribution ")
             if found:
                 names = [m.group(1) for i in range(*found)
                          for m in [re.match(r'^ {20}rdfs:label "(.*)" \] ;$', lines[i])] if m]

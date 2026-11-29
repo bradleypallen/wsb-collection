@@ -93,7 +93,7 @@ alone or add the derived layers to it:
 | [SKOS](https://www.w3.org/TR/skos-reference/) (`skos:`) | Outbound links in two strengths (`exactMatch`, `closeMatch`); notes on local terms | A close match is plausible and unconfirmed |
 | Dublin Core terms (`dcterms:`) | `bibliographicCitation` (the citation as printed), `replaces` and `isReplacedBy` (between versions of the bibliography), dataset metadata | |
 | RDF reification (`rdf:Statement`) | A record attached to one derived triple: a kind of copy, or a copy's tie to a printing or state | Chosen over a new class for each kind of record |
-| LC relators | Roles of contributors | 18 role links |
+| LC relators | Roles of contributors | 29 roles, each linked to its term and each code looked up at id.loc.gov |
 | BFLC (`bflc:`) | `simplePlace`, `simpleAgent`: the transcribed form of a place or publisher, kept beside the identifier | Used from memory of LC's extension and not checked against a published copy (see `REPORT.md`) |
 | [VoID](https://www.w3.org/TR/void/) | The dataset description: layers as subsets, class partitions, linksets | Counts are computed, not written by hand |
 | [SHACL](https://www.w3.org/TR/shacl/) | The constraints the derived layers must satisfy (`shapes.ttl`) | A failed validation fails the build |
@@ -119,6 +119,14 @@ catalogue was written with unnamed nodes carrying labels. Rather than edit it, o
 them into one identifier per name (`…/data/Agent/grove-press`), keeping the transcribed form as
 `bflc:simplePlace` and `bflc:simpleAgent`. The bibliography's names get the same identifiers, so a
 publisher is one resource whether or not a copy is held.
+
+**A credit is a contribution with a relator term for its role.** The bibliography's citations
+and notes say who edited, translated, introduced or narrated an edition. Each is a
+`bf:Contribution` on the edition that prints it, and its `bf:Role` is linked to a term of the
+Library of Congress relator list. No role is coined: where the list has no narrow term, the
+broader one is used (an afterword's writer is a "writer of supplementary textual content").
+An author stays on the work, as BIBFRAME has it; the others are on the edition, because it is the
+edition's citation that credits them.
 
 **A signature is an activity, not a mark.** `arm:Autograph` excludes signatures added after
 production, and `arm:Marking` is defined around official marks. An author signing a copy years
@@ -256,9 +264,11 @@ surprised.
   states use `rdf:Statement`. The second avoids new classes and the first could be folded into it.
 - **A state or variant "of the first printing" is recorded against its edition,** not against that
   printing.
-- **Only persons are typed among agents.** A publisher, a bookseller and a former owner named only
-  in a note are all plain `bf:Agent`; "publisher" is a role an agent plays in a publication
-  statement, not a kind of agent.
+- **Publishers have no kind.** People are `bf:Person`, and the three bookshops named only in the
+  collector's notes are `bf:Organization`, but the 660 agents that appear as publishers are plain
+  `bf:Agent`. "Publisher" is a role an agent plays in a publication statement, the bibliography
+  does not say what kind of body each is, and some are individuals. For an agent met only in a
+  note the kind rests on the form of the name ("Books", "Press" and the like make a body).
 - **Periodical titles (731) are labelled blank nodes** in the bibliography, not resources.
 - **`bf:originDate` holds a copyright year on ten editions of the bibliography,** those whose
   citation prints no other date ("©1996"). Where a publication date is printed, the copyright
@@ -546,6 +556,7 @@ A reader of Burroughs asking about translation, collaborators, places and period
 | [S3](https://wsburroughs.link/sparql?cq=S3) | In which places was Burroughs published in the 1960s, and how often? | `bf:provisionActivity`, `bf:place`, `bf:originDate` | BIBFRAME and ARM | New York 21, Paris 15, London 10 |
 | [S4](https://wsburroughs.link/sparql?cq=S4) | Which periodicals carried Burroughs most often? | `bf:partOf` | BIBFRAME and ARM | *Crawdaddy* 31 entries, *Mayfair* 27 |
 | [S5](https://wsburroughs.link/sparql?cq=S5) | Who signed copies besides Burroughs? | `arma:SignerActivity` | BIBFRAME and ARM | Brion Gysin 11 copies, Allen Ginsberg 9 |
+| [S6](https://wsburroughs.link/sparql?cq=S6) | Who translated Burroughs most often? | `bf:Contribution`, `bf:role` | BIBFRAME and ARM | Giulio Saponaro, 17 editions; Mary Beach, 13 |
 
 <details>
 <summary>Queries for the scholar's questions</summary>
@@ -590,6 +601,15 @@ SELECT ?name (COUNT(DISTINCT ?item) AS ?copies) WHERE {
   ?item arma:hasActivity ?a . ?a a arma:SignerActivity ; bf:agent ?p . ?p rdfs:label ?name .
   FILTER(?p != wsba:william-s-burroughs)
 } GROUP BY ?name ORDER BY DESC(?copies) LIMIT 12
+```
+
+**S6.** Who translated Burroughs most often?
+
+```sparql
+SELECT ?translator (COUNT(DISTINCT ?edition) AS ?editions) WHERE {
+  GRAPH wsbg:abr50 { ?edition a bf:Instance ; bf:contribution ?c .
+                     ?c bf:role/rdfs:label "translator" ; bf:agent/rdfs:label ?translator }
+} GROUP BY ?translator ORDER BY DESC(?editions) ?translator LIMIT 15
 ```
 
 </details>
@@ -662,13 +682,13 @@ vocabulary as well, or a local term. It is worked out from the query, and the te
 
 | What the query needs | Count | Questions |
 | --- | --- | --- |
-| BIBFRAME and ARM only | 7 | C3, B5, S1, S2, S3, S4, S5 |
+| BIBFRAME and ARM only | 8 | C3, B5, S1, S2, S3, S4, S5, S6 |
 | Another standard vocabulary, no local term | 5 | C4, B3, L2, L3, X3 |
 | A local term | 18 | C1, C2, C5, B1, B2, B4, B6, L1, L4, L5, D1, D2, D3, D4, X1, X2, X4, X5 |
 
 | Role | BIBFRAME and ARM | Other standard | Local |
 | --- | --- | --- | --- |
-| Scholar | 5 | 0 | 0 |
+| Scholar | 6 | 0 | 0 |
 | Collector | 1 | 1 | 3 |
 | Bibliographer | 1 | 1 | 4 |
 | Cataloguer | 0 | 2 | 3 |
@@ -694,7 +714,7 @@ Three finer points:
 - **The column describes the vocabulary a query uses, not where the data came from.** S5 (who
   else signed copies) is pure ARM, but the signature records it counts were read out of the
   collector's notes by the pipeline; the hand-written catalogue has none. C3, B5, S1, S3 and S4
-  are answered from the rendering of the bibliography. Of the seven, only S2 can be answered from
+  are answered from the rendering of the bibliography. S6 counts credits read from the bibliography's citations and notes. Of the eight, only S2 can be answered from
   `data.ttl` as it was written by hand.
 
 ### Questions the model declines to answer

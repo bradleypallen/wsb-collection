@@ -67,6 +67,8 @@ SELECT DISTINCT ?item ?rel WHERE {
 
 // The editions of the bibliography that name a publisher, an author or a place, whether or
 // not the collection holds a copy. An author is recorded on the work, so its editions are listed.
+// An editor, translator or other contributor is recorded on the edition whose citation or note
+// credits them, under the role it gives.
 // The editions are found first, starting from the name, and only then given titles: as one
 // flat pattern with DISTINCT and ORDER BY it took five seconds for Burroughs's 1,553, and this
 // takes a hundredth of one. Sorting and the number (read from the address) are done here.
@@ -75,6 +77,7 @@ SELECT ?edition ?rel ?title ?date WHERE {
   GRAPH wsbg:abr50 {
     { SELECT DISTINCT ?edition ?rel WHERE {
         { ?c bf:agent <${iri}> . ?w bf:contribution ?c ; bf:hasInstance ?edition . BIND("author" AS ?rel) }
+        UNION { ?c bf:agent <${iri}> ; bf:role/rdfs:label ?rel . ?edition bf:contribution ?c ; a bf:Instance }
         UNION { ?pa bf:agent <${iri}> . ?edition bf:provisionActivity ?pa . BIND("publisher" AS ?rel) }
         UNION { ?pa bf:place <${iri}> . ?edition bf:provisionActivity ?pa . BIND("place of publication" AS ?rel) }
     } }

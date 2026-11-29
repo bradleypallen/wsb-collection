@@ -46,6 +46,8 @@ Or run the **Enrich** workflow from the Actions tab. It runs the pipeline and co
 - `reconciliation/overrides.csv` (`uri,qid,decision`) overrides any match.
 - `extractions/series_refuted.json` (`{"series id": "reason"}`) strikes out a limitation series the rules read wrongly.
 - `extractions/impressions_refuted.json` (`{"Class/id": "reason"}`) strikes out an impression, issue, state or variant read wrongly; `extractions/impressions_llm.jsonl` holds readings of notes the rules do not read, one JSON object a line with the passage and its offset.
+- `reconciliation/roles.csv` (`label,relator,checked_against`) says which Library of Congress relator term each role is. A role the bibliography's credits use must have a row.
+- `bibliography/review/contributors_refuted.json` (`{"ID|statement": "reason"}`) strikes out a statement of responsibility read wrongly from a citation or note.
 - `reconciliation/abr50_refuted.csv` (`kind,label,reason`) lists strings in the bibliography's publication statements that are not names. A string listed there is never made an entity.
 - `extractions/aliases.csv` holds collection conventions ("Burroughs" means William S. Burroughs).
 - `python -m enrich.audit . 30` draws a fixed random sample for a yes/no accuracy check.

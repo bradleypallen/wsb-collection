@@ -56,6 +56,10 @@ def build(data_path, out_dir):
             minted.add(a["uri"])
             u = URIRef(a["uri"])
             g.add((u, RDF.type, BF.Agent))
+            # What kind of agent it is, as far as the name says: a name with "Books", "Press" or
+            # the like in it is a body, any other a person (verify.ORG_WORDS).
+            if a.get("kind") in ("person", "organization"):
+                g.add((u, RDF.type, BF.Person if a["kind"] == "person" else BF.Organization))
             g.add((u, RDFS.label, Literal(a["label"])))
             g.add((u, WSBV.mintedFrom, Literal("item note")))
 

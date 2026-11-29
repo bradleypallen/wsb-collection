@@ -85,8 +85,10 @@ def tidy_place(label):
 
 
 def agent_key(label):
-    """The matching key of a person or publisher."""
-    return norm_key(fold(label))
+    """The matching key of a person or publisher. Initials are the same with or without a
+    space between them: "J.G. Ballard" in one citation is "J. G. Ballard" in another, and
+    "T.O.P.Y." is "TOPY"."""
+    return re.sub(r"\b(\w) (?=\w\b)", r"\1", norm_key(fold(label)))
 
 
 def preferred(counts):
@@ -133,9 +135,15 @@ def people(label, heading, known=lambda name: False):
             suffix = f" {m.group(1)}."
     if "," not in label:
         return ([label], None) if _name_words(label) else (None, "not a name")
-    parts = re.split(r" (?:and|with) ", label)
-    m = re.fullmatch(r"([^,]+), ([^,]+)", parts[0])
-    if not m or not _name_words(m.group(1)) or not _name_words(m.group(2)):
+    # "Surname, Given", then any further names in direct order, joined by "and", "with" or
+    # commas: "Maynard, Joe, and Barry Miles"; "Wilson, Robert, Tom Waits, and William S. Burroughs".
+    first = re.match(r"([^,]+), ", label)
+    pieces = re.split(r",? (?:and|with) |, ", label[first.end():]) if first else []
+    if len(pieces) > 1 and pieces[1] in ("Jr.", "Sr.", "Jr", "Sr"):       # "Miller, Gerald Alva, Jr."
+        pieces[:2] = [f"{pieces[0]}, {pieces[1]}"]
+    parts = [f"{first.group(1)}, {pieces[0]}"] + pieces[1:] if first else [label]
+    m = re.fullmatch(r"([^,]+), ([^,]+(?:, [JS]r\.?)?)", parts[0])
+    if not m or not _name_words(m.group(1)) or not _name_words(m.group(2).split(",")[0]):
         return None, "not one name written surname first"
     surname, given = m.group(1).strip(), m.group(2).strip()
     if INITIAL_END.search(given):
@@ -209,8 +217,8 @@ def build(repo, out_dir):
     # A person's full name that the bibliography prints another way ("Alan Ginsberg") is the
     # person the alias names. Only full names: "Miles" and "Ginsberg" alone are conventions of
     # the collector's notes, not of a bibliography's headings.
-    aliases = {r["as_written"]: r["name"] for r in read(out_dir / "extractions" / "aliases.csv")
-               if len(r["as_written"].split()) > 1}
+    every_alias = {r["as_written"]: r["name"] for r in read(out_dir / "extractions" / "aliases.csv")}
+    aliases = {k: v for k, v in every_alias.items() if len(k.split()) > 1}
 
     def person_key(name):
         return agent_key(aliases.get(name, name))
@@ -254,6 +262,10 @@ def build(repo, out_dir):
 
     for c in set(g.subjects(RDF.type, BF.Contribution)):
         work = next(g.subjects(BF.contribution, c), None)
+        # A contribution on an edition is a statement of responsibility ("Edited by …"): the name
+        # is printed in direct order, and "Burroughs" alone there is the bibliography's own way
+        # of writing William S. Burroughs, so the whole alias list applies.
+        stated = (work, RDF.type, BF.Instance) in g
         for role in g.objects(c, BF.role):
             if isinstance(role, BNode):
                 label = str(g.value(role, RDFS.label) or "")
@@ -265,6 +277,8 @@ def build(repo, out_dir):
             kind = "person" if (agent, RDF.type, BF.Person) in g else "publisher"
             if (kind, label) in refuted:
                 skip(kind, label, "struck out by a reviewer: " + refuted[(kind, label)], work)
+            elif stated:
+                node_keys[agent] = [("person", agent_key(every_alias.get(label, label)), label)]
             elif kind == "person" and number(work)[0] in AUTHOR_SECTIONS:
                 names, why = people(label, repeated.get(work, ""),
                                     known=lambda n: ("person", agent_key(n)) in existing)
@@ -323,7 +337,12 @@ def build(repo, out_dir):
     # ---- 5. the tables ---------------------------------------------------------------------
     rows = []
     for (kind, key), uri in sorted(uri_of.items(), key=lambda kv: str(kv[1])):
-        if (kind, key) in shared or kind == "role":
+        if (kind, key) in shared:
+            continue
+        if kind == "role":                 # a role the collection does not use: listed, so that it is linked
+            rows.append({"uri": str(uri), "kind": kind, "label": name_of(kind, key), "variants": "",
+                         "nodes": sum(labels[(kind, key)].values()), "first_year": "", "last_year": "",
+                         "titles": "", "places": ""})
             continue
         counts, c = labels[(kind, key)], ctx[uri]
         pref = name_of(kind, key)
