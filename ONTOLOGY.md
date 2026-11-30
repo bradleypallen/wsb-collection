@@ -343,11 +343,11 @@ The owner of the collection, keeping track of what is held and what is wanted.
 | --- | --- | --- | --- | --- |
 | [C1](https://wsburroughs.link/sparql?cq=C1) | Which of my copies are signed by Burroughs, and where does my note say so? | `arm:Autograph`, `bf:contribution`, `wsbv:sourceQuote` | Local | 81 copies, each with the passage that says so |
 | [C2](https://wsburroughs.link/sparql?cq=C2) | Which numbered or lettered copies do I hold, and which series is each one of? | `arm:hasType`, `wsbv:copyDesignation`, `wsbv:seriesSize`, `wsbv:inSeries` | Local | 48 copies; 37 of them tied to a series |
-| [C3](https://wsburroughs.link/sparql?cq=C3) | Which editions in section A of the bibliography do I not hold? | `bf:classification`, `bf:itemOf` | BIBFRAME and ARM | 170 editions |
-| [C4](https://wsburroughs.link/sparql?cq=C4) | Which of my copies have no edition in the bibliography? | `bf:itemOf` | Other standard | 43 copies |
+| [C3](https://wsburroughs.link/sparql?cq=C3) | Which editions in section A of the bibliography do I not hold? | `bf:classification`, `bf:itemOf` | BIBFRAME and ARM | 168 editions |
+| [C4](https://wsburroughs.link/sparql?cq=C4) | Which of my copies have no edition in the bibliography? | `bf:itemOf` | Other standard | 31 copies |
 | [C5](https://wsburroughs.link/sparql?cq=C5) | Which of my copies are of a named printing or show a named state? | `wsbv:inImpression`, `wsbv:inState`, `rdf:Statement`, `wsbv:assignmentBasis` | Local | 5 copies: three in a state, two of a printing |
-| [C6](https://wsburroughs.link/sparql?cq=C6) | Which first editions of the works in section A do I hold, and which do I lack? | `bf:classification`, `bf:instanceOf`, `bf:identifiedBy`, `bf:itemOf` | BIBFRAME and ARM | 85 first editions, one for each work; 74 held |
-| [C7](https://wsburroughs.link/sparql?cq=C7) | Which first editions of the works in section A are missing from my collection? | `bf:classification`, `bf:instanceOf`, `bf:identifiedBy`, `bf:itemOf` | BIBFRAME and ARM | 11 first editions: the wish list |
+| [C6](https://wsburroughs.link/sparql?cq=C6) | Which first editions of the works in section A do I hold, and which do I lack? | `bf:classification`, `bf:instanceOf`, `bf:identifiedBy`, `bf:itemOf` | BIBFRAME and ARM | 85 first editions, one for each work; 76 held |
+| [C7](https://wsburroughs.link/sparql?cq=C7) | Which first editions of the works in section A are missing from my collection? | `bf:classification`, `bf:instanceOf`, `bf:identifiedBy`, `bf:itemOf` | BIBFRAME and ARM | 9 first editions: the wish list |
 
 <details>
 <summary>Queries for the collector's questions</summary>
@@ -436,6 +436,10 @@ SELECT ?number ?title ?date ?edition WHERE {
 ```
 
 The wish list: C6 with only the first editions no copy names. "First" is read the same way.
+The list is only as good as the links: a copy that names no edition cannot take its edition off
+it. Two first editions (A82, A83) stood here while copies of them were in the collection, until
+those copies were given their editions (`bibliography/copies_linked.csv`). C4 lists the copies
+that still name none.
 
 </details>
 

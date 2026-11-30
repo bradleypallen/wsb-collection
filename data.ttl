@@ -49,6 +49,7 @@ wsbit:among-nazis-william-s-burrough-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-h3 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "Rotterdam, Netherlands: Sea Urchin Editions: 2020. Moloko Print 078. Bilingual edition in English and German. First. Softbound. Thomas Antonic, author." ] ;
@@ -111,6 +112,7 @@ wsbit:burroughs-and-friends-lost-in-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-h51 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "San Francisco, CA: RE/Search Publications, 2019. RE/Search #17. Contains interviews with Burroughs, Brion Gysin, Diane di Prima, John Giorno, and Gerald V. Casale. First. Softbound." ] ;
@@ -121,6 +123,7 @@ wsbit:burroughs-and-friends-lost-in-2 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-h51 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "San Francisco, CA: RE/Search Publications, 2019. RE/Search #17. Contains interviews with Burroughs, Brion Gysin, Diane di Prima, John Giorno, and Gerald V. Casale. First. Softbound." ] ;
@@ -152,6 +155,7 @@ wsbit:dinner-at-pat-s-a-conversation-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-h50 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "San Francisco, CA: RE/Search Publications, 2018. First. Signed by Vale, with two color photos (\"WSB\" and \"WSB Room\", also signed by Vale) laid in." ] ;
@@ -162,6 +166,7 @@ wsbit:don-t-hide-the-madness-willia-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-h11 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "New York: Three Rooms Press, 2018. Conversation between Burroughs and Ginsberg recorded on tape during March 1992, and transcribed by Steven Taylor. First. Hardbound without wrappers." ] ;
@@ -252,6 +257,7 @@ wsbit:mentored-by-a-madman-the-will-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-g74a ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "Honiton, Devon, UK: Notting Hill Editions Ltd., 2017. Second. Hardbound without wrappers." ] ;
@@ -272,6 +278,7 @@ wsbit:naked-lunch-50-anniversary-ess-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-i41 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "Carbondale, Illinois: Southern Illnois University Press: 2009. First. Hardbound. Oliver Harris, Ian MacFadyen, editors." ] ;
@@ -286,6 +293,7 @@ wsbit:onthebus-4-1 a bf:Item ;
             bf:source "Schottlaender v4.0" ;
             rdf:value "C598" ] ;
     bf:instanceOf wsbi:abr40-c598 ;
+    bf:itemOf wsbi:abr50-c626 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "Los Angeles: Bombshelter Press, 1989. In wrappers. Interview by Daniel Ritkes of Burroughs and Allen Ginsberg, pages 163 - 171. Daniel Ritkes, William S. Burroughs, Allen Ginsberg, contributors." ] ;
@@ -383,6 +391,7 @@ wsbit:the-black-mountain-review-7-1 a bf:Item ;
             bf:source "Schottlaender v4.0" ;
             rdf:value "C2" ] ;
     bf:instanceOf wsbi:abr40-c2 ;
+    bf:itemOf wsbi:abr50-c2 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "Black Mountain, North Carolina: Black Mountain College, 1957. Contains Burroughs' \"From Naked Lunch, Book III\" on page 144, under the pseudonym William Lee. Per Brian Cassidy: \"A unique association copy of the final issue of one of the most important small magazines of the 20th century - specially bound by R'lene LaFleur Howell Dahlberg for her husband Edward Dahlberg. ... 6.5\" x 4.75\". Quarter black leather with marbled boards, specially bound by R'lene (Howell) Dahlberg. Decorative endpapers. Illustrated with black and white photographs. Signed by Edward H. Marshall on page 38 at his poem \"Leave the World Alone.\" Some page toning and light edgewear. Near fine.\"" ] ;
@@ -413,6 +422,7 @@ wsbit:the-finger-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-a82 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "London: Penguin Books, 2018. Penguin Modern #25, containing \"The Finger\", \"Driving Lesson\", \"The Junky's Christmas\", \"Lee and the Boys\", \"In the Café Central\", and \"Dream of the Penal Colony.\" First thus. Softbound." ] ;
@@ -489,6 +499,7 @@ wsbit:william-s-burroughs-2 a bf:Item ;
             bf:source "Schottlaender v4.0" ;
             rdf:value "B6" ] ;
     bf:instanceOf wsbi:abr40-b6 ;
+    bf:itemOf wsbi:abr50-b7a ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "First. Singlesheet of cardstock, folded to make 10 panels (Schottlaender.) Brochure accompanying one-man exhibition at Shafrazi Gallery in New York, 19 December 1987 – 24 January 1988." ] ;
@@ -511,6 +522,7 @@ wsbit:william-s-burroughs-the-rev-1 a bf:Item ;
     bf:heldBy [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ] ;
+    bf:itemOf wsbi:abr50-a83 ;
     bf:note [ a bf:Note ;
             arm:hasType armnote:descriptiveNote ;
             rdf:value "Columbus, OH: Ohio State University Press, 2018. Edited by Geoffrey D. Smith and John M. Bennett. Afterword by V. Vale. First. Softbound." ] ;

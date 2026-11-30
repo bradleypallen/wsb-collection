@@ -417,6 +417,9 @@ def bibliography_report(store):
         "held_editions_matched": len(matched),
         "held_editions_unmatched": sorted(u.rsplit("/", 1)[-1] for u in held - matched),
         "held_editions_with_an_earlier_record_in_the_collection": len(described),
+        # A copy linked to the bibliography after it was catalogued has no 4.0 record: its edition is
+        # described by the 5.0 entry alone (bibliography/copies_linked.csv).
+        "held_editions_with_no_earlier_record_in_the_collection": sorted(u.rsplit("/", 1)[-1] for u in held - described),
         "successor_links_the_bibliography_does_not_make": [r["old"].rsplit("/", 1)[-1] for r in unconfirmed],
     }
 
