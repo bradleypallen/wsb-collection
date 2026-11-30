@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 from starlette.testclient import TestClient
 
+from publish import baseline
 from publish import store as st
 from publish.app import create_app
 
@@ -94,6 +95,56 @@ def test_a_competency_question_has_an_answer(client, q):
     assert rows, f"{q['id']} has no answer: {q['question']}"
     if q["id"] == "X5":                                    # the audit question must find nothing out of place
         assert rows[0]["mismatches"]["value"] == "0" and int(rows[0]["checked"]["value"]) > 300
+
+
+def test_the_document_says_where_each_answer_comes_from(out):
+    """The baseline: the same questions, as written, against the catalogue alone and against the two source files."""
+    report = baseline.measure(QUESTIONS, baseline.stores(REPO, full=out))
+    assert not report["errors"], report["errors"]
+    ids = [q["id"] for q in QUESTIONS]
+    hand, sources, full = (report["answered"][name] for name in ("hand", "sources", "full"))
+    assert set(hand) < set(sources) < set(ids)
+    # The test build has no Wikidata decisions, so the two questions about those links are not counted against it.
+    assert set(full) | NEEDS_RECONCILIATION == set(ids)
+    # The two analyses agree: nothing that needs a local term is answered before the derived layers are there.
+    local = {q["id"] for q in QUESTIONS if vocabulary_needed(q["query"]) == "Local"}
+    assert not local & set(sources)
+    # What needs no local term and still has no answer in the source files rests on facts a program read or made.
+    derived_only = [i for i in ids if i not in local and i not in sources]
+    assert derived_only and len(sources) + len(derived_only) + len(local) == len(ids)
+
+    text = (REPO / "ONTOLOGY.md").read_text(encoding="utf-8")
+    assert f"| The catalogue as written by hand (`data.ttl`) | {len(hand)} | {', '.join(hand)} |" in text
+    assert f"with no derived layer | {len(sources)} | {', '.join(sources)} |" in text
+    assert f"| Every layer | {len(ids)} | all |" in text
+    assert f"standard vocabulary alone and still have no answer there: {', '.join(derived_only)}." in text
+
+    # One row of zeros is a count over nothing, not an answer.
+    assert not baseline.answered([]) and not baseline.answered([{"n": "0", "label": None}])
+    assert baseline.answered([{"n": "3"}]) and baseline.answered([{"n": "0"}, {"n": "0"}])
+
+
+def test_the_lrmoo_comparison_covers_the_questions_that_need_a_local_term():
+    """LRMOO.md gives a verdict for each question that needs a local term, and for no other."""
+    text = (REPO / "LRMOO.md").read_text(encoding="utf-8")
+    verdicts = dict(re.findall(r"^\| ([A-Z]\d+) \| .+ \| (Declared|In part) \|$", text, re.M))
+    local = [q["id"] for q in QUESTIONS if vocabulary_needed(q["query"]) == "Local"]
+    assert list(verdicts) == local                          # the same questions, in the file's order
+    for q in QUESTIONS:
+        if q["id"] in verdicts:
+            assert f"| {q['id']} | {q['question']} |" in text, q["id"]
+    # The summary names the same questions under each verdict.
+    for verdict in ("Declared", "In part"):
+        ids = [i for i in local if verdicts[i] == verdict]
+        assert f"| {verdict} | {len(ids)} | {', '.join(ids)} |" in text, verdict
+    # ONTOLOGY.md repeats the two counts in words.
+    words = "none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+            "seventeen eighteen nineteen twenty".split()
+    count = {v: words[sum(1 for i in local if verdicts[i] == v)] for v in ("Declared", "In part")}
+    said = " ".join((REPO / "ONTOLOGY.md").read_text(encoding="utf-8").split())
+    assert f"{count['Declared']} are declared and {count['In part']} are declared in part" in said
+    # It names the versions it read, and says that it is a reading and not a conversion.
+    assert "LRMoo 1.1.1" in text and "CIDOC CRM 7.1.3" in text and "No data was converted" in text
 
 
 def test_a_question_has_a_short_address_that_opens_the_page(client):
