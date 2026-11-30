@@ -139,6 +139,7 @@ Each row is one use of the pattern. The figures are taken from the reports the s
 | 11 | Who edited, translated, introduced, illustrated, narrated or directed an edition | Rules, 473 statements; the role follows from the phrase by a fixed table, and is read by no one | Two reviewers tried to refute all 473 and refuted 3 | 558 credits on 422 editions; 245 people who were not records before |
 | 12 | The people at the head of an entry, where the rules read nobody | A model, 148 headings: the opening that names people and their role, or "none" | A check that the statement opens the heading and is followed by what its role prints dropped 1; a reviewer tried to refute all 47 and refuted none | 46 kept; 50 works given their authors, editors or compilers; 54 more people |
 | 13 | Moving the description of copies from ARM 0.1 to ARM 1.0 | No reader: a mapping of every ARM term in use, drafted from the 1.0 ontology, its guidelines and the Library of Congress lists, with a recommendation for each ([ARM_MIGRATION.md](ARM_MIGRATION.md)) | The owner decided nine questions. The item index was compared before and after for all 320 copies and was identical; new shapes refuse a signature with no signer and an owner with no basis | 1,544 notes retyped, some 380 statements about signers, inscribers and owners remodelled as contributions, 13 dead RBMS addresses replaced |
+| 14 | Which edition a copy is a copy of, for the 43 copies that named none | No reader: each copy's title, year and note were searched against the citations, headings and notes of version 5.0 | A check that the edition's citation or heading prints the copy's year; the owner decided the two where the imprint or the printing differs | 12 copies given their edition (`bibliography/copies_linked.csv`); 31 left with none, because the bibliography does not list them; two first editions taken off the list of those not held |
 
 ### An application in detail: what the notes tell apart within an edition
 
@@ -200,6 +201,7 @@ whether the terms the statement is made in are the right ones. That check was th
 | 28 Nov 2026 | Which level the data asserts | The word the source uses |
 | 28 Nov 2026 | How far to go with reprints | Later printings of an entry now; text reprinted from elsewhere later |
 | 29 Nov 2026 | Nine questions on moving to ARM 1.0: how to say a signature, the person an inscription is to, a former owner, the type of a jacket and of a note; whether to keep two local note classes and adopt 1.0's bookplate and annotation; whether a script may edit `data.ttl`; whether to replace the dead RBMS addresses | The recommendation in each case: an autograph on the copy with its signer; dedicatee; an event per claim in the custodial history; RBMS terms; the concept; keep; adopt; yes, once; yes |
+| 29 Nov 2026 | Whether two copies are copies of an edition whose citation differs from the copy's note: *Amongst Nazis* (imprint) and *Mentored by a Madman* (a second printing of 2017) | Yes to both: H3 and G74a |
 
 ## The engineering loop around it
 

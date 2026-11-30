@@ -19,6 +19,7 @@ and a description here, whether or not the collection holds a copy.
 | `abr_instance_crosswalk_40_to_50.csv` | Every 4.0 instance (1,567) with its 5.0 successor, a status, the basis, and how it was decided. |
 | `scripts/` | The six scripts that rebuild the files above from the two PDFs, `review.py`, which checks and applies the review, and `repoint.py`, which re-pointed the collection's items (run once). |
 | `repoint_report.json` | What `repoint.py` changed in `data.ttl`, and what it left alone. |
+| `copies_linked.csv` | The copies that named no edition and are copies of one: the copy, the edition, who decided and why. `scripts/link_copies.py` writes each link into `data.ttl`, and `copies_linked_report.json` records what it did. |
 
 Nothing in this directory is written by the `enrich` pipeline or by the service. The pipeline reads
 `abr50.ttl` and writes what it derives under `build/` and `reconciliation/`.
@@ -59,6 +60,19 @@ wsbit:ghost-of-chance-2  bf:itemOf             wsbi:abr50-a64b .     # data.ttl
 wsbi:abr40-a66b          dcterms:isReplacedBy  wsbi:abr50-a64b .     # data.ttl
 wsbi:abr50-a64b          dcterms:replaces      wsbi:abr40-a66b .     # abr50.ttl
 ```
+
+The re-pointing moved only links that were already there. Forty-three copies named no edition at
+all: they were catalogued with no number of the bibliography, some because the book was published
+after version 4.0. A question that goes from editions to copies cannot see such a copy, and the
+list of first editions not held showed two that are held (A82, A83). On 29 November 2026 the 43
+were compared with version 5.0. Twelve are copies of an edition it lists and now say so
+(`copies_linked.csv`, applied by `scripts/link_copies.py`): ten where the title, place, publisher
+and year of the copy's note agree with the citation, and two the owner decided, where the imprint
+or the printing differs (H3, G74a). The script refuses a link whose edition's citation and heading
+do not print the copy's year unless the owner decided it. Ten of the editions so named have no
+4.0 record in `data.ttl`, so those copies are described from the 5.0 entry alone. The other 31
+copies name no edition because the bibliography does not list what they are: a foreword in
+another writer's book, a letter, a drawing, an edition it does not record.
 
 The last two lines are one statement made in two files. `build/publish/build_report.json` lists any
 link `data.ttl` makes that the bibliography does not, and a test fails on one.

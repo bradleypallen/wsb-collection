@@ -362,7 +362,7 @@ def test_every_item_in_the_catalogue_names_an_edition_the_bibliography_has():
     text = (REPO / "data.ttl").read_text(encoding="utf-8")
     book = (BIB / "abr50.ttl").read_text(encoding="utf-8")
     named = re.findall(r"^    bf:itemOf wsbi:(\S+) ;$", text, flags=re.M)
-    assert len(named) == 277 and set(named) <= set(re.findall(r"^wsbi:(abr50-\S+) a bf:Instance ;$", book, flags=re.M))
+    assert len(named) == 289 and set(named) <= set(re.findall(r"^wsbi:(abr50-\S+) a bf:Instance ;$", book, flags=re.M))
     assert "bf:hasItem" not in text
 
     def links(source, subject, predicate):
@@ -379,3 +379,72 @@ def test_every_item_in_the_catalogue_names_an_edition_the_bibliography_has():
     forward = links(text, "abr40-", "dcterms:isReplacedBy")
     back = links(book, "abr50-", "dcterms:replaces")
     assert len(forward) == 327 and all(back.get(new) == old for old, new in forward.items())
+
+
+# ---- naming the edition of a copy that named none (bibliography/scripts/link_copies.py)
+import link_copies  # noqa: E402
+
+UNLINKED = """wsbit:the-finger-1 a bf:Item ;
+    bf:heldBy [ a bf:Agent ;
+            rdfs:label "Bradley P. Allen" ] ;
+    bf:note [ a bf:Note ;
+            rdf:value "London: Penguin Books, 2018." ] ;
+    bf:originDate "2018" ;
+    dc:title "The Finger" .
+
+wsbit:bloom-1 a bf:Item ;
+    bf:originDate "1967" ;
+    dc:title "BLOOM" .
+
+wsbit:junkie-1 a bf:Item ;
+    bf:itemOf wsbi:abr50-a1a ;
+    bf:originDate "1953" ;
+    dc:title "Junkie" .
+"""
+CITED = {"abr50-a82": "The Finger. (Penguin Modern; 25) [London]: Penguin Books, 2018. Softbound; eBook.",
+         "abr50-a1b": "London: Digit Books, 1957.", "abr50-h3": "Schönebeck [Germany]: Moloko +, 2020. Softbound."}
+
+
+def row(item, edition, decided_by="imprint"):
+    return {"item": item, "edition": edition, "decided_by": decided_by}
+
+
+def test_a_copy_that_named_no_edition_is_given_the_one_decided_for_it():
+    text, report = link_copies.link(UNLINKED, [row("the-finger-1", "abr50-a82")], CITED)
+    assert report == {"linked": ["the-finger-1"], "already_linked": [], "refused": {}}
+    # One line more, where rdflib would write it, and every other line as it was.
+    assert text == UNLINKED.replace('"Bradley P. Allen" ] ;\n', '"Bradley P. Allen" ] ;\n    bf:itemOf wsbi:abr50-a82 ;\n')
+    assert link_copies.link(text, [row("the-finger-1", "abr50-a82")], CITED) == (
+        text, {"linked": [], "already_linked": ["the-finger-1"], "refused": {}})
+
+
+def test_a_link_is_refused_where_it_cannot_be_right():
+    rows = [row("junkie-1", "abr50-a1b"),           # the copy already names another edition
+            row("bloom-1", "abr50-zz9"),            # no such edition
+            row("the-finger-1", "abr50-a1b"),       # the edition was not published in the copy's year
+            row("nothing-1", "abr50-a82")]          # no such copy
+    text, report = link_copies.link(UNLINKED, rows, CITED)
+    assert text == UNLINKED and report["linked"] == [] and set(report["refused"]) == {r["item"] for r in rows}
+    assert "already names wsbi:abr50-a1a" in report["refused"]["junkie-1"]
+    # Where the years differ, only the owner's decision makes the link.
+    text, report = link_copies.link(UNLINKED, [row("bloom-1", "abr50-h3", "owner")], CITED)
+    assert report["linked"] == ["bloom-1"] and '"1967" ;' in text and "    bf:itemOf wsbi:abr50-h3 ;\n    bf:originDate" in text
+
+
+def test_every_decided_link_is_in_the_catalogue_and_the_rest_name_no_edition():
+    from rdflib import Graph, Namespace, RDF, URIRef
+    bf = Namespace("http://id.loc.gov/ontologies/bibframe/")
+    rows = link_copies.decisions()
+    assert len(rows) == 12 and all(r["basis"] and r["decided_by"] in ("imprint", "owner") for r in rows)
+    g = Graph().parse(REPO / "data.ttl")
+    base = "https://wsburroughs.link/data/"
+    for r in rows:
+        assert list(g.objects(URIRef(base + "Item/" + r["item"]), bf.itemOf)) == [URIRef(base + "Instance/" + r["edition"])]
+    text = (REPO / "data.ttl").read_text(encoding="utf-8")
+    assert link_copies.link(text, rows, link_copies.citations())[1]["linked"] == []      # a second run adds nothing
+    # The wish list's two false entries: the copies of A82 and A83 are now copies of them.
+    held = {str(e) for e in g.objects(None, bf.itemOf)}
+    assert {base + "Instance/abr50-a82", base + "Instance/abr50-a83"} <= held
+    assert sum(1 for i in g.subjects(RDF.type, bf.Item) if not list(g.objects(i, bf.itemOf))) == 31
+    runs = json.loads((BIB / "copies_linked_report.json").read_text(encoding="utf-8"))
+    assert sum(len(run["linked"]) for run in runs) == 12 and not any(run["refused"] for run in runs)

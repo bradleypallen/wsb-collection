@@ -1,4 +1,5 @@
 """Tests for the linked data service. Run from the repository root: pytest tests/test_publish.py"""
+import csv
 import json
 import re
 import time
@@ -344,7 +345,12 @@ def test_an_items_edition_is_described_by_the_earlier_record_where_there_is_one(
 def test_the_two_files_agree_on_which_edition_replaced_which(client, out):
     report = json.loads((out / "build" / "publish" / "build_report.json").read_text(encoding="utf-8"))["bibliography"]
     assert report["successor_links_the_bibliography_does_not_make"] == []
-    assert report["held_editions_with_an_earlier_record_in_the_collection"] == report["held_editions"]
+    # An edition a copy names has a 4.0 record in the collection, unless the copy was linked to the
+    # bibliography after it was catalogued: those are listed, with the reason, in copies_linked.csv.
+    without = set(report["held_editions_with_no_earlier_record_in_the_collection"])
+    assert report["held_editions_with_an_earlier_record_in_the_collection"] + len(without) == report["held_editions"]
+    with open(REPO / "bibliography" / "copies_linked.csv", encoding="utf-8", newline="") as f:
+        assert without and without <= {row["edition"] for row in csv.DictReader(f)}
 
 
 def test_bibliography_layer_is_described_and_dumped(client):
@@ -357,7 +363,7 @@ def test_bibliography_layer_is_described_and_dumped(client):
 
 def test_home_page_counts_the_bibliography_apart_from_the_collection(app_client):
     text = app_client.get("/", headers={"Accept": BROWSER}).text
-    assert "277 of them matched" in text
+    assert "289 of them matched" in text
     assert '<a href="/data/Work">1,600 entries</a>' in text and '<a href="/data/Instance">2,081 editions</a>' in text
     # The records made under 4.0 numbers are counted on their own; how many changes with data.ttl.
     assert re.search(r"85 works and 33\d editions described earlier under their version 4\.0 numbers", text)
