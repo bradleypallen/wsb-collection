@@ -806,6 +806,41 @@ Three finer points:
   are answered from the rendering of the bibliography. S6 counts credits read from the bibliography's citations and notes. Of the ten, only S2 can be answered from
   `data.ttl` as it was written by hand.
 
+### Where the answers come from
+
+Which vocabulary a query uses and where its answer comes from are two things, and the second is
+measured. `python -m publish.baseline` runs every question, as it is written, against three sets
+of data, and a test fails if this table says anything else.
+
+| Data | Answered | Questions |
+| --- | --- | --- |
+| The catalogue as written by hand (`data.ttl`) | 2 | C4, S2 |
+| The catalogue and the bibliography as committed (`data.ttl`, `bibliography/abr50.ttl`), with no derived layer | 11 | C3, C4, C6, C7, B3, B5, S1, S2, S3, S4, S6 |
+| Every layer | 33 | all |
+
+- **The two analyses agree.** None of the eighteen questions that need a local term has an
+  answer in the two source files, and eleven of the fifteen that need none do.
+- **Four questions use standard vocabulary alone and still have no answer there: L2, L3, S5, X3.**
+  Inscriptions (L2) and the signers of copies (S5) are in the collector's notes as prose until the
+  pipeline reads them; the authority links (L3) are made by reconciliation; and the sizes of the
+  layers (X3) are counted when the service loads.
+- **The questions are run as written, and they are written for the whole dataset.** "Not
+  answered" means that the query as asked returns nothing, not that no query could. The catalogue
+  never described the editions of the bibliography, so most of what separates the first row from
+  the second is what it was never meant to say. The second row is the fairer baseline for the
+  model: BIBFRAME for both the catalogue and the bibliography, and nothing read from a note.
+- **The bibliography in the second row is itself made by program,** from the PDF by rule and
+  then reviewed (`WORKFLOWS.md`). "As committed" means with no layer derived from it, not
+  written by hand. The credits S6 counts were read from its citations and are in that file.
+
+### The same questions put to LRMoo
+
+BIBFRAME and ARM are what this dataset reuses, so the table above is about them. Whether LRMoo
+with CIDOC CRM would have answered the eighteen questions that need a local term is a separate
+reading, in [LRMOO.md](LRMOO.md): from its declarations, eight are declared and ten are declared in
+part. An impression is there as an event and a reprint as a new publication; a state has no
+class, and an issue is a second publication, which takes its copies off the edition.
+
 ### Questions the model declines to answer
 
 A model is also defined by what it will not say. These questions are out of scope by design, and
