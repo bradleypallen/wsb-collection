@@ -78,7 +78,7 @@ python -m publish serve
 ### Design and method
 
 - [ONTOLOGY.md](ONTOLOGY.md): which vocabularies are reused and how, which terms were added and the gap each fills, the decisions behind them, and thirty-three competency questions for six kinds of reader, each given as a query that a test runs on every build.
-- [LRMOO.md](LRMOO.md): what LRMoo 1.1.1 and CIDOC CRM 7.1.3 can say for the eighteen questions that need a local term here, read from their declarations level by level and question by question.
+- [LRMOO.md](LRMOO.md): what LRMoo 1.1.1 and CIDOC CRM 7.1.3 can say for the eighteen questions that need a local term here, read from their declarations level by level and question by question, and then tested: what those questions read is converted to the two models, and each question, written again for the converted data, has to return the same answer.
 - [ARM_MIGRATION.md](ARM_MIGRATION.md): the move from version 0.1 to version 1.0 of the Art and Rare Materials extension to BIBFRAME, term by term, and the nine decisions it took.
 - [WORKFLOWS.md](WORKFLOWS.md): how the resource was made by an AI coding agent under the owner's direction. It sets out the pattern of rule and model readers, a verifier, independent reviewers and the owner's decisions; the pipeline that pattern produced; and what each application of it yielded.
 

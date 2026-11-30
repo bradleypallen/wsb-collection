@@ -143,8 +143,8 @@ def test_the_lrmoo_comparison_covers_the_questions_that_need_a_local_term():
     count = {v: words[sum(1 for i in local if verdicts[i] == v)] for v in ("Declared", "In part")}
     said = " ".join((REPO / "ONTOLOGY.md").read_text(encoding="utf-8").split())
     assert f"{count['Declared']} are declared and {count['In part']} are declared in part" in said
-    # It names the versions it read, and says that it is a reading and not a conversion.
-    assert "LRMoo 1.1.1" in text and "CIDOC CRM 7.1.3" in text and "No data was converted" in text
+    # It names the versions it read. tests/test_lrmoo.py holds each verdict to a query that runs.
+    assert "LRMoo 1.1.1" in text and "CIDOC CRM 7.1.3" in text
 
 
 def test_a_question_has_a_short_address_that_opens_the_page(client):
