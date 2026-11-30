@@ -600,7 +600,7 @@ A dealer identifying a copy and describing it for sale.
 **D1.** Which copies are described in a bookseller's words, and whose?
 
 ```sparql
-SELECT ?dealer (COUNT(?d) AS ?descriptions) WHERE {
+SELECT ?dealer (COUNT(DISTINCT ?d) AS ?descriptions) WHERE {
   ?d a wsbv:DealerDescription ; prov:wasAttributedTo/rdfs:label ?dealer .
 } GROUP BY ?dealer ORDER BY DESC(?descriptions)
 ```
@@ -837,9 +837,15 @@ of data, and a test fails if this table says anything else.
 
 BIBFRAME and ARM are what this dataset reuses, so the table above is about them. Whether LRMoo
 with CIDOC CRM would have answered the eighteen questions that need a local term is a separate
-reading, in [LRMOO.md](LRMOO.md): from its declarations, eight are declared and ten are declared in
-part. An impression is there as an event and a reprint as a new publication; a state has no
+reading, in [LRMOO.md](LRMOO.md): from its declarations, seven are declared and eleven are declared
+in part. An impression is there as an event and a reprint as a new publication; a state has no
 class, and an issue is a second publication, which takes its copies off the edition.
+
+The reading is also a test. `publish/lrmoo.py` converts what those eighteen questions read to
+LRMoo and CIDOC CRM, holds every converted statement to the domain and range its property
+declares, and asks each question again of the converted data, where it has to return what the
+question printed below returns. The 37 copies the dataset ties to a limitation series come off
+their editions there, and reach them only through the series.
 
 ### Questions the model declines to answer
 

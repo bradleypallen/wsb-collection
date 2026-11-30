@@ -138,7 +138,7 @@
       "id": "D1",
       "role": "Bookseller",
       "question": "Which copies are described in a bookseller's words, and whose?",
-      "query": "SELECT ?dealer (COUNT(?d) AS ?descriptions) WHERE {\n  ?d a wsbv:DealerDescription ; prov:wasAttributedTo/rdfs:label ?dealer .\n} GROUP BY ?dealer ORDER BY DESC(?descriptions)"
+      "query": "SELECT ?dealer (COUNT(DISTINCT ?d) AS ?descriptions) WHERE {\n  ?d a wsbv:DealerDescription ; prov:wasAttributedTo/rdfs:label ?dealer .\n} GROUP BY ?dealer ORDER BY DESC(?descriptions)"
     },
     {
       "id": "D2",

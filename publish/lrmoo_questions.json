@@ -1,0 +1,250 @@
+{
+ "about": "The eighteen competency questions that need a local term (web/src/questions.json), written again for the dataset as publish/lrmoo.py converts it to LRMoo 1.1.1 and CIDOC CRM 7.1.3. `compare` names the columns that must come back the same as from the published query; a column left out is one whose values are the two models' own terms. `each` asks the question of every edition, copy or signer and not only the one it names. `verdict` is a judgement about what the published query asks, and `needs` says what had no class or property of its own; a query that uses P2 has type or P3 has note cannot be called Declared.",
+ "questions": [
+  {
+   "id": "C1",
+   "verdict": "Declared",
+   "compare": [
+    "item",
+    "title",
+    "quote"
+   ],
+   "each": {
+    "constant": "wsba:william-s-burroughs",
+    "values": "SELECT DISTINCT ?v WHERE { ?c bf:role wsbr:signer ; bf:agent ?v }"
+   },
+   "query": "SELECT ?item ?title ?quote WHERE {\n  ?item a lrmoo:F5_Item ; rdfs:label ?title ; crm:P56_bears_feature ?f .\n  ?signing crm:P108_has_produced ?f .\n  ?as a crm:PC14_carried_out_by ; crm:P01_has_domain ?signing ; crm:P02_has_range wsba:william-s-burroughs ;\n      crm:P14.1_in_the_role_of wsbr:signer .\n  ?reading crm:P141_assigned ?f ; crm:P16_used_specific_object/crm:P190_has_symbolic_content ?quote .\n} ORDER BY ?title"
+  },
+  {
+   "id": "C2",
+   "verdict": "In part",
+   "compare": [
+    "item",
+    "designation",
+    "size",
+    "series"
+   ],
+   "needs": [
+    "the number or letter of a copy: an identifier told apart by a type",
+    "the size of its series: a dimension told apart by a type"
+   ],
+   "query": "SELECT ?item ?designation ?size ?series WHERE {\n  ?item crm:P1_is_identified_by ?id . ?id crm:P2_has_type wsbv:copyDesignation ; crm:P190_has_symbolic_content ?designation .\n  OPTIONAL { ?item crm:P43_has_dimension ?d . ?d crm:P2_has_type wsbv:seriesSize ; crm:P90_has_value ?size }\n  OPTIONAL { ?item lrmoo:R7_exemplifies ?series . ?series crm:P127_has_broader_term ?edition ; crm:P43_has_dimension ?of .\n             ?of crm:P2_has_type wsbv:seriesSize }\n} ORDER BY ?item"
+  },
+  {
+   "id": "C5",
+   "verdict": "In part",
+   "compare": [
+    "item",
+    "label",
+    "basis"
+   ],
+   "needs": [
+    "a state: a type on the copy",
+    "why the copy is tied to it: a type on the assignment"
+   ],
+   "query": "SELECT ?item ?what ?label ?basis WHERE {\n  { ?of a lrmoo:F32_Item_Production_Event ; lrmoo:R28_produced ?item ; rdfs:label ?label .\n    ?why crm:P140_assigned_attribute_to ?of ; crm:P141_assigned ?item ; crm:P177_assigned_property_of_type lrmoo:R28_produced .\n    BIND(lrmoo:F32_Item_Production_Event AS ?what) }\n  UNION\n  { ?item crm:P2_has_type ?of . ?of crm:P2_has_type ?what ; rdfs:label ?label . FILTER(?what = wsbv:State)\n    ?why crm:P41_classified ?item ; crm:P42_assigned ?of }\n  ?why crm:P2_has_type ?ground . ?ground crm:P2_has_type wsbv:assignmentBasis ; rdfs:label ?basis .\n} ORDER BY ?item"
+  },
+  {
+   "id": "B1",
+   "verdict": "In part",
+   "compare": [
+    "label",
+    "n",
+    "date",
+    "point"
+   ],
+   "each": {
+    "constant": "wsbi:abr50-a2a",
+    "values": "SELECT DISTINCT ?v WHERE { ?s wsbv:subdivisionOf ?v }"
+   },
+   "needs": [
+    "three paths in place of one: an event, a narrower publication, a type",
+    "the point: a note",
+    "the number a source gives: a name told apart by a type"
+   ],
+   "query": "SELECT ?what ?label ?n ?date ?point WHERE {\n  { ?s a lrmoo:F32_Item_Production_Event ; lrmoo:R27_materialized wsbi:abr50-a2a . BIND(lrmoo:F32_Item_Production_Event AS ?what) }\n  UNION\n  { ?s crm:P127_has_broader_term wsbi:abr50-a2a ; a ?what . FILTER(?what IN (lrmoo:F3_Manifestation, crm:E55_Type)) }\n  ?s rdfs:label ?label .\n  OPTIONAL { ?s crm:P1_is_identified_by ?id . ?id crm:P2_has_type wsbv:ordinal ; crm:P190_has_symbolic_content ?n }\n  OPTIONAL { { ?s crm:P4_has_time-span ?span } UNION { ?making lrmoo:R24_created ?s ; crm:P4_has_time-span ?span }\n             ?span crm:P82_at_some_time_within ?date }\n  OPTIONAL { ?s crm:P3_has_note ?point }\n} ORDER BY ?what ?n ?date"
+  },
+  {
+   "id": "B2",
+   "verdict": "In part",
+   "compare": [
+    "edition",
+    "label",
+    "point"
+   ],
+   "needs": [
+    "a state or a variant: a type",
+    "the point: a note",
+    "that no order is given: the absence of a name of a local type"
+   ],
+   "query": "SELECT ?edition ?label ?point WHERE {\n  ?s crm:P2_has_type ?what ; crm:P127_has_broader_term ?edition ; rdfs:label ?label ; crm:P3_has_note ?point .\n  FILTER(?what IN (wsbv:State, wsbv:Variant))\n  FILTER NOT EXISTS { ?s crm:P1_is_identified_by ?id . ?id crm:P2_has_type wsbv:ordinal }\n} ORDER BY ?edition"
+  },
+  {
+   "id": "B4",
+   "verdict": "In part",
+   "compare": [
+    "series",
+    "size",
+    "item",
+    "designation"
+   ],
+   "needs": [
+    "the letter of a copy: an identifier told apart by a type",
+    "the size of the series: a dimension told apart by a type",
+    "that the series is lettered: a type on the series"
+   ],
+   "query": "SELECT ?series ?size ?item ?designation WHERE {\n  ?item lrmoo:R7_exemplifies ?series ; crm:P1_is_identified_by ?id .\n  ?id crm:P2_has_type wsbv:copyDesignation ; crm:P190_has_symbolic_content ?designation .\n  ?series crm:P127_has_broader_term ?edition ; crm:P43_has_dimension ?d ; crm:P2_has_type ?scheme . ?d crm:P2_has_type wsbv:seriesSize ; crm:P90_has_value ?size .\n  ?scheme crm:P2_has_type wsbv:designationScheme ; rdfs:label \"letters\" .\n} ORDER BY ?series ?designation"
+  },
+  {
+   "id": "B6",
+   "verdict": "Declared",
+   "compare": [
+    "edition",
+    "title",
+    "years"
+   ],
+   "query": "SELECT ?edition ?title (GROUP_CONCAT(?year; separator=\", \") AS ?years) WHERE {\n  { SELECT ?edition ?year WHERE { ?p a lrmoo:F32_Item_Production_Event ; lrmoo:R27_materialized ?edition ;\n                                     crm:P4_has_time-span/crm:P82_at_some_time_within ?year } ORDER BY ?year }\n  ?edition rdfs:label ?title .\n} GROUP BY ?edition ?title ORDER BY ?edition"
+  },
+  {
+   "id": "L1",
+   "verdict": "In part",
+   "compare": [
+    "item",
+    "owner",
+    "basis",
+    "quote"
+   ],
+   "needs": [
+    "what the claim rests on: a type on the assignment"
+   ],
+   "query": "SELECT DISTINCT ?item ?owner ?basis ?quote WHERE {\n  ?item crm:P51_has_former_or_current_owner ?o . ?o rdfs:label ?owner .\n  ?a crm:P140_assigned_attribute_to ?item ; crm:P141_assigned ?o ;\n     crm:P177_assigned_property_of_type crm:P51_has_former_or_current_owner ; crm:P2_has_type ?ground ; crm:P16_used_specific_object/crm:P190_has_symbolic_content ?quote .\n  ?ground crm:P2_has_type wsbv:basis ; rdfs:label ?basis .\n} ORDER BY ?item"
+  },
+  {
+   "id": "L4",
+   "verdict": "Declared",
+   "compare": [
+    "item",
+    "term",
+    "label",
+    "quote"
+   ],
+   "query": "SELECT ?item ?term ?label ?quote WHERE {\n  GRAPH wsbg:evidence { ?a a crm:E17_Type_Assignment ; crm:P41_classified ?item ; crm:P42_assigned ?term ; crm:P16_used_specific_object/crm:P190_has_symbolic_content ?quote .\n                        ?term rdfs:label ?label . FILTER(STRSTARTS(STR(?term), \"http://id.loc.gov/vocabulary/rbmscv/\")) }\n} ORDER BY ?label"
+  },
+  {
+   "id": "L5",
+   "verdict": "In part",
+   "compare": [
+    "item",
+    "type",
+    "quote"
+   ],
+   "needs": [
+    "that the publisher issued the housing: a type on the housing",
+    "what kind of housing it is: a type"
+   ],
+   "query": "SELECT ?item ?type ?quote WHERE {\n  ?unit crm:P46_is_composed_of ?item , ?h . ?item a lrmoo:F5_Item .\n  ?h crm:P2_has_type wsbv:asIssued .\n  OPTIONAL { ?h crm:P2_has_type ?type . FILTER(?type != wsbv:asIssued) }\n  ?reading crm:P141_assigned ?h ; crm:P16_used_specific_object/crm:P190_has_symbolic_content ?quote .\n}"
+  },
+  {
+   "id": "D1",
+   "verdict": "Declared",
+   "compare": [
+    "dealer",
+    "descriptions"
+   ],
+   "query": "SELECT ?dealer (COUNT(DISTINCT ?d) AS ?descriptions) WHERE {\n  ?note crm:P70_documents ?item ; crm:P165_incorporates ?d . ?item a lrmoo:F5_Item .\n  ?d a crm:E31_Document ; crm:P70_documents ?item .\n  ?writing crm:P94_has_created ?d ; crm:P14_carried_out_by/rdfs:label ?dealer .\n} GROUP BY ?dealer ORDER BY DESC(?descriptions)"
+  },
+  {
+   "id": "D2",
+   "verdict": "In part",
+   "compare": [
+    "n",
+    "point",
+    "quote"
+   ],
+   "each": {
+    "constant": "wsbi:abr50-a1c",
+    "values": "SELECT DISTINCT ?v WHERE { ?s wsbv:subdivisionOf ?v }"
+   },
+   "needs": [
+    "a state: a type",
+    "the point: a note",
+    "first and second: a name told apart by a type"
+   ],
+   "query": "SELECT ?n ?point ?quote WHERE {\n  ?s crm:P2_has_type wsbv:State ; crm:P127_has_broader_term wsbi:abr50-a1c ; crm:P1_is_identified_by ?id ; crm:P3_has_note ?point .\n  ?id crm:P2_has_type wsbv:ordinal ; crm:P190_has_symbolic_content ?n .\n  ?passage crm:P67_refers_to ?s ; crm:P190_has_symbolic_content ?quote .\n} ORDER BY ?n"
+  },
+  {
+   "id": "D3",
+   "verdict": "In part",
+   "compare": [
+    "item",
+    "title",
+    "designation",
+    "size"
+   ],
+   "needs": [
+    "the number or letter of a copy: an identifier told apart by a type",
+    "the size of its series: a dimension told apart by a type"
+   ],
+   "query": "SELECT ?item ?title ?designation ?size WHERE {\n  ?item rdfs:label ?title ; crm:P56_bears_feature ?f ; crm:P1_is_identified_by ?id ; crm:P43_has_dimension ?d .\n  ?signing crm:P108_has_produced ?f .\n  ?as a crm:PC14_carried_out_by ; crm:P01_has_domain ?signing ; crm:P02_has_range wsba:william-s-burroughs ;\n      crm:P14.1_in_the_role_of wsbr:signer .\n  ?id crm:P2_has_type wsbv:copyDesignation ; crm:P190_has_symbolic_content ?designation .\n  ?d crm:P2_has_type wsbv:seriesSize ; crm:P90_has_value ?size .\n} ORDER BY ?size"
+  },
+  {
+   "id": "D4",
+   "verdict": "Declared",
+   "compare": [
+    "item",
+    "dealer",
+    "quote"
+   ],
+   "query": "SELECT DISTINCT ?item ?dealer ?quote WHERE {\n  ?reading crm:P15_was_influenced_by ?said ; crm:P16_used_specific_object ?passage .\n  ?said a crm:E13_Attribute_Assignment ; crm:P14_carried_out_by/rdfs:label ?dealer .\n  ?passage crm:P190_has_symbolic_content ?quote . ?note crm:P106_is_composed_of ?passage ; crm:P70_documents ?item .\n} ORDER BY ?item"
+  },
+  {
+   "id": "X1",
+   "verdict": "In part",
+   "compare": [
+    "fact",
+    "quote",
+    "offset",
+    "by"
+   ],
+   "each": {
+    "constant": "wsbit:junkie-2",
+    "values": "SELECT ?v WHERE { GRAPH wsbg:data { ?v a bf:Item } }"
+   },
+   "needs": [
+    "where the passage begins: a dimension told apart by a type"
+   ],
+   "query": "SELECT ?fact ?kind ?quote ?offset ?by WHERE {\n  ?note crm:P70_documents wsbit:junkie-2 ; crm:P106_is_composed_of ?passage .\n  ?passage crm:P190_has_symbolic_content ?quote ; crm:P43_has_dimension ?d .\n  ?d crm:P2_has_type wsbv:sourceOffset ; crm:P90_has_value ?offset .\n  ?fact crm:P16_used_specific_object ?passage ; a ?class . ?by crm:P9_consists_of ?fact .\n  OPTIONAL { ?fact crm:P177_assigned_property_of_type ?asserted }\n  BIND(COALESCE(?asserted, ?class) AS ?kind)\n} ORDER BY ?offset"
+  },
+  {
+   "id": "X2",
+   "verdict": "Declared",
+   "compare": [
+    "relation",
+    "method",
+    "links"
+   ],
+   "query": "SELECT ?relation ?method (COUNT(*) AS ?links) WHERE {\n  GRAPH wsbg:links { ?m a crm:E13_Attribute_Assignment ; crm:P177_assigned_property_of_type ?relation ;\n                        crm:P32_used_general_technique/rdfs:label ?method ; crm:P141_assigned ?o .\n                     FILTER(STRSTARTS(STR(?o), \"http://www.wikidata.org/entity/\")) }\n} GROUP BY ?relation ?method ORDER BY ?relation DESC(?links)"
+  },
+  {
+   "id": "X4",
+   "verdict": "Declared",
+   "compare": [
+    "by",
+    "facts"
+   ],
+   "query": "SELECT ?by (COUNT(?e) AS ?facts) WHERE {\n  GRAPH wsbg:evidence { ?e crm:P16_used_specific_object ?passage . ?by crm:P9_consists_of ?e }\n} GROUP BY ?by"
+  },
+  {
+   "id": "X5",
+   "verdict": "In part",
+   "compare": [
+    "checked",
+    "mismatches"
+   ],
+   "needs": [
+    "where the passage begins: a dimension told apart by a type"
+   ],
+   "query": "SELECT (COUNT(?e) AS ?checked) (SUM(IF(SUBSTR(?note, xsd:integer(?offset) + 1, STRLEN(?quote)) = ?quote, 0, 1)) AS ?mismatches) WHERE {\n  GRAPH wsbg:evidence { ?e crm:P16_used_specific_object ?passage . ?n crm:P106_is_composed_of ?passage .\n                        ?passage crm:P190_has_symbolic_content ?quote ; crm:P43_has_dimension ?d .\n                        ?d crm:P2_has_type wsbv:sourceOffset ; crm:P90_has_value ?offset }\n  GRAPH wsbg:data { ?n crm:P190_has_symbolic_content ?note }\n}"
+  }
+ ]
+}
