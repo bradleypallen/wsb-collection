@@ -1,7 +1,7 @@
 # How the resource was made: agentic workflows
 
 The catalogue in `data.ttl` was written by hand by its owner, starting in 2020. Everything else
-published at [wsburroughs.link](https://wsburroughs.link) was built on 27 and 28 November 2026 by
+published at [wsburroughs.link](https://wsburroughs.link) was built between 27 and 30 November 2026 by
 an AI coding agent working under the owner's direction: the enrichment pipeline, the rendering of
 the bibliography, the linked data service, the web interface and the deployment. This document
 describes how that work was organised, the pipeline it produced, and what each application of it
@@ -20,8 +20,8 @@ The companion document, [ONTOLOGY.md](ONTOLOGY.md), describes the model the work
 | **Fetch agents** | Separate instances with web access | Looked up published definitions and vocabularies, quoting only what a fetched page said |
 | **Code** | `enrich/`, `bibliography/scripts/`, tests | Verified every proposal against the text, validated the result, and decided what was published |
 
-The commits the agent made carry a `Co-Authored-By: Claude Fable 5.2` trailer: 27 of the 43
-commits of those two days, the other 16 being the merges of pull requests.
+The commits the agent made carry a `Co-Authored-By: Claude Fable 5.2` trailer: 39 of the 67
+commits of those four days, the other 28 being the merges of pull requests.
 
 Two things were never delegated to a model: the decision to publish a statement, which belongs to
 code that checks it against the text, and the choice of a term or a judgement about a book, which
@@ -127,7 +127,7 @@ Each row is one use of the pattern. The figures are taken from the reports the s
 | # | Task | Read by | Checked by | Outcome |
 | --- | --- | --- | --- | --- |
 | 1 | Facts about each copy from the collector's notes (signature, inscription, limitation, ownership, housing, condition) | Rules, 293; a model, 96 | Verifier dropped 1. A reviewer read all 392 survivors and refuted 3 | 389 facts on 163 of 320 items |
-| 2 | Links from people, publishers and places to Wikidata | Decision rules over candidates fetched once; no model | All 94 links of the first run read against Wikidata's own description: 3 wrong, removed | 432 links today, 214 exact and 218 close |
+| 2 | Links from people, publishers and places to Wikidata | Decision rules over candidates fetched once; no model | All 94 links of the first run read against Wikidata's own description: 3 wrong, removed | 431 links today, 213 exact and 218 close |
 | 3 | The bibliography's entries and fields from the PDF | Rules | Re-run from the PDFs reproduces the files row for row | 1,600 entries, 2,081 editions |
 | 4 | Which 5.0 number replaced each 4.0 number | Near-identical text, 1,442; further rules, 71; reading both citations, 54 | A test fails on any link the catalogue makes and the bibliography does not | Of 4.0's 1,567 editions, 1,558 placed, 7 not in 5.0, 2 unresolved |
 | 5 | Titles of editions, and publication statements the rules could not split | A model, 1,571 records in thirteen batches | Verifier; three reviewers tried to refute all 387 changes and refuted 16 | 285 titles changed, 1,004 confirmed; in a sample of 40 read by eye, 37 right |
@@ -143,7 +143,7 @@ Each row is one use of the pattern. The figures are taken from the reports the s
 
 ### An application in detail: what the notes tell apart within an edition
 
-The last row shows every part of the pattern, and was done in one session.
+Row 10 shows every part of the pattern, and was done in one session.
 
 1. **The owner set the task:** model states, distinguishing points, order and reprints.
 2. **Survey.** The lead agent listed every note in the bibliography that names a printing, a
@@ -217,7 +217,7 @@ asked:
 6. promotion to live traffic only if every check passed, and the same checks run again against
    the live site.
 
-Sixteen pull requests went through this loop in the two days. The repository now has more than 160
+Twenty-eight pull requests went through this loop in the four days. The repository now has more than 220
 Python tests and 13 web tests, among them one that runs every competency question in
 [ONTOLOGY.md](ONTOLOGY.md) as a query.
 
