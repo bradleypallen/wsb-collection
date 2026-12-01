@@ -120,7 +120,7 @@
       "id": "L3",
       "role": "Cataloguer",
       "question": "Which people and publishers are tied to a Library of Congress name authority record?",
-      "query": "SELECT ?agent ?name ?lcnaf WHERE {\n  GRAPH wsbg:links { ?agent skos:exactMatch ?lcnaf . FILTER(STRSTARTS(STR(?lcnaf), \"http://id.loc.gov/authorities/names/\")) }\n  ?agent rdfs:label ?name .\n} ORDER BY ?name"
+      "query": "SELECT DISTINCT ?agent ?name ?lcnaf WHERE {\n  GRAPH wsbg:links { ?agent skos:exactMatch ?lcnaf . FILTER(STRSTARTS(STR(?lcnaf), \"http://id.loc.gov/authorities/names/\")) }\n  ?agent rdfs:label ?name .\n} ORDER BY ?name"
     },
     {
       "id": "L4",

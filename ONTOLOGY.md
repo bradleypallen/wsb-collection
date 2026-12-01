@@ -525,7 +525,7 @@ A rare-books cataloguer or special-collections librarian describing copies: prov
 | --- | --- | --- | --- | --- |
 | [L1](https://wsburroughs.link/sparql?cq=L1) | Who owned this copy before, and on what does each claim rest? | `arm:hasItemHistory`, `arm:Event`, `bf:contribution`, `wsbv:basis` | Local | 18 claims, each with its basis and passage |
 | [L2](https://wsburroughs.link/sparql?cq=L2) | Which copies are inscribed, by whom, to whom, and in what words? | `arm:Inscription`, `bf:contribution`, `bf:role` | Other standard | 19 inscriptions, one of them to two people |
-| [L3](https://wsburroughs.link/sparql?cq=L3) | Which people and publishers are tied to a Library of Congress name authority record? | `skos:exactMatch` | Other standard | 73 agents |
+| [L3](https://wsburroughs.link/sparql?cq=L3) | Which people and publishers are tied to a Library of Congress name authority record? | `skos:exactMatch` | Other standard | 61 agents |
 | [L4](https://wsburroughs.link/sparql?cq=L4) | Which copies carry an RBMS provenance term, and which passage supports it? | `rdf:Statement`, `bf:genreForm`, RBMS terms | Local | 9 copies |
 | [L5](https://wsburroughs.link/sparql?cq=L5) | Which copies are in the housing the publisher issued? | `wsbv:asIssued`, `arm:Enclosure`, `arm:hasType` | Local | 4 copies |
 
@@ -556,7 +556,7 @@ SELECT DISTINCT ?item ?by ?to ?text WHERE {
 **L3.** Which people and publishers are tied to a Library of Congress name authority record?
 
 ```sparql
-SELECT ?agent ?name ?lcnaf WHERE {
+SELECT DISTINCT ?agent ?name ?lcnaf WHERE {
   GRAPH wsbg:links { ?agent skos:exactMatch ?lcnaf . FILTER(STRSTARTS(STR(?lcnaf), "http://id.loc.gov/authorities/names/")) }
   ?agent rdfs:label ?name .
 } ORDER BY ?name
@@ -592,7 +592,7 @@ A dealer identifying a copy and describing it for sale.
 | [D1](https://wsburroughs.link/sparql?cq=D1) | Which copies are described in a bookseller's words, and whose? | `wsbv:DealerDescription`, `prov:wasAttributedTo` | Local | 6 dealers; James Musser most often, 8 times |
 | [D2](https://wsburroughs.link/sparql?cq=D2) | What tells the first state of this edition from the second? | `wsbv:State`, `wsbv:ordinal`, `wsbv:point` | Local | A1c: a 50¢ cover price, then a new series number and 60¢ |
 | [D3](https://wsburroughs.link/sparql?cq=D3) | Which signed copies of a limited issue are there, with the size of the series? | `arm:Autograph`, `arm:hasType`, `wsbv:seriesSize` | Local | 38 copies |
-| [D4](https://wsburroughs.link/sparql?cq=D4) | Which facts about a copy rest on a dealer's statement, not on the collector's own observation? | `wsbv:statedBy` | Local | 19 facts |
+| [D4](https://wsburroughs.link/sparql?cq=D4) | Which facts about a copy rest on a dealer's statement, not on the collector's own observation? | `wsbv:statedBy` | Local | 19 facts in 18 rows: two signatures on one copy rest on the same passage |
 
 <details>
 <summary>Queries for the bookseller's questions</summary>
@@ -710,8 +710,8 @@ A developer or auditor asking where each statement came from and how far to trus
 | | Question | Terms it needs | Vocabulary | Answer |
 | --- | --- | --- | --- | --- |
 | [X1](https://wsburroughs.link/sparql?cq=X1) | For every derived fact about one copy: what kind, from which passage, read by what? | `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `wsbv:sourceQuote`, `wsbv:sourceOffset` | Local | For one copy: 2 facts, one read by a rule and one by a language model |
-| [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 214 exact and 218 close links |
-| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 154 to 102,924 triples |
+| [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 213 exact and 218 close links |
+| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 153 to 106,406 triples |
 | [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | Local | 293 by rule, 96 by a language model |
 | [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:hasType` | Local | 389 checked, none out of place |
 
@@ -859,5 +859,4 @@ the reason for each is one of the rules above.
 | How large was the edition? | A copy's "22 of 100" is the size of a series. An edition often holds several, so nothing is promoted to the edition unless a note states an edition size |
 | Is this copy unsigned? | Absence of a signature fact means the note does not say (rule 6) |
 | Which text was reprinted from which periodical? | Notes such as "Reprinted from Mayfair" are logged and not yet modelled |
-| Who edited or translated each edition in the bibliography? | Only the first author of an entry is an entity; other contributors are still inside the citation |
 | What is a copy worth? | Prices and valuations are not recorded |
