@@ -97,7 +97,7 @@ alone or add the derived layers to it:
 | Dublin Core terms (`dcterms:`) | `bibliographicCitation` (the citation as printed), `replaces` and `isReplacedBy` (between versions of the bibliography), dataset metadata | |
 | RDF reification (`rdf:Statement`) | A record attached to one derived triple: a kind of copy, or a copy's tie to a printing or state | Chosen over a new class for each kind of record |
 | LC relators | Roles of contributors to a work or an edition, and of those who signed, inscribed, annotated or owned a copy | 34 roles, each linked to its term and each code looked up at id.loc.gov; two more are linked to ARM's relator list |
-| BFLC (`bflc:`) | `simplePlace`, `simpleAgent`: the transcribed form of a place or publisher, kept beside the identifier | Used from memory of LC's extension and not checked against a published copy (see `REPORT.md`) |
+| BFLC (`bflc:`) | `simplePlace`, `simpleAgent`: the transcribed form of a place or publisher, kept beside the identifier | First used from memory of LC's extension (see `REPORT.md`). Checked against the published file on 1 December 2026: both are declared, as datatype properties, and are used as such |
 | [VoID](https://www.w3.org/TR/void/) | The dataset description: layers as subsets, class partitions, linksets | Counts are computed, not written by hand |
 | [SHACL](https://www.w3.org/TR/shacl/) | The constraints the derived layers must satisfy (`shapes.ttl`) | A failed validation fails the build |
 
@@ -408,6 +408,89 @@ within an edition" asks for `wsbv:subdivisionOf`.
 
 Beyond SHACL, the validator checks that every quoted passage is in its source at the stated offset.
 
+## Use against declarations
+
+The vocabularies above are reused. This section says whether they are used as they declare
+themselves. `python -m publish.conformance` takes every statement in the data layers whose
+property belongs to BIBFRAME, BFLC, ARM, PROV-O, SKOS or Dublin Core, or is a local property
+declared a kind of one, and holds it to the domain and range that property declares. The
+declarations were read from each vocabulary's published file on 1 December 2026 and are kept in
+`publish/declarations.json`, with each file's size and SHA-256; a term is never added there by
+hand. A test runs the check on every build and holds the figures below to it.
+
+Every class and property the data uses from the six is declared by its vocabulary. No node falls
+on both sides of any of the eight class disjointnesses the six declare (BIBFRAME declares none).
+The data uses 51 such properties. 31 declare a domain or a range, and of those the eleven below
+are not used as declared. 11 more are held only to being given a resource or a literal, which
+they are (`bf:agent`, `bf:place`, `bf:hasPart`, `bf:partOf` and `arm:hasType` among them), and
+the other 9, most of them Dublin Core's, declare nothing that binds.
+
+| Property | Declared | In the data | Statements | What the departure is |
+| --- | --- | --- | --- | --- |
+| `bf:source` | An object property, its value a `bf:Source` | A string naming the scheme ("Schottlaender v5.0") | 7,287 of 7,287 | A wrong kind of value |
+| `bf:originDate` | For a `bf:Work` | On editions, copies, impressions and issues | 2,629 of 4,218 | A type that is false of the thing |
+| `bf:instanceOf` | From a `bf:Instance` to a `bf:Work` | From three copies to a record made under a 4.0 number | 3 of 2,269 | A type that is false of the thing; a target nothing here describes |
+| `prov:generatedAtTime` | An `xsd:dateTime` | An `xsd:date` | 640 of 640 | A wrong kind of value |
+| `skos:exactMatch`, `skos:closeMatch` | Between two `skos:Concept`s | From records of agents, places and roles to other datasets | 640 of 640 | A common practice; a target nothing here describes |
+| `arm:markedBy` | On an `arm:Marking` | On the copy that bears the marking | 165 of 165 | The vocabulary's own declaration |
+| `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `prov:wasAttributedTo`, `wsbv:statedBy` | From a `prov:Entity`, to a `prov:Entity`, a `prov:Activity` or a `prov:Agent` | On marks, notes, records of ties, impressions, issues, states and variants, none typed directly with a PROV class | 1,792 of 1,829 | An inference that is true of the thing; a target nothing here describes |
+
+Nineteen findings are behind those rows, one for each property, side and kind of departure.
+`publish/conformance_known.json` lists them: what each is taken to be, which file or stage writes
+its statements, and the layers and classes it is found on. The build fails on a finding that is
+not listed, on a listed one that has gone, on a known one in a new layer or on a new class, and
+where an entry sets a limit, on more of it. The readings are the agent's. The owner has not
+ruled on any of them, and nothing in the data was changed on account of this check.
+
+- **A wrong kind of value** cannot be read as declared. A string is not a `bf:Source`. And a
+  date is not a value of `xsd:dateTime`, so `prov:generatedAtTime` is the one finding that a
+  reasoner which knows the datatypes would call a contradiction; none was run.
+- **A type that is false of the thing** is what a reasoner would add: each dated edition, copy,
+  impression and issue a work; each of three copies an edition. Nothing declares the classes
+  disjoint, so it would add the type and report nothing. `bf:date` may be the property for a
+  printing's year: it declares no domain, and its definition names printing and issue.
+- **The vocabulary's own declaration.** ARM defines `arm:markedBy` as a resource's relationship
+  to a marking it bears, and its guidelines write a copy marked by an inscription, which is how
+  the data uses it. Its declared domain is `arm:Marking`, as is that of `arm:marks`, the
+  relationship the other way.
+- **A common practice.** SKOS declares its mapping properties between concepts. Using them from
+  a record of a person to Wikidata is usual and says, strictly, that the record is a concept.
+- **An inference that is true of the thing.** PROV-O declares its domains and ranges so that
+  what is derived or generated is an entity and who it is attributed to an agent. A mark read
+  from a note is one and a bookseller the other. Only 37 of these statements are on something
+  typed so, the records of series ties.
+- **A target nothing here describes** is in another dataset, or is one of two 4.0 records that
+  three copies name and nothing describes.
+
+Four copies in `data.ttl` are typed `bf:Text` as well as `bf:Item`. `bf:Text` is a kind of work,
+so they pass wherever a work is declared: the four carry `bf:originDate` too, which makes 2,633
+in all on something that is not a work. No declaration is broken, because BIBFRAME declares
+nothing disjoint, and the check lists every node typed as two of work, instance and item.
+
+What the check cannot say:
+
+- **Only formal declarations are read.** BIBFRAME gives most of its properties a "Suggested use"
+  in a comment, and Dublin Core says what a domain or range "includes". Neither binds, and
+  neither is checked.
+- **Four vocabularies were not read:** VoID, whose file could not be fetched, FOAF, the Dublin
+  Core elements and RDF's own. One thing is visible there without a check: the sections of the
+  bibliography are records typed `bf:Classification`, and their hierarchy is stated with
+  `rdfs:subClassOf`, which makes each a class as well.
+- **The vocabulary and the dataset's description of itself are not checked** (the `vocab` and
+  `meta` layers). Checking them adds no finding.
+- **The table cannot be verified from this repository.** The ontology files are not in it.
+- **A use that keeps to every declaration can still be a poor use of the term.**
+
+Two reviewers that had not made the check tried to refute it on 1 December 2026, one against
+the ontology files, one on the test and this section. The table was found to be a faithful
+reading and every count reproduced. What they refuted is corrected above: `wsbv:statedBy` was
+not checked though it is declared a kind of a PROV property; four dated copies were hidden by
+their second type; a symmetric property was not treated as an object property; the readings
+mixed where a statement comes from with what its departure means, and called a PROV domain an
+intended inference where a BIBFRAME one was a fault, without saying why; and the test could be
+passed with a known finding widened, a listed one silently gone, or the table edited. The
+corrections were not reviewed again, and the reviewers were language models.
+
 ## Known tensions
 
 These are places where the model is inconsistent or incomplete, stated so that a consumer is not
@@ -424,10 +507,9 @@ surprised.
   `wsbv:toSeries` record a copy's place in a series and are left out because they lean on PROV;
   `wsbv:statedEditionSize` sits on the same notes as `wsbv:seriesSize` and is left out because
   it is about the edition. Neither mapping table covers them.
-- **`bf:originDate` is used beyond its declared domain.** BIBFRAME declares it for a `bf:Work`
-  (a correction of January 2025; read on 1 December 2026). Here it is also on editions, on every
-  copy in the hand-written catalogue, and on 145 impressions and 4 issues, which have no
-  BIBFRAME class. A reasoner would make each of them a work. The store draws no inferences.
+- **Some properties are used otherwise than their vocabularies declare,** `bf:originDate` and
+  `bf:source` most of all. "Use against declarations" above lists them. The store draws no
+  inferences, so nothing follows from them in the published data.
 - **Two patterns record why a copy is tied.** Series use `wsbv:SeriesAssignment`; printings and
   states use `rdf:Statement`. The second avoids new classes and the first could be folded into it.
 - **A state or variant "of the first printing" is recorded against its edition,** not against that

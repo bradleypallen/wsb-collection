@@ -1,0 +1,407 @@
+{
+ "about": "Findings of python -m publish.conformance that are known. Each is identified by its property, its side and its kind, and says what the departure is taken to be ('reading'), where its statements are written ('where'), the layers it is found in and the classes or datatypes it is found on. A known finding in a new layer or on a new class is a failure, and so is more of one than 'at_most' allows; a finding without 'at_most' grows as the data grows. The readings and notes are the agent's, of 1 December 2026. The owner has not ruled on any of them.",
+ "readings": {
+  "a wrong kind of value": "The value is of a kind the declaration rules out: a string where a resource is declared, or one datatype where another is.",
+  "a type that is false of the thing": "The declaration would have a reasoner add a type that is false of the thing: a copy a work, a copy an instance.",
+  "the vocabulary's own declaration": "The data follows the vocabulary's definition of the term, and the vocabulary's declaration is at odds with that definition.",
+  "an inference that is true of the thing": "The declaration would have a reasoner add a type, and the type is true of the thing. Nothing needs to change unless the type should be stated.",
+  "a common practice": "The use departs from the declaration and is nonetheless usual.",
+  "a target nothing here describes": "The thing pointed at has no description in this dataset, so it has no type to check."
+ },
+ "findings": [
+  {
+   "property": "bf:source",
+   "side": "range",
+   "kind": "a literal where a resource is declared",
+   "reading": "a wrong kind of value",
+   "where": [
+    "bibliography/abr50.ttl, written by bibliography/scripts/build_ttl.py and review_apply.py",
+    "data.ttl, written by hand"
+   ],
+   "layers": [
+    "abr50",
+    "data"
+   ],
+   "of": [
+    "xsd:string"
+   ],
+   "note": "Every identifier gives its scheme as a string ('Schottlaender v5.0', 'Schottlaender v4.0', 'Maynard & Miles'). BIBFRAME declares an object property whose value is a bf:Source, so the statement cannot be read as BIBFRAME declares it."
+  },
+  {
+   "property": "bf:originDate",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "a type that is false of the thing",
+   "where": [
+    "bibliography/abr50.ttl, written by bibliography/scripts/build_ttl.py and review_apply.py",
+    "data.ttl, written by hand",
+    "impressions.ttl, written by enrich/impressions.py"
+   ],
+   "layers": [
+    "abr50",
+    "data",
+    "impressions"
+   ],
+   "of": [
+    "bf:Instance",
+    "bf:Item",
+    "wsbv:Impression",
+    "wsbv:Issue"
+   ],
+   "note": "BIBFRAME declares it for a bf:Work, so a reasoner would make each edition, copy, impression and issue that carries it a work. Four more copies carry it and pass only because data.ttl types them bf:Text as well as bf:Item. bf:date declares no domain, and its definition names printing and issue. The file's history for bf:originDate has an entry dated 2025-01-23, 'Ontological correction', which it shares with 46 other properties and which does not say what changed; no earlier version of the file was read."
+  },
+  {
+   "property": "bf:instanceOf",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "a type that is false of the thing",
+   "where": [
+    "data.ttl, written by hand"
+   ],
+   "layers": [
+    "data"
+   ],
+   "of": [
+    "bf:Item"
+   ],
+   "at_most": 3,
+   "note": "Three copies in data.ttl carry bf:instanceOf to a record made under a 4.0 number, beside a bf:itemOf to a 5.0 edition: onthebus-4-1, the-black-mountain-review-7-1 and william-s-burroughs-2. BIBFRAME declares the property from an instance to a work, so a reasoner would make each copy an instance and each record a work. Two of the three records named (abr40-c598, abr40-b6) are not described anywhere. For william-s-burroughs-2 the edition its bf:itemOf names replaces abr40-b6a, not the abr40-b6 its bf:instanceOf names. data.ttl is the owner's to change."
+  },
+  {
+   "property": "bf:instanceOf",
+   "side": "range",
+   "kind": "of another class",
+   "reading": "a type that is false of the thing",
+   "where": [
+    "data.ttl, written by hand"
+   ],
+   "layers": [
+    "data"
+   ],
+   "of": [
+    "bf:Instance"
+   ],
+   "at_most": 1,
+   "note": "Three copies in data.ttl carry bf:instanceOf to a record made under a 4.0 number, beside a bf:itemOf to a 5.0 edition: onthebus-4-1, the-black-mountain-review-7-1 and william-s-burroughs-2. BIBFRAME declares the property from an instance to a work, so a reasoner would make each copy an instance and each record a work. Two of the three records named (abr40-c598, abr40-b6) are not described anywhere. For william-s-burroughs-2 the edition its bf:itemOf names replaces abr40-b6a, not the abr40-b6 its bf:instanceOf names. data.ttl is the owner's to change."
+  },
+  {
+   "property": "bf:instanceOf",
+   "side": "range",
+   "kind": "untyped",
+   "reading": "a target nothing here describes",
+   "where": [
+    "data.ttl, written by hand"
+   ],
+   "layers": [
+    "data"
+   ],
+   "of": [
+    "no type"
+   ],
+   "at_most": 2,
+   "note": "Three copies in data.ttl carry bf:instanceOf to a record made under a 4.0 number, beside a bf:itemOf to a 5.0 edition: onthebus-4-1, the-black-mountain-review-7-1 and william-s-burroughs-2. BIBFRAME declares the property from an instance to a work, so a reasoner would make each copy an instance and each record a work. Two of the three records named (abr40-c598, abr40-b6) are not described anywhere. For william-s-burroughs-2 the edition its bf:itemOf names replaces abr40-b6a, not the abr40-b6 its bf:instanceOf names. data.ttl is the owner's to change."
+  },
+  {
+   "property": "prov:wasDerivedFrom",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "an inference that is true of the thing",
+   "where": [
+    "evidence.ttl, written by enrich/evidence.py",
+    "impressions.ttl, written by enrich/impressions.py",
+    "series.ttl, written by enrich/series.py",
+    "bibliography/abr50.ttl, written by bibliography/scripts/build_ttl.py and review_apply.py"
+   ],
+   "layers": [
+    "abr50",
+    "evidence",
+    "impressions",
+    "series"
+   ],
+   "of": [
+    "arm:Annotation",
+    "arm:Autograph",
+    "arm:Bookplate",
+    "arm:Enclosure",
+    "arm:Event",
+    "arm:Frame",
+    "arm:Inscription",
+    "arm:Marking",
+    "arm:Mount",
+    "arm:PhysicalCondition",
+    "bf:Note",
+    "bf:Note, wsbv:DealerDescription",
+    "bf:Note, wsbv:LaidInNote",
+    "rdf:Statement",
+    "void:Dataset",
+    "wsbv:Impression",
+    "wsbv:Issue",
+    "wsbv:Issue, wsbv:LimitationSeries",
+    "wsbv:State",
+    "wsbv:Variant"
+   ],
+   "note": "PROV-O gives its properties domains and ranges so that whatever is derived, generated or attributed is a prov:Entity, and whoever it is attributed to a prov:Agent. The type a reasoner would add is true of the thing: a mark or a note read from a copy's description is an entity in PROV's sense, and a bookseller is an agent. Nothing here is typed directly with a PROV class except the runs; wsbv:Match and wsbv:SeriesAssignment are declared kinds of prov:Entity in vocab.ttl and so pass."
+  },
+  {
+   "property": "prov:wasDerivedFrom",
+   "side": "range",
+   "kind": "of another class",
+   "reading": "an inference that is true of the thing",
+   "where": [
+    "evidence.ttl, written by enrich/evidence.py",
+    "impressions.ttl, written by enrich/impressions.py",
+    "series.ttl, written by enrich/series.py"
+   ],
+   "layers": [
+    "evidence",
+    "impressions",
+    "series"
+   ],
+   "of": [
+    "arm:Autograph",
+    "arm:Bookplate",
+    "arm:Inscription",
+    "bf:Instance",
+    "bf:Item",
+    "bf:Item, bf:Text"
+   ],
+   "note": "PROV-O gives its properties domains and ranges so that whatever is derived, generated or attributed is a prov:Entity, and whoever it is attributed to a prov:Agent. The type a reasoner would add is true of the thing: a mark or a note read from a copy's description is an entity in PROV's sense, and a bookseller is an agent. Nothing here is typed directly with a PROV class except the runs; wsbv:Match and wsbv:SeriesAssignment are declared kinds of prov:Entity in vocab.ttl and so pass."
+  },
+  {
+   "property": "prov:wasDerivedFrom",
+   "side": "range",
+   "kind": "untyped",
+   "reading": "a target nothing here describes",
+   "where": [
+    "bibliography/abr50.ttl, written by bibliography/scripts/build_ttl.py and review_apply.py"
+   ],
+   "layers": [
+    "abr50"
+   ],
+   "of": [
+    "no type"
+   ],
+   "at_most": 1,
+   "note": "The rendering of the bibliography says it is derived from the published bibliography, whose address is outside the dataset and has no type here."
+  },
+  {
+   "property": "prov:wasGeneratedBy",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "an inference that is true of the thing",
+   "where": [
+    "evidence.ttl, written by enrich/evidence.py",
+    "impressions.ttl, written by enrich/impressions.py",
+    "series.ttl, written by enrich/series.py"
+   ],
+   "layers": [
+    "evidence",
+    "impressions",
+    "series"
+   ],
+   "of": [
+    "arm:Annotation",
+    "arm:Autograph",
+    "arm:Bookplate",
+    "arm:Enclosure",
+    "arm:Event",
+    "arm:Frame",
+    "arm:Inscription",
+    "arm:Marking",
+    "arm:Mount",
+    "arm:PhysicalCondition",
+    "bf:Note",
+    "bf:Note, wsbv:DealerDescription",
+    "bf:Note, wsbv:LaidInNote",
+    "rdf:Statement",
+    "wsbv:Impression",
+    "wsbv:Issue",
+    "wsbv:Issue, wsbv:LimitationSeries",
+    "wsbv:State",
+    "wsbv:Variant"
+   ],
+   "note": "PROV-O gives its properties domains and ranges so that whatever is derived, generated or attributed is a prov:Entity, and whoever it is attributed to a prov:Agent. The type a reasoner would add is true of the thing: a mark or a note read from a copy's description is an entity in PROV's sense, and a bookseller is an agent. Nothing here is typed directly with a PROV class except the runs; wsbv:Match and wsbv:SeriesAssignment are declared kinds of prov:Entity in vocab.ttl and so pass."
+  },
+  {
+   "property": "prov:wasAttributedTo",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "an inference that is true of the thing",
+   "where": [
+    "evidence.ttl, written by enrich/evidence.py"
+   ],
+   "layers": [
+    "evidence"
+   ],
+   "of": [
+    "bf:Note, wsbv:DealerDescription"
+   ],
+   "note": "PROV-O gives its properties domains and ranges so that whatever is derived, generated or attributed is a prov:Entity, and whoever it is attributed to a prov:Agent. The type a reasoner would add is true of the thing: a mark or a note read from a copy's description is an entity in PROV's sense, and a bookseller is an agent. Nothing here is typed directly with a PROV class except the runs; wsbv:Match and wsbv:SeriesAssignment are declared kinds of prov:Entity in vocab.ttl and so pass."
+  },
+  {
+   "property": "prov:wasAttributedTo",
+   "side": "range",
+   "kind": "of another class",
+   "reading": "an inference that is true of the thing",
+   "where": [
+    "evidence.ttl, written by enrich/evidence.py"
+   ],
+   "layers": [
+    "evidence"
+   ],
+   "of": [
+    "bf:Agent, bf:Organization",
+    "bf:Agent, bf:Person"
+   ],
+   "note": "PROV-O gives its properties domains and ranges so that whatever is derived, generated or attributed is a prov:Entity, and whoever it is attributed to a prov:Agent. The type a reasoner would add is true of the thing: a mark or a note read from a copy's description is an entity in PROV's sense, and a bookseller is an agent. Nothing here is typed directly with a PROV class except the runs; wsbv:Match and wsbv:SeriesAssignment are declared kinds of prov:Entity in vocab.ttl and so pass."
+  },
+  {
+   "property": "wsbv:statedBy",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "an inference that is true of the thing",
+   "where": [
+    "evidence.ttl, written by enrich/evidence.py"
+   ],
+   "layers": [
+    "evidence"
+   ],
+   "of": [
+    "arm:Annotation",
+    "arm:Autograph",
+    "arm:Bookplate",
+    "arm:Enclosure",
+    "arm:Event",
+    "arm:Inscription",
+    "bf:Note",
+    "rdf:Statement"
+   ],
+   "note": "wsbv:statedBy is declared in vocab.ttl a kind of prov:wasAttributedTo, so it is held to that property's domain and range. PROV-O gives its properties domains and ranges so that whatever is derived, generated or attributed is a prov:Entity, and whoever it is attributed to a prov:Agent. The type a reasoner would add is true of the thing: a mark or a note read from a copy's description is an entity in PROV's sense, and a bookseller is an agent. Nothing here is typed directly with a PROV class except the runs; wsbv:Match and wsbv:SeriesAssignment are declared kinds of prov:Entity in vocab.ttl and so pass."
+  },
+  {
+   "property": "wsbv:statedBy",
+   "side": "range",
+   "kind": "of another class",
+   "reading": "an inference that is true of the thing",
+   "where": [
+    "evidence.ttl, written by enrich/evidence.py"
+   ],
+   "layers": [
+    "evidence"
+   ],
+   "of": [
+    "bf:Agent, bf:Organization",
+    "bf:Agent, bf:Person"
+   ],
+   "note": "wsbv:statedBy is declared in vocab.ttl a kind of prov:wasAttributedTo, so it is held to that property's domain and range. PROV-O gives its properties domains and ranges so that whatever is derived, generated or attributed is a prov:Entity, and whoever it is attributed to a prov:Agent. The type a reasoner would add is true of the thing: a mark or a note read from a copy's description is an entity in PROV's sense, and a bookseller is an agent. Nothing here is typed directly with a PROV class except the runs; wsbv:Match and wsbv:SeriesAssignment are declared kinds of prov:Entity in vocab.ttl and so pass."
+  },
+  {
+   "property": "prov:generatedAtTime",
+   "side": "range",
+   "kind": "of another datatype",
+   "reading": "a wrong kind of value",
+   "where": [
+    "links.ttl, written by enrich/links.py"
+   ],
+   "layers": [
+    "links"
+   ],
+   "of": [
+    "xsd:date"
+   ],
+   "note": "The stage dates each record of a link with an xsd:date. PROV-O declares xsd:dateTime. A date is not a value of xsd:dateTime, so for a reasoner that knows the datatypes this is a contradiction and not only a missing inference; none was run."
+  },
+  {
+   "property": "skos:exactMatch",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "a common practice",
+   "where": [
+    "links.ttl, written by enrich/links.py"
+   ],
+   "layers": [
+    "links"
+   ],
+   "of": [
+    "bf:Agent",
+    "bf:Agent, bf:Person",
+    "bf:Place",
+    "bf:Role"
+   ],
+   "note": "SKOS declares its mapping properties between two skos:Concepts. Here they run from a record of an agent, a place or a role to its counterpart in Wikidata, at id.loc.gov (authority files and relators), in VIAF, in ISNI or in ARM's list of relators. The use departs from the declaration and is usual; nothing declares an agent and a concept disjoint, but strictly each record is said to be a concept."
+  },
+  {
+   "property": "skos:exactMatch",
+   "side": "range",
+   "kind": "untyped",
+   "reading": "a target nothing here describes",
+   "where": [
+    "links.ttl, written by enrich/links.py"
+   ],
+   "layers": [
+    "links"
+   ],
+   "of": [
+    "no type"
+   ],
+   "note": "The targets are in other datasets and are not described in this one, so they have no type here."
+  },
+  {
+   "property": "skos:closeMatch",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "a common practice",
+   "where": [
+    "links.ttl, written by enrich/links.py"
+   ],
+   "layers": [
+    "links"
+   ],
+   "of": [
+    "bf:Agent",
+    "bf:Agent, bf:Person",
+    "bf:Place"
+   ],
+   "note": "SKOS declares its mapping properties between two skos:Concepts. Here they run from a record of an agent, a place or a role to its counterpart in Wikidata, at id.loc.gov (authority files and relators), in VIAF, in ISNI or in ARM's list of relators. The use departs from the declaration and is usual; nothing declares an agent and a concept disjoint, but strictly each record is said to be a concept."
+  },
+  {
+   "property": "skos:closeMatch",
+   "side": "range",
+   "kind": "untyped",
+   "reading": "a target nothing here describes",
+   "where": [
+    "links.ttl, written by enrich/links.py"
+   ],
+   "layers": [
+    "links"
+   ],
+   "of": [
+    "no type"
+   ],
+   "note": "The targets are in other datasets and are not described in this one, so they have no type here."
+  },
+  {
+   "property": "arm:markedBy",
+   "side": "domain",
+   "kind": "of another class",
+   "reading": "the vocabulary's own declaration",
+   "where": [
+    "evidence.ttl, written by enrich/evidence.py"
+   ],
+   "layers": [
+    "evidence"
+   ],
+   "of": [
+    "bf:Item",
+    "bf:Item, bf:Text"
+   ],
+   "note": "ARM 1.0 defines arm:markedBy as “A resource’s relationship to a Marking it bears.” and declares its domain arm:Marking; arm:marks, “A Marking’s relationship to the resource it is on or in.”, has the same domain. The data follows the definition, as ARM's own implementation guidelines do: a copy is marked by a marking. A reasoner would make each marked copy a marking."
+  }
+ ],
+ "of_two_of_work_instance_item": [
+  "https://wsburroughs.link/data/Item/buffalo-cold-spring-precinct-2-1",
+  "https://wsburroughs.link/data/Item/cut-up-or-shut-up-1",
+  "https://wsburroughs.link/data/Item/the-world-no-30-1",
+  "https://wsburroughs.link/data/Item/william-s-burroughs-a-refere-1"
+ ]
+}

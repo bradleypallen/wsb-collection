@@ -1,0 +1,7668 @@
+{
+ "read": "2026-12-01",
+ "vocabularies": {
+  "arm": {
+   "class_expressions_not_read": [],
+   "classes": {
+    "Annotation": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "Autograph": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "AwardCitation": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+     ]
+    },
+    "AwardHonoraryMention": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+     ]
+    },
+    "AwardLonglist": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+     ]
+    },
+    "AwardNominee": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+     ]
+    },
+    "AwardReceipt": {
+     "subClassOf": []
+    },
+    "AwardShortlist": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+     ]
+    },
+    "AwardWinner": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+     ]
+    },
+    "BindersTicket": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "Binding": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Enclosure"
+     ]
+    },
+    "Bookplate": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "BoundCollection": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Item"
+     ]
+    },
+    "Citation": {
+     "subClassOf": []
+    },
+    "ConditionAssessment": {
+     "subClassOf": []
+    },
+    "ConservationHistory": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/ItemHistory"
+     ]
+    },
+    "CustodialHistory": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/ItemHistory"
+     ]
+    },
+    "Enclosure": {
+     "subClassOf": []
+    },
+    "Entry": {
+     "subClassOf": []
+    },
+    "Event": {
+     "subClassOf": []
+    },
+    "Exhibition": {
+     "subClassOf": []
+    },
+    "ExhibitionHistory": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/ItemHistory"
+     ]
+    },
+    "Font": {
+     "subClassOf": []
+    },
+    "FontStyle": {
+     "subClassOf": []
+    },
+    "Frame": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Mount"
+     ]
+    },
+    "Handwriting": {
+     "subClassOf": []
+    },
+    "HandwritingType": {
+     "subClassOf": []
+    },
+    "Inscription": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "ItemHistory": {
+     "subClassOf": []
+    },
+    "Label": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "Marginalia": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "Marking": {
+     "subClassOf": []
+    },
+    "Measurement": {
+     "subClassOf": []
+    },
+    "MeasurementGroup": {
+     "subClassOf": []
+    },
+    "Mount": {
+     "subClassOf": []
+    },
+    "Page": {
+     "subClassOf": []
+    },
+    "PaginationFoliation": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Extent"
+     ]
+    },
+    "Pedestal": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Mount"
+     ]
+    },
+    "PhysicalCondition": {
+     "subClassOf": []
+    },
+    "PhysicalPresentation": {
+     "subClassOf": []
+    },
+    "PreferredCitation": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Note"
+     ]
+    },
+    "Seal": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "SignatureStatement": {
+     "subClassOf": []
+    },
+    "Stamp": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    },
+    "StylePeriod": {
+     "subClassOf": []
+    },
+    "TextBlock": {
+     "subClassOf": []
+    },
+    "Typeface": {
+     "subClassOf": []
+    },
+    "Volume": {
+     "subClassOf": []
+    },
+    "Watermark": {
+     "subClassOf": [
+      "https://w3id.org/arm/ontology/1.0/Marking"
+     ]
+    }
+   },
+   "disjoint": [
+    [
+     "https://w3id.org/arm/ontology/1.0/Enclosure",
+     "https://w3id.org/arm/ontology/1.0/TextBlock"
+    ]
+   ],
+   "disjoint_properties": [],
+   "file": {
+    "bytes": 60557,
+    "sha256": "0c7ab26dce98a987632b69582d0e44b031b9e30d9859569b06440a3f925ac877",
+    "triples": 658
+   },
+   "namespace": "https://w3id.org/arm/ontology/1.0/",
+   "other": {
+    "endDate": [
+     "Datatype"
+    ],
+    "startDate": [
+     "Datatype"
+    ]
+   },
+   "properties": {
+    "atLocation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "carries": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "citedBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "cites": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "coveredIn": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "covers": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "describedBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "describes": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasAward": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://vivoweb.org/ontology/core#Award"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hasCitation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasExhibition": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Exhibition"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hasHandwritingType": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/HandwritingType"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hasInput": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasItemHistory": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasMeasurement": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Measurement"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hasMeasurementGroup": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/MeasurementGroup"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hasOrigin": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasPhysicalCondition": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/PhysicalCondition"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hasPhysicalPresentation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasPreferredTitle": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/title"
+     ]
+    },
+    "hasRelatedEvent": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasSignatureStatement": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/SignatureStatement"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hasSource": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasStyle": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasStylePeriod": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasType": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasTypeface": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Font"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Typeface"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hasUnit": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isAppliedMaterialOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isAwardOf": {
+     "domain": [
+      [
+       "http://vivoweb.org/ontology/core#Award"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "isBaseMaterialOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isCitationOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isColorContentOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isExhibitionOf": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Exhibition"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isInputTo": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isLocationOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isMeasurementGroupOf": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/MeasurementGroup"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isMeasurementOf": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Measurement"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isOnCarrier": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isPhysicalConditionOf": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/PhysicalCondition"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isPreferredTitleOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "https://w3id.org/arm/ontology/1.0/titleOf"
+     ]
+    },
+    "isSourceOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isStylePeriodOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isUnitOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "markedBy": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Marking"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "marks": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Marking"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "measuredBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Measurement"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "measures": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/Measurement"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "notates": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Note"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "receivedBy": {
+     "domain": [
+      [
+       "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "receives": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "https://w3id.org/arm/ontology/1.0/AwardReceipt"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "subjectOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "titleOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "writtenIn": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    }
+   },
+   "source": "https://raw.githubusercontent.com/Art-and-Rare-Materials-BF-Ext/arm/main/v1.0/ontology/arm_1_0.rdf",
+   "version": [
+    "Version 1.0"
+   ]
+  },
+  "bf": {
+   "class_expressions_not_read": [],
+   "classes": {
+    "AbbreviatedTitle": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/VariantTitle"
+     ]
+    },
+    "AccessPolicy": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/UsageAndAccessPolicy"
+     ]
+    },
+    "AccessionNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "AcquisitionSource": {
+     "subClassOf": []
+    },
+    "AdminMetadata": {
+     "subClassOf": []
+    },
+    "Agent": {
+     "subClassOf": [
+      "http://xmlns.com/foaf/0.1/Agent"
+     ]
+    },
+    "Ansi": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "AppliedMaterial": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Material"
+     ]
+    },
+    "Archival": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Instance"
+     ]
+    },
+    "Arrangement": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "AspectRatio": {
+     "subClassOf": []
+    },
+    "Audio": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "AudioIssueNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "AudioTake": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Barcode": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "BaseMaterial": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Material"
+     ]
+    },
+    "Binding": {
+     "subClassOf": []
+    },
+    "BookFormat": {
+     "subClassOf": []
+    },
+    "BroadcastStandard": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/VideoCharacteristic"
+     ]
+    },
+    "Capture": {
+     "subClassOf": []
+    },
+    "CaptureStorage": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "Carrier": {
+     "subClassOf": []
+    },
+    "Cartographic": {
+     "subClassOf": []
+    },
+    "CartographicDataType": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "CartographicObjectType": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "Cartography": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "Chronology": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/EnumerationAndChronology"
+     ]
+    },
+    "Classification": {
+     "subClassOf": []
+    },
+    "ClassificationDdc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Classification"
+     ]
+    },
+    "ClassificationLcc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Classification"
+     ]
+    },
+    "ClassificationNal": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Classification"
+     ]
+    },
+    "ClassificationNlm": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Classification"
+     ]
+    },
+    "ClassificationUdc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Classification"
+     ]
+    },
+    "Coden": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Collection": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "CollectionArrangement": {
+     "subClassOf": []
+    },
+    "CollectiveTitle": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/VariantTitle"
+     ]
+    },
+    "ColorContent": {
+     "subClassOf": []
+    },
+    "Content": {
+     "subClassOf": []
+    },
+    "ContentAccessibility": {
+     "subClassOf": []
+    },
+    "Contribution": {
+     "subClassOf": []
+    },
+    "CopyrightNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "CopyrightRegistration": {
+     "subClassOf": []
+    },
+    "CoverArt": {
+     "subClassOf": []
+    },
+    "Dataset": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "DescriptionAuthentication": {
+     "subClassOf": []
+    },
+    "DescriptionConventions": {
+     "subClassOf": []
+    },
+    "DescriptionLevel": {
+     "subClassOf": []
+    },
+    "DigitalCharacteristic": {
+     "subClassOf": []
+    },
+    "Dissertation": {
+     "subClassOf": []
+    },
+    "DissertationIdentifier": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Distribution": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ProvisionActivity"
+     ]
+    },
+    "Doi": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "DramaticRole": {
+     "subClassOf": []
+    },
+    "Ean": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Eidr": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Electronic": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Instance"
+     ]
+    },
+    "Emulsion": {
+     "subClassOf": []
+    },
+    "EncodedBitrate": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "EncodingFormat": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "Ensemble": {
+     "subClassOf": []
+    },
+    "EnsembleSize": {
+     "subClassOf": []
+    },
+    "Enumeration": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/EnumerationAndChronology"
+     ]
+    },
+    "EnumerationAndChronology": {
+     "subClassOf": []
+    },
+    "Event": {
+     "subClassOf": []
+    },
+    "Extent": {
+     "subClassOf": []
+    },
+    "Family": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Agent"
+     ]
+    },
+    "FileSize": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "FileType": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "Fingerprint": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "FontSize": {
+     "subClassOf": []
+    },
+    "Frequency": {
+     "subClassOf": []
+    },
+    "Generation": {
+     "subClassOf": []
+    },
+    "GenerationProcess": {
+     "subClassOf": []
+    },
+    "GenreForm": {
+     "subClassOf": []
+    },
+    "GeographicCoverage": {
+     "subClassOf": []
+    },
+    "GrooveCharacteristic": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "Gtin14Number": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Hdl": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Hub": {
+     "subClassOf": []
+    },
+    "Identifier": {
+     "subClassOf": []
+    },
+    "Illustration": {
+     "subClassOf": []
+    },
+    "ImmediateAcquisition": {
+     "subClassOf": []
+    },
+    "Instance": {
+     "subClassOf": []
+    },
+    "Integrating": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "IntendedAudience": {
+     "subClassOf": []
+    },
+    "Isan": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Isbn": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Ismn": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Isni": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Iso": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Isrc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Issn": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "IssnL": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Issuance": {
+     "subClassOf": []
+    },
+    "Istc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Iswc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Item": {
+     "subClassOf": []
+    },
+    "Jurisdiction": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Agent"
+     ]
+    },
+    "KeyMode": {
+     "subClassOf": []
+    },
+    "KeyTitle": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/VariantTitle"
+     ]
+    },
+    "Kit": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/MixedMaterial"
+     ]
+    },
+    "Language": {
+     "subClassOf": []
+    },
+    "Layout": {
+     "subClassOf": []
+    },
+    "LcOverseasAcq": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Lccn": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Local": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Manufacture": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ProvisionActivity"
+     ]
+    },
+    "Manuscript": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "Material": {
+     "subClassOf": []
+    },
+    "MatrixNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Media": {
+     "subClassOf": []
+    },
+    "MediumComponent": {
+     "subClassOf": []
+    },
+    "MediumComponentQualifier": {
+     "subClassOf": []
+    },
+    "MediumOfPerformance": {
+     "subClassOf": []
+    },
+    "Meeting": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Agent"
+     ]
+    },
+    "Microform": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Instance"
+     ]
+    },
+    "MixedMaterial": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "Mode": {
+     "subClassOf": []
+    },
+    "Modification": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ProvisionActivity"
+     ]
+    },
+    "Monograph": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "Mount": {
+     "subClassOf": []
+    },
+    "MovementNotation": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Notation"
+     ]
+    },
+    "MovingImage": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "Multimedia": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "MusicAudio": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Audio"
+     ]
+    },
+    "MusicDistributorNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "MusicEnsemble": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Ensemble"
+     ]
+    },
+    "MusicFormat": {
+     "subClassOf": []
+    },
+    "MusicInstrument": {
+     "subClassOf": []
+    },
+    "MusicMedium": {
+     "subClassOf": []
+    },
+    "MusicNotation": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Notation"
+     ]
+    },
+    "MusicPlate": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "MusicPublisherNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "MusicVoice": {
+     "subClassOf": []
+    },
+    "Nbn": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "NonMusicAudio": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Audio"
+     ]
+    },
+    "NotatedMovement": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "NotatedMusic": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "Notation": {
+     "subClassOf": []
+    },
+    "Note": {
+     "subClassOf": []
+    },
+    "Object": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "ObjectCount": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "OclcNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "OpusNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Organization": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Agent"
+     ]
+    },
+    "ParallelTitle": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/VariantTitle"
+     ]
+    },
+    "Person": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Agent",
+      "http://xmlns.com/foaf/0.1/Person"
+     ]
+    },
+    "Place": {
+     "subClassOf": []
+    },
+    "PlaybackChannels": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "PlaybackCharacteristic": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "PlayingSpeed": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "Polarity": {
+     "subClassOf": []
+    },
+    "PostalRegistration": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "PresentationFormat": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ProjectionCharacteristic"
+     ]
+    },
+    "PrimaryContribution": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Contribution"
+     ]
+    },
+    "Print": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Instance"
+     ]
+    },
+    "Production": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ProvisionActivity"
+     ]
+    },
+    "ProductionMethod": {
+     "subClassOf": []
+    },
+    "Projection": {
+     "subClassOf": []
+    },
+    "ProjectionCharacteristic": {
+     "subClassOf": []
+    },
+    "ProjectionSpeed": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ProjectionCharacteristic"
+     ]
+    },
+    "ProvisionActivity": {
+     "subClassOf": []
+    },
+    "PubFrequency": {
+     "subClassOf": []
+    },
+    "Publication": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ProvisionActivity"
+     ]
+    },
+    "PublisherNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "RecordingMedium": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "RecordingMethod": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "ReductionRatio": {
+     "subClassOf": []
+    },
+    "RegionalEncoding": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "Relation": {
+     "subClassOf": []
+    },
+    "Relationship": {
+     "subClassOf": []
+    },
+    "Relief": {
+     "subClassOf": []
+    },
+    "ReportNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Resolution": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "RetentionPolicy": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/UsageAndAccessPolicy"
+     ]
+    },
+    "Review": {
+     "subClassOf": []
+    },
+    "Role": {
+     "subClassOf": []
+    },
+    "Scale": {
+     "subClassOf": []
+    },
+    "Script": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Notation"
+     ]
+    },
+    "Serial": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "SerialNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Series": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "ShelfMark": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "ShelfMarkDdc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ShelfMark"
+     ]
+    },
+    "ShelfMarkLcc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ShelfMark"
+     ]
+    },
+    "ShelfMarkNlm": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ShelfMark"
+     ]
+    },
+    "ShelfMarkUdc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/ShelfMark"
+     ]
+    },
+    "Sici": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "SoundCharacteristic": {
+     "subClassOf": []
+    },
+    "SoundContent": {
+     "subClassOf": []
+    },
+    "Source": {
+     "subClassOf": []
+    },
+    "Status": {
+     "subClassOf": []
+    },
+    "StillImage": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "StockNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Strn": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "StudyNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Sublocation": {
+     "subClassOf": []
+    },
+    "Summary": {
+     "subClassOf": []
+    },
+    "SupplementaryContent": {
+     "subClassOf": []
+    },
+    "SystemRequirement": {
+     "subClassOf": []
+    },
+    "TableOfContents": {
+     "subClassOf": []
+    },
+    "Tactile": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Instance"
+     ]
+    },
+    "TactileNotation": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Notation"
+     ]
+    },
+    "TapeConfig": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "Tempo": {
+     "subClassOf": []
+    },
+    "Temporal": {
+     "subClassOf": []
+    },
+    "Text": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Work"
+     ]
+    },
+    "ThematicCatalogNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Title": {
+     "subClassOf": []
+    },
+    "Topic": {
+     "subClassOf": []
+    },
+    "TrackConfig": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "TransliteratedTitle": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/VariantTitle"
+     ]
+    },
+    "Unit": {
+     "subClassOf": []
+    },
+    "Upc": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Urn": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "UsageAndAccessPolicy": {
+     "subClassOf": []
+    },
+    "UsePolicy": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/UsageAndAccessPolicy"
+     ]
+    },
+    "VariantTitle": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Title"
+     ]
+    },
+    "VideoCharacteristic": {
+     "subClassOf": []
+    },
+    "VideoFormat": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/VideoCharacteristic"
+     ]
+    },
+    "VideoRecordingNumber": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "VideogamePlatformId": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Identifier"
+     ]
+    },
+    "Work": {
+     "subClassOf": []
+    }
+   },
+   "disjoint": [],
+   "disjoint_properties": [],
+   "file": {
+    "bytes": 228032,
+    "sha256": "bac76ca817071521f8ef6e49a71cc2044d4ff4b019e7b7fefa1f5847ec6c69ca",
+    "triples": 2735
+   },
+   "namespace": "http://id.loc.gov/ontologies/bibframe/",
+   "other": {},
+   "properties": {
+    "absorbed": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/precededBy"
+     ]
+    },
+    "absorbedBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/succeededBy"
+     ]
+    },
+    "accompaniedBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "accompanies": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "acquisitionSource": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "acquisitionTerms": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "adminMetadata": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "adminMetadataFor": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "agent": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "agentOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "appliedMaterial": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/material"
+     ]
+    },
+    "appliedMaterialOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/materialOf"
+     ]
+    },
+    "arrangement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "arrangementOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "ascensionAndDeclination": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Cartographic"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "aspectRatio": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AspectRatio"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "assigner": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Agent"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "associatedResource": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Relation"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "awards": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "baseMaterial": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/material"
+     ]
+    },
+    "baseMaterialOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/materialOf"
+     ]
+    },
+    "binding": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "bookFormat": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/BookFormat"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "capture": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Capture"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "carrier": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "cartographicAttributes": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Cartographic"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "changeDate": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/date"
+     ]
+    },
+    "classification": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Classification"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "classificationPortion": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Classification"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "code": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "collectionArrangement": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/CollectionArrangement"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "collectionArrangementOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/CollectionArrangement"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "collectionOrganization": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/CollectionArrangement"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "colorContent": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/ColorContent"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "content": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "contentAccessibility": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/ContentAccessibility"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "continuedBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/succeededBy"
+     ]
+    },
+    "continuedInPartBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/succeededBy"
+     ]
+    },
+    "continues": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/precededBy"
+     ]
+    },
+    "continuesInPart": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/precededBy"
+     ]
+    },
+    "contribution": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Contribution"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "contributionOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Contribution"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "coordinates": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Cartographic"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "copyrightDate": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/date"
+     ]
+    },
+    "copyrightRegistration": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/CopyrightRegistration"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "count": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "coverArt": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/CoverArt"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "creationDate": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/date"
+     ]
+    },
+    "credits": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "custodialHistory": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "dataSource": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "date": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "degree": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Dissertation"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "derivativeOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "derivedFrom": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "descriptionAuthentication": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/DescriptionAuthentication"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "descriptionConventions": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/DescriptionConventions"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "descriptionLanguage": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Language"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "descriptionLevel": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/DescriptionLevel"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "descriptionModifier": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "digitalCharacteristic": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "dimensions": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "dissertation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Dissertation"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "distributionStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "dramaticRole": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Contribution"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/DramaticRole"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "duration": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "edition": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Classification"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "editionEnumeration": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "editionStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "electronicLocator": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "emulsion": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Emulsion"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "ensemble": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Ensemble"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "ensembleSize": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/EnsembleSize"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "ensembleType": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Ensemble"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "enumerationAndChronology": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/EnumerationAndChronology"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "equinox": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Cartographic"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "eventContent": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Event"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "eventContentOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Event"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "exclusionGRing": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Cartographic"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "expressionOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "extent": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Extent"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "findingAid": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/accompaniedBy"
+     ]
+    },
+    "findingAidOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/accompanies"
+     ]
+    },
+    "firstIssue": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "fontSize": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/FontSize"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "frequency": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Frequency"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "generation": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Generation"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "generationDate": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/date"
+     ]
+    },
+    "generationProcess": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/GenerationProcess"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "genreForm": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "geographicCoverage": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "grantingInstitution": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Dissertation"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hasDerivative": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "hasEquivalent": {
+     "domain": [],
+     "kind": [
+      "SymmetricProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "hasExpression": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "hasInstance": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "hasItem": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Item"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "hasPart": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "hasReproduction": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/hasEquivalent"
+     ]
+    },
+    "hasSeries": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/partOf"
+     ]
+    },
+    "hasSubseries": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/partOf"
+     ]
+    },
+    "heldBy": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Item"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "hierarchicalLevel": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/CollectionArrangement"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "historyOfWork": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "identifiedBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Identifier"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "identifies": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Identifier"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "illustrativeContent": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Illustration"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "immediateAcquisition": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/ImmediateAcquisition"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "index": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/accompaniedBy"
+     ]
+    },
+    "indexOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/accompanies"
+     ]
+    },
+    "instanceOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "instrument": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MusicInstrument"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "instrumentalType": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MusicInstrument"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "intendedAudience": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "issuance": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Issuance"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "issuedWith": {
+     "domain": [],
+     "kind": [
+      "SymmetricProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/accompanies"
+     ]
+    },
+    "itemOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Item"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "itemPortion": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Classification"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "keyMode": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/KeyMode"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "language": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "lastIssue": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "layout": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Layout"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "legalDate": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/date"
+     ]
+    },
+    "mainTitle": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "manufactureStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "material": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "materialOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "media": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "mediumComponent": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MediumComponent"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "mediumComponentQualifier": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MediumComponent"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MediumComponentQualifer"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "mediumOfPerformance": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MediumOfPerformance"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "mergedToForm": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/succeededBy"
+     ]
+    },
+    "mergerOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/precededBy"
+     ]
+    },
+    "mode": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Mode"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "mount": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "musicFormat": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MusicFormat"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "musicKey": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "musicMedium": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MusicMedium"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "musicOpusNumber": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "musicSerialNumber": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "musicThematicNumber": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "natureOfContent": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "notation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Notation"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "note": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Note"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "noteFor": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Note"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "noteType": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Note"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "numberOfHands": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MediumComponent"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "originDate": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/date"
+     ]
+    },
+    "originPlace": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/place"
+     ]
+    },
+    "originalVersion": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/derivativeOf"
+     ]
+    },
+    "originalVersionOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/hasDerivative"
+     ]
+    },
+    "otherEdition": {
+     "domain": [],
+     "kind": [
+      "SymmetricProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "otherPhysicalFormat": {
+     "domain": [],
+     "kind": [
+      "SymmetricProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/hasEquivalent"
+     ]
+    },
+    "outerGRing": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Cartographic"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "part": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "partName": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "partNumber": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "partOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "pattern": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/CollectionArrangement"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "phonogramDate": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/date"
+     ]
+    },
+    "physicalLocation": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Item"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "place": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "polarity": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Polarity"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "precededBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "preferredCitation": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "productionMethod": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/ProductionMethod"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "productionStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "projection": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Cartographic"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Projection"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "projectionCharacteristic": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/ProjectionCharacteristic"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "provisionActivity": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/ProvisionActivity"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "provisionActivityStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "pubFrequency": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/PubFrequency"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "publicationStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "qualifier": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "reductionRatio": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/ReductionRatio"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "referencedBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "references": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "relatedTo": {
+     "domain": [],
+     "kind": [
+      "SymmetricProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "relation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Relation"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "relationship": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Relation"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Relationship"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "relief": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Relief"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "replacedBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/succeededBy"
+     ]
+    },
+    "replacementOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/precededBy"
+     ]
+    },
+    "reproductionOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/hasEquivalent"
+     ]
+    },
+    "responsibilityStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "review": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Review"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "role": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Contribution"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Role"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "scale": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Scale"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "schedulePart": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Classification"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "separatedFrom": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/precededBy"
+     ]
+    },
+    "seriesEnumeration": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "seriesOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/hasPart"
+     ]
+    },
+    "seriesStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "shelfMark": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Item"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/ShelfMark"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "soundCharacteristic": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "soundContent": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/SoundContent"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "source": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Source"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "spanEnd": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Classification"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "splitInto": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/succeededBy"
+     ]
+    },
+    "status": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Status"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "subject": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "subjectOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "sublocation": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Item"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Sublocation"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "subseriesEnumeration": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "subseriesOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/hasPart"
+     ]
+    },
+    "subseriesStatement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "subtitle": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "succeededBy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/relatedTo"
+     ]
+    },
+    "summary": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Summary"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "supplement": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/accompaniedBy"
+     ]
+    },
+    "supplementTo": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/accompanies"
+     ]
+    },
+    "supplementaryContent": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/SupplementaryContent"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "systemRequirement": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/SystemRequirement"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "table": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Classification"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "tableOfContents": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/TableOfContents"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "tableSeq": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Classification"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "tempo": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Tempo"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "temporalCoverage": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "title": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "titleOf": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Title"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "translation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/hasDerivative"
+     ]
+    },
+    "translationOf": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/derivativeOf"
+     ]
+    },
+    "unit": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Unit"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "usageAndAccessPolicy": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/UsageAndAccessPolicy"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "usesMediumOfPerformance": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MediumOfPerformance"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "validDate": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/date"
+     ]
+    },
+    "variantType": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/VariantTitle"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "version": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "videoCharacteristic": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Instance"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/VideoCharacteristic"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "voice": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Work"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MusicVoice"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "voiceType": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/MusicVoice"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    }
+   },
+   "source": "https://id.loc.gov/ontologies/bibframe.rdf",
+   "version": [
+    "3.0.1"
+   ]
+  },
+  "bflc": {
+   "class_expressions_not_read": [],
+   "classes": {
+    "AppliesTo": {
+     "subClassOf": []
+    },
+    "CreatorCharacteristic": {
+     "subClassOf": []
+    },
+    "DemographicGroup": {
+     "subClassOf": []
+    },
+    "Deprecated": {
+     "subClassOf": []
+    },
+    "EncodingLevel": {
+     "subClassOf": []
+    },
+    "GovernmentPubType": {
+     "subClassOf": []
+    },
+    "GrooveCutting": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SoundCharacteristic"
+     ]
+    },
+    "ImageBitDepth": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/DigitalCharacteristic"
+     ]
+    },
+    "MachineModel": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SystemRequirement"
+     ]
+    },
+    "MetadataLicensor": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Agent"
+     ]
+    },
+    "MovingImageTechnique": {
+     "subClassOf": []
+    },
+    "OperatingSystem": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SystemRequirement"
+     ]
+    },
+    "PrimaryContribution": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Contribution"
+     ]
+    },
+    "ProgrammingLanguage": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/SystemRequirement"
+     ]
+    },
+    "Relation": {
+     "subClassOf": []
+    },
+    "Relationship": {
+     "subClassOf": []
+    },
+    "SecondaryInstance": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/Instance"
+     ]
+    },
+    "SerialPubType": {
+     "subClassOf": []
+    },
+    "SeriesAnalysis": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bflc/SeriesTreatment"
+     ]
+    },
+    "SeriesClassification": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bflc/SeriesTreatment"
+     ]
+    },
+    "SeriesNumbering": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bflc/SeriesTreatment"
+     ]
+    },
+    "SeriesNumberingPeculiarities": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bflc/SeriesTreatment"
+     ]
+    },
+    "SeriesProvider": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bflc/SeriesTreatment"
+     ]
+    },
+    "SeriesSequentialDesignation": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bflc/SeriesTreatment"
+     ]
+    },
+    "SeriesTracing": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bflc/SeriesTreatment"
+     ]
+    },
+    "SeriesTreatment": {
+     "subClassOf": []
+    },
+    "TransliteratedTitle": {
+     "subClassOf": [
+      "http://id.loc.gov/ontologies/bibframe/VariantTitle"
+     ]
+    },
+    "Uncontrolled": {
+     "subClassOf": []
+    }
+   },
+   "disjoint": [],
+   "disjoint_properties": [],
+   "file": {
+    "bytes": 28135,
+    "sha256": "d396491738c56e645555e08a42827e995c3de3464b210ae6d87a5ff542cdf00e",
+    "triples": 336
+   },
+   "namespace": "http://id.loc.gov/ontologies/bflc/",
+   "other": {},
+   "properties": {
+    "aap": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "aap-normalized": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "applicableInstitution": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bibframe/Agent"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "appliesTo": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/AppliesTo"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "catalogerId": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bflc/bf:AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "citation": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "creatorCharacteristic": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/CreatorCharacteristic"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "demographicGroup": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/DemographicGroup"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "distributionStatement": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/provisionActivityStatement"
+     ]
+    },
+    "encodingLevel": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bflc/bf:AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/EncodingLevel"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "governmentPubType": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/GovernmentPubType"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "indexedIn": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "manufactureStatement": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/provisionActivityStatement"
+     ]
+    },
+    "marcKey": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "metadataLicensor": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bflc/bf:AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/MetadataLicensor"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "movingImageTechnique": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/MovingImageTechnique"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "nonSortNum": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "procInfo": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bflc/bf:AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "productionStatement": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/provisionActivityStatement"
+     ]
+    },
+    "profile": {
+     "domain": [
+      [
+       "http://id.loc.gov/ontologies/bflc/bf:AdminMetadata"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "projectedProvisionDate": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "publicationStatement": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://id.loc.gov/ontologies/bibframe/provisionActivityStatement"
+     ]
+    },
+    "relation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/Relation"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "relationship": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/Relationship"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "serialPubType": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/SerialPubType"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "seriesTreatment": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://id.loc.gov/ontologies/bflc/SeriesTreatment"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "simpleAgent": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "simpleDate": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "simplePlace": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": []
+    }
+   },
+   "source": "https://id.loc.gov/ontologies/bflc.rdf",
+   "version": [
+    "3.0.0"
+   ]
+  },
+  "dcterms": {
+   "class_expressions_not_read": [],
+   "classes": {
+    "Agent": {
+     "subClassOf": []
+    },
+    "AgentClass": {
+     "subClassOf": [
+      "http://www.w3.org/2000/01/rdf-schema#Class"
+     ]
+    },
+    "BibliographicResource": {
+     "subClassOf": []
+    },
+    "FileFormat": {
+     "subClassOf": [
+      "http://purl.org/dc/terms/MediaType"
+     ]
+    },
+    "Frequency": {
+     "subClassOf": []
+    },
+    "Jurisdiction": {
+     "subClassOf": [
+      "http://purl.org/dc/terms/LocationPeriodOrJurisdiction"
+     ]
+    },
+    "LicenseDocument": {
+     "subClassOf": [
+      "http://purl.org/dc/terms/RightsStatement"
+     ]
+    },
+    "LinguisticSystem": {
+     "subClassOf": []
+    },
+    "Location": {
+     "subClassOf": [
+      "http://purl.org/dc/terms/LocationPeriodOrJurisdiction"
+     ]
+    },
+    "LocationPeriodOrJurisdiction": {
+     "subClassOf": []
+    },
+    "MediaType": {
+     "subClassOf": [
+      "http://purl.org/dc/terms/MediaTypeOrExtent"
+     ]
+    },
+    "MediaTypeOrExtent": {
+     "subClassOf": []
+    },
+    "MethodOfAccrual": {
+     "subClassOf": []
+    },
+    "MethodOfInstruction": {
+     "subClassOf": []
+    },
+    "PeriodOfTime": {
+     "subClassOf": [
+      "http://purl.org/dc/terms/LocationPeriodOrJurisdiction"
+     ]
+    },
+    "PhysicalMedium": {
+     "subClassOf": [
+      "http://purl.org/dc/terms/MediaType"
+     ]
+    },
+    "PhysicalResource": {
+     "subClassOf": []
+    },
+    "Policy": {
+     "subClassOf": []
+    },
+    "ProvenanceStatement": {
+     "subClassOf": []
+    },
+    "RightsStatement": {
+     "subClassOf": []
+    },
+    "SizeOrDuration": {
+     "subClassOf": [
+      "http://purl.org/dc/terms/MediaTypeOrExtent"
+     ]
+    },
+    "Standard": {
+     "subClassOf": []
+    }
+   },
+   "disjoint": [],
+   "disjoint_properties": [],
+   "file": {
+    "bytes": 47834,
+    "sha256": "13df401072dd7015bf9d75162f3e41c8138075304b7b9cc1aa1e9c16db976797",
+    "triples": 700
+   },
+   "namespace": "http://purl.org/dc/terms/",
+   "other": {
+    "Box": [
+     "Datatype"
+    ],
+    "DCMIType": [
+     "VocabularyEncodingScheme"
+    ],
+    "DDC": [
+     "VocabularyEncodingScheme"
+    ],
+    "IMT": [
+     "VocabularyEncodingScheme"
+    ],
+    "ISO3166": [
+     "Datatype"
+    ],
+    "ISO639-2": [
+     "Datatype"
+    ],
+    "ISO639-3": [
+     "Datatype"
+    ],
+    "LCC": [
+     "VocabularyEncodingScheme"
+    ],
+    "LCSH": [
+     "VocabularyEncodingScheme"
+    ],
+    "MESH": [
+     "VocabularyEncodingScheme"
+    ],
+    "NLM": [
+     "VocabularyEncodingScheme"
+    ],
+    "Period": [
+     "Datatype"
+    ],
+    "Point": [
+     "Datatype"
+    ],
+    "RFC1766": [
+     "Datatype"
+    ],
+    "RFC3066": [
+     "Datatype"
+    ],
+    "RFC4646": [
+     "Datatype"
+    ],
+    "RFC5646": [
+     "Datatype"
+    ],
+    "TGN": [
+     "VocabularyEncodingScheme"
+    ],
+    "UDC": [
+     "VocabularyEncodingScheme"
+    ],
+    "URI": [
+     "Datatype"
+    ],
+    "W3CDTF": [
+     "Datatype"
+    ]
+   },
+   "properties": {
+    "abstract": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/description",
+      "http://purl.org/dc/terms/description"
+     ]
+    },
+    "accessRights": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/rights",
+      "http://purl.org/dc/terms/rights"
+     ]
+    },
+    "accrualMethod": {
+     "domain": [
+      [
+       "http://purl.org/dc/dcmitype/Collection"
+      ]
+     ],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "accrualPeriodicity": {
+     "domain": [
+      [
+       "http://purl.org/dc/dcmitype/Collection"
+      ]
+     ],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "accrualPolicy": {
+     "domain": [
+      [
+       "http://purl.org/dc/dcmitype/Collection"
+      ]
+     ],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "alternative": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/title",
+      "http://purl.org/dc/terms/title"
+     ]
+    },
+    "audience": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "available": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date",
+      "http://purl.org/dc/terms/date"
+     ]
+    },
+    "bibliographicCitation": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/identifier",
+      "http://purl.org/dc/terms/identifier"
+     ]
+    },
+    "conformsTo": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "contributor": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/contributor"
+     ]
+    },
+    "coverage": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/coverage"
+     ]
+    },
+    "created": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date",
+      "http://purl.org/dc/terms/date"
+     ]
+    },
+    "creator": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/creator",
+      "http://purl.org/dc/terms/contributor"
+     ]
+    },
+    "date": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date"
+     ]
+    },
+    "dateAccepted": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date",
+      "http://purl.org/dc/terms/date"
+     ]
+    },
+    "dateCopyrighted": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date",
+      "http://purl.org/dc/terms/date"
+     ]
+    },
+    "dateSubmitted": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date",
+      "http://purl.org/dc/terms/date"
+     ]
+    },
+    "description": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/description"
+     ]
+    },
+    "educationLevel": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/terms/audience"
+     ]
+    },
+    "extent": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/format",
+      "http://purl.org/dc/terms/format"
+     ]
+    },
+    "format": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/format"
+     ]
+    },
+    "hasFormat": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "hasPart": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "hasVersion": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "identifier": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/identifier"
+     ]
+    },
+    "instructionalMethod": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "isFormatOf": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "isPartOf": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "isReferencedBy": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "isReplacedBy": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "isRequiredBy": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "isVersionOf": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "issued": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date",
+      "http://purl.org/dc/terms/date"
+     ]
+    },
+    "language": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/language"
+     ]
+    },
+    "license": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/rights",
+      "http://purl.org/dc/terms/rights"
+     ]
+    },
+    "mediator": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/terms/audience"
+     ]
+    },
+    "medium": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/format",
+      "http://purl.org/dc/terms/format"
+     ]
+    },
+    "modified": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date",
+      "http://purl.org/dc/terms/date"
+     ]
+    },
+    "provenance": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "publisher": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/publisher"
+     ]
+    },
+    "references": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "relation": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation"
+     ]
+    },
+    "replaces": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "requires": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/relation",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "rights": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/rights"
+     ]
+    },
+    "rightsHolder": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "source": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/source",
+      "http://purl.org/dc/terms/relation"
+     ]
+    },
+    "spatial": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/coverage",
+      "http://purl.org/dc/terms/coverage"
+     ]
+    },
+    "subject": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/subject"
+     ]
+    },
+    "tableOfContents": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/description",
+      "http://purl.org/dc/terms/description"
+     ]
+    },
+    "temporal": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/coverage",
+      "http://purl.org/dc/terms/coverage"
+     ]
+    },
+    "title": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/title"
+     ]
+    },
+    "type": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/type"
+     ]
+    },
+    "valid": {
+     "domain": [],
+     "kind": [
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://purl.org/dc/elements/1.1/date",
+      "http://purl.org/dc/terms/date"
+     ]
+    }
+   },
+   "source": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl",
+   "version": null
+  },
+  "prov": {
+   "class_expressions_not_read": [],
+   "classes": {
+    "Activity": {
+     "subClassOf": []
+    },
+    "ActivityInfluence": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Influence"
+     ]
+    },
+    "Agent": {
+     "subClassOf": []
+    },
+    "AgentInfluence": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Influence"
+     ]
+    },
+    "Association": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#AgentInfluence"
+     ]
+    },
+    "Attribution": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#AgentInfluence"
+     ]
+    },
+    "Bundle": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Entity"
+     ]
+    },
+    "Collection": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Entity"
+     ]
+    },
+    "Communication": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#ActivityInfluence"
+     ]
+    },
+    "Delegation": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#AgentInfluence"
+     ]
+    },
+    "Derivation": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#EntityInfluence"
+     ]
+    },
+    "EmptyCollection": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Collection"
+     ]
+    },
+    "End": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#EntityInfluence",
+      "http://www.w3.org/ns/prov#InstantaneousEvent"
+     ]
+    },
+    "Entity": {
+     "subClassOf": []
+    },
+    "EntityInfluence": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Influence"
+     ]
+    },
+    "Generation": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#ActivityInfluence",
+      "http://www.w3.org/ns/prov#InstantaneousEvent"
+     ]
+    },
+    "Influence": {
+     "subClassOf": []
+    },
+    "InstantaneousEvent": {
+     "subClassOf": []
+    },
+    "Invalidation": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#ActivityInfluence",
+      "http://www.w3.org/ns/prov#InstantaneousEvent"
+     ]
+    },
+    "Location": {
+     "subClassOf": []
+    },
+    "Organization": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Agent"
+     ]
+    },
+    "Person": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Agent"
+     ]
+    },
+    "Plan": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Entity"
+     ]
+    },
+    "PrimarySource": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Derivation"
+     ]
+    },
+    "Quotation": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Derivation"
+     ]
+    },
+    "Revision": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Derivation"
+     ]
+    },
+    "Role": {
+     "subClassOf": []
+    },
+    "SoftwareAgent": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#Agent"
+     ]
+    },
+    "Start": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#EntityInfluence",
+      "http://www.w3.org/ns/prov#InstantaneousEvent"
+     ]
+    },
+    "Usage": {
+     "subClassOf": [
+      "http://www.w3.org/ns/prov#EntityInfluence",
+      "http://www.w3.org/ns/prov#InstantaneousEvent"
+     ]
+    }
+   },
+   "disjoint": [
+    [
+     "http://www.w3.org/ns/prov#Activity",
+     "http://www.w3.org/ns/prov#Entity"
+    ],
+    [
+     "http://www.w3.org/ns/prov#ActivityInfluence",
+     "http://www.w3.org/ns/prov#EntityInfluence"
+    ],
+    [
+     "http://www.w3.org/ns/prov#Agent",
+     "http://www.w3.org/ns/prov#InstantaneousEvent"
+    ],
+    [
+     "http://www.w3.org/ns/prov#Entity",
+     "http://www.w3.org/ns/prov#InstantaneousEvent"
+    ]
+   ],
+   "disjoint_properties": [],
+   "file": {
+    "bytes": 68795,
+    "sha256": "7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96",
+    "triples": 1146
+   },
+   "namespace": "http://www.w3.org/ns/prov#",
+   "other": {},
+   "properties": {
+    "actedOnBehalfOf": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Agent"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Agent"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "activity": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#ActivityInfluence"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#influencer"
+     ]
+    },
+    "agent": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#AgentInfluence"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Agent"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#influencer"
+     ]
+    },
+    "alternateOf": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "aq": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+     ]
+    },
+    "atLocation": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity",
+       "http://www.w3.org/ns/prov#Agent",
+       "http://www.w3.org/ns/prov#Entity",
+       "http://www.w3.org/ns/prov#InstantaneousEvent"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Location"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "atTime": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#InstantaneousEvent"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2001/XMLSchema#dateTime"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "category": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "component": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "constraints": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+     ]
+    },
+    "definition": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "dm": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+     ]
+    },
+    "editorialNote": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "editorsDefinition": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#definition"
+     ]
+    },
+    "endedAtTime": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2001/XMLSchema#dateTime"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "entity": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#EntityInfluence"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#influencer"
+     ]
+    },
+    "generated": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#influenced"
+     ]
+    },
+    "generatedAtTime": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2001/XMLSchema#dateTime"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hadActivity": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Delegation",
+       "http://www.w3.org/ns/prov#Derivation",
+       "http://www.w3.org/ns/prov#End",
+       "http://www.w3.org/ns/prov#Start"
+      ],
+      [
+       "http://www.w3.org/ns/prov#Influence"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hadGeneration": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Derivation"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Generation"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hadMember": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Collection"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "hadPlan": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Association"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Plan"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hadPrimarySource": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasDerivedFrom"
+     ]
+    },
+    "hadRole": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Association",
+       "http://www.w3.org/ns/prov#InstantaneousEvent"
+      ],
+      [
+       "http://www.w3.org/ns/prov#Influence"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Role"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hadUsage": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Derivation"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Usage"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "influenced": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "influencer": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Influence"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2002/07/owl#Thing"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "invalidated": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#influenced"
+     ]
+    },
+    "invalidatedAtTime": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2001/XMLSchema#dateTime"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "inverse": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "n": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+     ]
+    },
+    "order": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "qualifiedAssociation": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Association"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedAttribution": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Attribution"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedCommunication": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Communication"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedDelegation": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Agent"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Delegation"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedDerivation": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Derivation"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedEnd": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#End"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedForm": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+     ]
+    },
+    "qualifiedGeneration": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Generation"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedInfluence": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity",
+       "http://www.w3.org/ns/prov#Agent",
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Influence"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "qualifiedInvalidation": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Invalidation"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedPrimarySource": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#PrimarySource"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedQuotation": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Quotation"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedRevision": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Revision"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedStart": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Start"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "qualifiedUsage": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Usage"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#qualifiedInfluence"
+     ]
+    },
+    "sharesDefinitionWith": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+     ]
+    },
+    "specializationOf": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "AnnotationProperty",
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#alternateOf"
+     ]
+    },
+    "startedAtTime": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2001/XMLSchema#dateTime"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "todo": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "unqualifiedForm": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso"
+     ]
+    },
+    "used": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "value": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "DatatypeProperty"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "wasAssociatedWith": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Agent"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "wasAttributedTo": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Agent"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "wasDerivedFrom": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "wasEndedBy": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "wasGeneratedBy": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "wasInfluencedBy": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity",
+       "http://www.w3.org/ns/prov#Agent",
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Activity",
+       "http://www.w3.org/ns/prov#Agent",
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "wasInformedBy": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "wasInvalidatedBy": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    },
+    "wasQuotedFrom": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasDerivedFrom"
+     ]
+    },
+    "wasRevisionOf": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "kind": [
+      "AnnotationProperty",
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasDerivedFrom"
+     ]
+    },
+    "wasStartedBy": {
+     "domain": [
+      [
+       "http://www.w3.org/ns/prov#Activity"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/ns/prov#Entity"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/ns/prov#wasInfluencedBy"
+     ]
+    }
+   },
+   "source": "https://www.w3.org/ns/prov-o.ttl",
+   "version": [
+    "Recommendation version 2013-04-30"
+   ]
+  },
+  "skos": {
+   "class_expressions_not_read": [],
+   "classes": {
+    "Collection": {
+     "subClassOf": []
+    },
+    "Concept": {
+     "subClassOf": []
+    },
+    "ConceptScheme": {
+     "subClassOf": []
+    },
+    "OrderedCollection": {
+     "subClassOf": [
+      "http://www.w3.org/2004/02/skos/core#Collection"
+     ]
+    }
+   },
+   "disjoint": [
+    [
+     "http://www.w3.org/2004/02/skos/core#Collection",
+     "http://www.w3.org/2004/02/skos/core#Concept"
+    ],
+    [
+     "http://www.w3.org/2004/02/skos/core#Collection",
+     "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+    ],
+    [
+     "http://www.w3.org/2004/02/skos/core#Concept",
+     "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+    ]
+   ],
+   "disjoint_properties": [],
+   "file": {
+    "bytes": 28966,
+    "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+    "triples": 252
+   },
+   "namespace": "http://www.w3.org/2004/02/skos/core#",
+   "other": {},
+   "properties": {
+    "altLabel": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#label"
+     ]
+    },
+    "broadMatch": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#broader",
+      "http://www.w3.org/2004/02/skos/core#mappingRelation"
+     ]
+    },
+    "broader": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#broaderTransitive"
+     ]
+    },
+    "broaderTransitive": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property",
+      "TransitiveProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#semanticRelation"
+     ]
+    },
+    "changeNote": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#note"
+     ]
+    },
+    "closeMatch": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property",
+      "SymmetricProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#mappingRelation"
+     ]
+    },
+    "definition": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#note"
+     ]
+    },
+    "editorialNote": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#note"
+     ]
+    },
+    "exactMatch": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property",
+      "SymmetricProperty",
+      "TransitiveProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#closeMatch"
+     ]
+    },
+    "example": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#note"
+     ]
+    },
+    "hasTopConcept": {
+     "domain": [
+      [
+       "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "hiddenLabel": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#label"
+     ]
+    },
+    "historyNote": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#note"
+     ]
+    },
+    "inScheme": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "mappingRelation": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#semanticRelation"
+     ]
+    },
+    "member": {
+     "domain": [
+      [
+       "http://www.w3.org/2004/02/skos/core#Collection"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2004/02/skos/core#Collection",
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "memberList": {
+     "domain": [
+      [
+       "http://www.w3.org/2004/02/skos/core#OrderedCollection"
+      ]
+     ],
+     "kind": [
+      "FunctionalProperty",
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/1999/02/22-rdf-syntax-ns#List"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "narrowMatch": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#mappingRelation",
+      "http://www.w3.org/2004/02/skos/core#narrower"
+     ]
+    },
+    "narrower": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#narrowerTransitive"
+     ]
+    },
+    "narrowerTransitive": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property",
+      "TransitiveProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#semanticRelation"
+     ]
+    },
+    "notation": {
+     "domain": [],
+     "kind": [
+      "DatatypeProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "note": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": []
+    },
+    "prefLabel": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2000/01/rdf-schema#label"
+     ]
+    },
+    "related": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property",
+      "SymmetricProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#semanticRelation"
+     ]
+    },
+    "relatedMatch": {
+     "domain": [],
+     "kind": [
+      "ObjectProperty",
+      "Property",
+      "SymmetricProperty"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#mappingRelation",
+      "http://www.w3.org/2004/02/skos/core#related"
+     ]
+    },
+    "scopeNote": {
+     "domain": [],
+     "kind": [
+      "AnnotationProperty",
+      "Property"
+     ],
+     "range": [],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#note"
+     ]
+    },
+    "semanticRelation": {
+     "domain": [
+      [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     ],
+     "subPropertyOf": []
+    },
+    "topConceptOf": {
+     "domain": [
+      [
+       "http://www.w3.org/2004/02/skos/core#Concept"
+      ]
+     ],
+     "kind": [
+      "ObjectProperty",
+      "Property"
+     ],
+     "range": [
+      [
+       "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+      ]
+     ],
+     "subPropertyOf": [
+      "http://www.w3.org/2004/02/skos/core#inScheme"
+     ]
+    }
+   },
+   "source": "https://www.w3.org/2009/08/skos-reference/skos.rdf",
+   "version": null
+  }
+ }
+}
