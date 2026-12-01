@@ -202,6 +202,7 @@ whether the terms the statement is made in are the right ones. That check was th
 | 28 Nov 2026 | How far to go with reprints | Later printings of an entry now; text reprinted from elsewhere later |
 | 29 Nov 2026 | Nine questions on moving to ARM 1.0: how to say a signature, the person an inscription is to, a former owner, the type of a jacket and of a note; whether to keep two local note classes and adopt 1.0's bookplate and annotation; whether a script may edit `data.ttl`; whether to replace the dead RBMS addresses | The recommendation in each case: an autograph on the copy with its signer; dedicatee; an event per claim in the custodial history; RBMS terms; the concept; keep; adopt; yes, once; yes |
 | 29 Nov 2026 | Whether two copies are copies of an edition whose citation differs from the copy's note: *Amongst Nazis* (imprint) and *Mentored by a Madman* (a second printing of 2017) | Yes to both: H3 and G74a |
+| 1 Dec 2026 | Five questions on stating the terms for impression, issue, state and variant against an edition and a copy only: whether an impression is a group of copies or an event; whether an issue is an instance; whether a copy can be tied to an issue; what the terms are called together; what scope is claimed | Working answers, each open to being reopened: a group of copies; no, so a limitation series is no longer typed `bf:Instance`; yes, `wsbv:inIssue`; nothing, they are named by what they describe; modern books |
 
 ## The engineering loop around it
 

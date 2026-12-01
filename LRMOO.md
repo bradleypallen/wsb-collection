@@ -229,7 +229,9 @@ part of are left out.
   `wsbv:basis` and `wsbv:assignmentBasis` survive only as types.
 - **Between the edition and the copy it has an event, a second publication, and a type.** An
   impression is an event, which is a better account of a printing than a group of copies and is
-  an argument for changing this model. A reprint published as such is a new publication. An issue
+  an argument for changing this model. (The owner's working answer of 1 December 2026 keeps the
+  group in the vocabulary and the event in the mapping: `ONTOLOGY.md`, "What these terms attach
+  to".) A reprint published as such is a new publication. An issue
   is a new publication too, and the conversion shows what that costs: its copies exemplify it and
   not the edition, and the two are related only as a narrower and a broader product type. A
   state or a variant has no class. LRMoo's declarations deal with differences that arise by
@@ -261,6 +263,16 @@ part of are left out.
 - **One thing has no property in either:** the position of a quoted passage in its source. The
   W3C's Web Annotation model has one, with a quoted passage beside it, and this dataset could
   have used it in place of two local terms.
+- **The terms for what is within an edition are now stated against neither family.** Since
+  1 December 2026 the nineteen terms for an impression, an issue, a state and a variant, and for
+  a copy's place among them, are defined against an edition and a copy only. `ONTOLOGY.md`
+  ("What these terms attach to") gives one table for BIBFRAME with ARM and one for what this
+  conversion writes, and `tests/test_vocab.py` holds each row of the second to the converter. An
+  issue is no longer a `bf:Instance` in the published data. Here it is still a publication. That
+  mapping was accepted in the review of 30 November on two grounds, LRMoo's account of a
+  publication and the dataset's own typing of an issue as an instance; the second is gone, and
+  the mapping has not been reviewed since. The terms also ask that a copy of an issue stay a copy
+  of its edition, which this conversion does not keep for the 37 copies tied to a series.
 
 ## What this does not establish
 

@@ -23,7 +23,7 @@ A node keeps the address it has in the dataset. A copy's facts are split as CIDO
 address of an evidence node becomes the reading (an attribute assignment), and what was read (the mark,
 the housing, the document) is a new unnamed node. The converter follows the class the dataset gives a
 thing and does not judge it again: an impression becomes a production event, an issue or a limitation
-series (which the dataset already calls an instance) becomes a publication under its edition, and a
+series (which the dataset typed as an instance until 1 December 2026) becomes a publication under its edition, and a
 state or a variant, for which neither model has a class, becomes a type. Two of those are choices LRMoo
 forces and the dataset does not make: a "reprint" could as well be a new publication, and a copy of a
 series exemplifies the series and no longer its edition.

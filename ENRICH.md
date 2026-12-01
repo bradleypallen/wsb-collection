@@ -11,7 +11,7 @@ Generates two machine layers on top of `data.ttl`, and gives the bibliography in
 | `series.ttl` | Limitation series ("100 numbered copies signed by Burroughs") read from the notes of *Anything But Routine* 5.0, each an issue of its edition, and which copies in the collection belong to which. |
 | `impressions.ttl` | Impressions (printings), issues, states and variants that the notes of *Anything But Routine* 5.0 tell apart within an edition, each with the point that distinguishes it in the note's words, and which copies in the collection are of which. The class follows the word the note uses. |
 | `evidence.ttl` | Copy-level facts read from item notes: signatures, inscriptions, limitation, former owners, housing, condition, laid-in material, dealer descriptions. Each node quotes the passage it came from. |
-| `vocab.ttl` | Local terms used where BIBFRAME and ARM have none, with the gap each one fills. |
+| `vocab.ttl` | Local terms used where BIBFRAME and ARM have none. `ONTOLOGY.md` says what each was needed for. |
 | `shapes.ttl` | SHACL shapes the layers must satisfy. |
 
 Both layers can be deleted and rebuilt at any time.

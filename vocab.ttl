@@ -10,8 +10,91 @@
 
 <https://wsburroughs.link/vocab/> a owl:Ontology ;
     dcterms:title "wsburroughs.link local vocabulary" ;
-    rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl, series.ttl, impressions.ttl) where BIBFRAME and ARM 1.0 have no term. Each term records the gap it fills, so the list doubles as a set of findings about copy-level description." .
+    rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl, series.ttl, impressions.ttl); one, wsbv:inIssue, is declared and not yet used. The file has two parts. The first holds the terms for an impression, an issue, a state and a variant of an edition, and for a copy's place among them: they are defined against an edition and a copy of it, and name nothing of the ontology that carries them. The second holds the other local terms, added where BIBFRAME and ARM 1.0 have no term; a few of those record the gap as a note, and ONTOLOGY.md says what each was needed for." .
 
+# ==== Part 1. Impression, issue, state and variant, and a copy's place among them ==============
+# What a bibliography tells apart within an edition. These nineteen terms are defined against an
+# edition and a copy of it, and name no class or property of BIBFRAME, ARM, LRMoo or CIDOC CRM.
+# Three are said on a statement of limitation about a copy and one on the record of a tie; what
+# those are, like the edition and the copy, is for whatever carries the terms to say. The terms
+# ask one thing of it: that a copy of an impression, an issue, a state or a variant is still a
+# copy of the edition. ONTOLOGY.md ("What these terms attach to") says what plays each part in
+# BIBFRAME with ARM, which is how the data is published, and in LRMoo with CIDOC CRM, which is how
+# publish/lrmoo.py converts it. tests/test_vocab.py holds this part of the file, and those tables,
+# to the data. Nothing in this part may name what carries it: a note on what BIBFRAME or ARM
+# lacks goes in that table.
+# Each class says what the source cited calls the thing. It is not this dataset's judgement of
+# what the thing is: where the bibliography holds a word at arm's length, the thing is a variant.
+wsbv:Impression a owl:Class ;
+    rdfs:label "Impression (printing)" ; skos:altLabel "Printing" ;
+    rdfs:comment "All the copies of an edition printed at one time. The bibliography and the collector's notes call it a printing." ;
+    skos:scopeNote "The term is the bibliographer's: John Carter and Nicolas Barker, ABC for Book Collectors, 8th ed. (2004), s.v. 'Edition and impression', p. 87; the glossary of Descriptive Cataloging of Rare Materials (RDA Edition) gives 'printing' as its synonym. A 'reprint' named in a note is recorded as an impression of the entry it stands under. Carter and Barker (s.v. 'Reprint', p. 190) say the word is used loosely of a new edition as well as a new impression, and the notes do not say which." .
+wsbv:Issue a owl:Class ;
+    rdfs:label "Issue" ;
+    rdfs:comment "A group of published copies of an impression that the publisher planned as a publishing unit of its own, and marked so that it can be told from the other copies: a different binding, paper, title page, price or limitation." ;
+    skos:scopeNote "The definition follows G. Thomas Tanselle, 'The Bibliographical Concepts of Issue and State', Papers of the Bibliographical Society of America 69 (1975): 17-66, as given in John Carter and Nicolas Barker, ABC for Book Collectors, 8th ed. (2004), s.v. 'Issues and states', pp. 133-135, and in the glossary of Descriptive Cataloging of Rare Materials (RDA Edition). A reissue named in a note is recorded as an issue. An issue is not said here to be an edition in its own right: a copy of an issue stays a copy of the edition the issue is of. No covering term for impressions, issues, states and variants together is defined." .
+wsbv:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:comment "A copy or copies of a printed sheet, or of a publisher's casing, that differ from other copies of the same impression or issue in a way the publisher does not present as a publishing effort of its own: a corrected page, a changed price on the cover." ;
+    skos:scopeNote "The definition follows Tanselle (1975) as given in Carter and Barker, pp. 134-135. Strictly a state is of the part of the book affected, not of the book (Carter and Barker, p. 134); wsbv:point says which part." .
+wsbv:Variant a owl:Class ;
+    rdfs:label "Variant" ;
+    rdfs:comment "A copy or copies of an edition or impression that differ from others in text, title page, illustrations, paper or binding, where which came first, or what the difference amounts to, is not settled." ;
+    skos:scopeNote "Carter and Barker, s.v. 'Variant', p. 227, who recommend the word wherever the standing of a difference is in doubt. Used where the bibliography says 'variant' or 'variation', and where it holds 'issue' or 'state' at arm's length: in quotation marks of its own, or with 'so-called'." .
+wsbv:LimitationSeries a owl:Class ; rdfs:subClassOf wsbv:Issue ;
+    rdfs:label "Limitation series" ;
+    rdfs:comment "The copies of an edition that carry a number or a letter: '100 numbered copies signed by Burroughs', '26 lettered copies'. What a copy's 'Z of 26' is one of." .
+wsbv:subdivisionOf a owl:ObjectProperty ;
+    rdfs:label "subdivision of" ;
+    rdfs:comment "Every copy of this impression, issue, state or variant is also a copy of the edition named." ;
+    skos:scopeNote "It names the edition and nothing finer: a state said to be of the first printing is recorded against the edition, not against that printing." .
+wsbv:point a owl:DatatypeProperty ;
+    rdfs:label "point" ;
+    rdfs:comment "What marks these copies out from the others of the edition, in the words of the note: a price, an address on the jacket, a missing copyright statement." ;
+    skos:scopeNote "Carter and Barker, s.v. 'Points', p. 170: a peculiarity whose presence in or absence from a copy tells it from other copies. Copied from the note as free text; the points are not classified." .
+wsbv:ordinal a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "ordinal" ;
+    rdfs:comment "The number the source gives: 2 for '2nd printing' or '2nd state'. For a printing it counts printings. For an issue, a state or a variant it is the source's claim about which came first, and Carter and Barker (pp. 133-134) warn that priority often cannot be determined. Absent where the source gives no number: the order in which a note lists things is not recorded as an order." .
+wsbv:establishedBy a owl:ObjectProperty ;
+    rdfs:label "established by" ;
+    rdfs:comment "The source that tells these copies apart. For anything read from a note in Anything But Routine 5.0, that bibliography; the note itself often names where the bibliography had it from." .
+wsbv:inImpression a owl:ObjectProperty ;
+    rdfs:label "in impression" ; rdfs:range wsbv:Impression ;
+    rdfs:comment "The copy is of this impression. Derived, never recorded by hand: the reason is an rdf:Statement kept with the copy's evidence, quoting the passage of the copy's note it rests on." ;
+    skos:scopeNote "The copy's tie to its edition is left as it is. This tie can be dropped without touching the catalogue." .
+wsbv:inIssue a owl:ObjectProperty ;
+    rdfs:label "in issue" ; rdfs:range wsbv:Issue ;
+    rdfs:comment "The copy is of this issue. Derived, never recorded by hand. Declared and not yet stated: for a limitation series the tie is stated as wsbv:inSeries, which is a kind of this one, and no copy has yet been tied to an issue of another kind." ;
+    skos:scopeNote "The copy's tie to its edition is left as it is. This tie can be dropped without touching the catalogue." .
+wsbv:inSeries a owl:ObjectProperty ; rdfs:subPropertyOf wsbv:inIssue ;
+    rdfs:label "in series" ; rdfs:range wsbv:LimitationSeries ;
+    rdfs:comment "The copy is one of this limitation series. Derived, never recorded by hand: the reason is a wsbv:SeriesAssignment kept with the copy's evidence, quoting the passage of the copy's note it rests on." ;
+    skos:scopeNote "The copy's tie to its edition is left as it is. A copy is tied to a series on its own note's evidence, and the tie can be dropped without touching the catalogue." .
+wsbv:inState a owl:ObjectProperty ;
+    rdfs:label "in state" ; rdfs:range wsbv:State ;
+    rdfs:comment "The copy shows this state. Derived, never recorded by hand: the reason is an rdf:Statement kept with the copy's evidence, quoting the passage of the copy's note it rests on." ;
+    skos:scopeNote "The copy's tie to its edition is left as it is. This tie can be dropped without touching the catalogue." .
+wsbv:assignmentBasis a owl:DatatypeProperty ;
+    rdfs:label "assignment basis" ;
+    rdfs:comment "Why a copy is tied to a series, an impression or a state. stated: the copy's note gives a number or letter and a series size that one series of its edition has, and no other; or it names a printing or a state by a number that one of its edition has, and no other. dated: the copy's note says it is a later printing, and the copy is dated to the year of exactly one printing the bibliography lists for its edition. (observed, for a copy examined against the points, is not yet used.)" .
+wsbv:copyDesignation a owl:DatatypeProperty ;
+    rdfs:label "copy designation" ;
+    rdfs:comment "The number or letter this copy bears within a limited series ('22', 'O', 'XVI')." .
+wsbv:designationType a owl:DatatypeProperty ;
+    rdfs:label "designation type" ;
+    rdfs:comment "number | letter | roman | unnumbered." .
+wsbv:seriesSize a owl:DatatypeProperty ;
+    rdfs:label "series size" ; rdfs:range xsd:integer ;
+    rdfs:comment "The size of the series the copy is numbered within: the N of 'number 22 of N'. On a wsbv:LimitationSeries, the number of copies in the series." ;
+    skos:scopeNote "Deliberately not called edition size: one edition often contains several series (26 lettered copies within an edition of 226), so this is not promoted to the edition." .
+wsbv:designationScheme a owl:DatatypeProperty ;
+    rdfs:label "designation scheme" ; rdfs:domain wsbv:LimitationSeries ;
+    rdfs:comment "How the copies of the series are marked: arabic numerals | letters | roman numerals." .
+wsbv:issuedSigned a owl:DatatypeProperty ;
+    rdfs:label "issued signed" ; rdfs:range xsd:boolean ; rdfs:domain wsbv:LimitationSeries ;
+    rdfs:comment "The passage that states the series says its copies are signed. Absent means the passage does not say, not that they are unsigned." .
+
+# ==== Part 2. The other local terms ===========================================================
 # ---- provenance of machine assertions ---------------------------------------
 wsbv:sourceQuote a owl:DatatypeProperty ;
     rdfs:label "source quote" ;
@@ -32,18 +115,7 @@ wsbv:mintedFrom a owl:DatatypeProperty ;
     rdfs:label "minted from" ;
     rdfs:comment "Marks an agent that is not in data.ttl and was first met in a note." .
 
-# ---- copy-level description: gaps in BIBFRAME / ARM --------------------------
-wsbv:copyDesignation a owl:DatatypeProperty ;
-    rdfs:label "copy designation" ;
-    rdfs:comment "The number or letter this copy bears within a limited series ('22', 'O', 'XVI')." ;
-    skos:scopeNote "Gap: a limitation note (a bf:Note typed with ARM 1.0's limitationNote concept) holds the statement only as a string, so 'which copy is this' cannot be queried." .
-wsbv:designationType a owl:DatatypeProperty ;
-    rdfs:label "designation type" ;
-    rdfs:comment "number | letter | roman | unnumbered." .
-wsbv:seriesSize a owl:DatatypeProperty ;
-    rdfs:label "series size" ; rdfs:range xsd:integer ;
-    rdfs:comment "The size of the series the copy is numbered within: the N of 'number 22 of N'. On a wsbv:LimitationSeries, the number of copies in the series." ;
-    skos:scopeNote "Deliberately not called edition size: one edition often contains several series (26 lettered copies within an edition of 226), so this is not promoted to the Instance." .
+# ---- copy-level description: where BIBFRAME and ARM have no term ---------------
 wsbv:statedEditionSize a owl:DatatypeProperty ;
     rdfs:label "stated edition size" ; rdfs:range xsd:integer ;
     rdfs:comment "An edition size the note states outright ('limited edition of 226')." .
@@ -69,70 +141,15 @@ wsbv:DealerDescription a owl:Class ; rdfs:subClassOf bf:Note ;
     rdfs:label "Dealer description" ;
     rdfs:comment "A bookseller's or bibliographer's description of this copy, quoted in the collector's note and attributed with prov:wasAttributedTo." .
 
-# ---- impressions, issues, states and variants: what a bibliography tells apart within an edition
-# Each class says what the source cited calls the thing. It is not this dataset's judgement of
-# what the thing is: where the bibliography holds a word at arm's length, the thing is a variant.
-wsbv:Impression a owl:Class ;
-    rdfs:label "Impression (printing)" ; skos:altLabel "Printing" ;
-    rdfs:comment "All the copies of an edition printed at one time. The bibliography and the collector's notes call it a printing." ;
-    skos:scopeNote "Gap: BIBFRAME and ARM have nothing between Instance and Item, so which printing a copy is of can only be said in a note. The term is the bibliographer's: John Carter and Nicolas Barker, ABC for Book Collectors, 8th ed. (2004), s.v. 'Edition and impression', p. 87; the glossary of Descriptive Cataloging of Rare Materials (RDA Edition) gives 'printing' as its synonym. A 'reprint' named in a note is recorded as an impression of the entry it stands under. Carter and Barker (s.v. 'Reprint', p. 190) say the word is used loosely of a new edition as well as a new impression, and the notes do not say which." .
-wsbv:Issue a owl:Class ; rdfs:subClassOf bf:Instance ;
-    rdfs:label "Issue" ;
-    rdfs:comment "A group of published copies of an impression that the publisher planned as a publishing unit of its own, and marked so that it can be told from the other copies: a different binding, paper, title page, price or limitation." ;
-    skos:scopeNote "Gap: BIBFRAME and ARM have nothing between Instance and Item, so a copy's issue can only be said in a note. The definition follows G. Thomas Tanselle, 'The Bibliographical Concepts of Issue and State', Papers of the Bibliographical Society of America 69 (1975): 17-66, as given in John Carter and Nicolas Barker, ABC for Book Collectors, 8th ed. (2004), s.v. 'Issues and states', pp. 133-135, and in the glossary of Descriptive Cataloging of Rare Materials (RDA Edition). A reissue named in a note is recorded as an issue. No covering term for impressions, issues, states and variants together is defined." .
-wsbv:State a owl:Class ;
-    rdfs:label "State" ;
-    rdfs:comment "A copy or copies of a printed sheet, or of a publisher's casing, that differ from other copies of the same impression or issue in a way the publisher does not present as a publishing effort of its own: a corrected page, a changed price on the cover." ;
-    skos:scopeNote "Gap: as for wsbv:Issue. The definition follows Tanselle (1975) as given in Carter and Barker, pp. 134-135. Strictly a state is of the part of the book affected, not of the book (Carter and Barker, p. 134); wsbv:point says which part." .
-wsbv:Variant a owl:Class ;
-    rdfs:label "Variant" ;
-    rdfs:comment "A copy or copies of an edition or impression that differ from others in text, title page, illustrations, paper or binding, where which came first, or what the difference amounts to, is not settled." ;
-    skos:scopeNote "Gap: as for wsbv:Issue. Carter and Barker, s.v. 'Variant', p. 227, who recommend the word wherever the standing of a difference is in doubt. Used where the bibliography says 'variant' or 'variation', and where it holds 'issue' or 'state' at arm's length: in quotation marks of its own, or with 'so-called'." .
-wsbv:point a owl:DatatypeProperty ;
-    rdfs:label "point" ;
-    rdfs:comment "What marks these copies out from the others of the edition, in the words of the note: a price, an address on the jacket, a missing copyright statement." ;
-    skos:scopeNote "Carter and Barker, s.v. 'Points', p. 170: a peculiarity whose presence in or absence from a copy tells it from other copies. Copied from the note as free text; the points are not classified." .
-wsbv:ordinal a owl:DatatypeProperty ; rdfs:range xsd:integer ;
-    rdfs:label "ordinal" ;
-    rdfs:comment "The number the source gives: 2 for '2nd printing' or '2nd state'. For a printing it counts printings. For an issue or a state it is the source's claim about which came first, and Carter and Barker (pp. 133-134) warn that priority often cannot be determined. Absent where the source gives no number: the order in which a note lists things is not recorded as an order." .
-wsbv:inImpression a owl:ObjectProperty ;
-    rdfs:label "in impression" ; rdfs:range wsbv:Impression ;
-    rdfs:comment "The copy is of this impression. Derived, never recorded by hand: the reason is an rdf:Statement under the copy's evidence, quoting the passage of the copy's note it rests on." ;
-    skos:scopeNote "bf:itemOf is left naming the edition. The tie can be dropped without touching the catalogue." .
-wsbv:inState a owl:ObjectProperty ;
-    rdfs:label "in state" ; rdfs:range wsbv:State ;
-    rdfs:comment "The copy shows this state. Derived, never recorded by hand: the reason is an rdf:Statement under the copy's evidence, quoting the passage of the copy's note it rests on." ;
-    skos:scopeNote "bf:itemOf is left naming the edition. The tie can be dropped without touching the catalogue." .
-wsbv:LimitationSeries a owl:Class ; rdfs:subClassOf wsbv:Issue ;
-    rdfs:label "Limitation series" ;
-    rdfs:comment "The copies of an edition that carry a number or a letter: '100 numbered copies signed by Burroughs', '26 lettered copies'. What a copy's 'Z of 26' is one of." .
-wsbv:subdivisionOf a owl:ObjectProperty ;
-    rdfs:label "subdivision of" ;
-    rdfs:comment "Every copy of this impression, issue, state or variant is also a copy of the edition named." ;
-    skos:scopeNote "Gap: bf:partOf and bf:hasPart describe components of a resource, not subsets of its copies." .
-wsbv:designationScheme a owl:DatatypeProperty ;
-    rdfs:label "designation scheme" ; rdfs:domain wsbv:LimitationSeries ;
-    rdfs:comment "How the copies of the series are marked: arabic numerals | letters | roman numerals." .
-wsbv:issuedSigned a owl:DatatypeProperty ;
-    rdfs:label "issued signed" ; rdfs:range xsd:boolean ; rdfs:domain wsbv:LimitationSeries ;
-    rdfs:comment "The passage that states the series says its copies are signed. Absent means the passage does not say, not that they are unsigned." .
-wsbv:establishedBy a owl:ObjectProperty ;
-    rdfs:label "established by" ;
-    rdfs:comment "The source that tells these copies apart. For anything read from a note in Anything But Routine 5.0, that bibliography; the note itself often names where the bibliography had it from." .
 wsbv:sourceNote a owl:DatatypeProperty ;
     rdfs:label "source note" ;
     rdfs:comment "The whole note that wsbv:sourceQuote is a passage of, at wsbv:sourceOffset. Given where the note has no address of its own: a note on a bibliography entry is an unnamed node." .
-wsbv:inSeries a owl:ObjectProperty ;
-    rdfs:label "in series" ; rdfs:range wsbv:LimitationSeries ;
-    rdfs:comment "The copy is one of this limitation series. Derived, never recorded by hand: the reason is a wsbv:SeriesAssignment." ;
-    skos:scopeNote "bf:itemOf is left naming the edition. A copy is tied to a series on its own note's evidence, and the tie can be dropped without touching the catalogue." .
+# ---- the record of why a copy is tied to a limitation series -------------------
 wsbv:SeriesAssignment a owl:Class ; rdfs:subClassOf prov:Entity ;
     rdfs:label "Series assignment" ;
     rdfs:comment "Record of why a copy is tied to a limitation series: the copy, the series, the basis, and the passage of the copy's note it rests on." .
 wsbv:assigns a owl:ObjectProperty ; rdfs:domain wsbv:SeriesAssignment .
 wsbv:toSeries a owl:ObjectProperty ; rdfs:domain wsbv:SeriesAssignment ; rdfs:range wsbv:LimitationSeries .
-wsbv:assignmentBasis a owl:DatatypeProperty ;
-    rdfs:comment "Why a copy is tied to a series, an impression or a state. stated: the copy's note gives a number or letter and a series size that one series of its edition has, and no other; or it names a printing or a state by a number that one of its edition has, and no other. dated: the copy's note says it is a later printing, and the copy is dated to the year of exactly one printing the bibliography lists for its edition. (observed, for a copy examined against the points, is not yet used.)" .
 
 # ---- reconciliation ----------------------------------------------------------
 wsbv:Match a owl:Class ; rdfs:subClassOf prov:Entity ;
