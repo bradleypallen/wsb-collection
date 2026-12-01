@@ -199,7 +199,9 @@ def build(repo, out_dir, source=None):
         title = str(book.value(edition, RDFS.label) or r["edition"])
         what = {"arabic numerals": "numbered", "letters": "lettered", "roman numerals": "copies numbered in roman numerals"}
         label = f"{title}: {r['size']} {what[r['scheme']]}" + ("" if r["scheme"] == "roman numerals" else " copies")
-        for cls in (WSBV.LimitationSeries, WSBV.Issue, BF.Instance):
+        # A series is an issue of its edition and is not typed as an edition in its own right: its copies
+        # stay copies of the edition (ONTOLOGY.md, "What these terms attach to").
+        for cls in (WSBV.LimitationSeries, WSBV.Issue):
             g.add((series, RDF.type, cls))
         g.add((series, RDFS.label, Literal(label)))
         g.add((series, WSBV.subdivisionOf, edition))

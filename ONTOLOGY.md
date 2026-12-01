@@ -2,7 +2,7 @@
 
 This document records the modelling decisions behind the data published at
 [wsburroughs.link](https://wsburroughs.link): which vocabularies are reused and how, which local
-terms were added and what gap each fills, and the questions the model is meant to answer for the
+terms were added and why, and the questions the model is meant to answer for the
 people who use it. Every competency question below is given as a SPARQL query that runs against
 the public endpoint, and a test runs them all on every build.
 
@@ -26,9 +26,12 @@ These rules decided the cases below. They are listed first because most of the i
 decisions follow from them.
 
 1. **Reuse before adding.** A term from BIBFRAME, ARM, PROV-O, SKOS, Dublin Core or RDF itself is
-   used wherever one fits. A local term is added only where none does, and the term records the gap
-   it fills (`skos:scopeNote` in `vocab.ttl`), so the vocabulary doubles as a list of findings about
-   copy-level description.
+   used wherever one fits. A local term is added only where none does. The tables under "Terms
+   added" say what each was needed for, so the list doubles as a set of findings about copy-level
+   description; a few terms also carry the gap as a note in `vocab.ttl`. The terms for an
+   impression, an issue, a state and a variant are stated against an edition and a copy only, and
+   what BIBFRAME and ARM lack for them is recorded where they are mapped ("What these terms attach
+   to" below).
 2. **A term of the field must be citable.** Where a local term names a concept of descriptive
    bibliography, it uses the bibliographer's word and cites a source for it. No covering term is
    coined for convenience (see "The term that was withdrawn" below).
@@ -172,8 +175,12 @@ what lets rule 3 hold: the catalogue can be read without anything a program adde
 
 ## Terms added
 
-All local terms are in [`vocab.ttl`](vocab.ttl) under `https://wsburroughs.link/vocab/`. Each
-resolves, and each states the gap it fills.
+All 42 local terms are in [`vocab.ttl`](vocab.ttl) under `https://wsburroughs.link/vocab/`, and each
+resolves. The file has two parts. The first holds nineteen terms for what a bibliography tells
+apart within an edition and for a copy's place there ("Within an edition", "Tying a copy to what
+it is one of" and "What these terms attach to" below). The second holds the other 23. Three of
+those carry a note on the gap they fill or on how ARM differs (`wsbv:basis`, `wsbv:LaidInNote`,
+`wsbv:markKind`); for the rest the tables below give the reason, where there is one.
 
 ### Provenance of what programs assert
 
@@ -190,8 +197,6 @@ resolves, and each states the gap it fills.
 
 | Term | What it records | Gap |
 | --- | --- | --- |
-| `wsbv:copyDesignation`, `wsbv:designationType` | The number or letter a copy bears, and its kind | A limitation note (a `bf:Note` typed `armnote:limitationNote`) holds the statement only as a string, so "which copy is this" cannot be queried |
-| `wsbv:seriesSize` | The N of "number 22 of N" | Deliberately not an edition size: one edition often contains several series |
 | `wsbv:statedEditionSize` | An edition size a note states outright | |
 | `wsbv:location` | Where on the copy a signature or inscription sits | |
 | `wsbv:markKind` | The note's word for a mark: drawing, notation, correction, bookplate, ownership signature | ARM 1.0 has a class for most of them and the mark is typed with it; the word is kept because the classes are coarser than the notes (a notation and a correction are both an `arm:Annotation`, an owner's signature and an author's both an `arm:Autograph`) |
@@ -202,9 +207,9 @@ resolves, and each states the gap it fills.
 
 ### Within an edition
 
-BIBFRAME and ARM have nothing between `bf:Instance` and `bf:Item`, so which printing a copy is of,
-or which state it shows, can only be said in a note. These classes fill that gap with the terms of
-descriptive bibliography.
+A bibliography tells copies of one edition apart: by printing, by issue, by state, and where it
+will not commit itself, as variants. These terms say so with the words of descriptive
+bibliography. Each is defined against an edition and a copy of it, and against nothing else.
 
 | Term | Meaning | Source for the term |
 | --- | --- | --- |
@@ -215,9 +220,11 @@ descriptive bibliography.
 | `wsbv:Variant` | Copies that differ, where which came first or what the difference amounts to is not settled | Carter and Barker, p. 227 |
 | `wsbv:point` | What tells these copies from the others, in the note's own words | Carter and Barker, p. 170 |
 | `wsbv:ordinal` | The number the source gives ("2nd printing", "2nd state") | A plain word. For a state or issue it is the source's claim about priority |
-| `wsbv:subdivisionOf` | Every copy of this is also a copy of the edition named | `bf:partOf` describes components, not subsets of copies |
+| `wsbv:subdivisionOf` | Every copy of this is also a copy of the edition named | A plain word. It names the edition and nothing finer |
 | `wsbv:establishedBy` | The source that tells these copies apart | |
 | `wsbv:designationScheme`, `wsbv:issuedSigned` | How a series is marked; whether its copies were issued signed | |
+| `wsbv:copyDesignation`, `wsbv:designationType` | The number or letter a copy bears, and its kind | |
+| `wsbv:seriesSize` | The N of "number 22 of N"; on a series, the number of its copies | Deliberately not an edition size: one edition often contains several series |
 
 Four choices here were the owner's, made on 28 November 2026:
 
@@ -234,14 +241,136 @@ Four choices here were the owner's, made on 28 November 2026:
 
 | Term | What it says |
 | --- | --- |
-| `wsbv:inSeries` | The copy is one of this limitation series |
+| `wsbv:inIssue` | The copy is of this issue. No copy has this stated of it yet: see below |
+| `wsbv:inSeries` | The copy is one of this limitation series; a kind of `wsbv:inIssue`, since a series is a kind of issue |
 | `wsbv:inImpression` | The copy is of this impression |
 | `wsbv:inState` | The copy shows this state |
 | `wsbv:assignmentBasis` | Why: `stated` (the copy's note gives a number that exactly one answers to) or `dated` (the note says it is a later printing and the copy's year is that of exactly one printing listed) |
 | `wsbv:SeriesAssignment`, `wsbv:assigns`, `wsbv:toSeries` | The record of why a copy is tied to a series |
 
-All three ties are derived, never recorded by hand, and each has a record quoting the passage of
-the copy's note it rests on.
+Every tie is derived, never recorded by hand, and each has a record quoting the passage of the
+copy's note it rests on. `wsbv:inIssue` was added on 1 December 2026 so that an issue has what an
+impression, a state and a series have. It is declared and not yet stated. The 37 copies tied to a
+series have it only as what `wsbv:inSeries` implies. The pipeline does read a copy's note for an
+issue, and three notes say "First issue", but none can be tied: the bibliography's notes give no
+issue for the one edition named, and the other two copies name no edition. Nothing yet writes
+the property. Seven editions have an issue that is not a limitation series; the collection holds
+four of them, in 6 copies. A variant has no tie at all.
+
+### What these terms attach to
+
+Nineteen of the terms in the two sections above are stated without naming what carries them:
+all but `wsbv:SeriesAssignment`, `wsbv:assigns` and `wsbv:toSeries`, which are this dataset's own
+record of a tie and lean on PROV. In `vocab.ttl` none of the nineteen has a superclass, a domain
+or a range outside the nineteen, a datatype apart, and no label, definition or note of theirs
+names a term of BIBFRAME, ARM, LRMoo or CIDOC CRM. They are defined against an edition and a
+copy of it. Three are said on a statement of limitation about a copy, and one on the record of a
+tie. They have no term of their own for a year. What plays each of those parts is said here,
+once for each family of ontologies.
+
+| Part | BIBFRAME and ARM | LRMoo and CIDOC CRM |
+| --- | --- | --- |
+| An edition | `bf:Instance` | `F3_Manifestation` |
+| A copy | `bf:Item` | `F5_Item` |
+| A copy is of an edition | `bf:itemOf` | `R7_exemplifies` |
+| A statement of limitation about a copy | `bf:Note` typed `armnote:limitationNote` | `E13_Attribute_Assignment` |
+| The record of why a copy is tied | `rdf:Statement`, `wsbv:SeriesAssignment` | `E13_Attribute_Assignment`, `E17_Type_Assignment` |
+| The year of a printing or an issue | `bf:originDate` | `P4_has_time-span` |
+
+`tests/test_vocab.py` holds the first two columns of the tables below to the data. For each row
+it runs a query that says what the row says, the query has to cover every statement the data
+makes with those terms, and the names in the cell have to be the names in the query, in order.
+The third column of the first table is a reading of BIBFRAME and ARM and is not tested.
+
+**In BIBFRAME and ARM,** which is how the data is published:
+
+| Terms | Where they sit in the data | What BIBFRAME and ARM lack |
+| --- | --- | --- |
+| `wsbv:Impression`, `wsbv:Issue`, `wsbv:State`, `wsbv:Variant`, `wsbv:LimitationSeries` | A resource of its own, with no BIBFRAME or ARM class | A class between `bf:Instance` and `bf:Item`: which printing a copy is of, or which state it shows, can otherwise only be said in a note. An issue could be made a `bf:Instance`, as it was here until 1 December 2026; a copy would then be a copy of it or of the edition, not of both |
+| `wsbv:subdivisionOf` | From that resource to a `bf:Instance` | `bf:partOf` and `bf:hasPart` describe components of a resource, not subsets of its copies |
+| `wsbv:point`, `wsbv:ordinal`, `wsbv:establishedBy` | On that resource, beside its label, the passage that says so, what read it and, for a printing or a reissue, its year (`bf:originDate`) | |
+| `wsbv:inImpression`, `wsbv:inIssue`, `wsbv:inSeries`, `wsbv:inState` | From a `bf:Item` whose `bf:itemOf` names the same edition, and is left naming it | A property from a copy to anything finer than its edition |
+| `wsbv:assignmentBasis` | On the record of the tie: an `rdf:Statement` for an impression or a state, a `wsbv:SeriesAssignment` for a series | |
+| `wsbv:copyDesignation`, `wsbv:designationType` | On the copy's statement of limitation, a `bf:Note` typed `armnote:limitationNote` | The note holds the statement only as a string, so "which copy is this" cannot be asked |
+| `wsbv:seriesSize` | On that `bf:Note`, and on a `wsbv:LimitationSeries` | |
+| `wsbv:designationScheme`, `wsbv:issuedSigned` | On a `wsbv:LimitationSeries` | |
+
+**In LRMoo and CIDOC CRM,** which is what `publish/lrmoo.py` writes when it converts the data
+([LRMOO.md](LRMOO.md) argues each choice):
+
+| Terms | What the converter writes |
+| --- | --- |
+| `wsbv:Impression` | The `F32_Item_Production_Event` that made the copies; its year a `P4_has_time-span` |
+| `wsbv:Issue`, `wsbv:LimitationSeries` | An `F3_Manifestation`, also an `E99_Product_Type`; a year through an `F30_Manifestation_Creation`. A reissue and a limitation series are told apart only by what else is said of them |
+| `wsbv:State`, `wsbv:Variant` | An `E55_Type`, with the local class as its own type (`P2_has_type`) |
+| `wsbv:subdivisionOf` | `R27_materialized` from a printing to its edition; `P127_has_broader_term` from an issue, a state or a variant |
+| `wsbv:point` | `P3_has_note` |
+| `wsbv:ordinal` | An `E41_Appellation` typed with the local term (`P1_is_identified_by`) |
+| `wsbv:establishedBy` | Not converted |
+| `wsbv:inImpression` | `R28_produced`, from the printing to the copy |
+| `wsbv:inIssue` | Nothing: it has no statement of its own |
+| `wsbv:inSeries` | `R7_exemplifies`: the copy exemplifies the series, and reaches its edition only through it |
+| `wsbv:inState` | `P2_has_type` on the copy, made by an `E17_Type_Assignment` |
+| `wsbv:assignmentBasis` | A type (`P2_has_type`) of the `E13_Attribute_Assignment` or `E17_Type_Assignment` that records the tie |
+| `wsbv:copyDesignation` | An `E42_Identifier` of the copy, typed with the local term |
+| `wsbv:designationType` | Not converted |
+| `wsbv:seriesSize` | An `E54_Dimension` typed with the local term (`P43_has_dimension`): of the copy where its note gives the size, of the series where the bibliography does |
+| `wsbv:designationScheme` | A type (`P2_has_type`) of the series |
+| `wsbv:issuedSigned` | Not converted |
+
+The terms ask one thing of whatever carries them: that a copy of an impression, an issue, a
+state or a variant is still a copy of the edition. `wsbv:subdivisionOf` says so in as many words,
+and each tie leaves the copy's tie to its edition as it is. BIBFRAME as used here allows that.
+The conversion to LRMoo does not keep it for an issue. A copy there has exactly one publication,
+and the conversion makes an issue a publication, so the 37 copies tied to a series exemplify the
+series and reach their editions only through it. LRMoo declares no class for an issue; that
+mapping follows a note of the IFLA model and an example of LRMoo's, was accepted in review partly
+because this dataset then typed an issue as an instance, and has not been reviewed since it
+stopped. So on this point the terms are not neutral between the two families: they take the side
+the published data takes.
+
+Five working answers are behind this section. The agent proposed them and the owner accepted
+them to work from on 1 December 2026; each can be reopened.
+
+- **An impression is the copies printed at one time, not the event of printing them.** The LRMoo
+  mapping says they are what one production event made. Whether a state is a group of copies at
+  all stays open: strictly it is of a part of the book.
+- **An issue is not an edition in its own right.** Until that day `wsbv:Issue` was a subclass of
+  `bf:Instance` and the 128 limitation series were typed as instances, though no copy's
+  `bf:itemOf` ever named one. The IFLA model says a change made during production strictly gives
+  a new manifestation, which may be called a state or an issue, and the rare-books cataloguing
+  rules by default make one record for each issue ([LRMOO.md](LRMOO.md), "What follows" and
+  "Earlier work"). The conversion to LRMoo follows them.
+- **A copy's tie to an issue is declared** (`wsbv:inIssue`). Nothing states it yet.
+- **These terms have no name of their own.** They are named by what they describe: impression,
+  issue, state and variant, and a copy's place among them (rule 2).
+- **The stated scope is modern publications.** The bibliography is of one twentieth-century
+  author. Its entries are books, pamphlets and broadsides, and also contributions to
+  periodicals and sound and video recordings: 55 of the 326 impressions, issues, states, variants
+  and series are on entries of sections C, E, F and G. The four classes are the field's general
+  terms and are untested on earlier books. The terms for limitation belong to modern publishing
+  practice. Format, collation and cancels are not covered. The scope is stated here, not in
+  `vocab.ttl`.
+
+Two reviewers that had not made the change tried to refute it on 1 December 2026, one on the
+terms and the two mappings, one on the test and on anything the service could lose. Nothing was
+found lost: all 33 questions, the pages, `series.ttl` and the terms' addresses are as they were,
+apart from the type that was removed. Both mapping tables held, row by row. What the reviewers
+refuted was in the prose and in the test, and is corrected above:
+
+- that no copy's note had been read for an issue (three say "First issue");
+- that the terms take no side between the two families;
+- that an impression is a group of copies "like a state", which the vocabulary itself doubts;
+- that each of the other 23 terms states the gap it fills (three do);
+- that the scope is books;
+- that the test held the two tables to the data. It checked that the rows were there. It now
+  holds each row to a query.
+
+Left as they stand and recorded here or under "Known tensions": where the nineteen terms end;
+that nothing writes `wsbv:inIssue`; that the mapping of an issue to a publication in LRMoo has
+not been reviewed since its second ground went; and the domain of `bf:originDate`, which one
+reviewer could not reach and which was then read. The reviewers were language models, and what
+was changed after their reports has not been reviewed again.
 
 ### Reconciliation
 
@@ -284,10 +413,21 @@ Beyond SHACL, the validator checks that every quoted passage is in its source at
 These are places where the model is inconsistent or incomplete, stated so that a consumer is not
 surprised.
 
-- **`wsbv:Issue` is a subclass of `bf:Instance`; impressions, states and variants are not.**
-  Limitation series are typed as instances, which inflates a count of instances by 128. The
-  later classes were deliberately left untyped while it is unsettled whether a printing is a
-  manifestation in the cataloguer's sense.
+- **`wsbv:inIssue` is declared and never stated.** A copy tied to a limitation series has it only
+  by implication, and the store draws no inferences, so a query has to ask for
+  `wsbv:inIssue|wsbv:inSeries`. No stage writes it, no shape constrains it and no page asks for it.
+- **A variant has no tie.** A copy can be placed in an impression, an issue, a series or a state,
+  and not in a variant.
+- **The two mappings of the terms within an edition are tables in this document, not RDF.** A test
+  holds them to the data and to the converter, but nothing can load them.
+- **Where the nineteen terms end is a judgement.** `wsbv:SeriesAssignment`, `wsbv:assigns` and
+  `wsbv:toSeries` record a copy's place in a series and are left out because they lean on PROV;
+  `wsbv:statedEditionSize` sits on the same notes as `wsbv:seriesSize` and is left out because
+  it is about the edition. Neither mapping table covers them.
+- **`bf:originDate` is used beyond its declared domain.** BIBFRAME declares it for a `bf:Work`
+  (a correction of January 2025; read on 1 December 2026). Here it is also on editions, on every
+  copy in the hand-written catalogue, and on 145 impressions and 4 issues, which have no
+  BIBFRAME class. A reasoner would make each of them a work. The store draws no inferences.
 - **Two patterns record why a copy is tied.** Series use `wsbv:SeriesAssignment`; printings and
   states use `rdf:Statement`. The second avoids new classes and the first could be folded into it.
 - **A state or variant "of the first printing" is recorded against its edition,** not against that
@@ -711,7 +851,7 @@ A developer or auditor asking where each statement came from and how far to trus
 | --- | --- | --- | --- | --- |
 | [X1](https://wsburroughs.link/sparql?cq=X1) | For every derived fact about one copy: what kind, from which passage, read by what? | `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `wsbv:sourceQuote`, `wsbv:sourceOffset` | Local | For one copy: 2 facts, one read by a rule and one by a language model |
 | [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 213 exact and 218 close links |
-| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 153 to 106,406 triples |
+| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 158 to 106,406 triples |
 | [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | Local | 293 by rule, 96 by a language model |
 | [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:hasType` | Local | 389 checked, none out of place |
 

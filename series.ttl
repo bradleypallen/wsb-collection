@@ -1,4 +1,3 @@
-@prefix bf: <http://id.loc.gov/ontologies/bibframe/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -342,8 +341,7 @@
     wsbv:sourceQuote "lettered B of 26" ;
     wsbv:toSeries wsbls:abr50-a43.lettered-26 .
 
-wsbls:abr50-a15a.lettered-10 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a15a.lettered-10 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Time: 10 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a15a ;
@@ -356,8 +354,7 @@ wsbls:abr50-a15a.lettered-10 a bf:Instance,
     wsbv:sourceQuote "10 copies numbered [sic] A-J" ;
     wsbv:subdivisionOf wsbi:abr50-a15a .
 
-wsbls:abr50-a15c.numbered-15 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a15c.numbered-15 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Time: 15 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a15c ;
@@ -370,8 +367,7 @@ wsbls:abr50-a15c.numbered-15 a bf:Instance,
     wsbv:sourceQuote "15 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-a15c .
 
-wsbls:abr50-a29b.numbered-200 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a29b.numbered-200 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Port of Saints: 200 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a29b ;
@@ -385,8 +381,7 @@ wsbls:abr50-a29b.numbered-200 a bf:Instance,
     wsbv:sourceQuote "200 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a29b .
 
-wsbls:abr50-a37.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a37.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Where Naked Troubadours Shoot Snotty Baboons: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a37 ;
@@ -400,8 +395,7 @@ wsbls:abr50-a37.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies, signed" ;
     wsbv:subdivisionOf wsbi:abr50-a37 .
 
-wsbls:abr50-a40.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a40.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Doctor Benway: A [Variant] Passage from The Naked Lunch: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a40 ;
@@ -414,8 +408,7 @@ wsbls:abr50-a40.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies" ;
     wsbv:subdivisionOf wsbi:abr50-a40 .
 
-wsbls:abr50-a40.numbered-324 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a40.numbered-324 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Doctor Benway: A [Variant] Passage from The Naked Lunch: 324 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a40 ;
@@ -428,8 +421,7 @@ wsbls:abr50-a40.numbered-324 a bf:Instance,
     wsbv:sourceQuote "324 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-a40 .
 
-wsbls:abr50-a43.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a43.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Wouldn’t You Polish Pine Floors with a South African ...: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a43 ;
@@ -442,8 +434,7 @@ wsbls:abr50-a43.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 numbered" ;
     wsbv:subdivisionOf wsbi:abr50-a43 .
 
-wsbls:abr50-a45a.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a45a.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Cities of the Red Night: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a45a ;
@@ -457,8 +448,7 @@ wsbls:abr50-a45a.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies, signed" ;
     wsbv:subdivisionOf wsbi:abr50-a45a .
 
-wsbls:abr50-a45a.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a45a.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Cities of the Red Night: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a45a ;
@@ -471,8 +461,7 @@ wsbls:abr50-a45a.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered" ;
     wsbv:subdivisionOf wsbi:abr50-a45a .
 
-wsbls:abr50-a46a.numbered-349 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a46a.numbered-349 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Early Routines: 349 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a46a ;
@@ -485,8 +474,7 @@ wsbls:abr50-a46a.numbered-349 a bf:Instance,
     wsbv:sourceQuote "349 numbered softbound copies" ;
     wsbv:subdivisionOf wsbi:abr50-a46a .
 
-wsbls:abr50-a4a.numbered-10 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a4a.numbered-10 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Minutes to Go: 10 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a4a ;
@@ -499,8 +487,7 @@ wsbls:abr50-a4a.numbered-10 a bf:Instance,
     wsbv:sourceQuote "10 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-a4a .
 
-wsbls:abr50-a54a.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a54a.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Place of Dead Roads: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a54a ;
@@ -514,8 +501,7 @@ wsbls:abr50-a54a.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies, signed" ;
     wsbv:subdivisionOf wsbi:abr50-a54a .
 
-wsbls:abr50-a55b.numbered-50 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a55b.numbered-50 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Ruski: 50 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a55b ;
@@ -528,8 +514,7 @@ wsbls:abr50-a55b.numbered-50 a bf:Instance,
     wsbv:sourceQuote "50 [numbered] copies" ;
     wsbv:subdivisionOf wsbi:abr50-a55b .
 
-wsbls:abr50-a64b.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a64b.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Ghost of Chance: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a64b ;
@@ -543,8 +528,7 @@ wsbls:abr50-a64b.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a64b .
 
-wsbls:abr50-a67.numbered-49 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a67.numbered-49 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Photos, and Remembering Jack Kerouac: 49 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a67 ;
@@ -557,8 +541,7 @@ wsbls:abr50-a67.numbered-49 a bf:Instance,
     wsbv:sourceQuote "49 numbered" ;
     wsbv:subdivisionOf wsbi:abr50-a67 .
 
-wsbls:abr50-a68.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a68.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Remembering Jack Kerouac: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a68 ;
@@ -571,8 +554,7 @@ wsbls:abr50-a68.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 of which are lettered" ;
     wsbv:subdivisionOf wsbi:abr50-a68 .
 
-wsbls:abr50-a78.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a78.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Words of Advice for Young People: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a78 ;
@@ -586,8 +568,7 @@ wsbls:abr50-a78.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a78 .
 
-wsbls:abr50-b15.numbered-66 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-b15.numbered-66 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "B.U.D.: 66 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-b15 ;
@@ -601,8 +582,7 @@ wsbls:abr50-b15.numbered-66 a bf:Instance,
     wsbv:sourceQuote "66 numbered copies, signed" ;
     wsbv:subdivisionOf wsbi:abr50-b15 .
 
-wsbls:abr50-b2.numbered-30 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-b2.numbered-30 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Ruby Editions Portfolio, One: 30 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-b2 ;
@@ -615,8 +595,7 @@ wsbls:abr50-b2.numbered-30 a bf:Instance,
     wsbv:sourceQuote "Thirty [numbered] copies" ;
     wsbv:subdivisionOf wsbi:abr50-b2 .
 
-wsbls:abr50-c123.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c123.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Spero, Vol. 1, No. 1 (1965): 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c123 ;
@@ -629,8 +608,7 @@ wsbls:abr50-c123.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-c123 .
 
-wsbls:abr50-c137.numbered-120 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c137.numbered-120 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Klactoveedsedsteen, No. 3 (May 1966): 120 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c137 ;
@@ -643,8 +621,7 @@ wsbls:abr50-c137.numbered-120 a bf:Instance,
     wsbv:sourceQuote "120 hand-printed and numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-c137 .
 
-wsbls:abr50-c262.numbered-700 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c262.numbered-700 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Wormwood Review, Vol. 9, No. 4, Issue 36 (1969): 700 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c262 ;
@@ -657,8 +634,7 @@ wsbls:abr50-c262.numbered-700 a bf:Instance,
     wsbv:sourceQuote "700 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-c262 .
 
-wsbls:abr50-c499.numbered-32 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c499.numbered-32 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Der Tatler, No. 1 (25 July 1980): 32 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c499 ;
@@ -671,8 +647,7 @@ wsbls:abr50-c499.numbered-32 a bf:Instance,
     wsbv:sourceQuote "32 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-c499 .
 
-wsbls:abr50-c508.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c508.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Am Here Books Catalogue, No. 5 (1981/82, ©1981): 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c508 ;
@@ -685,8 +660,7 @@ wsbls:abr50-c508.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-c508 .
 
-wsbls:abr50-c548.numbered-15 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c548.numbered-15 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Stereo Headphones: An Occasional Magazine of the New Poetries, No. 8-9-10 (1982): 15 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c548 ;
@@ -699,8 +673,7 @@ wsbls:abr50-c548.numbered-15 a bf:Instance,
     wsbv:sourceQuote "15 de luxe copies, numbered" ;
     wsbv:subdivisionOf wsbi:abr50-c548 .
 
-wsbls:abr50-c548.numbered-7 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c548.numbered-7 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Stereo Headphones: An Occasional Magazine of the New Poetries, No. 8-9-10 (1982): 7 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c548 ;
@@ -713,8 +686,7 @@ wsbls:abr50-c548.numbered-7 a bf:Instance,
     wsbv:sourceQuote "seven hors commerce copies, numbered" ;
     wsbv:subdivisionOf wsbi:abr50-c548 .
 
-wsbls:abr50-c698.numbered-150 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c698.numbered-150 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "FreeThought, Vol. 2, No. 2 (Fall 2000): 150 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c698 ;
@@ -727,8 +699,7 @@ wsbls:abr50-c698.numbered-150 a bf:Instance,
     wsbv:sourceQuote "150 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-c698 .
 
-wsbls:abr50-c730.numbered-285 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c730.numbered-285 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Love Love, No. 4 (14 June 2021): 285 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c730 ;
@@ -741,8 +712,7 @@ wsbls:abr50-c730.numbered-285 a bf:Instance,
     wsbv:sourceQuote "285 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-c730 .
 
-wsbls:abr50-d135a3.numbered-4000 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-d135a3.numbered-4000 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Le Festin Nu: 4000 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-d135a3 ;
@@ -755,8 +725,7 @@ wsbls:abr50-d135a3.numbered-4000 a bf:Instance,
     wsbv:sourceQuote "4,000 copies, numbered 12,001-16,000" ;
     wsbv:subdivisionOf wsbi:abr50-d135a3 .
 
-wsbls:abr50-d211.numbered-250 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-d211.numbered-250 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Roosevelt na de Ambtsinwijding: 250 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-d211 ;
@@ -769,8 +738,7 @@ wsbls:abr50-d211.numbered-250 a bf:Instance,
     wsbv:sourceQuote "250 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-d211 .
 
-wsbls:abr50-d217a.numbered-15 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-d217a.numbered-15 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "La Machine Molle: 15 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-d217a ;
@@ -783,8 +751,7 @@ wsbls:abr50-d217a.numbered-15 a bf:Instance,
     wsbv:sourceQuote "15 copies on Alfa Mousse paper issued in glassine wrapper and numbered 1-15" ;
     wsbv:subdivisionOf wsbi:abr50-d217a .
 
-wsbls:abr50-d217a.numbered-7 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-d217a.numbered-7 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "La Machine Molle: 7 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-d217a ;
@@ -797,8 +764,7 @@ wsbls:abr50-d217a.numbered-7 a bf:Instance,
     wsbv:sourceQuote "seven hors commerce copies, numbered H.C. 1-7" ;
     wsbv:subdivisionOf wsbi:abr50-d217a .
 
-wsbls:abr50-d229a.numbered-20 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-d229a.numbered-20 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Le Ticket qui Explosa: Roman = The Ticket That Exploded: 20 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-d229a ;
@@ -811,8 +777,7 @@ wsbls:abr50-d229a.numbered-20 a bf:Instance,
     wsbv:sourceQuote "20 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-d229a .
 
-wsbls:abr50-d229a.numbered-5 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-d229a.numbered-5 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Le Ticket qui Explosa: Roman = The Ticket That Exploded: 5 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-d229a ;
@@ -825,8 +790,7 @@ wsbls:abr50-d229a.numbered-5 a bf:Instance,
     wsbv:sourceQuote "5 hors commerce copies numbered H.C. 1–5" ;
     wsbv:subdivisionOf wsbi:abr50-d229a .
 
-wsbls:abr50-d48.numbered-23 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-d48.numbered-23 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Electronische Revolutie: 23 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-d48 ;
@@ -839,8 +803,7 @@ wsbls:abr50-d48.numbered-23 a bf:Instance,
     wsbv:sourceQuote "the first 23 are numbered" ;
     wsbv:subdivisionOf wsbi:abr50-d48 .
 
-wsbls:abr50-e10.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e10.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Curse Go Back: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e10 ;
@@ -853,8 +816,7 @@ wsbls:abr50-e10.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-e10 .
 
-wsbls:abr50-e114.numbered-35 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e114.numbered-35 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "OU—Cinquième Saison: Complete Recordings: 35 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e114 ;
@@ -868,8 +830,7 @@ wsbls:abr50-e114.numbered-35 a bf:Instance,
     wsbv:sourceQuote "35 copies are signed and numbered" ;
     wsbv:subdivisionOf wsbi:abr50-e114 .
 
-wsbls:abr50-e32.numbered-300 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e32.numbered-300 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Three Allusive Tracks from Break Through in Grey Room: 300 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e32 ;
@@ -882,8 +843,7 @@ wsbls:abr50-e32.numbered-300 a bf:Instance,
     wsbv:sourceQuote "300 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-e32 .
 
-wsbls:abr50-e36a.numbered-999 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e36a.numbered-999 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs in Dub: 999 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e36a ;
@@ -896,8 +856,7 @@ wsbls:abr50-e36a.numbered-999 a bf:Instance,
     wsbv:sourceQuote "999 hand-numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-e36a .
 
-wsbls:abr50-e36b.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e36b.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs in Dub: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e36b ;
@@ -910,8 +869,7 @@ wsbls:abr50-e36b.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-e36b .
 
-wsbls:abr50-e3b.numbered-1000 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e3b.numbered-1000 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Ali’s Smile: 1000 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e3b ;
@@ -924,8 +882,7 @@ wsbls:abr50-e3b.numbered-1000 a bf:Instance,
     wsbv:sourceQuote "1,000 copies numbered" ;
     wsbv:subdivisionOf wsbi:abr50-e3b .
 
-wsbls:abr50-e80.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e80.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Red Night: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e80 ;
@@ -938,8 +895,7 @@ wsbls:abr50-e80.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-e80 .
 
-wsbls:abr50-e81b.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e81b.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Red Night Variations: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e81b ;
@@ -952,8 +908,7 @@ wsbls:abr50-e81b.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-e81b .
 
-wsbls:abr50-e90.numbered-80 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-e90.numbered-80 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Chopin’s Revue OU: Complete Recordings: 80 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-e90 ;
@@ -966,8 +921,7 @@ wsbls:abr50-e90.numbered-80 a bf:Instance,
     wsbv:sourceQuote "80 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-e90 .
 
-wsbls:abr50-f29.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-f29.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Wax, or The Discovery of Television Among the Bees: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-f29 ;
@@ -981,8 +935,7 @@ wsbls:abr50-f29.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 signed, numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-f29 .
 
-wsbls:abr50-g10.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g10.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Cool Cats, Furry Cats, Aliens, But No Purring: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g10 ;
@@ -996,8 +949,7 @@ wsbls:abr50-g10.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 copies signed and numbered" ;
     wsbv:subdivisionOf wsbi:abr50-g10 .
 
-wsbls:abr50-g104.numbered-30 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g104.numbered-30 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Oculi Mortuus: 30 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g104 ;
@@ -1010,8 +962,7 @@ wsbls:abr50-g104.numbered-30 a bf:Instance,
     wsbv:sourceQuote "30 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g104 .
 
-wsbls:abr50-g11.numbered-200 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g11.numbered-200 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "R.I.P.: 200 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g11 ;
@@ -1024,8 +975,7 @@ wsbls:abr50-g11.numbered-200 a bf:Instance,
     wsbv:sourceQuote "200 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g11 .
 
-wsbls:abr50-g111.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g111.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Face on the Fork: A William Burroughs Triptych: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g111 ;
@@ -1039,8 +989,7 @@ wsbls:abr50-g111.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 signed, numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g111 .
 
-wsbls:abr50-g15.numbered-160 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g15.numbered-160 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Silkscreen portrait of Burroughs: 160 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g15 ;
@@ -1054,8 +1003,7 @@ wsbls:abr50-g15.numbered-160 a bf:Instance,
     wsbv:sourceQuote "160 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-g15 .
 
-wsbls:abr50-g26b.numbered-20 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g26b.numbered-20 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs, Caravan of Dreams Theater, Sept. 11, 1986: 20 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g26b ;
@@ -1069,8 +1017,7 @@ wsbls:abr50-g26b.numbered-20 a bf:Instance,
     wsbv:sourceQuote "20 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-g26b .
 
-wsbls:abr50-g30.roman-25 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g30.roman-25 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Poste Vaticane: 25 copies numbered in roman numerals" ;
     prov:wasDerivedFrom wsbi:abr50-g30 ;
@@ -1084,8 +1031,7 @@ wsbls:abr50-g30.roman-25 a bf:Instance,
     wsbv:sourceQuote "25 copies numbered I–XXV" ;
     wsbv:subdivisionOf wsbi:abr50-g30 .
 
-wsbls:abr50-g36.lettered-5 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g36.lettered-5 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: 5 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g36 ;
@@ -1099,8 +1045,7 @@ wsbls:abr50-g36.lettered-5 a bf:Instance,
     wsbv:sourceQuote "five lettered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-g36 .
 
-wsbls:abr50-g36.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g36.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g36 ;
@@ -1113,8 +1058,7 @@ wsbls:abr50-g36.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g36 .
 
-wsbls:abr50-g42.numbered-450 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g42.numbered-450 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: 100 Years: 450 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g42 ;
@@ -1128,8 +1072,7 @@ wsbls:abr50-g42.numbered-450 a bf:Instance,
     wsbv:sourceQuote "450 numbered copies, signed" ;
     wsbv:subdivisionOf wsbi:abr50-g42 .
 
-wsbls:abr50-g47a.numbered-23 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g47a.numbered-23 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Burroughs 23: 23 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g47a ;
@@ -1142,8 +1085,7 @@ wsbls:abr50-g47a.numbered-23 a bf:Instance,
     wsbv:sourceQuote "23 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g47a .
 
-wsbls:abr50-g55.numbered-150 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g55.numbered-150 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Love Virus: 150 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g55 ;
@@ -1157,8 +1099,7 @@ wsbls:abr50-g55.numbered-150 a bf:Instance,
     wsbv:sourceQuote "150 numbered and signed copies" ;
     wsbv:subdivisionOf wsbi:abr50-g55 .
 
-wsbls:abr50-g57.numbered-4 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g57.numbered-4 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Valley: 4 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g57 ;
@@ -1171,8 +1112,7 @@ wsbls:abr50-g57.numbered-4 a bf:Instance,
     wsbv:sourceQuote "4 numbered hors commerce copies" ;
     wsbv:subdivisionOf wsbi:abr50-g57 .
 
-wsbls:abr50-g57.numbered-80 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g57.numbered-80 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Valley: 80 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g57 ;
@@ -1185,8 +1125,7 @@ wsbls:abr50-g57.numbered-80 a bf:Instance,
     wsbv:sourceQuote "80 numbered and dated copies" ;
     wsbv:subdivisionOf wsbi:abr50-g57 .
 
-wsbls:abr50-g6.numbered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g6.numbered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: Ghost of Steel: 26 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g6 ;
@@ -1200,8 +1139,7 @@ wsbls:abr50-g6.numbered-26 a bf:Instance,
     wsbv:sourceQuote "26 copies, signed and numbered" ;
     wsbv:subdivisionOf wsbi:abr50-g6 .
 
-wsbls:abr50-g62.numbered-50 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g62.numbered-50 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The “Here To Go” Show: 50 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g62 ;
@@ -1214,8 +1152,7 @@ wsbls:abr50-g62.numbered-50 a bf:Instance,
     wsbv:sourceQuote "50 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g62 .
 
-wsbls:abr50-g68a.numbered-50 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g68a.numbered-50 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Le Colloque de Tanger: 50 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g68a ;
@@ -1229,8 +1166,7 @@ wsbls:abr50-g68a.numbered-50 a bf:Instance,
     wsbv:sourceQuote "50 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-g68a .
 
-wsbls:abr50-g70.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g70.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Las Escrituras del Tío Bill: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g70 ;
@@ -1243,8 +1179,7 @@ wsbls:abr50-g70.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 hand-numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g70 .
 
-wsbls:abr50-g78.numbered-37 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g78.numbered-37 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs’ Naked Lunch: 37 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g78 ;
@@ -1258,8 +1193,7 @@ wsbls:abr50-g78.numbered-37 a bf:Instance,
     wsbv:sourceQuote "37 numbered, signed copies" ;
     wsbv:subdivisionOf wsbi:abr50-g78 .
 
-wsbls:abr50-g80.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g80.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Lost Artwork of Ah Pook Is Here: An Interview with Malcolm Mc Neill: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g80 ;
@@ -1272,8 +1206,7 @@ wsbls:abr50-g80.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g80 .
 
-wsbls:abr50-h16b.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h16b.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Letters to Allen Ginsberg = Lettres à Allen Ginsberg, 1953–1957: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h16b ;
@@ -1286,8 +1219,7 @@ wsbls:abr50-h16b.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h16b .
 
-wsbls:abr50-h16c.lettered-12 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h16c.lettered-12 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Letters to Allen Ginsberg, 1953–1957: 12 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h16c ;
@@ -1301,8 +1233,7 @@ wsbls:abr50-h16c.lettered-12 a bf:Instance,
     wsbv:sourceQuote "12 lettered hors commerce copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-h16c .
 
-wsbls:abr50-h17.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h17.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Look at Uncle Bill: An Interview with William Burroughs: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h17 ;
@@ -1315,8 +1246,7 @@ wsbls:abr50-h17.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h17 .
 
-wsbls:abr50-h18.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h18.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Our Spiritual Destiny Is in Space …: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h18 ;
@@ -1329,8 +1259,7 @@ wsbls:abr50-h18.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h18 .
 
-wsbls:abr50-h21.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h21.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "You Can’t Win: An Interview: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h21 ;
@@ -1344,8 +1273,7 @@ wsbls:abr50-h21.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-h21 .
 
-wsbls:abr50-h29.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h29.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Strangest One of All: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h29 ;
@@ -1358,8 +1286,7 @@ wsbls:abr50-h29.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 are lettered" ;
     wsbv:subdivisionOf wsbi:abr50-h29 .
 
-wsbls:abr50-h29.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h29.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Strangest One of All: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h29 ;
@@ -1372,8 +1299,7 @@ wsbls:abr50-h29.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 are numbered" ;
     wsbv:subdivisionOf wsbi:abr50-h29 .
 
-wsbls:abr50-h29.numbered-50 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h29.numbered-50 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Strangest One of All: 50 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h29 ;
@@ -1386,8 +1312,7 @@ wsbls:abr50-h29.numbered-50 a bf:Instance,
     wsbv:sourceQuote "50 are numbered" ;
     wsbv:subdivisionOf wsbi:abr50-h29 .
 
-wsbls:abr50-h2a.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h2a.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William Burroughs: An Essay: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h2a ;
@@ -1401,8 +1326,7 @@ wsbls:abr50-h2a.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-h2a .
 
-wsbls:abr50-h2a.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h2a.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William Burroughs: An Essay: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h2a ;
@@ -1415,8 +1339,7 @@ wsbls:abr50-h2a.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h2a .
 
-wsbls:abr50-h2b.numbered-50 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h2b.numbered-50 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Burroughs Triptych: 50 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h2b ;
@@ -1430,8 +1353,7 @@ wsbls:abr50-h2b.numbered-50 a bf:Instance,
     wsbv:sourceQuote "50 copies numbered" ;
     wsbv:subdivisionOf wsbi:abr50-h2b .
 
-wsbls:abr50-h33.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h33.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William Burroughs and the South Texas Beats: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h33 ;
@@ -1444,8 +1366,7 @@ wsbls:abr50-h33.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h33 .
 
-wsbls:abr50-h43.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h43.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Jack Kerouac Meets William S. Burroughs on the Road: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h43 ;
@@ -1458,8 +1379,7 @@ wsbls:abr50-h43.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h43 .
 
-wsbls:abr50-h44.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h44.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Mutate or Die—With Burroughs in Kansas: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h44 ;
@@ -1473,8 +1393,7 @@ wsbls:abr50-h44.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 signed and numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h44 .
 
-wsbls:abr50-h45.numbered-20 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h45.numbered-20 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Visit with William S. Burroughs; Lawrence, Kansas; 2 February 1991: 20 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h45 ;
@@ -1488,8 +1407,7 @@ wsbls:abr50-h45.numbered-20 a bf:Instance,
     wsbv:sourceQuote "20 [numbered] copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-h45 .
 
-wsbls:abr50-h46.numbered-150 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h46.numbered-150 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Secrets of the Olympia Press Naked Lunch: An Essay from the Reality Studio Archives: 150 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h46 ;
@@ -1502,8 +1420,7 @@ wsbls:abr50-h46.numbered-150 a bf:Instance,
     wsbv:sourceQuote "150 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h46 .
 
-wsbls:abr50-h49.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h49.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Moving Target: Encounters with William Burroughs: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h49 ;
@@ -1516,8 +1433,7 @@ wsbls:abr50-h49.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-h49 .
 
-wsbls:abr50-i14b.numbered-10 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i14b.numbered-10 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: A Collector’s Guide: 10 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i14b ;
@@ -1531,8 +1447,7 @@ wsbls:abr50-i14b.numbered-10 a bf:Instance,
     wsbv:sourceQuote "ten copies numbered" ;
     wsbv:subdivisionOf wsbi:abr50-i14b .
 
-wsbls:abr50-i17a.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i17a.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Distant Book Lifted: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i17a ;
@@ -1546,8 +1461,7 @@ wsbls:abr50-i17a.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered softbound copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-i17a .
 
-wsbls:abr50-i17a.numbered-5 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i17a.numbered-5 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Distant Book Lifted: 5 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i17a ;
@@ -1561,8 +1475,7 @@ wsbls:abr50-i17a.numbered-5 a bf:Instance,
     wsbv:sourceQuote "5 numbered, signed copies" ;
     wsbv:subdivisionOf wsbi:abr50-i17a .
 
-wsbls:abr50-i17a.numbered-99 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i17a.numbered-99 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Distant Book Lifted: 99 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i17a ;
@@ -1575,8 +1488,7 @@ wsbls:abr50-i17a.numbered-99 a bf:Instance,
     wsbv:sourceQuote "99 numbered softbound copies" ;
     wsbv:subdivisionOf wsbi:abr50-i17a .
 
-wsbls:abr50-i17b.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i17b.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Distant Book Lifted: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i17b ;
@@ -1590,8 +1502,7 @@ wsbls:abr50-i17b.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered staplebound copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-i17b .
 
-wsbls:abr50-i17b.numbered-99 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i17b.numbered-99 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Distant Book Lifted: 99 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i17b ;
@@ -1604,8 +1515,7 @@ wsbls:abr50-i17b.numbered-99 a bf:Instance,
     wsbv:sourceQuote "99 numbered staplebound copies" ;
     wsbv:subdivisionOf wsbi:abr50-i17b .
 
-wsbls:abr50-i2.lettered-10 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i2.lettered-10 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: The Hombre Invisible: 10 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i2 ;
@@ -1619,8 +1529,7 @@ wsbls:abr50-i2.lettered-10 a bf:Instance,
     wsbv:sourceQuote "10 hors commerce copies, lettered A–J" ;
     wsbv:subdivisionOf wsbi:abr50-i2 .
 
-wsbls:abr50-i3.numbered-35 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i3.numbered-35 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: A Checklist of Magazine/Periodical Appearances: 35 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i3 ;
@@ -1633,8 +1542,7 @@ wsbls:abr50-i3.numbered-35 a bf:Instance,
     wsbv:sourceQuote "35 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-i3 .
 
-wsbls:abr50-i39.numbered-25 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i39.numbered-25 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Making Naked Lunch: Two Appetisers = Die Enstehung von Naked Lunch: Zwei Appetit- Häppchen: 25 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i39 ;
@@ -1648,8 +1556,7 @@ wsbls:abr50-i39.numbered-25 a bf:Instance,
     wsbv:sourceQuote "25 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-i39 .
 
-wsbls:abr50-i6.numbered-50 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i6.numbered-50 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: A Bibliography, 1953−73: Unlocking Inspector Lee’s Word Hoard: 50 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i6 ;
@@ -1737,8 +1644,7 @@ wsbit:words-of-advice-for-young-peop-1 wsbv:inSeries wsbls:abr50-a78.numbered-25
 
 wsbit:wouldn-t-you-polish-pine-floor-1 wsbv:inSeries wsbls:abr50-a43.lettered-26 .
 
-wsbls:abr50-a22a.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a22a.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Last Words of Dutch Schultz: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a22a ;
@@ -1752,8 +1658,7 @@ wsbls:abr50-a22a.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a22a .
 
-wsbls:abr50-a23a.numbered-99 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a23a.numbered-99 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Ali’s Smile: 99 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a23a ;
@@ -1767,8 +1672,7 @@ wsbls:abr50-a23a.numbered-99 a bf:Instance,
     wsbv:sourceQuote "99 numbered and signed copies" ;
     wsbv:subdivisionOf wsbi:abr50-a23a .
 
-wsbls:abr50-a24b.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a24b.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Die elektronische Revolution = Electronic Revolution: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a24b ;
@@ -1782,8 +1686,7 @@ wsbls:abr50-a24b.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered and signed copies" ;
     wsbv:subdivisionOf wsbi:abr50-a24b .
 
-wsbls:abr50-a29a.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a29a.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Port of Saints: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a29a ;
@@ -1797,8 +1700,7 @@ wsbls:abr50-a29a.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a29a .
 
-wsbls:abr50-a2j.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a2j.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Naked Lunch: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a2j ;
@@ -1812,8 +1714,7 @@ wsbls:abr50-a2j.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered, signed copies" ;
     wsbv:subdivisionOf wsbi:abr50-a2j .
 
-wsbls:abr50-a30.numbered-25 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a30.numbered-25 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "White Subway: 25 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a30 ;
@@ -1827,8 +1728,7 @@ wsbls:abr50-a30.numbered-25 a bf:Instance,
     wsbv:sourceQuote "25 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a30 .
 
-wsbls:abr50-a31c.numbered-175 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a31c.numbered-175 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Book of Breeething: 175 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a31c ;
@@ -1842,8 +1742,7 @@ wsbls:abr50-a31c.numbered-175 a bf:Instance,
     wsbv:sourceQuote "175 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a31c .
 
-wsbls:abr50-a37.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a37.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Where Naked Troubadours Shoot Snotty Baboons: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a37 ;
@@ -1856,8 +1755,7 @@ wsbls:abr50-a37.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered" ;
     wsbv:subdivisionOf wsbi:abr50-a37 .
 
-wsbls:abr50-a39a.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a39a.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Blade Runner: A Movie: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a39a ;
@@ -1871,8 +1769,7 @@ wsbls:abr50-a39a.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a39a .
 
-wsbls:abr50-a40.numbered-150 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a40.numbered-150 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Doctor Benway: A [Variant] Passage from The Naked Lunch: 150 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a40 ;
@@ -1886,8 +1783,7 @@ wsbls:abr50-a40.numbered-150 a bf:Instance,
     wsbv:sourceQuote "150 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a40 .
 
-wsbls:abr50-a42.numbered-30 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a42.numbered-30 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Scrapbook 3: 30 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a42 ;
@@ -1901,8 +1797,7 @@ wsbls:abr50-a42.numbered-30 a bf:Instance,
     wsbv:sourceQuote "30 numbered [and signed] copies" ;
     wsbv:subdivisionOf wsbi:abr50-a42 .
 
-wsbls:abr50-a43.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a43.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Wouldn’t You Polish Pine Floors with a South African ...: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a43 ;
@@ -1916,8 +1811,7 @@ wsbls:abr50-a43.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies, signed" ;
     wsbv:subdivisionOf wsbi:abr50-a43 .
 
-wsbls:abr50-a46a.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a46a.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Early Routines: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a46a ;
@@ -1931,8 +1825,7 @@ wsbls:abr50-a46a.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered, specially bound hardbound copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a46a .
 
-wsbls:abr50-a46a.numbered-125 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a46a.numbered-125 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Early Routines: 125 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a46a ;
@@ -1946,8 +1839,7 @@ wsbls:abr50-a46a.numbered-125 a bf:Instance,
     wsbv:sourceQuote "125 numbered hardbound copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a46a .
 
-wsbls:abr50-a48.numbered-160 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a48.numbered-160 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Streets of Chance: 160 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a48 ;
@@ -1961,8 +1853,7 @@ wsbls:abr50-a48.numbered-160 a bf:Instance,
     wsbv:sourceQuote "160 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a48 .
 
-wsbls:abr50-a50a.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a50a.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Sinki’s Sauna: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a50a ;
@@ -1975,8 +1866,7 @@ wsbls:abr50-a50a.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-a50a .
 
-wsbls:abr50-a54a.numbered-300 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a54a.numbered-300 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Place of Dead Roads: 300 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a54a ;
@@ -1989,8 +1879,7 @@ wsbls:abr50-a54a.numbered-300 a bf:Instance,
     wsbv:sourceQuote "300 numbered" ;
     wsbv:subdivisionOf wsbi:abr50-a54a .
 
-wsbls:abr50-a55a.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a55a.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Ruski: 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a55a ;
@@ -2003,8 +1892,7 @@ wsbls:abr50-a55a.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-a55a .
 
-wsbls:abr50-a67.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a67.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Photos, and Remembering Jack Kerouac: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a67 ;
@@ -2018,8 +1906,7 @@ wsbls:abr50-a67.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a67 .
 
-wsbls:abr50-a68.numbered-49 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a68.numbered-49 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Remembering Jack Kerouac: 49 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a68 ;
@@ -2032,8 +1919,7 @@ wsbls:abr50-a68.numbered-49 a bf:Instance,
     wsbv:sourceQuote "49 of which are numbered" ;
     wsbv:subdivisionOf wsbi:abr50-a68 .
 
-wsbls:abr50-a72.numbered-60 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a72.numbered-60 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Pantopon Rose: 60 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a72 ;
@@ -2047,8 +1933,7 @@ wsbls:abr50-a72.numbered-60 a bf:Instance,
     wsbv:sourceQuote "60 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-a72 .
 
-wsbls:abr50-a76.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a76.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "In Search of Yage: A William S. Burroughs Pictorial: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a76 ;
@@ -2061,8 +1946,7 @@ wsbls:abr50-a76.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies" ;
     wsbv:subdivisionOf wsbi:abr50-a76 .
 
-wsbls:abr50-a78.numbered-250 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a78.numbered-250 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Words of Advice for Young People: 250 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a78 ;
@@ -2075,8 +1959,7 @@ wsbls:abr50-a78.numbered-250 a bf:Instance,
     wsbv:sourceQuote "250 numbered" ;
     wsbv:subdivisionOf wsbi:abr50-a78 .
 
-wsbls:abr50-b2.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-b2.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Ruby Editions Portfolio, One: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-b2 ;
@@ -2089,8 +1972,7 @@ wsbls:abr50-b2.numbered-100 a bf:Instance,
     wsbv:sourceQuote "One Hundred numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-b2 .
 
-wsbls:abr50-b21a.numbered-150 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-b21a.numbered-150 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "The Seven Deadly Sins: 150 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-b21a ;
@@ -2104,8 +1986,7 @@ wsbls:abr50-b21a.numbered-150 a bf:Instance,
     wsbv:sourceQuote "150 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-b21a .
 
-wsbls:abr50-c115.numbered-500 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-c115.numbered-500 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "My Own Mag, No. 13 (August 1965): 500 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-c115 ;
@@ -2118,8 +1999,7 @@ wsbls:abr50-c115.numbered-500 a bf:Instance,
     wsbv:sourceQuote "500 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-c115 .
 
-wsbls:abr50-g1.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g1.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Report of the Death of an American Citizen … Mexico, D.F., Mexico, September 24, 1951 …Joan Vollmer Burroughs …/: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g1 ;
@@ -2132,8 +2012,7 @@ wsbls:abr50-g1.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-g1 .
 
-wsbls:abr50-g67.numbered-75 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g67.numbered-75 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Le Colloque de Tanger: 75 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g67 ;
@@ -2147,8 +2026,7 @@ wsbls:abr50-g67.numbered-75 a bf:Instance,
     wsbv:sourceQuote "75 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-g67 .
 
-wsbls:abr50-g69.numbered-35 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-g69.numbered-35 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "W. S. Burroughs, Brion Gysin, W. S. B. Gysin, W. S. B. G., Brion Burroughs, Brion Gysin, W. S. Burroughs: The Three Minds: 35 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-g69 ;
@@ -2162,8 +2040,7 @@ wsbls:abr50-g69.numbered-35 a bf:Instance,
     wsbv:sourceQuote "35 numbered copies signed" ;
     wsbv:subdivisionOf wsbi:abr50-g69 .
 
-wsbls:abr50-h16c.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h16c.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Letters to Allen Ginsberg, 1953–1957: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h16c ;
@@ -2176,8 +2053,7 @@ wsbls:abr50-h16c.numbered-100 a bf:Instance,
     wsbv:sourceQuote "100 numbered" ;
     wsbv:subdivisionOf wsbi:abr50-h16c .
 
-wsbls:abr50-h2a.numbered-50 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-h2a.numbered-50 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William Burroughs: An Essay: 50 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-h2a ;
@@ -2191,8 +2067,7 @@ wsbls:abr50-h2a.numbered-50 a bf:Instance,
     wsbv:sourceQuote "50 copies, numbered" ;
     wsbv:subdivisionOf wsbi:abr50-h2a .
 
-wsbls:abr50-i14a.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i14a.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Collecting William S. Burroughs in Print: A Checklist: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i14a ;
@@ -2206,8 +2081,7 @@ wsbls:abr50-i14a.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered and signed copies" ;
     wsbv:subdivisionOf wsbi:abr50-i14a .
 
-wsbls:abr50-i14a.numbered-174 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i14a.numbered-174 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Collecting William S. Burroughs in Print: A Checklist: 174 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i14a ;
@@ -2220,8 +2094,7 @@ wsbls:abr50-i14a.numbered-174 a bf:Instance,
     wsbv:sourceQuote "174 numbered copies" ;
     wsbv:subdivisionOf wsbi:abr50-i14a .
 
-wsbls:abr50-i2.numbered-50 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i2.numbered-50 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "William S. Burroughs: The Hombre Invisible: 50 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i2 ;
@@ -2234,8 +2107,7 @@ wsbls:abr50-i2.numbered-50 a bf:Instance,
     wsbv:sourceQuote "50 copies, numbered 1–50" ;
     wsbv:subdivisionOf wsbi:abr50-i2 .
 
-wsbls:abr50-i7.lettered-26 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-i7.lettered-26 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "A Descriptive Catalogue of the William S. Burroughs Archive: 26 lettered copies" ;
     prov:wasDerivedFrom wsbi:abr50-i7 ;
@@ -2248,8 +2120,7 @@ wsbls:abr50-i7.lettered-26 a bf:Instance,
     wsbv:sourceQuote "26 lettered copies" ;
     wsbv:subdivisionOf wsbi:abr50-i7 .
 
-wsbls:abr50-a23b.numbered-100 a bf:Instance,
-        wsbv:Issue,
+wsbls:abr50-a23b.numbered-100 a wsbv:Issue,
         wsbv:LimitationSeries ;
     rdfs:label "Ali’s Smile: 100 numbered copies" ;
     prov:wasDerivedFrom wsbi:abr50-a23b ;
@@ -2265,5 +2136,5 @@ wsbls:abr50-a23b.numbered-100 a bf:Instance,
 
 <https://wsburroughs.link/data/Run/series> a prov:Activity ;
     rdfs:label "Limitation series read by rule from the notes of Anything But Routine 5.0, and copies tied to them from their own limitation notes" ;
-    dcterms:date "2026-11-28"^^xsd:date .
+    dcterms:date "2026-12-01"^^xsd:date .
 

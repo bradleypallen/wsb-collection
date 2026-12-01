@@ -1,7 +1,7 @@
 """Step 3c. Turn verified assertions into RDF (evidence.ttl).
 
 Uses ARM 1.0 and BIBFRAME terms where they exist and wsbv: terms where they do not (see
-vocab.ttl, which records each gap). Every node says which span of which note it was read from
+vocab.ttl; ONTOLOGY.md says what each was needed for). Every node says which span of which note it was read from
 and which run produced it.
 
 The shapes are ARM 1.0's (ARM_MIGRATION.md has the decisions):
