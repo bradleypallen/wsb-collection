@@ -12,6 +12,7 @@ The first part of `vocab.ttl` is held to a rule by `tests/test_vocab.py`: its ni
 
 - a gap note about BIBFRAME or ARM for one of those terms goes in the table's third column (which is a reading and is not tested), never back into the term;
 - a new term of that kind needs a row in "Within an edition" or "Tying a copy to what it is one of", a row in both mapping tables, and an entry in `WITHIN_AN_EDITION`, `BIBFRAME` and `LRMOO`; a cell that is exactly `Not converted` is for a term the converter reports as left;
+- every local term, in either part, has exactly one `rdfs:label` and one `rdfs:comment` (its definition), and the test fails on one that does not, or on a `wsbv:` name the file points at and never describes;
 - any new local term changes the counts `ONTOLOGY.md` states ("All 42 local terms", "The second holds the other 23."), which the test reads from the file;
 - the nineteen have no name of their own, by a working answer of 1 December 2026: write "impression, issue, state and variant", not a covering noun;
 - `wsbv:inIssue` is declared and never stated, and the test and `ONTOLOGY.md` say so. `wsbv:inSeries` is a sub-property of it and the store draws no inferences, so a query asks for `wsbv:inIssue|wsbv:inSeries`. The day a stage writes it, `enrich/impressions.py` (`tie`), `shapes.ttl`, `READ` and `copies()` in `publish/lrmoo.py`, `search_index()` in `publish/store.py` and the queries in `web/src/pages/ClassList.tsx` and `Resource.tsx` all have to learn it, and the sentence in `ONTOLOGY.md` and the assertion go.

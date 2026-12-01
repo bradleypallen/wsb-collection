@@ -12,6 +12,8 @@ for a copy's place there; none of them is defined by BIBFRAME, ARM, LRMoo or CID
 
 The third column of the first table, what BIBFRAME and ARM lack, is a reading of those ontologies. Nothing here
 tests it.
+
+Every local term, in either part, has one label and one definition.
 """
 import re
 from pathlib import Path
@@ -238,16 +240,42 @@ def test_the_first_part_of_the_vocabulary_is_the_nineteen_terms():
     g, (first, second) = vocabulary(text), parts(text)
     assert named(first) == set(WITHIN_AN_EDITION) and len(set(WITHIN_AN_EDITION)) == 19
     assert named(first) | named(second) == named(g) and not named(first) & named(second)
-    # Each has a label and a definition, and the four classes the field names cite where the word comes from.
-    for name in WITHIN_AN_EDITION:
-        term = URIRef(WSBV + name)
-        assert g.value(term, RDFS.label) and g.value(term, RDFS.comment), name
+    # The four classes the field names cite where the word comes from.
     for name in ("Impression", "Issue", "State", "Variant"):
         assert "Barker" in str(g.value(URIRef(WSBV + name), SKOS_NOTE)), name
     # ONTOLOGY.md gives the counts the file has.
     said = " ".join((REPO / "ONTOLOGY.md").read_text(encoding="utf-8").split())
     assert f"All {len(named(g))} local terms" in said and "The first holds nineteen terms" in said
     assert f"The second holds the other {len(named(second))}." in said
+
+
+def lacking(g):
+    """Each local term the file speaks of, as a subject or as a value, without exactly one label or one definition."""
+    spoken = named(g) | {str(o)[len(WSBV):] for o in g.objects() if isinstance(o, URIRef) and str(o).startswith(WSBV)}
+    return [(name, str(said).rsplit("#", 1)[-1]) for name in sorted(spoken - {""}) for said in (RDFS.label, RDFS.comment)
+            if [isinstance(v, Literal) and bool(str(v).strip()) for v in g.objects(URIRef(WSBV + name), said)] != [True]]
+
+
+def test_every_local_term_has_one_label_and_one_definition():
+    """Until 1 December 2026 six properties of the second part had neither, and wsbv:signals had no label."""
+    text = (REPO / "vocab.ttl").read_text(encoding="utf-8")
+    assert lacking(vocabulary(text)) == [] and set(WITHIN_AN_EDITION) < named(vocabulary(text))
+
+    def changed(old, new):
+        assert text.count(old) == 1, old
+        return lacking(vocabulary(text.replace(old, new)))
+
+    # The check is not vacuous: none, two, a blank, and a value that is not text are each found, for either.
+    label = 'rdfs:label "method" ;'
+    assert changed(label, "") == [("method", "label")]
+    assert changed(label, 'rdfs:label "method", "way" ;') == [("method", "label")]
+    assert changed(label, 'rdfs:label " " ;') == [("method", "label")]
+    assert changed(label, "rdfs:label wsbv:method ;") == [("method", "label")]
+    assert changed(label, label + ' rdfs:comment "Again." ;') == [("method", "comment")]
+    assert lacking(vocabulary(text + '\nwsbv:bare a owl:DatatypeProperty ; rdfs:label "bare" .\n')) == [("bare", "comment")]
+    # A term that is only pointed at, and never described, is found too.
+    pointed_at = vocabulary(text + "\nwsbv:signals rdfs:seeAlso wsbv:ghost .\n")
+    assert lacking(pointed_at) == [("ghost", "label"), ("ghost", "comment")]
 
 
 def test_no_term_of_the_first_part_is_defined_by_what_carries_it():
