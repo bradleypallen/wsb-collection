@@ -2,6 +2,7 @@
 import csv
 import json
 import re
+import struct
 import time
 from pathlib import Path
 
@@ -14,7 +15,7 @@ pytest.importorskip("httpx")
 from rdflib import Graph, URIRef  # noqa: E402
 from starlette.testclient import TestClient  # noqa: E402
 
-from publish import store as st  # noqa: E402
+from publish import favicon, store as st  # noqa: E402
 from publish.app import create_app, negotiate  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
@@ -57,6 +58,23 @@ def test_browser_gets_html_and_curl_gets_turtle(client):
     assert client.get(ITEM, headers={"Accept": BROWSER}).headers["content-type"].startswith("text/html")
     assert client.get(ITEM, headers={"Accept": "*/*"}).headers["content-type"].startswith("text/turtle")
     assert "Naked Lunch" in client.get(ITEM + ".html").text
+
+
+def test_the_site_has_an_icon_and_every_page_links_it(client):
+    """Browsers ask for /favicon.ico by name, so it has an address of its own, and both sources of HTML link it:
+    the plain rendering, and web/index.html, the shell of the built application."""
+    r = client.get("/favicon.ico")
+    assert r.status_code == 200 and r.headers["content-type"] == "image/x-icon"
+    assert struct.unpack("<HHH", r.content[:6]) == (0, 1, 3)                     # an icon file holding three images
+    assert sorted(r.content[6 + 16 * i] for i in range(3)) == [16, 32, 48]       # the width of each
+    touch = client.get("/static/apple-touch-icon.png")
+    assert touch.status_code == 200 and touch.content[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">II", touch.content[16:24]) == (180, 180)
+    plain = client.get(ITEM + ".html").text
+    shell = (REPO / "web" / "index.html").read_text(encoding="utf-8")
+    for href in ('href="/favicon.ico"', 'href="/static/apple-touch-icon.png"'):
+        assert href in plain and href in shell
+    assert (REPO / favicon.SOURCE).exists()                                      # what publish/favicon.py cuts it from
 
 
 @pytest.mark.parametrize("ext,media", [("nt", "application/n-triples"), ("jsonld", "application/ld+json"),

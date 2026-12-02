@@ -152,6 +152,7 @@ The replacement for the Datasette site, deployed by the Publish workflow. One St
 - HTML responses: if `web/dist/index.html` exists, the service returns that application shell with the page title, a plain rendering of the resource inside `<div id="root">` and the resource as a JSON-LD island; otherwise it returns the plain rendering alone. `web/index.html` must keep `<div id="root"></div>` exactly, because the service replaces that string.
 - The endpoint is read-only by construction: update requests are refused before parsing, and `SERVICE` is refused because pyoxigraph would otherwise make outbound requests on a caller's behalf. Keep both refusals if the query handler changes.
 - Requests are logged as JSON lines to `build/publish/access.log`.
+- The site's icon is the face on the jacket of the 1964 Calder *Naked Lunch*, cut from the thumbnail of the collection's copy by `publish/favicon.py` (by hand; needs Pillow, which no requirements file names) into `static/favicon.ico` and `static/apple-touch-icon.png`, both committed. `/favicon.ico` is a route of its own; `ICON_LINKS` in `app.py` and `web/index.html` carry the same two link lines, and a test holds them together.
 - Responses over 4 kB are gzip-compressed for clients that accept it (`GZipMiddleware`). The agents list, its three query results, the item index and the script come to 1.35 MB plain and 176 kB compressed.
 
 ### Web application (`web/`)

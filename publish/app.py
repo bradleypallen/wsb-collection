@@ -128,9 +128,14 @@ def subject_html(subject, by_subject, depth=0):
     return f"<table>{''.join(rows)}</table>"
 
 
+# The site's icon (publish/favicon.py makes the two files). web/index.html carries the same two lines.
+ICON_LINKS = ('<link rel="icon" href="/favicon.ico" sizes="48x48">'
+              '<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">')
+
+
 def page(title, body, alternates=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>{alternates}
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>{ICON_LINKS}{alternates}
 <style>body{{font:15px/1.45 system-ui,sans-serif;margin:2rem auto;max-width:60rem;padding:0 1rem}}
 table{{border-collapse:collapse;margin:.2rem 0}}th,td{{border:1px solid #ddd;padding:.3rem .5rem;text-align:left;vertical-align:top}}
 th{{font-weight:500;white-space:nowrap;background:#f6f6f6}}img{{max-height:14rem;float:right;margin-left:1rem}}
@@ -469,8 +474,16 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
             return PlainTextResponse("Not built yet: run `python -m publish build`.\n", 404)
         return FileResponse(path, media_type="application/json")
 
+    async def favicon(request):
+        # Browsers ask for this address by name, whatever the page. Typed here: Linux images do not know .ico.
+        path = static_dir / "favicon.ico"
+        if not path.exists():
+            return PlainTextResponse("No icon.\n", 404)
+        return FileResponse(path, media_type="image/x-icon", headers={"Cache-Control": "public, max-age=86400"})
+
     routes = [
         Route("/", home),
+        Route("/favicon.ico", favicon),
         Route("/sparql", sparql, methods=["GET", "POST"]),
         Route("/.well-known/void", void),
         Route("/search-index.json", index_file),
