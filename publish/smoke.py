@@ -67,7 +67,8 @@ def run(base):
     check("the data is unchanged after the refused update", after == count, f"{after} vs {count}")
 
     for path, expect in (("/.well-known/void", b"sparqlEndpoint"), ("/dumps/all.nq", b"wsburroughs.link"),
-                         ("/static/thumbnail/naked-lunch-1.jpg", b"")):
+                         ("/static/thumbnail/naked-lunch-1.jpg", b""), ("/favicon.ico", b""),
+                         ("/static/apple-touch-icon.png", b"PNG")):
         status, ctype, body = fetch(base, path)
         check(f"{path} is served", status == 200 and expect in body and len(body) > 0, f"{status}, {len(body)} bytes")
 
