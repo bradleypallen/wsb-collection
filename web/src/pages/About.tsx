@@ -129,7 +129,7 @@ export function About() {
       <p>
         The data is available under a{" "}
         <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a>{" "}
-        licence; the software under the MIT licence. Both are on{" "}
+        licence; the software, and the vocabulary and shapes with it, under the MIT licence. Both are on{" "}
         <a href="https://github.com/bradleypallen/wsb-collection">GitHub</a>.
       </p>
     </main>
