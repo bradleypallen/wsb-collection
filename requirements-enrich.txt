@@ -1,3 +1,6 @@
 # The enrichment pipeline. Pinned for the same reason as requirements-publish.txt.
 rdflib==7.6.0
 pyshacl==0.40.2
+# pyshacl installs owlrl. It is pinned because publish/reasoner.py reports what this version does and does
+# not find, and tests/test_reasoner.py holds it to that.
+owlrl==7.6.2

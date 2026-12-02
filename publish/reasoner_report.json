@@ -1,0 +1,644 @@
+{
+ "run": "2026-12-01",
+ "reasoner": {
+  "name": "owlrl",
+  "version": "7.6.2",
+  "rules": "OWL 2 RL",
+  "rdflib": "7.6.0"
+ },
+ "files": {
+  "arm": {
+   "bytes": 60557,
+   "sha256": "0c7ab26dce98a987632b69582d0e44b031b9e30d9859569b06440a3f925ac877",
+   "triples": 658
+  },
+  "bf": {
+   "bytes": 228032,
+   "sha256": "bac76ca817071521f8ef6e49a71cc2044d4ff4b019e7b7fefa1f5847ec6c69ca",
+   "triples": 2735
+  },
+  "bflc": {
+   "bytes": 28135,
+   "sha256": "d396491738c56e645555e08a42827e995c3de3464b210ae6d87a5ff542cdf00e",
+   "triples": 336
+  },
+  "dcterms": {
+   "bytes": 47834,
+   "sha256": "13df401072dd7015bf9d75162f3e41c8138075304b7b9cc1aa1e9c16db976797",
+   "triples": 700
+  },
+  "prov": {
+   "bytes": 68795,
+   "sha256": "7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96",
+   "triples": 1146
+  },
+  "skos": {
+   "bytes": 28966,
+   "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+   "triples": 252
+  }
+ },
+ "layers": {
+  "data": 14663,
+  "links": 4947,
+  "evidence": 4967,
+  "series": 1927,
+  "impressions": 2095,
+  "vocab": 171,
+  "abr50": 106406,
+  "meta": 110
+ },
+ "literals_in_the_data": {
+  "none stated": 46961,
+  "xsd:integer": 1016,
+  "xsd:date": 648,
+  "xsd:boolean": 59
+ },
+ "axioms_in_the_six_vocabularies": {
+  "class disjointness": 8,
+  "property disjointness": 0,
+  "functional properties": 1,
+  "inverse functional properties": 0,
+  "restrictions": 1,
+  "property chains": 13,
+  "inverses": 103,
+  "unions in a domain or range": 7
+ },
+ "runs": {
+  "the vocabularies and vocab.ttl": {
+   "asserted": 5998,
+   "after": 17353,
+   "cycles": 4,
+   "errors": 0,
+   "members_of_owl_Nothing": 0,
+   "consistent_under_these_rules": true
+  },
+  "the vocabularies and all eight graphs": {
+   "asserted": 140684,
+   "after": 327960,
+   "cycles": 4,
+   "errors": 0,
+   "members_of_owl_Nothing": 0,
+   "consistent_under_these_rules": true
+  }
+ },
+ "errors": [],
+ "entailed": [
+  {
+   "stated": [
+    "bf:Instance"
+   ],
+   "entailed": "bf:Work",
+   "nodes": 2164
+  },
+  {
+   "stated": [
+    "arm:Binding"
+   ],
+   "entailed": "arm:Enclosure",
+   "nodes": 1224
+  },
+  {
+   "stated": [
+    "bf:Agent"
+   ],
+   "entailed": "foaf:Agent",
+   "nodes": 669
+  },
+  {
+   "stated": [
+    "wsbv:Match"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 640
+  },
+  {
+   "stated": [
+    "no type stated"
+   ],
+   "entailed": "skos:Concept",
+   "nodes": 611
+  },
+  {
+   "stated": [
+    "bf:Agent",
+    "bf:Person"
+   ],
+   "entailed": "foaf:Agent",
+   "nodes": 524
+  },
+  {
+   "stated": [
+    "bf:Agent",
+    "bf:Person"
+   ],
+   "entailed": "foaf:Person",
+   "nodes": 524
+  },
+  {
+   "stated": [
+    "bf:Item"
+   ],
+   "entailed": "bf:Work",
+   "nodes": 316
+  },
+  {
+   "stated": [
+    "bf:Instance"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 196
+  },
+  {
+   "stated": [
+    "bf:Place"
+   ],
+   "entailed": "skos:Concept",
+   "nodes": 167
+  },
+  {
+   "stated": [
+    "bf:Item"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 166
+  },
+  {
+   "stated": [
+    "wsbv:Impression"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 166
+  },
+  {
+   "stated": [
+    "bf:Agent"
+   ],
+   "entailed": "skos:Concept",
+   "nodes": 161
+  },
+  {
+   "stated": [
+    "wsbv:Impression"
+   ],
+   "entailed": "bf:Work",
+   "nodes": 145
+  },
+  {
+   "stated": [
+    "arm:Autograph"
+   ],
+   "entailed": "arm:Marking",
+   "nodes": 142
+  },
+  {
+   "stated": [
+    "arm:Autograph"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 142
+  },
+  {
+   "stated": [
+    "rdf:Statement"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 132
+  },
+  {
+   "stated": [
+    "wsbv:Issue",
+    "wsbv:LimitationSeries"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 128
+  },
+  {
+   "stated": [
+    "bf:Item"
+   ],
+   "entailed": "arm:Marking",
+   "nodes": 107
+  },
+  {
+   "stated": [
+    "bf:Agent",
+    "bf:Person"
+   ],
+   "entailed": "skos:Concept",
+   "nodes": 103
+  },
+  {
+   "stated": [
+    "arm:PhysicalCondition"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 61
+  },
+  {
+   "stated": [
+    "bf:Note"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 61
+  },
+  {
+   "stated": [
+    "arm:Enclosure"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 41
+  },
+  {
+   "stated": [
+    "wsbv:SeriesAssignment"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 37
+  },
+  {
+   "stated": [
+    "bf:Role"
+   ],
+   "entailed": "skos:Concept",
+   "nodes": 36
+  },
+  {
+   "stated": [
+    "arm:Event"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 19
+  },
+  {
+   "stated": [
+    "arm:Inscription"
+   ],
+   "entailed": "arm:Marking",
+   "nodes": 19
+  },
+  {
+   "stated": [
+    "arm:Inscription"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 19
+  },
+  {
+   "stated": [
+    "bf:Note",
+    "wsbv:DealerDescription"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 17
+  },
+  {
+   "stated": [
+    "wsbv:Variant"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 17
+  },
+  {
+   "stated": [
+    "arm:CustodialHistory"
+   ],
+   "entailed": "arm:ItemHistory",
+   "nodes": 16
+  },
+  {
+   "stated": [
+    "bf:Note",
+    "wsbv:LaidInNote"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 12
+  },
+  {
+   "stated": [
+    "wsbv:Issue"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 9
+  },
+  {
+   "stated": [
+    "wsbv:State"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 6
+  },
+  {
+   "stated": [
+    "bf:Agent",
+    "bf:Person"
+   ],
+   "entailed": "prov:Agent",
+   "nodes": 4
+  },
+  {
+   "stated": [
+    "bf:Item",
+    "bf:Text"
+   ],
+   "entailed": "bf:Work",
+   "nodes": 4
+  },
+  {
+   "stated": [
+    "wsbv:Issue"
+   ],
+   "entailed": "bf:Work",
+   "nodes": 4
+  },
+  {
+   "stated": [
+    "arm:Frame"
+   ],
+   "entailed": "arm:Mount",
+   "nodes": 3
+  },
+  {
+   "stated": [
+    "arm:Frame"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 3
+  },
+  {
+   "stated": [
+    "bf:Agent",
+    "bf:Organization"
+   ],
+   "entailed": "foaf:Agent",
+   "nodes": 3
+  },
+  {
+   "stated": [
+    "bf:Item"
+   ],
+   "entailed": "bf:Instance",
+   "nodes": 3
+  },
+  {
+   "stated": [
+    "arm:Annotation"
+   ],
+   "entailed": "arm:Marking",
+   "nodes": 2
+  },
+  {
+   "stated": [
+    "arm:Annotation"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 2
+  },
+  {
+   "stated": [
+    "bf:Agent",
+    "bf:Organization"
+   ],
+   "entailed": "prov:Agent",
+   "nodes": 2
+  },
+  {
+   "stated": [
+    "bf:Item",
+    "bf:Text"
+   ],
+   "entailed": "arm:Marking",
+   "nodes": 2
+  },
+  {
+   "stated": [
+    "bf:Item",
+    "bf:Text"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 2
+  },
+  {
+   "stated": [
+    "no type stated"
+   ],
+   "entailed": "bf:Work",
+   "nodes": 2
+  },
+  {
+   "stated": [
+    "no type stated"
+   ],
+   "entailed": "rdfs:Datatype",
+   "nodes": 2
+  },
+  {
+   "stated": [
+    "arm:Bookplate"
+   ],
+   "entailed": "arm:Marking",
+   "nodes": 1
+  },
+  {
+   "stated": [
+    "arm:Bookplate"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 1
+  },
+  {
+   "stated": [
+    "arm:Marking"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 1
+  },
+  {
+   "stated": [
+    "arm:Mount"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 1
+  },
+  {
+   "stated": [
+    "no type stated"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 1
+  },
+  {
+   "stated": [
+    "void:Dataset"
+   ],
+   "entailed": "prov:Entity",
+   "nodes": 1
+  }
+ ],
+ "statements_added": {
+  "owl:sameAs": 50197,
+  "bf:relatedTo": 9664,
+  "bf:identifies": 7287,
+  "arm:notates": 5406,
+  "bf:date": 4341,
+  "dcterms:identifier": 3681,
+  "dc:identifier": 3681,
+  "dc:relation": 3231,
+  "dcterms:relation": 3231,
+  "skos:semanticRelation": 2542,
+  "skos:mappingRelation": 2542,
+  "skos:closeMatch": 2324,
+  "arm:titleOf": 2298,
+  "prov:wasInfluencedBy": 1830,
+  "prov:influenced": 1830,
+  "skos:exactMatch": 1684,
+  "bf:partOf": 1288,
+  "rdfs:subClassOf": 1201,
+  "dc:date": 981,
+  "dcterms:date": 977,
+  "prov:generated": 875,
+  "bf:hasPart": 731,
+  "skos:note": 712,
+  "rdfs:domain": 527,
+  "rdfs:subPropertyOf": 526,
+  "owl:equivalentProperty": 476,
+  "rdfs:range": 414,
+  "owl:equivalentClass": 355,
+  "bf:hasItem": 289,
+  "bf:translation": 250,
+  "bf:derivativeOf": 250,
+  "bf:hasDerivative": 250,
+  "rdfs:seeAlso": 163,
+  "arm:isPhysicalConditionOf": 61,
+  "dc:description": 56,
+  "rdfs:label": 40,
+  "wsbv:inIssue": 37,
+  "prov:wasAttributedTo": 19,
+  "arm:isInputTo": 16,
+  "arm:hasInput": 16
+ },
+ "properties_declared_with_a_union": {
+  "skos:member": {
+   "stated": 0,
+   "after": 0
+  },
+  "prov:atLocation": {
+   "stated": 0,
+   "after": 0
+  },
+  "prov:hadActivity": {
+   "stated": 0,
+   "after": 0
+  },
+  "prov:hadRole": {
+   "stated": 0,
+   "after": 0
+  },
+  "prov:qualifiedInfluence": {
+   "stated": 0,
+   "after": 0
+  },
+  "prov:wasInfluencedBy": {
+   "stated": 0,
+   "after": 1830
+  }
+ },
+ "dates_typed_as_date_and_time": 3,
+ "what_if": {
+  "supposed": "impression, issue, state and variant disjoint from one another",
+  "statements": 6,
+  "asserted": 140690,
+  "after": 327966,
+  "cycles": 4,
+  "errors": 0,
+  "members_of_owl_Nothing": 0,
+  "consistent_under_these_rules": true,
+  "messages": []
+ },
+ "probes": [
+  {
+   "probe": "nothing added",
+   "seed": "",
+   "expected": "consistent",
+   "reported": false
+  },
+  {
+   "probe": "one thing typed as two disjoint classes",
+   "seed": "ex:a a prov:Entity, prov:Activity .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "the same, in ARM's one disjointness",
+   "seed": "ex:a a arm:Enclosure, arm:TextBlock .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "disjoint types that follow from two domains",
+   "seed": "ex:b prov:wasGeneratedBy ex:c ; prov:used ex:d .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "disjoint types through a chain of sub-properties",
+   "seed": "ex:k skos:exactMatch ex:w ; skos:hasTopConcept ex:z .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "a record of a link, as the dataset types it, used as an activity",
+   "seed": "ex:m a wsbv:Match ; prov:generatedAtTime \"2026-12-01T00:00:00Z\"^^xsd:dateTime ; prov:used ex:d .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "a string where a date and time is declared",
+   "seed": "ex:m prov:generatedAtTime \"yesterday\" .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "a date and time that is no date",
+   "seed": "ex:m prov:generatedAtTime \"2026-13-45T00:00:00Z\"^^xsd:dateTime .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "two different values of a functional property",
+   "seed": "ex:c skos:memberList ex:l1, ex:l2 . ex:l1 owl:differentFrom ex:l2 .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "a value where at most none is allowed",
+   "seed": "ex:i a prov:ActivityInfluence ; prov:hadActivity ex:act .",
+   "expected": "inconsistent",
+   "reported": true
+  },
+  {
+   "probe": "a date where a date and time is declared, as the dataset writes prov:generatedAtTime",
+   "seed": "ex:m prov:generatedAtTime \"2026-12-01\"^^xsd:date .",
+   "expected": "outside",
+   "reported": false
+  },
+  {
+   "probe": "a date that is no date",
+   "seed": "ex:m prov:generatedAtTime \"2026-13-45\"^^xsd:date .",
+   "expected": "outside",
+   "reported": true
+  },
+  {
+   "probe": "a value outside every member of a declared union",
+   "seed": "ex:col skos:member ex:s . ex:s a skos:ConceptScheme .",
+   "expected": "outside",
+   "reported": false
+  },
+  {
+   "probe": "a string where a resource is declared, as the dataset writes bf:source",
+   "seed": "ex:n bf:source \"A dealer\" .",
+   "expected": "outside",
+   "reported": false
+  }
+ ]
+}

@@ -309,7 +309,7 @@
    "of": [
     "xsd:date"
    ],
-   "note": "The stage dates each record of a link with an xsd:date. PROV-O declares xsd:dateTime. A date is not a value of xsd:dateTime, so for a reasoner that knows the datatypes this is a contradiction and not only a missing inference; none was run."
+   "note": "The stage dates each record of a link with an xsd:date. PROV-O declares xsd:dateTime. In XML Schema a date is not a value of xsd:dateTime, so for a reasoner that knows both datatypes this is a contradiction and not only a missing inference. The OWL 2 RL reasoner run on 1 December 2026 (publish/reasoner.py) does not call it one: OWL 2 does not list xsd:date among its datatypes, and that reasoner typed each date an xsd:dateTime as well and reported nothing."
   },
   {
    "property": "skos:exactMatch",
