@@ -124,6 +124,13 @@ def test_the_document_says_where_each_answer_comes_from(out):
     assert baseline.answered([{"n": "3"}]) and baseline.answered([{"n": "0"}, {"n": "0"}])
 
 
+def test_the_document_gives_the_size_of_the_layers(out):
+    """The note on X3 is written by hand; the smallest and largest layers are the same on the test build."""
+    sizes = st.sizes(st.load(out)).values()
+    said = (REPO / "ONTOLOGY.md").read_text(encoding="utf-8")
+    assert f"| {len(sizes)} layers, from {min(sizes):,} to {max(sizes):,} triples |" in said
+
+
 def test_the_lrmoo_comparison_covers_the_questions_that_need_a_local_term():
     """LRMOO.md gives a verdict for each question that needs a local term, and for no other."""
     text = (REPO / "LRMOO.md").read_text(encoding="utf-8")

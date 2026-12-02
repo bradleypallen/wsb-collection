@@ -148,16 +148,29 @@ wsbv:sourceNote a owl:DatatypeProperty ;
 wsbv:SeriesAssignment a owl:Class ; rdfs:subClassOf prov:Entity ;
     rdfs:label "Series assignment" ;
     rdfs:comment "Record of why a copy is tied to a limitation series: the copy, the series, the basis, and the passage of the copy's note it rests on." .
-wsbv:assigns a owl:ObjectProperty ; rdfs:domain wsbv:SeriesAssignment .
-wsbv:toSeries a owl:ObjectProperty ; rdfs:domain wsbv:SeriesAssignment ; rdfs:range wsbv:LimitationSeries .
+wsbv:assigns a owl:ObjectProperty ; rdfs:domain wsbv:SeriesAssignment ;
+    rdfs:label "assigns" ;
+    rdfs:comment "The copy that the record ties to a limitation series." .
+wsbv:toSeries a owl:ObjectProperty ; rdfs:domain wsbv:SeriesAssignment ; rdfs:range wsbv:LimitationSeries ;
+    rdfs:label "to series" ;
+    rdfs:comment "The limitation series that the record ties the copy to." .
 
 # ---- reconciliation ----------------------------------------------------------
 wsbv:Match a owl:Class ; rdfs:subClassOf prov:Entity ;
     rdfs:label "Match" ;
-    rdfs:comment "Record of how one outbound link was made: subject, relation, object, method, the signals that agreed, and the date." .
-wsbv:matchSubject a owl:ObjectProperty ; rdfs:domain wsbv:Match .
-wsbv:matchRelation a owl:ObjectProperty ; rdfs:domain wsbv:Match .
-wsbv:matchObject a owl:ObjectProperty ; rdfs:domain wsbv:Match .
-wsbv:method a owl:DatatypeProperty ; rdfs:domain wsbv:Match .
+    rdfs:comment "Record of how one outbound link was made: subject, relation, object, method, what the decision rested on where that is recorded, and the date." .
+wsbv:matchSubject a owl:ObjectProperty ; rdfs:domain wsbv:Match ;
+    rdfs:label "match subject" ;
+    rdfs:comment "The resource of this dataset the link is made from: an agent, a place or a role." .
+wsbv:matchRelation a owl:ObjectProperty ; rdfs:domain wsbv:Match ;
+    rdfs:label "match relation" ;
+    rdfs:comment "The property the link is stated with: skos:exactMatch or skos:closeMatch." .
+wsbv:matchObject a owl:ObjectProperty ; rdfs:domain wsbv:Match ;
+    rdfs:label "match object" ;
+    rdfs:comment "The resource outside this dataset the link is made to: a Wikidata item, a relator term of the Library of Congress or of ARM, or a VIAF, Library of Congress name authority or ISNI record." .
+wsbv:method a owl:DatatypeProperty ; rdfs:domain wsbv:Match ;
+    rdfs:label "method" ;
+    rdfs:comment "How the link was made: 'wikidata reconciliation' for a link to a Wikidata item, decided by the reconciliation stage or given by hand in the table of overrides; 'static role table' for a role's relator taken from the hand-maintained table of roles; 'via Wikidata' followed by the item's identifier ('via Wikidata Q6711') for an authority identifier read from the Wikidata item an exact match was made to." .
 wsbv:signals a owl:DatatypeProperty ; rdfs:domain wsbv:Match ;
-    rdfs:comment "JSON object listing the independent signals behind the decision." .
+    rdfs:label "signals" ;
+    rdfs:comment "What the decision rested on. For a link to a Wikidata item, a JSON object giving what the decision weighed: the signals tested, each with its outcome, and counts of candidates; {\"override\": true} where the link was given by hand. For a role, the list its relator was checked against and the day it was checked, as the table of roles gives them. Not given for an authority identifier read from a Wikidata item." .
