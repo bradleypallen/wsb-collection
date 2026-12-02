@@ -442,12 +442,13 @@ not listed, on a listed one that has gone, on a known one in a new layer or on a
 where an entry sets a limit, on more of it. The readings are the agent's. The owner has not
 ruled on any of them, and nothing in the data was changed on account of this check.
 
-- **A wrong kind of value** cannot be read as declared. A string is not a `bf:Source`. And a
-  date is not a value of `xsd:dateTime`, so `prov:generatedAtTime` is the one finding that a
-  reasoner which knows the datatypes would call a contradiction; none was run.
-- **A type that is false of the thing** is what a reasoner would add: each dated edition, copy,
+- **A wrong kind of value** cannot be read as declared. A string is not a `bf:Source`. And in
+  XML Schema a date is not a value of `xsd:dateTime`, so `prov:generatedAtTime` is the one
+  finding that a reasoner which knows both datatypes would call a contradiction. The reasoner
+  run here does not, and the next section says why.
+- **A type that is false of the thing** is what a reasoner adds: each dated edition, copy,
   impression and issue a work; each of three copies an edition. Nothing declares the classes
-  disjoint, so it would add the type and report nothing. `bf:date` may be the property for a
+  disjoint, so it adds the type and reports nothing. `bf:date` may be the property for a
   printing's year: it declares no domain, and its definition names printing and issue.
 - **The vocabulary's own declaration.** ARM defines `arm:markedBy` as a resource's relationship
   to a marking it bears, and its guidelines write a copy marked by an inscription, which is how
@@ -491,6 +492,93 @@ intended inference where a BIBFRAME one was a fault, without saying why; and the
 passed with a known finding widened, a listed one silently gone, or the table edited. The
 corrections were not reviewed again, and the reviewers were language models.
 
+## What a reasoner makes of the data
+
+The check above takes one statement at a time and draws no inference. On 1 December 2026 a
+reasoner was given the six vocabularies' files and the eight graphs together, to ask two things:
+whether, with everything the vocabularies' axioms entail, they contradict themselves, and what
+they entail that the data does not say. `python -m publish.reasoner` does this with owlrl 7.6.2,
+which applies the rules of the OWL 2 RL profile. It is run by hand, because it needs the
+ontology files and takes minutes, and it writes `publish/reasoner_report.json`. A test holds
+every figure in this section to that file. The figures are of the data as released in 0.13:
+135,286 statements in the eight graphs.
+
+**No contradiction was found.** The six files and `vocab.ttl` alone are 5,998 statements, and
+17,353 once the rules have run. With the eight graphs they are 140,684 and 327,960. In both the
+reasoner reports no error and puts nothing in `owl:Nothing`.
+
+**That says less than it seems to.** A contradiction needs an axiom to break, and the six
+vocabularies give few. Between them they declare eight class disjointnesses and one functional
+property. BIBFRAME, BFLC and Dublin Core declare neither. The reasoner has three limits of its
+own as well:
+
+- **Unions.** OWL 2 RL has no rule for a union in a domain or a range, and the vocabularies
+  declare seven unions there. The data states none of the six properties that carry them. One,
+  `prov:wasInfluencedBy`, follows 1,830 times from what is stated.
+- **Dates.** OWL 2 does not list `xsd:date` among its datatypes, and owlrl sets it apart from
+  no other.
+- **Plain strings.** owlrl passes over a string that carries no datatype. RDF 1.1 makes it an
+  `xsd:string`, so the module gives each one that datatype before the rules run.
+
+Fourteen cases were added to the vocabularies, one at a time, so that the reasoner's silence is
+not taken for more than it is.
+
+| Case | Under OWL 2 RL | The reasoner |
+| --- | --- | --- |
+| Nothing added | Nothing to report | Silent |
+| One thing typed as two disjoint classes | A contradiction | Reported |
+| The same, in ARM's one disjointness | A contradiction | Reported |
+| Disjoint types that follow from two domains | A contradiction | Reported |
+| Disjoint types through a chain of sub-properties | A contradiction | Reported |
+| A record of a link, as the dataset types it, used as an activity | A contradiction | Reported |
+| A string where a date and time is declared | A contradiction | Reported |
+| A date and time that is no date | A contradiction | Reported |
+| Two different values of a functional property | A contradiction | Reported |
+| A value where at most none is allowed | A contradiction | Reported |
+| A date where a date and time is declared, as the dataset writes `prov:generatedAtTime` | No rule for it | Silent |
+| A date that is no date | No rule for it | Reported |
+| A value outside every member of a declared union | No rule for it | Silent |
+| A string where a resource is declared, as the dataset writes `bf:source` | No rule for it | Silent |
+
+**The one contradiction the section above names is not reported.** The 640 records of links
+give `prov:generatedAtTime` a date. The closure calls each of the three dates they carry an
+`xsd:dateTime` as well and reports nothing, which is the second limit above. A reasoner that
+reads XML Schema's own account of the two datatypes would report it. None of that kind has been
+tried.
+
+**What the data entails and does not say.** These are the types the closure adds to things the
+data describes.
+
+| Stated as | Entailed to be | Nodes | By |
+| --- | --- | --- | --- |
+| Editions, copies, impressions and issues | `bf:Work` | 2,633 | `bf:originDate`, declared for a work |
+| Copies | `bf:Instance` | 3 | `bf:instanceOf`, declared from an instance |
+| Copies | `arm:Marking` | 109 | `arm:markedBy`, declared on a marking |
+| Agents, places and roles | `skos:Concept` | 467 | The SKOS mapping properties, declared between concepts |
+| What they are matched to in other datasets | `skos:Concept` | 611 | The same |
+| Bindings in the bibliography | `arm:Enclosure` | 1,224 | ARM's declaration that a binding is an enclosure |
+
+The first three rows are false of the things. None is reported, because nothing declares a
+work, an instance and an item disjoint, or a copy and a marking. The first row is the figure
+the section above gives "in all", reached another way. The closure also makes a `prov:Entity`
+of 1,881 nodes, which is the inference PROV-O's declarations are there to give.
+
+**Were impression, issue, state and variant declared disjoint, the data would contradict
+nothing.** The run supposes the four set apart from one another, in six statements that are
+stated nowhere here, and the reasoner reports no error. Whether to declare them so is the
+owner's decision.
+
+What the pass cannot say:
+
+- **It is not a complete reasoner.** OWL 2 RL is a part of OWL 2. No description-logic reasoner
+  such as HermiT or Pellet has been run, and one would find a value outside a declared union.
+- **Four vocabularies were not loaded,** the four the check above did not read.
+- **The report is of release 0.13.** Nothing holds it to the data as it stands later. It gives
+  the date of its run and the size of each layer then.
+- **No contradiction is not agreement.** Every departure in the section above stands.
+- **The pass has not been reviewed.** What OWL 2 lists as its datatypes was read from the
+  W3C's pages by a language model.
+
 ## Known tensions
 
 These are places where the model is inconsistent or incomplete, stated so that a consumer is not
@@ -509,7 +597,8 @@ surprised.
   it is about the edition. Neither mapping table covers them.
 - **Some properties are used otherwise than their vocabularies declare,** `bf:originDate` and
   `bf:source` most of all. "Use against declarations" above lists them. The store draws no
-  inferences, so nothing follows from them in the published data.
+  inferences, so nothing follows from them in the published data; "What a reasoner makes of the
+  data" gives what would.
 - **Two patterns record why a copy is tied.** Series use `wsbv:SeriesAssignment`; printings and
   states use `rdf:Statement`. The second avoids new classes and the first could be folded into it.
 - **A state or variant "of the first printing" is recorded against its edition,** not against that

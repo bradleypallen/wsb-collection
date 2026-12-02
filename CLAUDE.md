@@ -26,6 +26,8 @@ The terms ask one thing of what carries them, that a copy of an issue is still a
 - **The document.** The table in `ONTOLOGY.md` is held to the check row by row: each row's properties, its count of departing statements out of all (a statement that departs on both sides counts once), and the readings it names. The sentence counting the properties used, and the one about copies typed `bf:Text`, are held too. Any change to `data.ttl`, to the bibliography or to a stage that changes one of those counts fails the test until the row is corrected: run the module and copy the figures.
 - **Where the test runs.** On the layers the test build makes, with the committed `links.ttl` in place of the test build's, because the test build has no Wikidata decisions and the committed file is what an offline build publishes. Run as a command on a build without those decisions, the module reports the close matches as listed and not found.
 
+`publish/reasoner.py` asks what that check cannot: with everything the vocabularies' axioms entail, do the data and the six vocabularies contradict themselves, and what do they entail that the data does not say. It runs owlrl (the OWL 2 RL rules; pinned in the enrich requirements) over the six ontology files and the eight graphs, then a supposition (`WHAT_IF`: impression, issue, state and variant disjoint from one another, which nothing in the repository states) and fourteen seeded cases (`PROBES`), and writes `publish/reasoner_report.json`. It is run by hand, takes about eight minutes, needs the same six files as the declarations table and refuses any other. `tests/test_reasoner.py` holds "What a reasoner makes of the data" in `ONTOLOGY.md` to the report, figure by figure, and holds the installed owlrl, on a small ontology of its own, to what the document says it finds and misses. Nothing holds the report to the data as it now stands: it gives the date of its run and each layer's size then, and the section names the release. A clean result means little, and the section says how little; do not write "the data is consistent" without those limits.
+
 Software is MIT licensed; the data in `data.ttl` and `bibliography/` is CC BY-NC-SA 4.0 (`LICENSE_data`).
 
 ## Commands
@@ -58,6 +60,7 @@ python -m publish serve         # SPARQL, resource URIs, dumps and the web app o
 python -m publish.baseline      # every competency question against the catalogue alone, the two source files, and every layer
 python -m publish.lrmoo         # what the eighteen local-term questions read, converted to LRMoo and CIDOC CRM, checked and queried
 python -m publish.conformance   # every use of BIBFRAME, BFLC, ARM, PROV-O, SKOS and Dublin Core against what each declares
+python -m publish.reasoner bf=FILE bflc=FILE arm=FILE prov=FILE skos=FILE dcterms=FILE   # by hand, eight minutes: the OWL 2 RL rules over the six ontology files and the eight graphs
 
 # Web application (web/, React + Vite + TypeScript). The service serves web/dist if it exists.
 cd web && npm ci
@@ -132,7 +135,7 @@ Which files are which:
 - **Hand-maintained inputs:** `data.ttl`, `vocab.ttl` (local `wsbv:` terms in two parts: nineteen for an impression, an issue, a state and a variant and a copy's place among them, defined against an edition and a copy only; and the other 23, added where BIBFRAME and ARM have no term; `ONTOLOGY.md` says what each was needed for), `shapes.ttl`, `reconciliation/roles.csv`, `extractions/aliases.csv`, optional `reconciliation/overrides.csv`, `reconciliation/abr50_refuted.csv` (strings in the bibliography's imprints that are not names).
 - **Language-model / reviewer inputs, not reproducible by the code:** `extractions/llm.jsonl`, `extractions/refuted.json`, `extractions/review_misses.json`, `extractions/series_refuted.json`, `extractions/impressions_llm.jsonl`, `extractions/impressions_refuted.json`. New facets needing judgement are appended to `llm.jsonl` and go through the same verifier.
 - **Generated and committed:** `links.ttl`, `evidence.ttl`, `series.ttl`, `impressions.ttl`, `extractions/{rules,accepted,rejected}.jsonl`, `extractions/series.jsonl`, `series_rejected.jsonl` and `series_assignments.csv`, `extractions/impressions.jsonl`, `impressions_rejected.jsonl` and `impressions_assignments.csv`, `reconciliation/entities*.csv`, `reconciliation/abr50_skipped.csv`. The two `matches*.csv` files are written only by an online run and, as committed, decide the links of every offline build.
-- **Read from files that are not here:** `publish/declarations.json`, from the six ontology files (see above).
+- **Read from files that are not here:** `publish/declarations.json`, from the six ontology files (see above); `publish/reasoner_report.json`, from the same six and the built layers, by a run made by hand.
 - **Hand-maintained for the checks in `publish/`:** `publish/conformance_known.json` (the known findings), `publish/lrmoo_questions.json` (each local-term question written again for LRMoo).
 - **Generated and ignored:** `build/`, `*.db`.
 
