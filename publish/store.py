@@ -47,6 +47,9 @@ LAYER_TITLES = {
 }
 # A layer that is a rendering of a published source says so, and points at its own description.
 LAYER_SOURCES = {"abr50": BASE + "/abr50"}
+# A layer under a licence other than the dataset's (CC BY-NC-SA 4.0, stated in data.ttl) says which. The
+# vocabulary is under the MIT licence, at the owner's decision of 2 December 2026; vocab.ttl says so too.
+LAYER_LICENSES = {"vocab": "https://opensource.org/licenses/MIT"}
 BIBLIOGRAPHY = "abr50"                       # the layer holding the bibliography items are matched to
 # From an item to the collection's own record of its edition: the 4.0 record that the 5.0
 # edition replaced. In the other direction a query uses bf:itemOf/dcterms:replaces?, which
@@ -117,6 +120,8 @@ def meta_quads(store):
         ]
         if name in LAYER_SOURCES:
             quads.append(ox.Quad(layer, ox.NamedNode(DCT + "source"), ox.NamedNode(LAYER_SOURCES[name]), g))
+        if name in LAYER_LICENSES:
+            quads.append(ox.Quad(layer, ox.NamedNode(DCT + "license"), ox.NamedNode(LAYER_LICENSES[name]), g))
     return quads + statistics(store, g)
 
 

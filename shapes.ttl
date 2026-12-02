@@ -1,3 +1,4 @@
+# Licence: MIT (LICENSE at the repository root), as the software and vocab.ttl are; not the data's CC BY-NC-SA.
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

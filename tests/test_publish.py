@@ -590,6 +590,20 @@ def test_the_dataset_description_says_what_the_dataset_now_is(client):
     assert "publication statements were then read" in book and "have not been reviewed" not in book
 
 
+def test_the_vocabulary_is_under_another_licence_than_the_data_and_says_so(client):
+    """The dataset is CC BY-NC-SA; vocab.ttl and shapes.ttl are MIT, at the owner's decision of 2 December 2026."""
+    g = turtle(client.get("/.well-known/void"))
+    licence, subset = URIRef(DCT + "license"), URIRef("http://rdfs.org/ns/void#subset")
+    dataset, layer, mit = URIRef(st.BASE + "/"), URIRef(st.GRAPHS + "vocab"), URIRef(st.LAYER_LICENSES["vocab"])
+    assert "by-nc-sa" in str(g.value(dataset, licence)) and "MIT" in str(mit)
+    assert [x for x in g.objects(dataset, subset) if g.value(x, licence)] == [layer] and g.value(layer, licence) == mit
+    own = Graph().parse(REPO / "vocab.ttl", format="turtle")
+    assert set(own.objects(URIRef(st.PREFIXES["wsbv"]), licence)) == {mit}       # the file says it of itself
+    assert "Licence: MIT" in (REPO / "shapes.ttl").read_text(encoding="utf-8").splitlines()[0]
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    assert "`vocab.ttl` and the shapes in `shapes.ttl`, is made available under an [MIT License]" in readme
+
+
 def test_page_title_is_the_name_not_a_blank_node(app_client):
     text = app_client.get("/data/Instance/abr50-a64b", headers={"Accept": BROWSER}).text
     assert "<title>Ghost of Chance · wsburroughs.link</title>" in text

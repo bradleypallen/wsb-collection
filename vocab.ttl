@@ -10,6 +10,7 @@
 
 <https://wsburroughs.link/vocab/> a owl:Ontology ;
     dcterms:title "wsburroughs.link local vocabulary" ;
+    dcterms:license <https://opensource.org/licenses/MIT> ;
     rdfs:comment "Terms used by the machine-generated layers (links.ttl, evidence.ttl, series.ttl, impressions.ttl); one, wsbv:inIssue, is declared and not yet used. The file has two parts. The first holds the terms for an impression, an issue, a state and a variant of an edition, and for a copy's place among them: they are defined against an edition and a copy of it, and name nothing of the ontology that carries them. The second holds the other local terms, added where BIBFRAME and ARM 1.0 have no term; a few of those record the gap as a note, and ONTOLOGY.md says what each was needed for." .
 
 # ==== Part 1. Impression, issue, state and variant, and a copy's place among them ==============
