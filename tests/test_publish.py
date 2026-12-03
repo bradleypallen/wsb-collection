@@ -590,6 +590,25 @@ def test_the_dataset_description_says_what_the_dataset_now_is(client):
     assert "publication statements were then read" in book and "have not been reviewed" not in book
 
 
+def test_the_description_names_who_made_the_bibliography_and_who_holds_the_rights_in_it(client):
+    """Both PDFs close with Schottlaender's copyright notice. The rendering is his alone; the dataset is his and the owner's."""
+    g = turtle(client.get("/.well-known/void"))
+    agent = lambda slug: URIRef(st.BASE + "/data/Agent/" + slug)  # noqa: E731
+    him, owner = agent("brian-e-c-schottlaender"), agent("bradley-p-allen")
+    creator, holder = URIRef(DCT + "creator"), URIRef(DCT + "rightsHolder")
+    dataset, book = URIRef(st.BASE + "/"), URIRef(st.BASE + "/abr50")
+    assert set(g.objects(book, creator)) == {him} == set(g.objects(book, holder))
+    assert set(g.objects(dataset, creator)) == {him, owner} == set(g.objects(dataset, holder))
+    # The notice that closes each PDF is kept as printed, after the name of the version it closes.
+    rights = lambda s: sorted(str(x) for x in g.objects(s, URIRef(DCT + "rights")))  # noqa: E731
+    v4 = "Anything But Routine v. 4.0: © 2016 Brian E. C. Schottlaender"
+    v5 = "Anything But Routine 5.0: © 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License"
+    assert rights(book) == [v5] and rights(dataset) == [v5, v4]
+    # As the files write it: a named blank node each, which the pipeline makes the person's record.
+    for path in ("data.ttl", "bibliography/abr50.ttl"):
+        assert (REPO / path).read_text(encoding="utf-8").count('rdfs:label "Brian E. C. Schottlaender" ]') == 2, path
+
+
 def test_the_vocabulary_is_under_another_licence_than_the_data_and_says_so(client):
     """The dataset is CC BY-NC-SA; vocab.ttl and shapes.ttl are MIT, at the owner's decision of 2 December 2026."""
     g = turtle(client.get("/.well-known/void"))

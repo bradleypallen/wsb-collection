@@ -32,12 +32,13 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from rdflib import BNode, Literal, RDF, RDFS
+from rdflib import BNode, Literal, RDF, RDFS, URIRef
 
 from .common import BF, DCT, SKOS, SLUG_FOLD, WSBD, clean_label, load, new_graph, norm_key, slugify, write
 from .entities import NO_ENTITY, ranked, rewrite, split_place, years_of
 
 SOURCE = "bibliography/abr50.ttl"
+VOID_DATASET = URIRef("http://rdfs.org/ns/void#Dataset")
 LINKED = "build/abr50.linked.ttl"
 DASH = "———"
 AUTHOR_SECTIONS = "efghi"               # arranged by author; a to d are Burroughs's own
@@ -288,6 +289,14 @@ def build(repo, out_dir):
                     node_keys[agent] = [("person", person_key(n), n) for n in names]
             else:
                 node_keys[agent] = [(kind, person_key(label) if kind == "person" else agent_key(label), label)]
+
+    # The file's own description names who made the bibliography and who holds the rights in it.
+    for ds in set(g.subjects(RDF.type, VOID_DATASET)):
+        for p in (DCT.creator, DCT.rightsHolder):
+            for agent in g.objects(ds, p):
+                if isinstance(agent, BNode):
+                    label = str(g.value(agent, RDFS.label) or "")
+                    node_keys[agent] = [("person", person_key(label), label)]
 
     # ---- 3. one entity per (kind, key): the collection's where it has one ----------------
     labels = collections.defaultdict(collections.Counter)

@@ -3,7 +3,7 @@
 A machine-made rendering of Brian E. C. Schottlaender, *Anything But Routine: A Selectively Annotated
 Bibliography of William S. Burroughs*, version 5.0 (2023), <https://escholarship.org/uc/item/61h5s0mr>.
 The bibliography is licensed CC BY-NC-SA 4.0, and so is this rendering of it (`LICENSE_data` at the
-repository root).
+repository root). Both PDFs close with the author's copyright notice (© 2016 in version 4.0, © 2023 in 5.0), so `abr50.ttl` and the dataset description in `data.ttl` name him as `dcterms:creator` and `dcterms:rightsHolder`, and carry each notice as printed (`dcterms:rights`), after the name of the version it closes; in `data.ttl` he stands beside the collection's owner, whose catalogue it is.
 
 Version 5.0 is the bibliography the collection is identified against. Every entry has an identifier
 and a description here, whether or not the collection holds a copy.

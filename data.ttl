@@ -545,10 +545,21 @@ wsb: a void:Dataset ;
                 bf:Person ;
             rdfs:label "Bradley P. Allen" ;
             foaf:homepage <https://bradleypallen.org/> ;
-            foaf:mbox <mailto:bradley.p.allen@gmail.com> ] ;
+            foaf:mbox <mailto:bradley.p.allen@gmail.com> ],
+        [ a bf:Agent,
+                bf:Person ;
+            rdfs:label "Brian E. C. Schottlaender" ] ;
     dcterms:description "A catalogue of a personal collection of works by and about William S. Burroughs, published as linked data together with every entry of Brian E. C. Schottlaender's Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Each copy in the collection is recorded against its edition in that bibliography. The description written by hand is kept apart, in named graphs, from what programs derive from it: one identifier for each person, publisher and place, with links to Wikidata and library authority files; facts about each copy read from the collector's notes, each quoting the passage it came from; and the limitation series, later printings, issues, states and variants that the bibliography's notes tell apart within an edition, each named by the word the note uses." ;
     dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode> ;
-    dcterms:modified "2026-11-28"^^xsd:date ;
+    dcterms:modified "2026-12-02"^^xsd:date ;
+    dcterms:rights "Anything But Routine v. 4.0: © 2016 Brian E. C. Schottlaender",
+        "Anything But Routine 5.0: © 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License" ;
+    dcterms:rightsHolder [ a bf:Agent,
+                bf:Person ;
+            rdfs:label "Bradley P. Allen" ],
+        [ a bf:Agent,
+                bf:Person ;
+            rdfs:label "Brian E. C. Schottlaender" ] ;
     dcterms:source <https://escholarship.org/uc/item/0xj4d6bm>,
         <https://escholarship.org/uc/item/61h5s0mr> ;
     dcterms:subject <http://dbpedia.org/resource/Beat_Generation>,

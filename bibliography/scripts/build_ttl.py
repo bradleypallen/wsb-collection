@@ -18,6 +18,13 @@ g.add((ds, RDF.type, VOID.Dataset)); g.add((ds, DCT.title, Literal('Anything But
 g.add((ds, DCT.description, Literal('A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by rule and have not been reviewed; the citation is kept verbatim on every instance.')))
 g.add((ds, DCT.source, SRC)); g.add((ds, PROV.wasDerivedFrom, SRC)); g.add((ds, DCT.license, URIRef('https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode')))
 g.add((ds, DCT.created, Literal(datetime.date(2026, 11, 28).isoformat(), datatype=XSD.date)))
+# The bibliography is Schottlaender's: he is named as its creator and as the holder of the rights in it, at the
+# owner's decision of 2 December 2026. A node each, as the file writes every agent: a blank node with a label.
+for p in (DCT.creator, DCT.rightsHolder):
+    who = BNode(); g.add((ds, p, who)); g.add((who, RDF.type, BF.Agent)); g.add((who, RDF.type, BF.Person))
+    g.add((who, RDFS.label, Literal('Brian E. C. Schottlaender')))
+# The copyright notice that closes the PDF, as printed, after the name of the work it is the notice of.
+g.add((ds, DCT.rights, Literal('Anything But Routine 5.0: © 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License')))
 root = WSBC['abr50']; g.add((root, RDF.type, BF.Classification)); g.add((root, RDFS.label, Literal('Anything But Routine 5.0')))
 for k, v in SECTIONS.items():
     c = WSBC['abr50-' + k.lower()]; g.add((c, RDF.type, BF.Classification)); g.add((c, RDFS.label, Literal(v))); g.add((c, RDFS.subClassOf, root))
