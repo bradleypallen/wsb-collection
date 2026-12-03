@@ -420,10 +420,10 @@ hand. A test runs the check on every build and holds the figures below to it.
 
 Every class and property the data uses from the six is declared by its vocabulary. No node falls
 on both sides of any of the eight class disjointnesses the six declare (BIBFRAME declares none).
-The data uses 51 such properties. 31 declare a domain or a range, and of those the eleven below
+The data uses 53 such properties. 31 declare a domain or a range, and of those the eleven below
 are not used as declared. 11 more are held only to being given a resource or a literal, which
 they are (`bf:agent`, `bf:place`, `bf:hasPart`, `bf:partOf` and `arm:hasType` among them), and
-the other 9, most of them Dublin Core's, declare nothing that binds.
+the other 11, most of them Dublin Core's, declare nothing that binds.
 
 | Property | Declared | In the data | Statements | What the departure is |
 | --- | --- | --- | --- | --- |
@@ -1022,7 +1022,7 @@ A developer or auditor asking where each statement came from and how far to trus
 | --- | --- | --- | --- | --- |
 | [X1](https://wsburroughs.link/sparql?cq=X1) | For every derived fact about one copy: what kind, from which passage, read by what? | `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `wsbv:sourceQuote`, `wsbv:sourceOffset` | Local | For one copy: 2 facts, one read by a rule and one by a language model |
 | [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 213 exact and 218 close links |
-| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 172 to 106,406 triples |
+| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 172 to 106,409 triples |
 | [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | Local | 293 by rule, 96 by a language model |
 | [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:hasType` | Local | 389 checked, none out of place |
 
