@@ -21,6 +21,10 @@ export function About() {
         collection of works by and about William S. Burroughs, described with BIBFRAME and the Art and Rare Materials
         ontologies.
       </p>
+      <p>
+        <Link to="/data/Agent/bradley-p-allen">Bradley P. Allen</Link> owns the collection and is responsible for this
+        site.
+      </p>
       <Await of={index} what="the collection">
         {(items) => (
           <p>
@@ -85,7 +89,7 @@ export function About() {
             <tbody>
               {list.map((l) => (
                 <tr key={l.graph}>
-                  <td>
+                  <td className="layer">
                     <code>wsbg:{l.graph!.slice(l.graph!.lastIndexOf("/") + 1)}</code>
                   </td>
                   <td>{l.title}</td>

@@ -619,6 +619,17 @@ mark.active {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* A layer's name on one line (the About page), except where the screen is too narrow to spare the room. */
+.members .layer {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (max-width: 600px) {
+  .members .layer {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 .sparql .result-count a {
   margin-left: 0.3rem;
 }
