@@ -1,6 +1,6 @@
 {
- "date": "2026-11-29",
- "triples": 115443,
+ "date": "2026-12-04",
+ "triples": 115453,
  "in_file": {
   "entry headings": 1600,
   "reviewed titles": 1483,
@@ -14,7 +14,7 @@
  "this_run": {
   "authors printed in the heading the entry repeats": 287,
   "contributions written on editions": 558,
-  "dates of origin added": 30,
+  "dates of origin added": 31,
   "edition titles set": 1289,
   "edition titles that changed the file": 0,
   "editions given their contributors": 422,

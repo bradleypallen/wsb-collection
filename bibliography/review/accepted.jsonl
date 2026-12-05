@@ -277,6 +277,7 @@
 {"id": "A13c", "field": "date", "sec": "A", "value": "1968", "in": "cite", "offset": 55}
 {"id": "A13c", "field": "imprint", "sec": "A", "value": [{"place": "San Francisco", "publisher": "Beach Books, Texts, & Documents", "offset": 6}], "changed": false}
 {"id": "A13c", "field": "title", "sec": "A", "value": "APO-33 Bulletin: A Metabolic Regulator", "in": "A13b", "offset": 0, "rule": "APO-33 Bulletin: A Metabolic Regulator", "changed": false}
+{"id": "A14", "field": "date", "sec": "A", "value": "1965", "in": "cite", "offset": 34}
 {"id": "A14", "field": "title", "sec": "A", "value": "The Invisible Generation", "in": "cite", "offset": 0, "rule": "The Invisible Generation", "changed": false}
 {"id": "A15a", "field": "date", "sec": "A", "value": "1965", "in": "cite", "offset": 53}
 {"id": "A15a", "field": "imprint", "sec": "A", "value": [{"place": "New York", "publisher": "“C” Press", "offset": 32}], "changed": false}
