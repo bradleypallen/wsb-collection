@@ -428,7 +428,7 @@ the other 11, most of them Dublin Core's, declare nothing that binds.
 | Property | Declared | In the data | Statements | What the departure is |
 | --- | --- | --- | --- | --- |
 | `bf:source` | An object property, its value a `bf:Source` | A string naming the scheme ("Schottlaender v5.0") | 7,287 of 7,287 | A wrong kind of value |
-| `bf:originDate` | For a `bf:Work` | On editions, copies, impressions and issues | 2,629 of 4,218 | A type that is false of the thing |
+| `bf:originDate` | For a `bf:Work` | On editions, copies, impressions and issues | 2,630 of 4,219 | A type that is false of the thing |
 | `bf:instanceOf` | From a `bf:Instance` to a `bf:Work` | From three copies to a record made under a 4.0 number | 3 of 2,269 | A type that is false of the thing; a target nothing here describes |
 | `prov:generatedAtTime` | An `xsd:dateTime` | An `xsd:date` | 640 of 640 | A wrong kind of value |
 | `skos:exactMatch`, `skos:closeMatch` | Between two `skos:Concept`s | From records of agents, places and roles to other datasets | 640 of 640 | A common practice; a target nothing here describes |
@@ -464,7 +464,7 @@ ruled on any of them, and nothing in the data was changed on account of this che
   three copies name and nothing describes.
 
 Four copies in `data.ttl` are typed `bf:Text` as well as `bf:Item`. `bf:Text` is a kind of work,
-so they pass wherever a work is declared: the four carry `bf:originDate` too, which makes 2,633
+so they pass wherever a work is declared: the four carry `bf:originDate` too, which makes 2,634
 in all on something that is not a work. No declaration is broken, because BIBFRAME declares
 nothing disjoint, and the check lists every node typed as two of work, instance and item.
 
@@ -560,7 +560,8 @@ data describes.
 
 The first three rows are false of the things. None is reported, because nothing declares a
 work, an instance and an item disjoint, or a copy and a marking. The first row is the figure
-the section above gives "in all", reached another way. The closure also makes a `prov:Entity`
+the section above gives "in all", reached another way and as it stood at release 0.13: one
+edition has been given its date since, which makes that figure 2,634. The closure also makes a `prov:Entity`
 of 1,881 nodes, which is the inference PROV-O's declarations are there to give.
 
 **Were impression, issue, state and variant declared disjoint, the data would contradict
@@ -1022,7 +1023,7 @@ A developer or auditor asking where each statement came from and how far to trus
 | --- | --- | --- | --- | --- |
 | [X1](https://wsburroughs.link/sparql?cq=X1) | For every derived fact about one copy: what kind, from which passage, read by what? | `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `wsbv:sourceQuote`, `wsbv:sourceOffset` | Local | For one copy: 2 facts, one read by a rule and one by a language model |
 | [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 213 exact and 218 close links |
-| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 172 to 106,409 triples |
+| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 172 to 106,410 triples |
 | [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | Local | 293 by rule, 96 by a language model |
 | [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:hasType` | Local | 389 checked, none out of place |
 
