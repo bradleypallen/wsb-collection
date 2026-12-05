@@ -120,10 +120,10 @@ What came of it, as recorded in `review/report.json`:
 
 | | |
 | --- | --- |
-| Edition titles verified | 1,289 of 1,336: 1,004 as the rules had them, 285 changed |
-| Where the title was found | 994 in the edition's citation, 432 in the entry heading, 57 in an earlier edition's citation |
+| Edition titles verified | 1,290 of 1,336: 1,004 as the rules had them, 286 changed |
+| Where the title was found | 995 in the edition's citation, 432 in the entry heading, 57 in an earlier edition's citation |
 | Work titles read from headings | 194 |
-| Editions left with the rule-made title | 47: 12 refuted, the rest with no title of their own printed (texts "In" a collection) |
+| Editions left with the rule-made title | 46: 12 refuted, the rest with no title of their own printed (texts "In" a collection) |
 | Publication statements added | 37 of the 197 citation-only editions |
 | Periodical issues given a title and date | 34 |
 | Still citation only | 126: cards, captions, cross-references and theses with no place or publisher printed |
@@ -472,13 +472,17 @@ Not done here:
 | same number | 296 |
 | renumbered | 1,259 |
 | moved to another section | 2 |
-| merged into | 1 |
+| merged into | 3 |
 | not in 5.0 | 7 |
-| unresolved | 2 |
 
 Decided by: near-identical text 1,442; further rules 71; reading both citations 54 (column `decided`).
-Unresolved: A59d (*Queer*, Picador 1987; probably A57c) and D146 (Italian *Yage Letters* dated 1967;
-5.0 has 1963 and 1977).
+
+Two of the three merged entries stood as unresolved until 4 December 2026. Each is a later printing
+that 5.0 no longer gives an entry of its own and lists in a note under the edition it reprints:
+A59d (*Queer*, Picador, 1987) is "Reprinted 1987" under A57c, and D146 (*Le Lettere dello Yage*,
+Sugar, 1967) is "Reprinted 1967" under D271a, which 5.0 dates 1963. Both notes were found in the
+text of 5.0 and are read as an impression of that edition (`impressions.ttl`). `data.ttl` describes
+A59d and does not yet name its successor; that statement is the owner's to make.
 
 Most numbers move between versions. *The Retreat Diaries* is A35 in 4.0 and A34 in 5.0; A35 in 5.0 is
 *The Third Mind*.

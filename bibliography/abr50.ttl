@@ -26,7 +26,7 @@ wsb:abr50 a void:Dataset ;
             rdfs:label "Brian E. C. Schottlaender" ] ;
     dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;
     dcterms:title "Anything But Routine 5.0 as linked data" ;
-    void:triples 115453 ;
+    void:triples 115468 ;
     prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> .
 
 wsbi:abr50-a10a a bf:Instance ;
@@ -5445,7 +5445,10 @@ wsbi:abr50-a57c a bf:Instance ;
                     rdf:value "Softbound." ] ] ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
-            rdf:value "A57c" ] ;
+            rdf:value "A57c" ],
+        [ a bf:Identifier ;
+            bf:source "Schottlaender v4.0" ;
+            rdf:value "A59d" ] ;
     bf:instanceOf wsbw:abr50-a57 ;
     bf:note [ a bf:Note ;
             rdf:value "Reprinted 1987." ] ;
@@ -5459,7 +5462,8 @@ wsbi:abr50-a57c a bf:Instance ;
                     rdfs:label "London" ] ] ;
     bf:title [ a bf:Title ;
             rdfs:label "Queer" ] ;
-    dcterms:bibliographicCitation "———. London: Pan/Picador, 1986, ©1985. Softbound." .
+    dcterms:bibliographicCitation "———. London: Pan/Picador, 1986, ©1985. Softbound." ;
+    dcterms:replaces wsbi:abr40-a59d .
 
 wsbi:abr50-a57d a bf:Instance ;
     rdfs:label "Queer" ;
@@ -28724,7 +28728,7 @@ wsbi:abr50-c99 a bf:Instance ;
     dcterms:replaces wsbi:abr40-c99 .
 
 wsbi:abr50-d1 a bf:Instance ;
-    rdfs:label "D278" ;
+    rdfs:label "In Ime Je Burroughs" ;
     bf:classification wsbc:abr50-d ;
     bf:contribution [ a bf:Contribution ;
             bf:agent [ a bf:Agent,
@@ -28747,7 +28751,7 @@ wsbi:abr50-d1 a bf:Instance ;
             bf:place [ a bf:Place ;
                     rdfs:label "Ljubljana" ] ] ;
     bf:title [ a bf:Title ;
-            rdfs:label "D278" ] ;
+            rdfs:label "In Ime Je Burroughs" ] ;
     dcterms:bibliographicCitation "D278. In Ime Je Burroughs. (Zbirka Žepna Šerpa; 18) Ljubljana: LUD Šerpa, 2009." .
 
 wsbi:abr50-d10 a bf:Instance ;
@@ -36010,7 +36014,10 @@ wsbi:abr50-d271a a bf:Instance ;
                     rdf:value "Hardbound in dustjacket." ] ] ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
-            rdf:value "D271a" ] ;
+            rdf:value "D271a" ],
+        [ a bf:Identifier ;
+            bf:source "Schottlaender v4.0" ;
+            rdf:value "D146" ] ;
     bf:instanceOf wsbw:abr50-d271 ;
     bf:note [ a bf:Note ;
             rdf:value "Reprinted 1967." ],
@@ -36026,7 +36033,8 @@ wsbi:abr50-d271a a bf:Instance ;
                     rdfs:label "Milan" ] ] ;
     bf:title [ a bf:Title ;
             rdfs:label "Le Lettere dello Yage" ] ;
-    dcterms:bibliographicCitation "(I Giorni; 19) Milan: Sugar Editore, 1963. Hardbound in dustjacket." .
+    dcterms:bibliographicCitation "(I Giorni; 19) Milan: Sugar Editore, 1963. Hardbound in dustjacket." ;
+    dcterms:replaces wsbi:abr40-d146 .
 
 wsbi:abr50-d271b a bf:Instance ;
     rdfs:label "Le Lettere dello Yage" ;
@@ -75549,7 +75557,7 @@ wsbw:abr50-c99 a bf:Text,
 
 wsbw:abr50-d1 a bf:Text,
         bf:Work ;
-    rdfs:label "D278" ;
+    rdfs:label "In Ime Je Burroughs" ;
     bf:classification wsbc:abr50-d ;
     bf:contribution [ a bf:Contribution ;
             bf:agent [ a bf:Agent,
@@ -89585,12 +89593,16 @@ wsbw:abr50-d271 a bf:Text,
         wsbi:abr50-d271b ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
-            rdf:value "D271" ] ;
+            rdf:value "D271" ],
+        [ a bf:Identifier ;
+            bf:source "Schottlaender v4.0" ;
+            rdf:value "D146" ] ;
     bf:language [ a bf:Language ;
             rdfs:label "Italian" ] ;
     bf:originDate "1963" ;
     bf:translationOf wsbw:abr50-a8 ;
-    dcterms:bibliographicCitation "Le Lettere dello Yage." .
+    dcterms:bibliographicCitation "Le Lettere dello Yage." ;
+    dcterms:replaces wsbw:abr40-d146 .
 
 wsbw:abr50-d274 a bf:Text,
         bf:Work ;
