@@ -85,6 +85,11 @@ def run(base):
     check("a state named in a note of the bibliography resolves with its point",
           status == 200 and "cover price".encode() in body, f"{status} {ctype}")
 
+    # The bibliography itself has a record, which says where it is published; /abr50 is its rendering here.
+    status, ctype, body = fetch(base, "/data/Instance/anything-but-routine-5.0", "text/turtle")
+    check("the bibliography's own record says where it is published",
+          status == 200 and b"escholarship.org/uc/item/61h5s0mr" in body and b"electronicLocator" in body, f"{status} {ctype}")
+
     matched = sum(1 for record in index if record.get("abr50"))
     check("items are matched to the bibliography", matched > 0, f"{matched} of {len(index)}")
 

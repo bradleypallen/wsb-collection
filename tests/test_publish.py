@@ -21,6 +21,8 @@ from publish.app import create_app, negotiate  # noqa: E402
 REPO = Path(__file__).resolve().parents[1]
 ITEM = "/data/Item/naked-lunch-1"
 BROWSER = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+# Version 5.0 of the bibliography itself: the one edition in its layer that it does not list.
+RECORD_50 = "/data/Instance/anything-but-routine-5.0"
 COUNT_ITEMS = "SELECT (COUNT(?i) AS ?n) WHERE { ?i a bf:Item }"
 
 
@@ -221,6 +223,33 @@ def test_application_routes_and_missing_resources(app_client):
     assert app_client.get("/data/Item/no-such-item", headers={"Accept": "text/turtle"}).status_code == 404
 
 
+def test_every_link_the_application_writes_goes_to_a_page(app_client):
+    """A link inside the application to an address it has no route for shows "Not found", whatever
+    the service would answer there. Every "Anything But Routine 5.0" link did, until 5 December 2026:
+    /abr50 is the bibliography's own address and is under neither /data nor /vocab."""
+    src = REPO / "web" / "src"
+    routes = [r for r in re.findall(r'<Route path="([^"]+)"', (src / "App.tsx").read_text(encoding="utf-8")) if r != "*"]
+    assert routes and "/abr50" in routes
+
+    def has_page(path):
+        return any(re.fullmatch(re.sub(r":\w+", "[^/]+", re.escape(r).replace(r"\*", ".*").replace(r"\:", ":")), path)
+                   for r in routes)
+
+    written = set()
+    for file in sorted(src.rglob("*.tsx")):
+        written |= set(re.findall(r'\bto="(/[^"]*)"', file.read_text(encoding="utf-8")))
+    assert {"/abr50", RECORD_50} <= written and len(written) > 5
+    assert [t for t in sorted(written) if not has_page(t.split("?")[0])] == []
+    assert not has_page("/no-such-page")
+    # The service answers the same address for a browser with the application, and for a program with data.
+    r = app_client.get("/abr50", headers={"Accept": BROWSER})
+    assert r.status_code == 200 and "/assets/app.js" in r.text and "Anything But Routine" in r.text
+    assert "anything-but-routine-5.0" in app_client.get("/abr50", headers={"Accept": "text/turtle"}).text
+    # The same holds of the bibliography's own record, where every "Anything But Routine 5.0" link now goes.
+    r = app_client.get(RECORD_50, headers={"Accept": BROWSER})
+    assert r.status_code == 200 and "/assets/app.js" in r.text and "Anything but Routine" in r.text
+
+
 def test_json_ld_island_cannot_close_its_script_element(app_client):
     r = app_client.get("/data/Item/a-descriptive-catalogue-of-the-2", headers={"Accept": BROWSER})
     island = r.text.split('<script type="application/ld+json">')[1].split("</script>")[0]
@@ -308,8 +337,12 @@ def test_every_bibliography_entry_has_an_address_and_its_citation(client):
         WHERE { GRAPH wsbg:abr50 {
           { ?w a bf:Work . FILTER(isIRI(?w)) }
           UNION { ?i a bf:Instance . OPTIONAL { ?i dcterms:bibliographicCitation ?x . BIND(?i AS ?c) } } } }""")[0]
-    assert (int(n["works"]), int(n["editions"])) == (1600, 2081)
-    assert n["cited"] == n["editions"]                # no edition without the entry as printed
+    # No edition the bibliography lists is without its entry as printed. The one more is the record of
+    # the bibliography itself, version 5.0, which no entry prints.
+    assert (int(n["works"]), int(n["editions"]), int(n["cited"])) == (1600, 2082, 2081)
+    bare = ask(client, """SELECT ?i WHERE { GRAPH wsbg:abr50 {
+        ?i a bf:Instance FILTER NOT EXISTS { ?i dcterms:bibliographicCitation ?x } } }""")
+    assert [b["i"] for b in bare] == [st.BASE + RECORD_50]
 
 
 def test_version_4_numbers_still_resolve_and_name_their_successor(client):
@@ -374,7 +407,32 @@ def test_the_two_files_agree_on_which_edition_replaced_which(client, out):
 def test_bibliography_layer_is_described_and_dumped(client):
     void = client.get("/.well-known/void").text
     assert "graph/abr50" in void or "wsbg:abr50" in void
-    assert "escholarship.org/uc/item/61h5s0mr" in client.get("/abr50.ttl").text      # where it came from
+    assert "anything-but-routine-5.0" in client.get("/abr50.ttl").text               # what it was made from
+
+
+def test_the_bibliography_itself_has_a_record_that_says_where_it_is_published(client):
+    """The rendering at /abr50 is not the bibliography. Version 5.0 has a record of its own, an edition
+    of the work the bibliography enters itself under (I12), and each version is linked to its address."""
+    locator, record, rendering = URIRef(st.PREFIXES["bf"] + "electronicLocator"), URIRef(st.BASE + RECORD_50), URIRef(st.BASE + "/abr50")
+    g = turtle(client.get(RECORD_50 + ".ttl"))
+    assert set(g.objects(record, locator)) == {URIRef("https://escholarship.org/uc/item/61h5s0mr")}
+    assert g.value(record, URIRef(st.PREFIXES["bf"] + "instanceOf")) == URIRef(st.BASE + "/data/Work/abr50-i12")
+    assert str(g.value(record, URIRef(DCT + "rights"))) == "© 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License"
+    assert g.value(record, URIRef(DCT + "bibliographicCitation")) is None         # nothing prints an entry for it
+    # The rendering names it as its source, both ways the description says so.
+    assert (rendering, URIRef(DCT + "source"), record) in g and (rendering, URIRef(st.PREFIXES["prov"] + "wasDerivedFrom"), record) in g
+    # The four earlier versions are entries, and each is linked to the address its citation prints.
+    posted = ask(client, """SELECT ?i ?at ?cite WHERE { GRAPH wsbg:abr50 {
+        ?i bf:electronicLocator ?at ; dcterms:bibliographicCitation ?cite } } ORDER BY ?i""")
+    assert [b["i"].rsplit("/", 1)[1] for b in posted] == ["abr50-i12a", "abr50-i12b", "abr50-i12c", "abr50-i12d"]
+    assert all(b["cite"].endswith("Posted at: " + b["at"]) for b in posted)
+    # What a note of the bibliography tells apart is established by the bibliography, not by the rendering.
+    by = ask(client, "SELECT ?by (COUNT(?s) AS ?n) WHERE { ?s wsbv:establishedBy ?by } GROUP BY ?by")
+    assert [(b["by"], int(b["n"])) for b in by] == [(str(record), 326)]
+    # Its author is the person the rendering names as holding the rights.
+    who = ask(client, """SELECT ?a WHERE { GRAPH wsbg:abr50 {
+        wsbi:anything-but-routine-5.0 bf:instanceOf/bf:contribution/bf:agent ?a . <%s> dcterms:rightsHolder ?a } }""" % rendering)
+    assert [b["a"] for b in who] == [st.BASE + "/data/Agent/brian-e-c-schottlaender"]
     assert client.get("/dumps/abr50.ttl").headers["content-type"].startswith("text/turtle")
     assert client.get("/graph/abr50", follow_redirects=False).headers["location"] == "/dumps/abr50.ttl"
 

@@ -352,6 +352,23 @@ def test_a_record_with_no_successor_is_left_exactly_as_it_is():
     assert report["left_alone"]["items left on a 4.0 edition with no single successor"] == ["orphan-1 (abr40-a38)"]
 
 
+def test_an_address_is_read_only_where_the_citation_says_the_edition_is_posted():
+    import review_apply
+    cite = "v. 4.0. University of California eScholarship Repository (2016). Posted at: http://escholarship.org/uc/item/0xj4d6bm"
+    assert review_apply.posted_at(cite) == "http://escholarship.org/uc/item/0xj4d6bm"
+    assert review_apply.posted_at(cite + " ") == "http://escholarship.org/uc/item/0xj4d6bm"
+    # An address printed anywhere else may be a publisher's site or a source, not the edition.
+    assert review_apply.posted_at("See http://example.org/x for more. London, 1999.") is None
+    assert review_apply.posted_at("Posted at: http://example.org/x and elsewhere") is None
+    assert review_apply.posted_at("London: Calder, 1964. Hardbound in dustjacket.") is None
+    # The bibliography prints one for its own earlier versions and nothing else, and the file has those four.
+    text = (BIB / "abr50.ttl").read_text(encoding="utf-8")
+    assert text.count("\n    bf:electronicLocator <http://escholarship.org/uc/item/") == 4
+    # Version 5.0 is not an entry of itself: its record is written whole, and is the only edition with no citation.
+    assert review_apply.RECORD_50 in text and "dcterms:bibliographicCitation" not in review_apply.RECORD_50
+    assert text.count("\n    bf:electronicLocator ") == 5
+
+
 def test_repointing_twice_changes_nothing_more():
     once, _ = repoint.repoint(FRAGMENT, SUCCESSORS)
     twice, report = repoint.repoint(once, SUCCESSORS)

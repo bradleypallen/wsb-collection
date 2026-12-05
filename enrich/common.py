@@ -23,6 +23,10 @@ REL = Namespace("http://id.loc.gov/vocabulary/relators/")
 WSB = Namespace("https://wsburroughs.link/")
 WSBD = Namespace("https://wsburroughs.link/data/")
 WSBV = Namespace("https://wsburroughs.link/vocab/")
+# Anything But Routine 5.0, the bibliography itself: the record bibliography/abr50.ttl keeps of it
+# (review_apply.EDITION_50), which says where it is published. https://wsburroughs.link/abr50 is
+# this site's rendering of it, a dataset, and is not what tells one printing from another.
+BIBLIOGRAPHY_50 = WSBD["Instance/anything-but-routine-5.0"]
 
 PREFIXES = {
     "bf": BF, "bflc": BFLC, "arm": ARM, "armnote": ARMNOTE, "armrel": ARMREL,

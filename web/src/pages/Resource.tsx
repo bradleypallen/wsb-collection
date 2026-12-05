@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { fetchDoc, loadIndex, rows, type IndexItem } from "../api";
-import { Await, DataLinks, ItemRow, Ref, Value } from "../components/common";
+import { Await, BibliographyLink, DataLinks, ItemRow, Ref, Value } from "../components/common";
 import { useLoaded, useTitle } from "../hooks";
 import { BASE, Graph, NS, RDF_TYPE, bibliographyNumber, compact, humanize, localName, type Term } from "../rdf";
 
@@ -16,6 +16,11 @@ const CITATION = NS.dcterms + "bibliographicCitation";
 // Words for statements whose property name alone would mislead.
 const OUTGOING_WORDS: Record<string, string> = { [REPLACES]: "replaces (numbered in version 4.0)" };
 const FROM_BIBLIOGRAPHY = /^\/data\/(Work|Instance)\/abr50-/;
+// Version 5.0 of the bibliography itself. It is the one edition here that the bibliography does not
+// list (it lists its earlier versions, at I12), so its record says where it came from.
+const BIBLIOGRAPHY_ITSELF = "/data/Instance/anything-but-routine-5.0";
+// Where a thing is published online. Shown in the heading, as a place to go, not among the statements.
+const LOCATOR = NS.bf + "electronicLocator";
 const SERIES = /^\/data\/Series\//;
 // What a note of the bibliography tells apart within an edition, and the word for each.
 const WITHIN = /^\/data\/(Impression|Issue|State|Variant)\//;
@@ -155,7 +160,7 @@ async function load(path: string): Promise<ResourceData | null> {
 }
 
 // Shown in the page heading or in the links section, so not repeated among the statements.
-const ELSEWHERE = new Set([...NAMES, EXACT, CLOSE, RDF_TYPE, NS.skos + "altLabel", CITATION, REPLACED_BY]);
+const ELSEWHERE = new Set([...NAMES, EXACT, CLOSE, RDF_TYPE, NS.skos + "altLabel", CITATION, REPLACED_BY, LOCATOR]);
 
 function Nested({ g, node, terms, depth = 0 }: { g: Graph; node: string; terms: Map<string, string>; depth?: number }) {
   const props = g.props(node).filter(([p]) => !(depth === 0 && ELSEWHERE.has(p)));
@@ -264,9 +269,27 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
         <p className="eyebrow">{[...kinds, ...numbers].join(" · ") || "Resource"}</p>
         <h1>{label}</h1>
         {citation && <p className="citation">{citation}</p>}
+        {g.refs(iri, LOCATOR).map((address) => (
+          <p key={address}>
+            Published online at{" "}
+            <a href={address} target="_blank" rel="noreferrer" className="external">
+              {address}
+            </a>
+            .
+          </p>
+        ))}
+        {path === BIBLIOGRAPHY_ITSELF && (
+          <p className="muted">
+            The bibliography the copies in this collection are identified against. Read it and cite it at the address
+            above. Its entries are published here one by one as works and editions:{" "}
+            <Link to="/abr50">the rendering as linked data</Link> says how that was made. This record was made here, from
+            the sheet that opens the bibliography’s PDF and the notice that closes it: the bibliography lists its four
+            earlier versions and not itself.
+          </p>
+        )}
         {fromBibliography && (
           <p className="muted">
-            From Brian E. C. Schottlaender’s <Link to="/abr50">Anything But Routine 5.0</Link>.
+            From Brian E. C. Schottlaender’s <BibliographyLink />.
             {citation ? " The citation above is as printed." : ""} The title and the publication
             statement were checked against the printed text by a language model and kept only where they are found
             there word for word; the physical description was split by rule and has not been reviewed.
@@ -277,7 +300,7 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
             <p className="citation">{g.text(iri, SOURCE_NOTE)}</p>
             <p className="muted">
               A group of copies within an edition, read by rule from the note above in Brian E. C. Schottlaender’s{" "}
-              <Link to="/abr50">Anything But Routine 5.0</Link>, where it says “{g.text(iri, SOURCE_QUOTE)}”. The bibliography
+              <BibliographyLink />, where it says “{g.text(iri, SOURCE_QUOTE)}”. The bibliography
               gives the series no number of its own. A copy is listed here when its own note gives a number or letter
               that picks out this series and no other.
             </p>
@@ -288,7 +311,7 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
             <p className="citation">{g.text(iri, SOURCE_NOTE)}</p>
             <p className="muted">
               {WITHIN_WORDS[path.split("/")[2]][0]}, read from the note above in Brian E. C. Schottlaender’s{" "}
-              <Link to="/abr50">Anything But Routine 5.0</Link>, where it says “{g.text(iri, SOURCE_QUOTE)}”. What it is
+              <BibliographyLink />, where it says “{g.text(iri, SOURCE_QUOTE)}”. What it is
               called follows the word the note uses, and is not a judgement made here. {WITHIN_WORDS[path.split("/")[2]][1]}
             </p>
           </>
@@ -351,7 +374,7 @@ function ResourceView({ path, data }: { path: string; data: ResourceData }) {
             In the bibliography: {rel} <span className="count">{list.length}</span>
           </h2>
           <p className="muted">
-            Editions listed in <Link to="/abr50">Anything But Routine 5.0</Link>, whether or not the collection holds a copy.
+            Editions listed in <BibliographyLink />, whether or not the collection holds a copy.
           </p>
           <ul className="edition-list">
             {list.slice(0, EDITIONS_SHOWN).map((e) => (

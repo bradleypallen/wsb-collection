@@ -35,7 +35,7 @@ from pathlib import Path
 
 from rdflib import BNode, Literal, RDF, RDFS, XSD
 
-from .common import BF, DCT, PROV, WSB, WSBD, WSBV, load, new_graph, write
+from .common import BF, BIBLIOGRAPHY_50, DCT, PROV, WSBD, WSBV, load, new_graph, write
 
 SOURCE = "bibliography/abr50.ttl"
 WORDS = {"five": 5, "seven": 7, "ten": 10, "thirty": 30, "fifty": 50, "one hundred": 100}
@@ -209,7 +209,7 @@ def build(repo, out_dir, source=None):
         g.add((series, WSBV.designationScheme, Literal(r["scheme"])))
         if r["signed"]:
             g.add((series, WSBV.issuedSigned, Literal(True)))
-        g.add((series, WSBV.establishedBy, WSB["abr50"]))
+        g.add((series, WSBV.establishedBy, BIBLIOGRAPHY_50))
         g.add((series, WSBV.sourceQuote, Literal(r["quote"])))
         g.add((series, WSBV.sourceOffset, Literal(r["offset"])))
         g.add((series, WSBV.sourceNote, Literal(r["note"])))      # a note on an entry has no address to point at

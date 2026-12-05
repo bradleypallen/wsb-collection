@@ -150,9 +150,11 @@
    "where": [
     "evidence.ttl, written by enrich/evidence.py",
     "impressions.ttl, written by enrich/impressions.py",
-    "series.ttl, written by enrich/series.py"
+    "series.ttl, written by enrich/series.py",
+    "bibliography/abr50.ttl, written by bibliography/scripts/build_ttl.py and review_apply.py"
    ],
    "layers": [
+    "abr50",
     "evidence",
     "impressions",
     "series"
@@ -166,23 +168,6 @@
     "bf:Item, bf:Text"
    ],
    "note": "PROV-O gives its properties domains and ranges so that whatever is derived, generated or attributed is a prov:Entity, and whoever it is attributed to a prov:Agent. The type a reasoner would add is true of the thing: a mark or a note read from a copy's description is an entity in PROV's sense, and a bookseller is an agent. Nothing here is typed directly with a PROV class except the runs; wsbv:Match and wsbv:SeriesAssignment are declared kinds of prov:Entity in vocab.ttl and so pass."
-  },
-  {
-   "property": "prov:wasDerivedFrom",
-   "side": "range",
-   "kind": "untyped",
-   "reading": "a target nothing here describes",
-   "where": [
-    "bibliography/abr50.ttl, written by bibliography/scripts/build_ttl.py and review_apply.py"
-   ],
-   "layers": [
-    "abr50"
-   ],
-   "of": [
-    "no type"
-   ],
-   "at_most": 1,
-   "note": "The rendering of the bibliography says it is derived from the published bibliography, whose address is outside the dataset and has no type here."
   },
   {
    "property": "prov:wasGeneratedBy",

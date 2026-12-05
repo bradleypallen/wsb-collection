@@ -30,7 +30,7 @@ const NOTES: Record<string, string> = {
   Agent: "People, publishers, booksellers and others named in the collection and in Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
   Place: "Places from the collection and from Schottlaender’s Anything But Routine 5.0. Untick the box to include those with no copy in the collection.",
   Work: "Entries of Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the entry that replaces it.",
-  Instance: "Editions listed in Schottlaender’s Anything But Routine 5.0. A record made under a version 4.0 number is reached from the edition that replaces it.",
+  Instance: "Editions listed in Schottlaender’s Anything But Routine 5.0, and version 5.0 of that bibliography itself, which it does not list. A record made under a version 4.0 number is reached from the edition that replaces it.",
 };
 
 interface Member {
