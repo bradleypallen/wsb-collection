@@ -275,7 +275,9 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         "items": count("GRAPH wsbg:data { ?s a bf:Item }"),
         "matched": count(f"GRAPH wsbg:data {{ ?s a bf:Item ; bf:itemOf ?e }} {book} {{ ?e a bf:Instance }}"),
         "entries": count(f"{book} {{ ?s a bf:Work . FILTER(isIRI(?s)) }}"),
-        "editions": count(f"{book} {{ ?s a bf:Instance }}"),
+        # An edition the bibliography lists carries its citation as printed. The record of the
+        # bibliography itself (version 5.0) is in the same graph and is not one of its entries.
+        "editions": count(f"{book} {{ ?s a bf:Instance ; dcterms:bibliographicCitation ?cited }}"),
         "old_works": count("GRAPH wsbg:data { ?s a bf:Work }"),
         "old_editions": count("GRAPH wsbg:data { ?s a bf:Instance }"),
         # The collection's own names are in its two graphs; the bibliography adds several times as many.
@@ -306,7 +308,8 @@ def create_app(root=".", static_dir=None, built_dir=None, log_path=None, web_dir
         f'<li><a href="/data/Role">{counts["roles"]:,} roles</a></li></ul>'
         f'<h2>The bibliography</h2><ul><li><a href="/data/Work">{counts["entries"]:,} entries</a> and '
         f'<a href="/data/Instance">{counts["editions"]:,} editions</a> in '
-        f'<a href="/abr50"><i>Anything But Routine</i> 5.0</a>, each with its citation as printed</li>'
+        f'<a href="/data/Instance/anything-but-routine-5.0"><i>Anything But Routine</i> 5.0</a>, each with its citation as printed '
+        f'(<a href="/abr50">how the rendering was made</a>)</li>'
         f'<li>{counts["book_people"]:,} authors, editors, translators and other contributors, '
         f'{counts["book_publishers"]:,} publishers and {counts["book_places"]:,} places named in them, '
         "as the same records the collection uses where it has one</li>"

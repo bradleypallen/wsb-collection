@@ -1,7 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix wsb: <https://wsburroughs.link/> .
 @prefix wsbi: <https://wsburroughs.link/data/Instance/> .
 @prefix wsbit: <https://wsburroughs.link/data/Item/> .
 @prefix wsbls: <https://wsburroughs.link/data/Series/> .
@@ -347,7 +346,7 @@ wsbls:abr50-a15a.lettered-10 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a15a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 10 ;
     wsbv:sourceNote "“... first printing appears in 4 editions: 4 copies hors commerce; 10 copies numbered [sic] A-J, hardbound, each containing an original [signed] manuscript page by Burroughs and an original [signed] drawing by Gysin, signed by both; 100 numbered and signed [by both] copies; 886 copies in a trade edition.”—T.p." ;
     wsbv:sourceOffset 67 ;
@@ -360,7 +359,7 @@ wsbls:abr50-a15c.numbered-15 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a15c ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 15 ;
     wsbv:sourceNote "Includes 15 numbered copies." ;
     wsbv:sourceOffset 9 ;
@@ -373,7 +372,7 @@ wsbls:abr50-a29b.numbered-200 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a29b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 200 ;
     wsbv:sourceNote "Hardbound ed. includes 200 numbered copies signed by Burroughs and issued in publisher’s slipcase." ;
@@ -387,7 +386,7 @@ wsbls:abr50-a37.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a37 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 100 numbered and 26 lettered copies, signed by Burroughs and Silke." ;
@@ -401,7 +400,7 @@ wsbls:abr50-a40.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a40 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "“This edition ... published on the 20th anniversary of the original appearance of The Naked Lunch, consists of 324 numbered copies in wrappers, 150 numbered copies signed by the author & bound in cloth & boards, & 26 lettered copies which are hors commerce [and signed by Burroughs, Patrick Reagh (the printer), and K. Anders (the illustrator)].”—[p. 45]" ;
     wsbv:sourceOffset 214 ;
@@ -414,7 +413,7 @@ wsbls:abr50-a40.numbered-324 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a40 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 324 ;
     wsbv:sourceNote "“This edition ... published on the 20th anniversary of the original appearance of The Naked Lunch, consists of 324 numbered copies in wrappers, 150 numbered copies signed by the author & bound in cloth & boards, & 26 lettered copies which are hors commerce [and signed by Burroughs, Patrick Reagh (the printer), and K. Anders (the illustrator)].”—[p. 45]" ;
     wsbv:sourceOffset 111 ;
@@ -427,7 +426,7 @@ wsbls:abr50-a43.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a43 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "Limited to 125 numbered and 26 lettered copies, signed by Burroughs." ;
     wsbv:sourceOffset 11 ;
@@ -440,7 +439,7 @@ wsbls:abr50-a45a.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a45a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Includes 500 numbered and 26 lettered copies, signed by Burroughs, issued without dustjacket in publisher’s slipcase." ;
@@ -454,7 +453,7 @@ wsbls:abr50-a45a.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a45a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Includes 500 numbered and 26 lettered copies, signed by Burroughs, issued without dustjacket in publisher’s slipcase." ;
     wsbv:sourceOffset 9 ;
@@ -467,7 +466,7 @@ wsbls:abr50-a46a.numbered-349 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a46a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 349 ;
     wsbv:sourceNote "Limited to 125 numbered hardbound copies signed by Burroughs, with portrait by David Hockney on upper board; 26 lettered, specially bound hardbound copies signed by Burroughs and Hockney; and 349 numbered softbound copies, with photo of Burroughs by Ian Sommerville. [Skyline]" ;
     wsbv:sourceOffset 192 ;
@@ -480,7 +479,7 @@ wsbls:abr50-a4a.numbered-10 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a4a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 10 ;
     wsbv:sourceNote "Includes 10 numbered copies (of which only 5 were offered for sale), signed by the publisher and including a manuscript page from each of the four authors. Not on “fine paper,” as M&M claims. [Shoaf 1]" ;
     wsbv:sourceOffset 9 ;
@@ -493,7 +492,7 @@ wsbls:abr50-a54a.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a54a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Includes 300 numbered and 26 lettered copies, signed by Burroughs, issued without dustjacket in publisher's slipcase." ;
@@ -507,7 +506,7 @@ wsbls:abr50-a55b.numbered-50 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a55b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 50 ;
     wsbv:sourceNote "“… limited to 50 [numbered] copies …”—Colophon." ;
     wsbv:sourceOffset 14 ;
@@ -520,7 +519,7 @@ wsbls:abr50-a64b.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a64b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "Includes 125 numbered copies signed by Burroughs, issued in publisher’s printed slipcase with pullout ribbon." ;
@@ -534,7 +533,7 @@ wsbls:abr50-a67.numbered-49 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a67 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 49 ;
     wsbv:sourceNote "Limited to 250 copies, including 49 numbered and 26 lettered copies signed by Burroughs." ;
     wsbv:sourceOffset 33 ;
@@ -547,7 +546,7 @@ wsbls:abr50-a68.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a68 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 500 copies signed by Burroughs, 49 of which are numbered and 26 of which are lettered." ;
     wsbv:sourceOffset 72 ;
@@ -560,7 +559,7 @@ wsbls:abr50-a78.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a78 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 250 numbered and 26 lettered copies signed by the photographer." ;
@@ -574,7 +573,7 @@ wsbls:abr50-b15.numbered-66 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-b15 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 66 ;
     wsbv:sourceNote "Limited to 66 numbered copies, signed by Burroughs and Breger, “each one featuring a unique holograph text by Burroughs.” [BeatBooks 62]" ;
@@ -588,7 +587,7 @@ wsbls:abr50-b2.numbered-30 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-b2 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 30 ;
     wsbv:sourceNote "“This edition consists of One Hundred numbered copies, and Thirty [numbered] copies Hors Commerce; each print signed by the [respective] artist.”" ;
     wsbv:sourceOffset 59 ;
@@ -601,7 +600,7 @@ wsbls:abr50-c123.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c123 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Limited to 500 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -614,7 +613,7 @@ wsbls:abr50-c137.numbered-120 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c137 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 120 ;
     wsbv:sourceNote "Limited to 120 hand-printed and numbered copies; 1–40 with original serigraph by Vilmos K. Last." ;
     wsbv:sourceOffset 11 ;
@@ -627,7 +626,7 @@ wsbls:abr50-c262.numbered-700 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c262 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 700 ;
     wsbv:sourceNote "Limited to 700 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -640,7 +639,7 @@ wsbls:abr50-c499.numbered-32 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c499 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 32 ;
     wsbv:sourceNote "Limited to 32 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -653,7 +652,7 @@ wsbls:abr50-c508.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c508 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Special edition limited to 500 numbered copies." ;
     wsbv:sourceOffset 27 ;
@@ -666,7 +665,7 @@ wsbls:abr50-c548.numbered-15 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c548 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 15 ;
     wsbv:sourceNote "“… printed in a limited edition of 1000 copies. 15 de luxe copies, numbered 1 to 15, and seven hors commerce copies, numbered H.C.1 to H.C.7, are printed on special paper and additionally contain a signed hand-made silhouette multiple by Lourdes Castro, a signed silk-screen print by Barry McCallion, [and] a signed etching by Tom Phillips.”--[p. 81]" ;
     wsbv:sourceOffset 48 ;
@@ -679,7 +678,7 @@ wsbls:abr50-c548.numbered-7 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c548 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 7 ;
     wsbv:sourceNote "“… printed in a limited edition of 1000 copies. 15 de luxe copies, numbered 1 to 15, and seven hors commerce copies, numbered H.C.1 to H.C.7, are printed on special paper and additionally contain a signed hand-made silhouette multiple by Lourdes Castro, a signed silk-screen print by Barry McCallion, [and] a signed etching by Tom Phillips.”--[p. 81]" ;
     wsbv:sourceOffset 89 ;
@@ -692,7 +691,7 @@ wsbls:abr50-c698.numbered-150 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c698 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 150 ;
     wsbv:sourceNote "Published in four variations: a. Black banner behind cover title masthead. Printed on newsprint. b. Blue banner behind cover title masthead. Printed on white paper. c. Green banner behind cover title masthead. Printed on white paper. d. Red banner behind cover title masthead. Printed on white paper. Limited to 150 numbered copies." ;
     wsbv:sourceOffset 312 ;
@@ -705,7 +704,7 @@ wsbls:abr50-c730.numbered-285 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c730 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 285 ;
     wsbv:sourceNote "Limited to 285 numbered copies, initialed by the editor." ;
     wsbv:sourceOffset 11 ;
@@ -718,7 +717,7 @@ wsbls:abr50-d135a3.numbered-4000 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-d135a3 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 4000 ;
     wsbv:sourceNote "Limited to 4,000 copies, numbered 12,001-16,000." ;
     wsbv:sourceOffset 11 ;
@@ -731,7 +730,7 @@ wsbls:abr50-d211.numbered-250 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-d211 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 250 ;
     wsbv:sourceNote "Limited to 250 numbered copies, some with laminated covers and some with matte." ;
     wsbv:sourceOffset 11 ;
@@ -744,7 +743,7 @@ wsbls:abr50-d217a.numbered-15 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-d217a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 15 ;
     wsbv:sourceNote "Includes 15 copies on Alfa Mousse paper issued in glassine wrapper and numbered 1-15, plus seven hors commerce copies, numbered H.C. 1-7." ;
     wsbv:sourceOffset 9 ;
@@ -757,7 +756,7 @@ wsbls:abr50-d217a.numbered-7 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-d217a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 7 ;
     wsbv:sourceNote "Includes 15 copies on Alfa Mousse paper issued in glassine wrapper and numbered 1-15, plus seven hors commerce copies, numbered H.C. 1-7." ;
     wsbv:sourceOffset 91 ;
@@ -770,7 +769,7 @@ wsbls:abr50-d229a.numbered-20 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-d229a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 20 ;
     wsbv:sourceNote "Includes 20 numbered copies on Alfa Mousse paper issued in glassine wrapper, and 5 hors commerce copies numbered H.C. 1–5." ;
     wsbv:sourceOffset 9 ;
@@ -783,7 +782,7 @@ wsbls:abr50-d229a.numbered-5 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-d229a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 5 ;
     wsbv:sourceNote "Includes 20 numbered copies on Alfa Mousse paper issued in glassine wrapper, and 5 hors commerce copies numbered H.C. 1–5." ;
     wsbv:sourceOffset 81 ;
@@ -796,7 +795,7 @@ wsbls:abr50-d48.numbered-23 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-d48 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 23 ;
     wsbv:sourceNote "Limited to 500 copies, of which the first 23 are numbered." ;
     wsbv:sourceOffset 32 ;
@@ -809,7 +808,7 @@ wsbls:abr50-e10.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e10 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Limited pressing of 500 numbered copies on clear vinyl." ;
     wsbv:sourceOffset 20 ;
@@ -822,7 +821,7 @@ wsbls:abr50-e114.numbered-35 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e114 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 35 ;
     wsbv:sourceNote "Limited to 1,500 copies, of which “35 copies are signed and numbered by Henri Chopin and additionally contain a signed original typewriter poem.”—T.p. verso of book." ;
@@ -836,7 +835,7 @@ wsbls:abr50-e32.numbered-300 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e32 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 300 ;
     wsbv:sourceNote "Limited to 300 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -849,7 +848,7 @@ wsbls:abr50-e36a.numbered-999 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e36a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 999 ;
     wsbv:sourceNote "Limited to 999 hand-numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -862,7 +861,7 @@ wsbls:abr50-e36b.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e36b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Limited to 500 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -875,7 +874,7 @@ wsbls:abr50-e3b.numbered-1000 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e3b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 1000 ;
     wsbv:sourceNote "Limited to 1,000 copies numbered on the insert." ;
     wsbv:sourceOffset 11 ;
@@ -888,7 +887,7 @@ wsbls:abr50-e80.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e80 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 100 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -901,7 +900,7 @@ wsbls:abr50-e81b.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e81b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 100 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -914,7 +913,7 @@ wsbls:abr50-e90.numbered-80 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-e90 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 80 ;
     wsbv:sourceNote "Limited to 80 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -927,7 +926,7 @@ wsbls:abr50-f29.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-f29 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Limited edition of 500 signed, numbered copies." ;
@@ -941,7 +940,7 @@ wsbls:abr50-g10.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g10 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "“Privately printed in an edition of 100 copies signed and numbered by the author.”—IBC." ;
@@ -955,7 +954,7 @@ wsbls:abr50-g104.numbered-30 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g104 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 30 ;
     wsbv:sourceNote "Limited edition of 30 numbered copies." ;
     wsbv:sourceOffset 19 ;
@@ -968,7 +967,7 @@ wsbls:abr50-g11.numbered-200 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g11 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 200 ;
     wsbv:sourceNote "Limited to 200 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -981,7 +980,7 @@ wsbls:abr50-g111.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g111 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "Limited to 125 signed, numbered copies." ;
@@ -995,7 +994,7 @@ wsbls:abr50-g15.numbered-160 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g15 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 160 ;
     wsbv:sourceNote "Limited to 160 numbered copies signed by Burns." ;
@@ -1009,7 +1008,7 @@ wsbls:abr50-g26b.numbered-20 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g26b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 20 ;
     wsbv:sourceNote "Limited ed. of 20 numbered copies signed by the artist, Zelmer Phillips." ;
@@ -1023,7 +1022,7 @@ wsbls:abr50-g30.roman-25 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g30 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "roman numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 25 ;
     wsbv:sourceNote "Limited to 25 copies numbered I–XXV, signed by de Charmoy and Lagarde." ;
@@ -1037,7 +1036,7 @@ wsbls:abr50-g36.lettered-5 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g36 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 5 ;
     wsbv:sourceNote "Limited to 100 numbered copies, and five lettered copies signed by Burroughs." ;
@@ -1051,7 +1050,7 @@ wsbls:abr50-g36.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g36 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 100 numbered copies, and five lettered copies signed by Burroughs." ;
     wsbv:sourceOffset 11 ;
@@ -1064,7 +1063,7 @@ wsbls:abr50-g42.numbered-450 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g42 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 450 ;
     wsbv:sourceNote "Limited to 450 numbered copies, signed by Fairey and Simon." ;
@@ -1078,7 +1077,7 @@ wsbls:abr50-g47a.numbered-23 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g47a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 23 ;
     wsbv:sourceNote "“Special small edition” of 23 numbered copies (plus 2 AP copies), signed by Gatewood, in hand-sewn case binding with digitally printed canvas cover." ;
     wsbv:sourceOffset 27 ;
@@ -1091,7 +1090,7 @@ wsbls:abr50-g55.numbered-150 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g55 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 150 ;
     wsbv:sourceNote "Limited to 150 numbered and signed copies in numbered envelopes." ;
@@ -1105,7 +1104,7 @@ wsbls:abr50-g57.numbered-4 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g57 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 4 ;
     wsbv:sourceNote "Limited to 80 numbered and dated copies, 13 numbered Artist’s Proofs, 4 numbered hors commerce copies, and one bon a tirer copy." ;
     wsbv:sourceOffset 70 ;
@@ -1118,7 +1117,7 @@ wsbls:abr50-g57.numbered-80 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g57 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 80 ;
     wsbv:sourceNote "Limited to 80 numbered and dated copies, 13 numbered Artist’s Proofs, 4 numbered hors commerce copies, and one bon a tirer copy." ;
     wsbv:sourceOffset 11 ;
@@ -1131,7 +1130,7 @@ wsbls:abr50-g6.numbered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g6 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 26 copies, signed and numbered." ;
@@ -1145,7 +1144,7 @@ wsbls:abr50-g62.numbered-50 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g62 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 50 ;
     wsbv:sourceNote "Includes 50 numbered copies, issued by Autonomedia and Subliminal Books." ;
     wsbv:sourceOffset 9 ;
@@ -1158,7 +1157,7 @@ wsbls:abr50-g68a.numbered-50 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g68a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 50 ;
     wsbv:sourceNote "Limited to 50 numbered copies signed by Burroughs and Gysin." ;
@@ -1172,7 +1171,7 @@ wsbls:abr50-g70.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g70 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 100 hand-numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -1185,7 +1184,7 @@ wsbls:abr50-g78.numbered-37 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g78 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 37 ;
     wsbv:sourceNote "Limited to 37 numbered, signed copies." ;
@@ -1199,7 +1198,7 @@ wsbls:abr50-g80.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g80 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "“Published in an edition of 125 numbered copies, August 2012.”" ;
     wsbv:sourceOffset 28 ;
@@ -1212,7 +1211,7 @@ wsbls:abr50-h16b.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h16b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Limited to 500 numbered copies, including 100 signed by Burroughs, in addition to six hors commerce copies numbered HC I-VI [?]." ;
     wsbv:sourceOffset 11 ;
@@ -1225,7 +1224,7 @@ wsbls:abr50-h16c.lettered-12 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h16c ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 12 ;
     wsbv:sourceNote "Includes 100 numbered and 12 lettered hors commerce copies signed by Burroughs and Ginsberg." ;
@@ -1239,7 +1238,7 @@ wsbls:abr50-h17.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h17 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 100 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -1252,7 +1251,7 @@ wsbls:abr50-h18.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h18 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "Limited to 125 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -1265,7 +1264,7 @@ wsbls:abr50-h21.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h21 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Includes 100 numbered copies signed by both interviewers." ;
@@ -1279,7 +1278,7 @@ wsbls:abr50-h29.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h29 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 176 copies, of which 100 are numbered; 50 are numbered and signed by Gifford; and 26 are lettered and signed by Gifford and Billy Childish (the cover illustrator), housed in a manila envelope containing two additional woodcut portraits of Burroughs by Childish." ;
     wsbv:sourceOffset 93 ;
@@ -1292,7 +1291,7 @@ wsbls:abr50-h29.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h29 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 176 copies, of which 100 are numbered; 50 are numbered and signed by Gifford; and 26 are lettered and signed by Gifford and Billy Childish (the cover illustrator), housed in a manila envelope containing two additional woodcut portraits of Burroughs by Childish." ;
     wsbv:sourceOffset 32 ;
@@ -1305,7 +1304,7 @@ wsbls:abr50-h29.numbered-50 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h29 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 50 ;
     wsbv:sourceNote "Limited to 176 copies, of which 100 are numbered; 50 are numbered and signed by Gifford; and 26 are lettered and signed by Gifford and Billy Childish (the cover illustrator), housed in a manila envelope containing two additional woodcut portraits of Burroughs by Childish." ;
     wsbv:sourceOffset 50 ;
@@ -1318,7 +1317,7 @@ wsbls:abr50-h2a.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h2a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Softbound edition limited to 500 numbered copies; hardbound edition limited to 50 copies, numbered and signed by Burroughs and Ansen, issued without dustjacket, and an additional 26 lettered copies signed by both and hors commerce." ;
@@ -1332,7 +1331,7 @@ wsbls:abr50-h2a.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h2a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Softbound edition limited to 500 numbered copies; hardbound edition limited to 50 copies, numbered and signed by Burroughs and Ansen, issued without dustjacket, and an additional 26 lettered copies signed by both and hors commerce." ;
     wsbv:sourceOffset 29 ;
@@ -1345,7 +1344,7 @@ wsbls:abr50-h2b.numbered-50 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h2b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 50 ;
     wsbv:sourceNote "Limited total edition of 100 copies in USA; 50 copies numbered and signed by Harris on a special bookplate that features a reproduction of Ansen's signature and a photo of him." ;
@@ -1359,7 +1358,7 @@ wsbls:abr50-h33.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h33 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "“Published in an edition of 125 numbered copies, July 2017.”—Colophon verso." ;
     wsbv:sourceOffset 28 ;
@@ -1372,7 +1371,7 @@ wsbls:abr50-h43.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h43 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "Limited to 125 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -1385,7 +1384,7 @@ wsbls:abr50-h44.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h44 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "Limited to 125 signed and numbered copies." ;
@@ -1399,7 +1398,7 @@ wsbls:abr50-h45.numbered-20 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h45 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 20 ;
     wsbv:sourceNote "“A Private edition limited to 20 [numbered] copies signed by the author.”" ;
@@ -1413,7 +1412,7 @@ wsbls:abr50-h46.numbered-150 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h46 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 150 ;
     wsbv:sourceNote "Limited to 150 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -1426,7 +1425,7 @@ wsbls:abr50-h49.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h49 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "Limited to 125 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -1439,7 +1438,7 @@ wsbls:abr50-i14b.numbered-10 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i14b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 10 ;
     wsbv:sourceNote "Includes ten copies numbered and signed by Shoaf on t.p. and identified as “Special Edition.” Not called for in colophon." ;
@@ -1453,7 +1452,7 @@ wsbls:abr50-i17a.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i17a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 99 numbered softbound copies, 26 lettered softbound copies signed by the editor [sic], and 5 numbered, signed copies bound by Don Sanders." ;
@@ -1467,7 +1466,7 @@ wsbls:abr50-i17a.numbered-5 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i17a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 5 ;
     wsbv:sourceNote "Limited to 99 numbered softbound copies, 26 lettered softbound copies signed by the editor [sic], and 5 numbered, signed copies bound by Don Sanders." ;
@@ -1481,7 +1480,7 @@ wsbls:abr50-i17a.numbered-99 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i17a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 99 ;
     wsbv:sourceNote "Limited to 99 numbered softbound copies, 26 lettered softbound copies signed by the editor [sic], and 5 numbered, signed copies bound by Don Sanders." ;
     wsbv:sourceOffset 11 ;
@@ -1494,7 +1493,7 @@ wsbls:abr50-i17b.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i17b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 99 numbered staplebound copies and 26 lettered staplebound copies signed by the author and the cover artist, Peter Maloney." ;
@@ -1508,7 +1507,7 @@ wsbls:abr50-i17b.numbered-99 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i17b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 99 ;
     wsbv:sourceNote "Limited to 99 numbered staplebound copies and 26 lettered staplebound copies signed by the author and the cover artist, Peter Maloney." ;
     wsbv:sourceOffset 11 ;
@@ -1521,7 +1520,7 @@ wsbls:abr50-i2.lettered-10 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i2 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 10 ;
     wsbv:sourceNote "Includes 50 copies, numbered 1–50, and 10 hors commerce copies, lettered A–J, signed by Burroughs." ;
@@ -1535,7 +1534,7 @@ wsbls:abr50-i3.numbered-35 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i3 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 35 ;
     wsbv:sourceNote "Limited to 35 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -1548,7 +1547,7 @@ wsbls:abr50-i39.numbered-25 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i39 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 25 ;
     wsbv:sourceNote "Includes 25 numbered copies signed [initialed] by Oliver Harris." ;
@@ -1562,7 +1561,7 @@ wsbls:abr50-i6.numbered-50 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i6 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 50 ;
     wsbv:sourceNote "Includes 50 numbered copies signed by Burroughs." ;
@@ -1650,7 +1649,7 @@ wsbls:abr50-a22a.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a22a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Hardbound printing includes 100 numbered copies signed by Burroughs, in unprinted glassine dustjacket." ;
@@ -1664,7 +1663,7 @@ wsbls:abr50-a23a.numbered-99 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a23a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 99 ;
     wsbv:sourceNote "“This first publication in any form of Ali’s Smile is issued in an edition of 99 numbered and signed copies of which numbers 1 to 90 are for sale and numbers 1 [sic; i.e., 91] to 99 are hors commerce.”—p. 41." ;
@@ -1678,7 +1677,7 @@ wsbls:abr50-a24b.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a24b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 900 trade edition copies, plus 100 numbered and signed copies." ;
@@ -1692,7 +1691,7 @@ wsbls:abr50-a29a.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a29a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 200 copies, including 100 numbered copies signed by Burroughs and issued in publisher's slipcase." ;
@@ -1706,7 +1705,7 @@ wsbls:abr50-a2j.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a2j ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Includes 500 numbered, signed copies issued without dustjacket in slipcase." ;
@@ -1720,7 +1719,7 @@ wsbls:abr50-a30.numbered-25 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a30 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 25 ;
     wsbv:sourceNote "First printing limited to 1,000 copies, including 25 numbered copies signed by Burroughs." ;
@@ -1734,7 +1733,7 @@ wsbls:abr50-a31c.numbered-175 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a31c ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 175 ;
     wsbv:sourceNote "Hardbound ed. includes 175 numbered copies signed by Burroughs." ;
@@ -1748,7 +1747,7 @@ wsbls:abr50-a37.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a37 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 100 numbered and 26 lettered copies, signed by Burroughs and Silke." ;
     wsbv:sourceOffset 11 ;
@@ -1761,7 +1760,7 @@ wsbls:abr50-a39a.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a39a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Hardbound ed. includes 100 numbered copies signed by Burroughs." ;
@@ -1775,7 +1774,7 @@ wsbls:abr50-a40.numbered-150 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a40 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 150 ;
     wsbv:sourceNote "“This edition ... published on the 20th anniversary of the original appearance of The Naked Lunch, consists of 324 numbered copies in wrappers, 150 numbered copies signed by the author & bound in cloth & boards, & 26 lettered copies which are hors commerce [and signed by Burroughs, Patrick Reagh (the printer), and K. Anders (the illustrator)].”—[p. 45]" ;
@@ -1789,7 +1788,7 @@ wsbls:abr50-a42.numbered-30 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a42 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 30 ;
     wsbv:sourceNote "“This first edition, printed in Xerox copies by Claudia Katayanagi and Patrick R. Firpo, Great White Way Kinetics, New-York, in January 1979, has been printed at 30 numbered [and signed] copies.”—Label pasted inside back cover." ;
@@ -1803,7 +1802,7 @@ wsbls:abr50-a43.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a43 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 125 numbered and 26 lettered copies, signed by Burroughs." ;
@@ -1817,7 +1816,7 @@ wsbls:abr50-a46a.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a46a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 125 numbered hardbound copies signed by Burroughs, with portrait by David Hockney on upper board; 26 lettered, specially bound hardbound copies signed by Burroughs and Hockney; and 349 numbered softbound copies, with photo of Burroughs by Ian Sommerville. [Skyline]" ;
@@ -1831,7 +1830,7 @@ wsbls:abr50-a46a.numbered-125 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a46a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 125 ;
     wsbv:sourceNote "Limited to 125 numbered hardbound copies signed by Burroughs, with portrait by David Hockney on upper board; 26 lettered, specially bound hardbound copies signed by Burroughs and Hockney; and 349 numbered softbound copies, with photo of Burroughs by Ian Sommerville. [Skyline]" ;
@@ -1845,7 +1844,7 @@ wsbls:abr50-a48.numbered-160 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a48 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 160 ;
     wsbv:sourceNote "Limited to 160 numbered copies signed by Burroughs and Buchwald." ;
@@ -1859,7 +1858,7 @@ wsbls:abr50-a50a.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a50a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Limited to 500 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -1872,7 +1871,7 @@ wsbls:abr50-a54a.numbered-300 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a54a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 300 ;
     wsbv:sourceNote "Includes 300 numbered and 26 lettered copies, signed by Burroughs, issued without dustjacket in publisher's slipcase." ;
     wsbv:sourceOffset 9 ;
@@ -1885,7 +1884,7 @@ wsbls:abr50-a55a.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a55a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Limited to 500 numbered copies, printed on cardstock." ;
     wsbv:sourceOffset 11 ;
@@ -1898,7 +1897,7 @@ wsbls:abr50-a67.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a67 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 250 copies, including 49 numbered and 26 lettered copies signed by Burroughs." ;
@@ -1912,7 +1911,7 @@ wsbls:abr50-a68.numbered-49 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a68 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 49 ;
     wsbv:sourceNote "Limited to 500 copies signed by Burroughs, 49 of which are numbered and 26 of which are lettered." ;
     wsbv:sourceOffset 43 ;
@@ -1925,7 +1924,7 @@ wsbls:abr50-a72.numbered-60 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a72 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 60 ;
     wsbv:sourceNote "Limited to 60 numbered copies signed by Burroughs." ;
@@ -1939,7 +1938,7 @@ wsbls:abr50-a76.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a76 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "“This edition consists of 26 lettered copies. The photographs were reproduced from the original negatives and are the only prints that will be made from these negatives.”—Colophon." ;
     wsbv:sourceOffset 26 ;
@@ -1952,7 +1951,7 @@ wsbls:abr50-a78.numbered-250 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a78 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 250 ;
     wsbv:sourceNote "Limited to 250 numbered and 26 lettered copies signed by the photographer." ;
     wsbv:sourceOffset 11 ;
@@ -1965,7 +1964,7 @@ wsbls:abr50-b2.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-b2 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "“This edition consists of One Hundred numbered copies, and Thirty [numbered] copies Hors Commerce; each print signed by the [respective] artist.”" ;
     wsbv:sourceOffset 26 ;
@@ -1978,7 +1977,7 @@ wsbls:abr50-b21a.numbered-150 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-b21a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 150 ;
     wsbv:sourceNote "150 numbered copies signed by Burroughs, bound in black leather, also with a small, plywood “shotgun” painting affixed to the front cover. “Most … were never distributed, probably because of the high publisher’s price …” [Shoaf 1]" ;
@@ -1992,7 +1991,7 @@ wsbls:abr50-c115.numbered-500 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-c115 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 500 ;
     wsbv:sourceNote "Limited to 500 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -2005,7 +2004,7 @@ wsbls:abr50-g1.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g1 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Limited to 100 numbered copies." ;
     wsbv:sourceOffset 11 ;
@@ -2018,7 +2017,7 @@ wsbls:abr50-g67.numbered-75 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g67 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 75 ;
     wsbv:sourceNote "Limited to 75 numbered copies signed on the colophon sheet by Burroughs, Gysin, Lagarde, and Lemaire, along with five hors commerce copies." ;
@@ -2032,7 +2031,7 @@ wsbls:abr50-g69.numbered-35 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-g69 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 35 ;
     wsbv:sourceNote "Limited to 35 numbered copies signed by Burroughs, Gysin, and Lagarde." ;
@@ -2046,7 +2045,7 @@ wsbls:abr50-h16c.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h16c ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "Includes 100 numbered and 12 lettered hors commerce copies signed by Burroughs and Ginsberg." ;
     wsbv:sourceOffset 9 ;
@@ -2059,7 +2058,7 @@ wsbls:abr50-h2a.numbered-50 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-h2a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 50 ;
     wsbv:sourceNote "Softbound edition limited to 500 numbered copies; hardbound edition limited to 50 copies, numbered and signed by Burroughs and Ansen, issued without dustjacket, and an additional 26 lettered copies signed by both and hors commerce." ;
@@ -2073,7 +2072,7 @@ wsbls:abr50-i14a.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i14a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 174 numbered copies and 26 lettered and signed copies printed on Permalife bond paper and issued with “a woodcutting of Burroughs by artist Billy Childish, a postcard of Burroughs from a photo by Allen Ginsberg, plus assorted pages from the original Grove Press printing of Naked Lunch.”—[p.71]" ;
@@ -2087,7 +2086,7 @@ wsbls:abr50-i14a.numbered-174 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i14a ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 174 ;
     wsbv:sourceNote "Limited to 174 numbered copies and 26 lettered and signed copies printed on Permalife bond paper and issued with “a woodcutting of Burroughs by artist Billy Childish, a postcard of Burroughs from a photo by Allen Ginsberg, plus assorted pages from the original Grove Press printing of Naked Lunch.”—[p.71]" ;
     wsbv:sourceOffset 11 ;
@@ -2100,7 +2099,7 @@ wsbls:abr50-i2.numbered-50 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i2 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 50 ;
     wsbv:sourceNote "Includes 50 copies, numbered 1–50, and 10 hors commerce copies, lettered A–J, signed by Burroughs." ;
     wsbv:sourceOffset 9 ;
@@ -2113,7 +2112,7 @@ wsbls:abr50-i7.lettered-26 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-i7 ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "letters" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:seriesSize 26 ;
     wsbv:sourceNote "Limited to 226 copies signed by Burroughs, Gysin, and Barry Miles, including 26 lettered copies bound in white leather and issued in publisher’s slipcase with a signed and corrected page of original Burroughs typescript." ;
     wsbv:sourceOffset 77 ;
@@ -2126,7 +2125,7 @@ wsbls:abr50-a23b.numbered-100 a wsbv:Issue,
     prov:wasDerivedFrom wsbi:abr50-a23b ;
     prov:wasGeneratedBy <https://wsburroughs.link/data/Run/series> ;
     wsbv:designationScheme "arabic numerals" ;
-    wsbv:establishedBy wsb:abr50 ;
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;
     wsbv:issuedSigned true ;
     wsbv:seriesSize 100 ;
     wsbv:sourceNote "1st printing limited to 1,000 copies, including 100 numbered copies signed by Burroughs. Printed in green on ochre paper, on recto only." ;
@@ -2136,5 +2135,5 @@ wsbls:abr50-a23b.numbered-100 a wsbv:Issue,
 
 <https://wsburroughs.link/data/Run/series> a prov:Activity ;
     rdfs:label "Limitation series read by rule from the notes of Anything But Routine 5.0, and copies tied to them from their own limitation notes" ;
-    dcterms:date "2026-12-01"^^xsd:date .
+    dcterms:date "2026-12-05"^^xsd:date .
 

@@ -88,7 +88,7 @@ alone or add the derived layers to it:
 
 | Vocabulary | Used for | Notes |
 | --- | --- | --- |
-| [BIBFRAME 2](https://id.loc.gov/ontologies/bibframe.html) (`bf:`) | The backbone: `Work`, `Instance`, `Item`, titles, contributions, publication statements, identifiers, notes, classification | Both the catalogue and the bibliography use the same shapes, so one query reads either |
+| [BIBFRAME 2](https://id.loc.gov/ontologies/bibframe.html) (`bf:`) | The backbone: `Work`, `Instance`, `Item`, titles, contributions, publication statements, identifiers, notes, classification; `electronicLocator` for where a version of the bibliography is published | Both the catalogue and the bibliography use the same shapes, so one query reads either |
 | [ARM 1.0](https://w3id.org/arm/ontology/1.0/) (`arm:`) | Rare-materials description: `Binding`, `Enclosure`, `Frame`, `Mount`, `PhysicalCondition`; marks on a copy (`markedBy` an `Autograph`, `Inscription`, `Bookplate`, `Annotation` or `Marking`); a copy's history (`hasItemHistory` a `CustodialHistory` made of `Event`s); `hasType` for the type of a note or an enclosure | The data was moved from ARM 0.1 on 29 November 2026. 1.0 is one ontology where 0.1 was three, and it dropped 0.1's activity classes and note classes. [ARM_MIGRATION.md](ARM_MIGRATION.md) has the whole mapping and the owner's nine decisions |
 | ARM 1.0 note types (`armnote:`) and relators (`armrel:`) | The type of a note (`descriptiveNote`, `limitationNote`); two roles the Library of Congress list does not have (`transferer`, `dealer`) | The concept is used, not a literal, so that a type can be queried |
 | [RBMS Controlled Vocabulary](https://id.loc.gov/vocabulary/rbmscv.html) (`rbms:`) | Kinds of copy on `bf:genreForm` (presentation copy, association copy, author's copy, advance copy, authors' autographs); the type of an enclosure (dust jackets, slipcases) | As the Library of Congress publishes it. The thirteen addresses used before were in the ARM 0.1 repository and had stopped resolving |
@@ -116,6 +116,21 @@ citation is what settles a disagreement.
 and the 4.0 record says `dcterms:isReplacedBy`. The alternative, renaming the old records, would
 have broken every published address and every note that cites one. A query that goes from a copy
 to its edition uses `bf:itemOf/dcterms:replaces?`, so both records list the copy.
+
+**The bibliography is one thing and its rendering here another.** `https://wsburroughs.link/abr50`
+is the rendering: a `void:Dataset`, every entry as a work and its editions. The bibliography
+itself is a work it already lists, because it enters itself (I12) with versions 1.0 to 4.0 as
+editions. Each of those citations prints where the version is posted, and that address is the
+edition's `bf:electronicLocator`, which BIBFRAME declares without a domain or a range. Version
+5.0 is not an entry of itself, so its record is made here (`…/data/Instance/anything-but-routine-5.0`):
+a fifth edition of that work, with its title, its address and its date from the sheet that opens
+the PDF and its notice from the page that closes it. It has no entry number, no section and no
+citation, and is the one edition in the layer of which that is true. The rendering names it as its
+`dcterms:source` and says it `prov:wasDerivedFrom` it, and whatever a note of the bibliography
+tells apart is `wsbv:establishedBy` it. Until 5 December 2026 all three named the rendering or an
+address outside the dataset, and the site's links to "Anything But Routine 5.0" went to the
+rendering's address. The rendering still names Schottlaender as its creator and rights holder, as
+the owner decided on 2 December 2026; that is not revisited here.
 
 **Agents and places are blank nodes in the source and named resources in the service.** The
 catalogue was written with unnamed nodes carrying labels. Rather than edit it, one step collapses
@@ -420,8 +435,8 @@ hand. A test runs the check on every build and holds the figures below to it.
 
 Every class and property the data uses from the six is declared by its vocabulary. No node falls
 on both sides of any of the eight class disjointnesses the six declare (BIBFRAME declares none).
-The data uses 53 such properties. 31 declare a domain or a range, and of those the eleven below
-are not used as declared. 11 more are held only to being given a resource or a literal, which
+The data uses 54 such properties. 31 declare a domain or a range, and of those the eleven below
+are not used as declared. 12 more are held only to being given a resource or a literal, which
 they are (`bf:agent`, `bf:place`, `bf:hasPart`, `bf:partOf` and `arm:hasType` among them), and
 the other 11, most of them Dublin Core's, declare nothing that binds.
 
@@ -429,13 +444,13 @@ the other 11, most of them Dublin Core's, declare nothing that binds.
 | --- | --- | --- | --- | --- |
 | `bf:source` | An object property, its value a `bf:Source` | A string naming the scheme ("Schottlaender v5.0") | 7,290 of 7,290 | A wrong kind of value |
 | `bf:originDate` | For a `bf:Work` | On editions, copies, impressions and issues | 2,630 of 4,219 | A type that is false of the thing |
-| `bf:instanceOf` | From a `bf:Instance` to a `bf:Work` | From three copies to a record made under a 4.0 number | 3 of 2,269 | A type that is false of the thing; a target nothing here describes |
+| `bf:instanceOf` | From a `bf:Instance` to a `bf:Work` | From three copies to a record made under a 4.0 number | 3 of 2,270 | A type that is false of the thing; a target nothing here describes |
 | `prov:generatedAtTime` | An `xsd:dateTime` | An `xsd:date` | 640 of 640 | A wrong kind of value |
 | `skos:exactMatch`, `skos:closeMatch` | Between two `skos:Concept`s | From records of agents, places and roles to other datasets | 640 of 640 | A common practice; a target nothing here describes |
 | `arm:markedBy` | On an `arm:Marking` | On the copy that bears the marking | 165 of 165 | The vocabulary's own declaration |
-| `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `prov:wasAttributedTo`, `wsbv:statedBy` | From a `prov:Entity`, to a `prov:Entity`, a `prov:Activity` or a `prov:Agent` | On marks, notes, records of ties, impressions, issues, states and variants, none typed directly with a PROV class | 1,792 of 1,829 | An inference that is true of the thing; a target nothing here describes |
+| `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `prov:wasAttributedTo`, `wsbv:statedBy` | From a `prov:Entity`, to a `prov:Entity`, a `prov:Activity` or a `prov:Agent` | On marks, notes, records of ties, impressions, issues, states and variants, none typed directly with a PROV class | 1,792 of 1,829 | An inference that is true of the thing |
 
-Nineteen findings are behind those rows, one for each property, side and kind of departure.
+Eighteen findings are behind those rows, one for each property, side and kind of departure.
 `publish/conformance_known.json` lists them: what each is taken to be, which file or stage writes
 its statements, and the layers and classes it is found on. The build fails on a finding that is
 not listed, on a listed one that has gone, on a known one in a new layer or on a new class, and
@@ -1023,7 +1038,7 @@ A developer or auditor asking where each statement came from and how far to trus
 | --- | --- | --- | --- | --- |
 | [X1](https://wsburroughs.link/sparql?cq=X1) | For every derived fact about one copy: what kind, from which passage, read by what? | `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `wsbv:sourceQuote`, `wsbv:sourceOffset` | Local | For one copy: 2 facts, one read by a rule and one by a language model |
 | [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 213 exact and 218 close links |
-| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 172 to 106,425 triples |
+| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 172 to 106,442 triples |
 | [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | Local | 293 by rule, 96 by a language model |
 | [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:hasType` | Local | 389 checked, none out of place |
 

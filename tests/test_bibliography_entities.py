@@ -131,7 +131,9 @@ def test_new_entities_do_not_take_an_address_the_collection_uses(out):
 def test_nothing_is_lost_and_every_entity_named_is_described(out):
     g = load(out / "build" / "abr50.linked.ttl")
     named = lambda cls: {s for s in g.subjects(RDF.type, cls) if isinstance(s, URIRef)}  # noqa: E731
-    assert (len(named(BF.Work)), len(named(BF.Instance))) == (1600, 2081)
+    # 2,081 editions the bibliography lists, and the record of the bibliography itself (version 5.0).
+    assert (len(named(BF.Work)), len(named(BF.Instance))) == (1600, 2082)
+    assert len({s for s in named(BF.Instance) if "/Instance/abr50-" in str(s)}) == 2081
     used = {o for p in (BF.agent, BF.place, BF.role) for o in g.objects(None, p) if isinstance(o, URIRef)}
     assert used and all((u, RDFS.label, None) in g for u in used)
     assert all(str(u).startswith(DATA) for u in used)

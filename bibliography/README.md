@@ -42,6 +42,15 @@ Nothing in this directory is written by the `enrich` pipeline or by the service.
 - Section D works carry `bf:language`; 250 of 287 have `bf:translationOf` pointing at a section A work.
 - Contributions inside periodical issues are `bf:note` with `bf:noteType "contribution"`.
 - Sections are `wsbc:abr50-a` … `wsbc:abr50-i`. The dataset node is `wsb:abr50`.
+- `wsb:abr50` is this rendering, not the bibliography. The bibliography enters itself at I12, with
+  versions 1.0 to 4.0 as editions I12a to I12d; each citation ends "Posted at:" and an address, which
+  `review.py apply` writes as the edition's `bf:electronicLocator`, as printed (`posted_at`). No other
+  citation in the bibliography prints one.
+- Version 5.0 is not an entry of itself. Its record, `wsbi:anything-but-routine-5.0`, is written whole
+  by `review.py apply` (`RECORD_50`), after the dataset node: an edition of the work I12 with the title,
+  address and date printed on the sheet that opens the PDF and the notice that closes it. It is the one
+  edition in the file with no entry number, no section and no citation. The dataset node names it as
+  `dcterms:source` and `prov:wasDerivedFrom`.
 - Agents, places and roles are blank nodes with labels, as in `data.ttl`. In the copy the service
   loads they are the collection's `Agent`, `Place` and `Role` resources (see "Publishers, places and
   authors" below).
@@ -394,7 +403,7 @@ writes them to `impressions.ttl`:
 <…/data/State/abr50-a1c.1>  a wsbv:State ;
     rdfs:label "Junkie (A1c): 1st state" ;
     wsbv:subdivisionOf wsbi:abr50-a1c ;  wsbv:ordinal 1 ;  wsbv:point ".50¢ cover price" ;
-    wsbv:establishedBy wsb:abr50 ;  wsbv:sourceQuote "1st state: .50¢ cover price" .
+    wsbv:establishedBy wsbi:anything-but-routine-5.0 ;  wsbv:sourceQuote "1st state: .50¢ cover price" .
 <…/data/Impression/abr50-a1c.1973>  a wsbv:Impression ;
     wsbv:subdivisionOf wsbi:abr50-a1c ;  bf:originDate "1973" ;  wsbv:point "with a different cover" .
 wsbit:junkie-4  wsbv:inState       <…/data/State/abr50-a1c.1> .

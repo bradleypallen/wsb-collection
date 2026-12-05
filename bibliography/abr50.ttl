@@ -19,15 +19,26 @@ wsb:abr50 a void:Dataset ;
             rdfs:label "Brian E. C. Schottlaender" ] ;
     dcterms:description "A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by rule. Titles and publication statements were then read by a language model, and a value was kept only where it is found word for word in the citation or the entry heading; the physical description has not been reviewed. Each instance carries its citation, and each work its entry heading, as printed." ;
     dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode> ;
-    dcterms:modified "2026-12-04"^^xsd:date ;
+    dcterms:modified "2026-12-05"^^xsd:date ;
     dcterms:rights "Anything But Routine 5.0: © 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License" ;
     dcterms:rightsHolder [ a bf:Agent,
                 bf:Person ;
             rdfs:label "Brian E. C. Schottlaender" ] ;
-    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;
+    dcterms:source wsbi:anything-but-routine-5.0 ;
     dcterms:title "Anything But Routine 5.0 as linked data" ;
-    void:triples 115468 ;
-    prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> .
+    void:triples 115485 ;
+    prov:wasDerivedFrom wsbi:anything-but-routine-5.0 .
+
+wsbi:anything-but-routine-5.0 a bf:Instance ;
+    rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs 5.0" ;
+    bf:electronicLocator <https://escholarship.org/uc/item/61h5s0mr> ;
+    bf:instanceOf wsbw:abr50-i12 ;
+    bf:provisionActivity [ a bf:ProvisionActivity,
+                bf:Publication ;
+            bf:date "2023-08-15" ] ;
+    bf:title [ a bf:Title ;
+            rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs 5.0" ] ;
+    dcterms:rights "© 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License" .
 
 wsbi:abr50-a10a a bf:Instance ;
     rdfs:label "Nova Express" ;
@@ -54633,6 +54644,7 @@ wsbi:abr50-i11 a bf:Instance ;
 wsbi:abr50-i12a a bf:Instance ;
     rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs" ;
     bf:classification wsbc:abr50-i ;
+    bf:electronicLocator <http://escholarship.org/uc/item/5n73t7nb> ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
             rdf:value "I12a" ],
@@ -54648,6 +54660,7 @@ wsbi:abr50-i12a a bf:Instance ;
 wsbi:abr50-i12b a bf:Instance ;
     rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs" ;
     bf:classification wsbc:abr50-i ;
+    bf:electronicLocator <http://escholarship.org/uc/item/8mq028p5> ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
             rdf:value "I12b" ],
@@ -54663,6 +54676,7 @@ wsbi:abr50-i12b a bf:Instance ;
 wsbi:abr50-i12c a bf:Instance ;
     rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs" ;
     bf:classification wsbc:abr50-i ;
+    bf:electronicLocator <http://escholarship.org/uc/item/63k9k1gf> ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v4.0" ;
             rdf:value "I9c" ],
@@ -54678,6 +54692,7 @@ wsbi:abr50-i12c a bf:Instance ;
 wsbi:abr50-i12d a bf:Instance ;
     rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs" ;
     bf:classification wsbc:abr50-i ;
+    bf:electronicLocator <http://escholarship.org/uc/item/0xj4d6bm> ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
             rdf:value "I12d" ] ;
@@ -92185,7 +92200,8 @@ wsbw:abr50-i12 a bf:Text,
     bf:hasInstance wsbi:abr50-i12a,
         wsbi:abr50-i12b,
         wsbi:abr50-i12c,
-        wsbi:abr50-i12d ;
+        wsbi:abr50-i12d,
+        wsbi:anything-but-routine-5.0 ;
     bf:identifiedBy [ a bf:Identifier ;
             bf:source "Schottlaender v5.0" ;
             rdf:value "I12" ],

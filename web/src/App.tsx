@@ -6,6 +6,7 @@ import { ResourcePage } from "./pages/Resource";
 import { ClassList } from "./pages/ClassList";
 import { SparqlPage } from "./pages/Sparql";
 import { About } from "./pages/About";
+import { Bibliography } from "./pages/Bibliography";
 import { useTitle } from "./hooks";
 
 function ScrollToTop() {
@@ -51,6 +52,7 @@ export function App() {
       <Routes>
         <Route path="/" element={<Browse />} />
         <Route path="/about" element={<About />} />
+        <Route path="/abr50" element={<Bibliography />} />
         <Route path="/sparql" element={<SparqlPage />} />
         <Route path="/data/Item" element={<Navigate to="/" replace />} />
         <Route path="/data/Item/:slug" element={<ItemPage />} />

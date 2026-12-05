@@ -415,7 +415,9 @@ def bibliography_report(store):
         FILTER NOT EXISTS {{ {g} {{ ?new dcterms:replaces ?old }} }} }} ORDER BY ?old""")
     return {
         "works": count(f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Work . FILTER(isIRI(?s)) }} }}"),
-        "editions": count(f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Instance }} }}"),
+        # The editions the bibliography lists: each carries its citation as printed. The record of
+        # the bibliography itself is in the same graph and has none.
+        "editions": count(f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Instance ; dcterms:bibliographicCitation ?c }} }}"),
         "editions_replacing_an_earlier_number": count(
             f"SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {{ {g} {{ ?s a bf:Instance ; dcterms:replaces ?old }} }}"),
         "held_editions": len(held),

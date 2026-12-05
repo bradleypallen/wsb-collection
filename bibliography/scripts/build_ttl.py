@@ -16,7 +16,15 @@ SRC = URIRef('https://escholarship.org/uc/item/61h5s0mr')
 ds = WSB['abr50']
 g.add((ds, RDF.type, VOID.Dataset)); g.add((ds, DCT.title, Literal('Anything But Routine 5.0 as linked data')))
 g.add((ds, DCT.description, Literal('A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by rule and have not been reviewed; the citation is kept verbatim on every instance.')))
-g.add((ds, DCT.source, SRC)); g.add((ds, PROV.wasDerivedFrom, SRC)); g.add((ds, DCT.license, URIRef('https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode')))
+# Version 5.0 is not an entry of itself (I12 lists 1.0 to 4.0), so its record is made here, from the sheet that opens the
+# PDF and the notice that closes it; review_apply.RECORD_50 writes the same block. The rendering names the record.
+V50 = WSBI['anything-but-routine-5.0']; V50_TITLE = Literal('Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs 5.0')
+g.add((V50, RDF.type, BF.Instance)); g.add((V50, RDFS.label, V50_TITLE)); g.add((V50, BF.electronicLocator, SRC))
+g.add((V50, BF.instanceOf, WSBW['abr50-i12'])); g.add((WSBW['abr50-i12'], BF.hasInstance, V50))
+v50t = BNode(); g.add((V50, BF.title, v50t)); g.add((v50t, RDF.type, BF.Title)); g.add((v50t, RDFS.label, V50_TITLE))
+v50p = BNode(); g.add((V50, BF.provisionActivity, v50p)); g.add((v50p, RDF.type, BF.ProvisionActivity)); g.add((v50p, RDF.type, BF.Publication)); g.add((v50p, BF.date, Literal('2023-08-15')))
+g.add((V50, DCT.rights, Literal('© 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License')))
+g.add((ds, DCT.source, V50)); g.add((ds, PROV.wasDerivedFrom, V50)); g.add((ds, DCT.license, URIRef('https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode')))
 g.add((ds, DCT.created, Literal(datetime.date(2026, 11, 28).isoformat(), datatype=XSD.date)))
 # The bibliography is Schottlaender's: he is named as its creator and as the holder of the rights in it, at the
 # owner's decision of 2 December 2026. A node each, as the file writes every agent: a blank node with a label.
@@ -104,6 +112,8 @@ for e in E:
         g.add((i, RDF.type, BF.Instance)); g.add((i, RDFS.label, Literal(label))); g.add((i, BF.classification, cls))
         t = BNode(); g.add((i, BF.title, t)); g.add((t, RDF.type, BF.Title)); g.add((t, RDFS.label, Literal(label)))
         g.add((i, DCT.bibliographicCitation, Literal(clean(u['cite']))))
+        posted = re.search(r'Posted at: (https?://[^\s"<>]+)$', clean(u['cite']).strip())      # as review_apply.posted_at
+        if posted: g.add((i, BF.electronicLocator, URIRef(posted.group(1)))); stats['addresses the citation says the edition is posted at'] += 1
         printed = f"{sec}{e['n']}" + (kind[1].lower() if len(kind) > 1 else '') + ('.' + kind[2] if kind[0] == 'item' else '')
         ident(i, 'Schottlaender v5.0', printed)
         if u['mm']: ident(i, 'Maynard & Miles', u['mm']); stats['M&M numbers'] += 1

@@ -1,6 +1,6 @@
 {
- "date": "2026-12-04",
- "triples": 115468,
+ "date": "2026-12-05",
+ "triples": 115485,
  "in_file": {
   "entry headings": 1600,
   "reviewed titles": 1484,
@@ -16,7 +16,8 @@
   "contributions written on editions": 558,
   "dates of origin added": 30,
   "edition titles set": 1290,
-  "edition titles that changed the file": 1,
+  "edition titles that changed the file": 0,
+  "editions given the address their citation says they are posted at": 4,
   "editions given their contributors": 422,
   "physical descriptions added": 25,
   "publication statements added": 26,
@@ -24,7 +25,7 @@
   "rule imprints removed after review": 2,
   "rule imprints replaced after review": 23,
   "work titles set": 818,
-  "work titles that changed the file": 1
+  "work titles that changed the file": 0
  },
  "authors_removed": 69,
  "dates_of_origin_removed": 1,

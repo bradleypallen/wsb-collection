@@ -72,6 +72,33 @@ def origin_is_copyright_year(printed, origin):
 def lit(text):
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
+# Version 5.0 is not an entry of itself: I12 lists versions 1.0 to 4.0. Its record is made here and is
+# the one edition in the file that the bibliography does not print, so it has no entry number, no
+# section and no citation. Everything on it is from the sheet that opens the PDF (title, permalink,
+# publication date) and the notice that closes it. The rendering names it as its source, and so
+# does anything read from the bibliography's notes (wsbv:establishedBy, in enrich/).
+EDITION_50 = "wsbi:anything-but-routine-5.0"
+RECORD_50 = EDITION_50 + """ a bf:Instance ;
+    rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs 5.0" ;
+    bf:electronicLocator <https://escholarship.org/uc/item/61h5s0mr> ;
+    bf:instanceOf wsbw:abr50-i12 ;
+    bf:provisionActivity [ a bf:ProvisionActivity,
+                bf:Publication ;
+            bf:date "2023-08-15" ] ;
+    bf:title [ a bf:Title ;
+            rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs 5.0" ] ;
+    dcterms:rights "© 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License" ."""
+POSTED = re.compile(r"Posted at: (https?://[^\s\"<>]+)$")
+
+
+def posted_at(cite):
+    """The address a citation gives as where the edition is posted, or None.
+
+    Only an address that closes the citation after the words "Posted at:" is taken, as printed.
+    An address printed anywhere else may be a publisher's site or a source, not the edition."""
+    found = POSTED.search(cite.strip())
+    return found.group(1) if found else None
+
 
 def slug(ident):
     return "abr50-" + ident.lower()
@@ -360,6 +387,16 @@ def apply():
             stats["editions given their contributors"] += 1
             stats["contributions written on editions"] += len(credited[u["id"]])
             changed()
+        # Where the citation says the edition is posted. The bibliography prints this for its own
+        # earlier versions (I12a to I12d) and for nothing else.
+        posted = posted_at(u["cite"])
+        if posted:
+            start, end = find("wsbi:" + slug(u["id"]))
+            if statement(start, end, "bf:electronicLocator ") is None:
+                insert_before(lines, start, end, ["bf:hasPart ", "bf:identifiedBy ", "bf:instanceOf "],
+                              [f"    bf:electronicLocator <{posted}>"])
+                changed()
+            stats["editions given the address their citation says they are posted at"] += 1
 
     # ---- works
     for entry, head in heads.items():
@@ -428,14 +465,31 @@ def apply():
     assert described, "the dataset node has no description"
     text = text[:head + described.start()] + "\n    dcterms:description " + lit(DESCRIPTION) + " ;" \
         + text[head + described.end():]
+    # The rendering is made from version 5.0, which has a record of its own here. That record says
+    # where the bibliography is published; the rendering names the record.
+    for was in ("    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;",
+                "    prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> ."):
+        text = text.replace(was, was.split("<")[0] + EDITION_50 + was[-2:], 1)
+    assert f"    dcterms:source {EDITION_50} ;" in text and f"    prov:wasDerivedFrom {EDITION_50} ." in text
+    record = re.search(r"\n\n" + re.escape(EDITION_50) + r" a bf:Instance ;\n(?:.*\n)*?.* \.(?=\n\n)", text)
+    if record:
+        text = text[:record.start()] + "\n\n" + RECORD_50 + text[record.end():]
+    else:
+        after = text.index("\n\n", head)                # the end of the dataset's block
+        text = text[:after] + "\n\n" + RECORD_50 + text[after:]
+    # It is an edition of the work the bibliography enters itself under, beside the four it lists.
+    listed = "    bf:hasInstance wsbi:abr50-i12a,\n        wsbi:abr50-i12b,\n        wsbi:abr50-i12c,\n        wsbi:abr50-i12d"
+    if listed + " ;" in text:
+        text = text.replace(listed + " ;", listed + ",\n        " + EDITION_50 + " ;", 1)
+    assert listed + ",\n        " + EDITION_50 + " ;" in text, "the work I12 does not list its editions as expected"
     today = datetime.date.today().isoformat()
     if "    dcterms:modified " in text:
         text = re.sub(r'    dcterms:modified "[^"]*"\^\^xsd:date ;',
                       f'    dcterms:modified "{today}"^^xsd:date ;', text, count=1)
     else:
-        text = text.replace("    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;",
+        text = text.replace(f"    dcterms:source {EDITION_50} ;",
                             f'    dcterms:modified "{today}"^^xsd:date ;\n'
-                            "    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;", 1)
+                            f"    dcterms:source {EDITION_50} ;", 1)
     path.write_text(text, encoding="utf-8")
 
     # ---- the file must still parse, and says how many triples it holds

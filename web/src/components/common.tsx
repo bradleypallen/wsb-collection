@@ -20,6 +20,13 @@ export function Ref({ iri, children, graph }: { iri: string; children?: ReactNod
   );
 }
 
+/** The bibliography itself: the record of version 5.0, which says where it is published.
+ *  /abr50 is something else, this site's rendering of it. The address is written out so that the
+ *  test that reads every link here can see it has a page. */
+export function BibliographyLink({ children }: { children?: ReactNode }) {
+  return <Link to="/data/Instance/anything-but-routine-5.0">{children ?? "Anything But Routine 5.0"}</Link>;
+}
+
 export function Value({ term, graph }: { term: Term; graph?: Graph }) {
   if (term.kind === "literal") return <>{term.value}</>;
   if (term.kind === "iri") return <Ref iri={term.value} graph={graph} />;

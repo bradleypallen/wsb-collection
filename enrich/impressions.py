@@ -42,7 +42,7 @@ from pathlib import Path
 
 from rdflib import BNode, Literal, RDF, RDFS, XSD
 
-from .common import BF, DCT, PROV, WSB, WSBD, WSBV, load, new_graph, slugify, write
+from .common import BF, BIBLIOGRAPHY_50, DCT, PROV, WSBD, WSBV, load, new_graph, slugify, write
 from .extract import load_items
 
 SOURCE = "bibliography/abr50.ttl"
@@ -365,7 +365,7 @@ def build(repo, out_dir, source=None):
             g.add((node, BF.originDate, Literal(r["date"])))
         if r["point"]:
             g.add((node, WSBV.point, Literal(r["point"])))
-        g.add((node, WSBV.establishedBy, WSB["abr50"]))
+        g.add((node, WSBV.establishedBy, BIBLIOGRAPHY_50))
         g.add((node, WSBV.sourceQuote, Literal(r["quote"])))
         g.add((node, WSBV.sourceOffset, Literal(r["offset"])))
         g.add((node, WSBV.sourceNote, Literal(r["note"])))        # a note on an entry has no address to point at
