@@ -427,7 +427,7 @@ the other 11, most of them Dublin Core's, declare nothing that binds.
 
 | Property | Declared | In the data | Statements | What the departure is |
 | --- | --- | --- | --- | --- |
-| `bf:source` | An object property, its value a `bf:Source` | A string naming the scheme ("Schottlaender v5.0") | 7,287 of 7,287 | A wrong kind of value |
+| `bf:source` | An object property, its value a `bf:Source` | A string naming the scheme ("Schottlaender v5.0") | 7,290 of 7,290 | A wrong kind of value |
 | `bf:originDate` | For a `bf:Work` | On editions, copies, impressions and issues | 2,630 of 4,219 | A type that is false of the thing |
 | `bf:instanceOf` | From a `bf:Instance` to a `bf:Work` | From three copies to a record made under a 4.0 number | 3 of 2,269 | A type that is false of the thing; a target nothing here describes |
 | `prov:generatedAtTime` | An `xsd:dateTime` | An `xsd:date` | 640 of 640 | A wrong kind of value |
@@ -1023,7 +1023,7 @@ A developer or auditor asking where each statement came from and how far to trus
 | --- | --- | --- | --- | --- |
 | [X1](https://wsburroughs.link/sparql?cq=X1) | For every derived fact about one copy: what kind, from which passage, read by what? | `prov:wasDerivedFrom`, `prov:wasGeneratedBy`, `wsbv:sourceQuote`, `wsbv:sourceOffset` | Local | For one copy: 2 facts, one read by a rule and one by a language model |
 | [X2](https://wsburroughs.link/sparql?cq=X2) | How was each link to Wikidata made, and which signals agreed? | `wsbv:Match`, `wsbv:matchRelation`, `wsbv:method` | Local | 213 exact and 218 close links |
-| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 172 to 106,410 triples |
+| [X3](https://wsburroughs.link/sparql?cq=X3) | What layers does the dataset have, and how large is each? | `void:subset`, `void:triples` | Other standard | 7 layers, from 172 to 106,425 triples |
 | [X4](https://wsburroughs.link/sparql?cq=X4) | How many facts about copies were read by a rule, and how many by a language model? | `prov:wasGeneratedBy` | Local | 293 by rule, 96 by a language model |
 | [X5](https://wsburroughs.link/sparql?cq=X5) | Does every derived fact quote a passage that is really in its source at the stated offset? | `wsbv:sourceQuote`, `wsbv:sourceOffset`, `arm:hasType` | Local | 389 checked, none out of place |
 

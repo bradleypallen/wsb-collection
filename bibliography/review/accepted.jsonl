@@ -1040,6 +1040,7 @@
 {"id": "C680", "field": "periodical", "sec": "C", "value": "Chronicles of Disorder", "in": "cite", "offset": 0}
 {"id": "D1", "field": "date", "sec": "D", "value": "2009", "in": "cite", "offset": 74}
 {"id": "D1", "field": "imprint", "sec": "D", "value": [{"place": "Ljubljana", "publisher": "LUD Šerpa", "offset": 52}], "changed": false}
+{"id": "D1", "field": "title", "sec": "D", "value": "In Ime Je Burroughs", "in": "cite", "offset": 6, "rule": "D278", "changed": true}
 {"id": "D3", "field": "date", "sec": "D", "value": "1983", "in": "cite", "offset": 37}
 {"id": "D3", "field": "imprint", "sec": "D", "value": [{"place": "Athens", "publisher": "Eleutheros", "offset": 17}], "changed": false}
 {"id": "D3", "field": "title", "sec": "D", "value": "Ah Pook Is Here", "in": "cite", "offset": 0, "rule": "Ah Pook Is Here", "changed": false}

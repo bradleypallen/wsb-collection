@@ -37,11 +37,14 @@ M.pop('A59d', None); used = set(M.values())
 M['A59b'] = 'A57b'; HOW['A59b'] = 'decided by reading both citations; 5.0 splits this hardbound-and-softbound instance into A57b (hardbound) and A57c (softbound)'
 used = set(M.values()); READ_SET.add('A59b')
 MERGED.pop('C403', None)
-MERGE_READ = {'C255': ('C255', 'issue no longer listed; its Maynard & Miles number now sits on this issue')}
+# A59d and D146 stood as unresolved until 4 December 2026: each is a later printing that 5.0 gives in a note under the edition it reprints.
+MERGE_READ = {'C255': ('C255', 'issue no longer listed; its Maynard & Miles number now sits on this issue'),
+              'A59d': ('A57c', 'no longer an entry of its own; 5.0 lists the 1987 printing in a note under this edition ("Reprinted 1987.")'),
+              'D146': ('D271a', 'no longer an entry of its own; 5.0 dates the Sugar edition 1963 and lists the 1967 printing in a note under it ("Reprinted 1967.")')}
 for k, v in MERGE_READ.items():
     if k not in M: MERGED[k] = v
 GONE = {'A38': 'title does not occur in the 5.0 text', 'C457': 'not listed; cited only in a note under A66', 'C474': 'not listed; cited only in a note under A66', 'C565': 'title does not occur in the 5.0 text', 'C590': 'title does not occur in the 5.0 text', 'E51b': 'this label variant is not listed in 5.0', 'C403': '5.0 lists Crawdaddy for November 1976 and January 1977, not December 1976'}
-OPEN = {'D146': 'dated 1967 in 4.0; 5.0 lists 1963 (D271a) and 1977 (D271b)', 'A59d': 'Picador 1987 softbound in 4.0; 5.0 lists Picador only for 1986 (A57b hardbound, A57c softbound); probably A57c'}
+OPEN = {}
 rows = []
 for u in U4:
     i = u['id']
