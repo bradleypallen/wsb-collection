@@ -74,11 +74,12 @@ SELECT ?s (COUNT(DISTINCT ?item) AS ?items) WHERE {
 
 // How many editions of the bibliography name each publisher, author, contributor or place. An
 // author is recorded on the work, so the count is of that work's editions; an editor or
-// translator is recorded on the edition that credits them.
+// translator is recorded on the edition that credits them. An edition the bibliography lists
+// has its citation: version 5.0 of the bibliography itself is an instance here and is not one.
 const editionsQuery = (cls: string) => `
 SELECT ?s (COUNT(DISTINCT ?e) AS ?editions) WHERE {
   GRAPH wsbg:abr50 {
-    ?e a bf:Instance .
+    ?e a bf:Instance ; dcterms:bibliographicCitation ?cited .
     { ?e bf:provisionActivity/(bf:agent|bf:place) ?s } UNION { ?e bf:instanceOf/bf:contribution/bf:agent ?s }
     UNION { ?e bf:contribution/bf:agent ?s }
   }

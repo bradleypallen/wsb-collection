@@ -190,7 +190,10 @@ def evidence_prefix(node):
 
 
 MATCHES = BASE + "/data/Match/"
-NAME_PREDICATES = [ox.NamedNode(PREFIXES["rdfs"] + "label"), ox.NamedNode(PREFIXES["dc"] + "title")]
+# What names a thing another resource points at. A dataset here is named by dcterms:title and has
+# no label, so without it /abr50 was shown as a bare address wherever a record referred to it.
+NAME_PREDICATES = [ox.NamedNode(PREFIXES["rdfs"] + "label"), ox.NamedNode(PREFIXES["dc"] + "title"),
+                   ox.NamedNode(PREFIXES["dcterms"] + "title")]
 
 
 def describe(store, node, labels=False):

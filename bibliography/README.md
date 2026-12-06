@@ -12,7 +12,7 @@ and a description here, whether or not the collection holds a copy.
 
 | File | What it is |
 | --- | --- |
-| `abr50.ttl` | All of 5.0 as Turtle: 1,600 works, 2,081 instances, 109,969 triples. The `enrich` pipeline reads it and writes a copy with entity URIs, which the linked data service loads as the named graph `https://wsburroughs.link/graph/abr50`. |
+| `abr50.ttl` | All of 5.0 as Turtle: 1,600 works, 2,082 instances (the 2,081 editions it lists, and version 5.0 itself), 115,485 triples. The `enrich` pipeline reads it and writes a copy with entity URIs, which the linked data service loads as the named graph `https://wsburroughs.link/graph/abr50`. |
 | `abr50_instances.csv` | One row per 5.0 instance with the fields the rules split from its citation, as they were before review. |
 | `abr50_entries.csv` | One row per numbered entry with its heading as printed. |
 | `review/` | The model review of titles and publication statements: what the model said, what a reviewer refuted, what was accepted and what was dropped; and the authors removed by rule. See below. |
@@ -33,7 +33,7 @@ Nothing in this directory is written by the `enrich` pipeline or by the service.
   `abr50-a1f1`, `abr50-a40.1`.
 - 5.0 uses seven numbers twice (B26 to B29, C102, D4, D5) and skips G44. The second use gets a suffix,
   for example `abr50-b26-2`, and a note of type `numbering`.
-- Every instance carries the citation verbatim in `dcterms:bibliographicCitation`, and every work
+- Every edition the bibliography lists carries the citation verbatim in `dcterms:bibliographicCitation`, and every work
   carries its entry heading the same way. A lettered edition often does not repeat the title, so
   the heading is where it is printed.
 - Every instance with a 4.0 predecessor has `dcterms:replaces <.../Instance/abr40-…>` and a
@@ -92,10 +92,12 @@ editions held have such a record (158 items). For the other 105 (119 items), who
 only an identifier, the item index and the item page now take the section, publisher, place and
 author from the 5.0 entry.
 
-A 4.0 address keeps resolving: one that `data.ttl` describes shows that description and names its
-successor, and one it never described answers with the 5.0 edition that replaces it. Seven 4.0
-editions and one work that `data.ttl` describes have no successor in 5.0 and were left as they
-were; no item names one of them.
+A 4.0 address that has a successor keeps resolving: one that `data.ttl` describes shows that
+description and names its successor, and one it never described answers with the 5.0 edition that
+replaces it. Seven 4.0 editions and one work that `data.ttl` describes name no successor and were
+left as they were; no item names one of them. Six of the seven have none in 5.0. The seventh, A59d,
+has one that only this file states (A57c, below). The six numbers that 5.0 dropped and `data.ttl`
+never described (C403, C457, C474, C565, C590, E51b) have no record and do not resolve.
 
 The collector's notes still cite 4.0 numbers ("Schottlaender A66b"). Nothing rewrites a note.
 

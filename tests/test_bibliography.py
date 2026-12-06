@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO = Path(__file__).resolve().parents[1]
 BIB = REPO / "bibliography"
 sys.path.insert(0, str(BIB / "scripts"))
@@ -361,12 +363,53 @@ def test_an_address_is_read_only_where_the_citation_says_the_edition_is_posted()
     assert review_apply.posted_at("See http://example.org/x for more. London, 1999.") is None
     assert review_apply.posted_at("Posted at: http://example.org/x and elsewhere") is None
     assert review_apply.posted_at("London: Calder, 1964. Hardbound in dustjacket.") is None
+    # A full stop that closes the citation is not part of the address, and a brace is no part of one.
+    assert review_apply.posted_at("Posted at: http://example.org/x.") == "http://example.org/x"
+    assert review_apply.posted_at("Posted at: http://example.org/a.b/c") == "http://example.org/a.b/c"
+    assert review_apply.posted_at("Posted at: http://example.org/{x}") is None
     # The bibliography prints one for its own earlier versions and nothing else, and the file has those four.
     text = (BIB / "abr50.ttl").read_text(encoding="utf-8")
     assert text.count("\n    bf:electronicLocator <http://escholarship.org/uc/item/") == 4
     # Version 5.0 is not an entry of itself: its record is written whole, and is the only edition with no citation.
     assert review_apply.RECORD_50 in text and "dcterms:bibliographicCitation" not in review_apply.RECORD_50
     assert text.count("\n    bf:electronicLocator ") == 5
+
+
+def test_the_record_of_version_50_is_written_whole_wherever_it_stands():
+    """What `apply` does for the record, on texts of its own: the committed file shows only that
+    one run once left it right."""
+    import review_apply
+    record, name, with_record = review_apply.RECORD_50, review_apply.EDITION_50, review_apply.with_record
+    dataset = ("wsb:abr50 a void:Dataset ;\n    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;\n"
+               "    prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> .")
+    i12 = "wsbw:abr50-i12 a bf:Work ;\n" + review_apply.I12_LISTED + " ;\n    rdfs:label \"I12\" ."
+    other = "wsbi:abr50-a1a a bf:Instance ;\n    rdfs:label \"Junkie\" ."
+    before = "@prefix x: <x> .\n\n" + dataset + "\n\n" + other + "\n\n" + i12 + "\n"
+    after, done = with_record(before)
+    # The first run points the rendering at the record, writes it after the rendering's block and lists it.
+    assert done == ["pointed dcterms:source at the record", "pointed prov:wasDerivedFrom at the record",
+                    "wrote the record", "listed the record under I12"]
+    assert "escholarship.org/uc/item/61h5s0mr> ;\n    prov" not in after and after.count(record) == 1
+    assert after.index(dataset.split(";")[0]) < after.index(record) < after.index(other) and other in after
+    assert review_apply.I12_LISTED + ",\n        " + name + " ;" in after
+    # A second run changes nothing and says so.
+    assert with_record(after) == (after, [])
+    # A record that was changed by hand is put back whole, and its neighbours are untouched.
+    spoiled = after.replace('bf:date "2023-08-15"', 'bf:date "2023"')
+    assert spoiled != after and with_record(spoiled) == (after, ["replaced the record"])
+    # The same where the record is the last block of the file, with a line end after it or none:
+    # until 5 December 2026 it was not found there and a second record was written.
+    for tail in ("\n", ""):
+        moved = after.replace("\n\n" + record, "").rstrip("\n") + "\n\n" + record + tail
+        assert moved.count(record) == 1 and with_record(moved) == (moved, [])
+        again, did = with_record(moved.replace('bf:date "2023-08-15"', 'bf:date "2023"'))
+        assert again == moved and did == ["replaced the record"]
+    # A file in a shape the rule does not know is refused, not guessed at.
+    for strange in (before.replace(review_apply.I12_LISTED, "    bf:hasInstance wsbi:abr50-i12a"),
+                    before.replace("dcterms:source <https://escholarship.org/uc/item/61h5s0mr>", "dcterms:source <x>"),
+                    after + "\n" + record + "\n"):
+        with pytest.raises(AssertionError):
+            with_record(strange)
 
 
 def test_repointing_twice_changes_nothing_more():
