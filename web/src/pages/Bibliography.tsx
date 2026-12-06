@@ -104,7 +104,8 @@ export function Bibliography() {
           return (
             <p>
               Where a note says an edition includes numbered or lettered copies, or names a later printing, an issue, a
-              state or a variant, that has an address too, with the point that tells it apart in the note’s own words.
+              state or a variant, that has an address too. Where the note gives the point that tells one apart, it is
+              kept in the note’s own words.
               {counts.length > 0 && (
                 <>
                   {" "}
@@ -130,7 +131,7 @@ export function Bibliography() {
       <p>
         The bibliography enters itself, at <Link to="/data/Work/abr50-i12">I12</Link>, with its versions 1.0 to 4.0 and
         the address each is posted at. The collector’s notes cite the numbers of version 4.0, most of which changed in
-        5.0. Each 4.0 number still resolves here and points to the entry that replaced it.
+        5.0. A 4.0 number that has a successor in 5.0 still resolves here and points to it.
       </p>
 
       <h2>Using it</h2>

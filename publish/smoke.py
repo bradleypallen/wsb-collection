@@ -7,6 +7,7 @@ Exits non-zero if any check fails, so a deployment can refuse to send traffic to
 revision that starts but does not serve the dataset. Every check is printed.
 """
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -88,7 +89,23 @@ def run(base):
     # The bibliography itself has a record, which says where it is published; /abr50 is its rendering here.
     status, ctype, body = fetch(base, "/data/Instance/anything-but-routine-5.0", "text/turtle")
     check("the bibliography's own record says where it is published",
-          status == 200 and b"escholarship.org/uc/item/61h5s0mr" in body and b"electronicLocator" in body, f"{status} {ctype}")
+          status == 200 and ctype.startswith("text/turtle") and b"escholarship.org/uc/item/61h5s0mr" in body
+          and b"electronicLocator" in body, f"{status} {ctype}")
+
+    # /abr50 is under neither /data nor /vocab, so the application needs a page of its own for it.
+    # Until release 0.20 it had none: the service answered and the browser was told "Not found".
+    # Only the application's script can say whether it has the route, so the script is read.
+    status, ctype, body = fetch(base, "/abr50", BROWSER)
+    shell = body.decode("utf-8", "replace")
+    check("a browser gets a page for the rendering of the bibliography",
+          status == 200 and ctype.startswith("text/html") and "Anything But Routine" in shell, f"{status} {ctype}")
+    script = re.search(r'<script[^>]+src="(/assets/[^"]+\.js)"', shell)
+    if script:
+        status, _, body = fetch(base, script.group(1))
+        check("the web application has a route for that address",
+              status == 200 and re.search(rb'path:\s*"/abr50"', body) is not None, f"{status} {script.group(1)}")
+    else:
+        check("the web application has a route for that address", False, "the page names no script")
 
     matched = sum(1 for record in index if record.get("abr50"))
     check("items are matched to the bibliography", matched > 0, f"{matched} of {len(index)}")

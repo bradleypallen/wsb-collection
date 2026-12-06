@@ -82,6 +82,7 @@ SELECT DISTINCT ?item ?rel WHERE {
 // The editions are found first, starting from the name, and only then given titles: as one
 // flat pattern with DISTINCT and ORDER BY it took five seconds for Burroughs's 1,553, and this
 // takes a hundredth of one. Sorting and the number (read from the address) are done here.
+// An edition the bibliography lists has its citation; its own version 5.0 has a record and none.
 const editionsQuery = (iri: string) => `
 SELECT ?edition ?rel ?title ?date WHERE {
   GRAPH wsbg:abr50 {
@@ -91,7 +92,7 @@ SELECT ?edition ?rel ?title ?date WHERE {
         UNION { ?pa bf:agent <${iri}> . ?edition bf:provisionActivity ?pa . BIND("publisher" AS ?rel) }
         UNION { ?pa bf:place <${iri}> . ?edition bf:provisionActivity ?pa . BIND("place of publication" AS ?rel) }
     } }
-    ?edition rdfs:label ?title .
+    ?edition rdfs:label ?title ; dcterms:bibliographicCitation ?cited .
     OPTIONAL { ?edition bf:originDate ?date }
   }
 }`;

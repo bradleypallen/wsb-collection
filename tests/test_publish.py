@@ -226,10 +226,17 @@ def test_application_routes_and_missing_resources(app_client):
 def test_every_link_the_application_writes_goes_to_a_page(app_client):
     """A link inside the application to an address it has no route for shows "Not found", whatever
     the service would answer there. Every "Anything But Routine 5.0" link did, until 5 December 2026:
-    /abr50 is the bibliography's own address and is under neither /data nor /vocab."""
+    they went to /abr50, the address of the rendering, which is under neither /data nor /vocab.
+
+    What this holds: each literal link has a route that is not the "Not found" one, and the service
+    answers that address for a browser. It cannot say the page renders; web/src/App.test.tsx does."""
     src = REPO / "web" / "src"
-    routes = [r for r in re.findall(r'<Route path="([^"]+)"', (src / "App.tsx").read_text(encoding="utf-8")) if r != "*"]
-    assert routes and "/abr50" in routes
+    app = (src / "App.tsx").read_text(encoding="utf-8")
+    declared = re.findall(r'<Route path="([^"]+)" element=\{<(\w+)', app)     # in the order the router tries them
+    routes = [path for path, _ in declared if path != "*"]
+    assert routes and dict(declared)["/abr50"] == "Bibliography" and dict(declared)["*"] == "NotFound"
+    assert "NotFound" not in [page for path, page in declared if path != "*"]
+    assert re.search(r"^export function Bibliography\(", (src / "pages" / "Bibliography.tsx").read_text(encoding="utf-8"), re.M)
 
     def has_page(path):
         return any(re.fullmatch(re.sub(r":\w+", "[^/]+", re.escape(r).replace(r"\*", ".*").replace(r"\:", ":")), path)
@@ -237,10 +244,14 @@ def test_every_link_the_application_writes_goes_to_a_page(app_client):
 
     written = set()
     for file in sorted(src.rglob("*.tsx")):
-        written |= set(re.findall(r'\bto="(/[^"]*)"', file.read_text(encoding="utf-8")))
+        if not file.name.endswith(".test.tsx"):
+            written |= set(re.findall(r'\bto="(/[^"]*)"', file.read_text(encoding="utf-8")))
     assert {"/abr50", RECORD_50} <= written and len(written) > 5
     assert [t for t in sorted(written) if not has_page(t.split("?")[0])] == []
-    assert not has_page("/no-such-page")
+    assert not has_page("/no-such-page") and not has_page("/abr50/more")
+    # A route under /data or /vocab takes any address, so the route alone does not show there is
+    # anything at the end of the link: the service must have it too.
+    assert [t for t in sorted(written) if app_client.get(t, headers={"Accept": BROWSER}).status_code != 200] == []
     # The service answers the same address for a browser with the application, and for a program with data.
     r = app_client.get("/abr50", headers={"Accept": BROWSER})
     assert r.status_code == 200 and "/assets/app.js" in r.text and "Anything But Routine" in r.text
@@ -560,6 +571,33 @@ def test_the_queries_behind_the_lists_start_from_the_items(client):
     rows = ask(client, related.replace("${BASE}", st.BASE).replace("${iri}", st.BASE + "/data/Agent/william-s-burroughs"))
     assert len(rows) > 300 and time.perf_counter() - started < 0.5
     assert {r["rel"] for r in rows} >= {"author", "signer"}
+
+
+def test_the_editions_a_page_counts_are_the_ones_the_bibliography_lists(client):
+    """A person's page and the list of agents count the editions of the bibliography that name them.
+    Version 5.0 of the bibliography is an instance in that layer and not an edition it lists: until
+    5 December 2026 its author was shown six editions "listed in Anything But Routine 5.0", one
+    of them the bibliography itself."""
+    lists = (REPO / "web" / "src" / "pages" / "ClassList.tsx").read_text(encoding="utf-8")
+    pages = (REPO / "web" / "src" / "pages" / "Resource.tsx").read_text(encoding="utf-8")
+    counted = re.search(r"const editionsQuery = \(cls: string\) => `(.*?)`;", lists, re.S).group(1)
+    listed = re.search(r"const editionsQuery = \(iri: string\) => `(.*?)`;", pages, re.S).group(1)
+    author = st.BASE + "/data/Agent/brian-e-c-schottlaender"
+    rows = ask(client, listed.replace("${iri}", author))
+    editions = sorted(r["edition"].rsplit("/", 1)[1] for r in rows)
+    assert editions == ["abr50-i12a", "abr50-i12b", "abr50-i12c", "abr50-i12d", "abr50-i13"]
+    assert {r["rel"] for r in rows} == {"author"}
+    started = time.perf_counter()
+    counts = {r["s"]: int(r["editions"]) for r in ask(client, counted.replace("${BASE}", st.BASE).replace("${cls}", "Agent"))}
+    assert time.perf_counter() - started < 1.5
+    assert counts[author] == len(editions)
+    # The two pages agree for the name with the most editions as well, and that one is still quick.
+    burroughs = st.BASE + "/data/Agent/william-s-burroughs"
+    started = time.perf_counter()
+    rows = ask(client, listed.replace("${iri}", burroughs))
+    assert time.perf_counter() - started < 1.0
+    assert len({r["edition"] for r in rows}) == counts[burroughs] > 1500
+    assert not any(r["edition"].endswith("anything-but-routine-5.0") for r in rows)
 
 
 def test_the_home_page_counts_what_the_notes_tell_apart(app_client):

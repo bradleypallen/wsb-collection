@@ -29,7 +29,17 @@ function NotFound() {
   );
 }
 
+// The service answers an address that ends .html with this application, so the router is handed
+// the extension and found no page for it ("Nothing is known about ….html"). The page is the one
+// at the address without it.
+export function withoutHtml(pathname: string): string | null {
+  return /^\/(?:data|vocab)\/.+\.html$|^\/abr50\.html$/.test(pathname) ? pathname.slice(0, -".html".length) : null;
+}
+
 export function App() {
+  const { pathname, search, hash } = useLocation();
+  const plain = withoutHtml(pathname);
+  if (plain) return <Navigate to={plain + search + hash} replace />;
   return (
     <>
       <ScrollToTop />

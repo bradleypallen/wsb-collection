@@ -107,9 +107,9 @@ Each decision is given with the alternative considered and the reason.
 
 **An entry of the bibliography is a `bf:Work`; a lettered edition is a `bf:Instance`.** The
 bibliography numbers a work (A1) and letters its editions (A1a, A1c). That is BIBFRAME's own
-distinction, so no new class is needed. Each instance keeps its citation verbatim in
-`dcterms:bibliographicCitation`, because the fields split from it were made by program and the
-citation is what settles a disagreement.
+distinction, so no new class is needed. Each edition the bibliography lists keeps its citation
+verbatim in `dcterms:bibliographicCitation`, because the fields split from it were made by program
+and the citation is what settles a disagreement.
 
 **Two versions of the bibliography are related, not merged.** The collector's notes cite version
 4.0 numbers, most of which changed in 5.0. A 5.0 edition says `dcterms:replaces` its 4.0 record,

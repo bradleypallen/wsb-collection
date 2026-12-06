@@ -15,7 +15,7 @@ WORKTYPE = {'E': BF.Audio, 'F': BF.MovingImage}
 SRC = URIRef('https://escholarship.org/uc/item/61h5s0mr')
 ds = WSB['abr50']
 g.add((ds, RDF.type, VOID.Dataset)); g.add((ds, DCT.title, Literal('Anything But Routine 5.0 as linked data')))
-g.add((ds, DCT.description, Literal('A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by rule and have not been reviewed; the citation is kept verbatim on every instance.')))
+g.add((ds, DCT.description, Literal('A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by rule and have not been reviewed; the citation is kept verbatim on every edition the bibliography lists.')))
 # Version 5.0 is not an entry of itself (I12 lists 1.0 to 4.0), so its record is made here, from the sheet that opens the
 # PDF and the notice that closes it; review_apply.RECORD_50 writes the same block. The rendering names the record.
 V50 = WSBI['anything-but-routine-5.0']; V50_TITLE = Literal('Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs 5.0')

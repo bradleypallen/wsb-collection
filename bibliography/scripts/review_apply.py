@@ -36,10 +36,12 @@ REVIEW = BIB / "review"
 YEAR = re.compile(r"(?<!\d)((?:1[89]|20)\d\d)(?!\d)")
 DESCRIPTION = ("A machine-made rendering of Brian E. C. Schottlaender, Anything But Routine: A Selectively Annotated"
                " Bibliography of William S. Burroughs, version 5.0 (2023). Every numbered entry is a bf:Work; every lettered"
-               " edition, or the entry itself when it has none, is a bf:Instance. Fields were split from the citations by"
+               " edition, or the entry itself when it has none, is a bf:Instance. Version 5.0 itself, which the bibliography"
+               " does not list, has a bf:Instance too. Fields were split from the citations by"
                " rule. Titles and publication statements were then read by a language model, and a value was kept only"
                " where it is found word for word in the citation or the entry heading; the physical description has not"
-               " been reviewed. Each instance carries its citation, and each work its entry heading, as printed.")
+               " been reviewed. Each edition the bibliography lists carries its citation, and each work its entry heading,"
+               " as printed.")
 
 
 def year_of(printed):
@@ -88,16 +90,58 @@ RECORD_50 = EDITION_50 + """ a bf:Instance ;
     bf:title [ a bf:Title ;
             rdfs:label "Anything but Routine: A Selectively Annotated Bibliography of William S. Burroughs 5.0" ] ;
     dcterms:rights "© 2023 Brian E. C. Schottlaender CC BY-NC-SA 4.0 International License" ."""
-POSTED = re.compile(r"Posted at: (https?://[^\s\"<>]+)$")
+POSTED = re.compile(r"Posted at: (https?://[^\s\"<>{}]+?)\.?$")
 
 
 def posted_at(cite):
     """The address a citation gives as where the edition is posted, or None.
 
     Only an address that closes the citation after the words "Posted at:" is taken, as printed.
-    An address printed anywhere else may be a publisher's site or a source, not the edition."""
+    An address printed anywhere else may be a publisher's site or a source, not the edition.
+    A full stop that closes the citation closes the sentence and is not part of the address."""
     found = POSTED.search(cite.strip())
     return found.group(1) if found else None
+
+
+I12_LISTED = ("    bf:hasInstance wsbi:abr50-i12a,\n        wsbi:abr50-i12b,\n        wsbi:abr50-i12c,\n"
+              "        wsbi:abr50-i12d")
+RECORD_BLOCK = re.compile(r"\n\n" + re.escape(EDITION_50) + r" a bf:Instance ;\n(?:.*\n)*?.* \.(?=\n\n|\n?\Z)")
+
+
+def with_record(text):
+    """The file's text with version 5.0's record in it, and what was done as a list of words.
+
+    The rendering names the record as its source and as what it is derived from; the record is
+    written whole, in place of whatever stands under its name (wherever in the file that is, the
+    end included), or after the rendering's own block if it is not there; and the work I12 lists
+    it beside the four editions the bibliography prints. Pure, and the same text comes back from
+    a second call. A file in a shape this does not know raises an AssertionError and is not written."""
+    done = []
+    for was in ("    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;",
+                "    prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> ."):
+        if was in text:
+            text = text.replace(was, was.split("<")[0] + EDITION_50 + was[-2:], 1)
+            done.append("pointed " + was.split()[0] + " at the record")
+    assert f"    dcterms:source {EDITION_50} ;" in text and f"    prov:wasDerivedFrom {EDITION_50} ." in text, \
+        "the rendering does not name version 5.0 as its source as expected"
+    records = list(RECORD_BLOCK.finditer(text))
+    assert len(records) <= 1, "version 5.0 has more than one record"
+    if records:
+        record = records[0]
+        if text[record.start():record.end()] != "\n\n" + RECORD_50:
+            done.append("replaced the record")
+        text = text[:record.start()] + "\n\n" + RECORD_50 + text[record.end():]
+    else:
+        head = text.index("wsb:abr50 a void:Dataset ;")
+        after = text.index("\n\n", head)                # the end of the dataset's block
+        text = text[:after] + "\n\n" + RECORD_50 + text[after:]
+        done.append("wrote the record")
+    # It is an edition of the work the bibliography enters itself under, beside the four it lists.
+    if I12_LISTED + " ;" in text:
+        text = text.replace(I12_LISTED + " ;", I12_LISTED + ",\n        " + EDITION_50 + " ;", 1)
+        done.append("listed the record under I12")
+    assert I12_LISTED + ",\n        " + EDITION_50 + " ;" in text, "the work I12 does not list its editions as expected"
+    return text, done
 
 
 def slug(ident):
@@ -392,9 +436,14 @@ def apply():
         posted = posted_at(u["cite"])
         if posted:
             start, end = find("wsbi:" + slug(u["id"]))
-            if statement(start, end, "bf:electronicLocator ") is None:
-                insert_before(lines, start, end, ["bf:hasPart ", "bf:identifiedBy ", "bf:instanceOf "],
-                              [f"    bf:electronicLocator <{posted}>"])
+            want = f"    bf:electronicLocator <{posted}>"
+            found = statement(start, end, "bf:electronicLocator ")
+            if found is None:
+                insert_before(lines, start, end, ["bf:hasPart ", "bf:identifiedBy ", "bf:instanceOf "], [want])
+                changed()
+            elif lines[found[0]][:-2] != want:        # the citation was corrected since: it decides
+                assert found[1] - found[0] == 1, f"{u['id']}: unexpected bf:electronicLocator"
+                lines[found[0]] = want + lines[found[0]][-2:]
                 changed()
             stats["editions given the address their citation says they are posted at"] += 1
 
@@ -467,21 +516,9 @@ def apply():
         + text[head + described.end():]
     # The rendering is made from version 5.0, which has a record of its own here. That record says
     # where the bibliography is published; the rendering names the record.
-    for was in ("    dcterms:source <https://escholarship.org/uc/item/61h5s0mr> ;",
-                "    prov:wasDerivedFrom <https://escholarship.org/uc/item/61h5s0mr> ."):
-        text = text.replace(was, was.split("<")[0] + EDITION_50 + was[-2:], 1)
-    assert f"    dcterms:source {EDITION_50} ;" in text and f"    prov:wasDerivedFrom {EDITION_50} ." in text
-    record = re.search(r"\n\n" + re.escape(EDITION_50) + r" a bf:Instance ;\n(?:.*\n)*?.* \.(?=\n\n)", text)
-    if record:
-        text = text[:record.start()] + "\n\n" + RECORD_50 + text[record.end():]
-    else:
-        after = text.index("\n\n", head)                # the end of the dataset's block
-        text = text[:after] + "\n\n" + RECORD_50 + text[after:]
-    # It is an edition of the work the bibliography enters itself under, beside the four it lists.
-    listed = "    bf:hasInstance wsbi:abr50-i12a,\n        wsbi:abr50-i12b,\n        wsbi:abr50-i12c,\n        wsbi:abr50-i12d"
-    if listed + " ;" in text:
-        text = text.replace(listed + " ;", listed + ",\n        " + EDITION_50 + " ;", 1)
-    assert listed + ",\n        " + EDITION_50 + " ;" in text, "the work I12 does not list its editions as expected"
+    text, record_changes = with_record(text)
+    stats["the record of version 5.0, written whole"] = 1
+    stats["changes made for that record"] = len(record_changes)
     today = datetime.date.today().isoformat()
     if "    dcterms:modified " in text:
         text = re.sub(r'    dcterms:modified "[^"]*"\^\^xsd:date ;',
@@ -490,12 +527,11 @@ def apply():
         text = text.replace(f"    dcterms:source {EDITION_50} ;",
                             f'    dcterms:modified "{today}"^^xsd:date ;\n'
                             f"    dcterms:source {EDITION_50} ;", 1)
-    path.write_text(text, encoding="utf-8")
 
-    # ---- the file must still parse, and says how many triples it holds
+    # ---- the text must parse before it is written, and says how many triples it holds
     from rdflib import Graph
     g = Graph()
-    g.parse(str(path), format="turtle")
+    g.parse(data=text, format="turtle")
     text = re.sub(r"    void:triples \d+ ;", f"    void:triples {len(g)} ;", text, count=1)
     path.write_text(text, encoding="utf-8")
     fields = collections.Counter(field for got in accepted.values() for field in got)
